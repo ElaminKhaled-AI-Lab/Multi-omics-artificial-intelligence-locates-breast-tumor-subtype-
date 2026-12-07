@@ -1,0 +1,160 @@
+{
+ "generated": "2026-11-22T11:59:10",
+ "stage": "25 - GATE X-E",
+ "criteria_fixed_by": "pre-registration record 18 section 5, before anything was computed",
+ "voided_criterion": {
+  "text": "pre-registration record 14 ruling 4: the entry-route association must collapse toward zero",
+  "why_void": "VOID - the association is arithmetically forced by the contrast's own definition and cannot collapse, so the criterion could only FAIL",
+  "outcome_blind_rule_still_gives": {
+   "mean": -0.8273,
+   "sd": 0.0013,
+   "min": -0.8305,
+   "max": -0.8238
+  },
+  "selection_component": {
+   "definition": "R1 minus the count-matched random R3: the part of the association that is attributable to selecting on the outcome rather than to the contrast's definition",
+   "r1": -0.8955,
+   "r3_mean": -0.8273,
+   "difference": -0.0682
+  }
+ },
+ "entry_modality": "DepMap 24Q4 log2(TPM+1) expression - an RNA measurement, not a perturbation readout, so it cannot see either screen",
+ "gates": {
+  "expr_threshold_log2tpm1": 1.0,
+  "expr_sensitivity_sweep": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "xe1_class_survival_bar": 0.8,
+  "xe3_fail_r2_at_or_above": 0.2,
+  "xe3_fail_shrinkage_rho_at_or_below": -0.3,
+  "delta_equivalence": 0.25,
+  "alpha_one_sided": 0.05,
+  "entry_dep_threshold": -0.5,
+  "sep_min": 0.2,
+  "n_null_draws": 100,
+  "xe4_injected_offset": 0.6,
+  "seed": 20261122
+ },
+ "coverage": {
+  "expression_rows_matched": 541,
+  "model_ids_requested": 546,
+  "gene_columns_matched": 2460,
+  "genes_requested": 2460,
+  "genes_with_no_expression_column": 0
+ },
+ "contrast_declaration": "CRISPR 24Q4 (Chronos) minus DEMETER2 2020 RNAi: cross-era and cross-pipeline. Externally calibrated per line against the Hart reference sets, a requirement that is Krill-Burger et al. 2023's and NOT ours.",
+ "lines_shared": 546,
+ "lines_passing_anchor_guard": 546,
+ "n_genes": 2460,
+ "XE_0_coverage": {
+  "primary_threshold": 1.0,
+  "sensitivity_sweep": {
+   "log2tpm1_gt_0.5": {
+    "admission_density_among_usable": 0.886,
+    "median_admitting_lines_per_gene": 423.0,
+    "genes_with_at_least_3_lines": 2410
+   },
+   "log2tpm1_gt_1.0": {
+    "admission_density_among_usable": 0.8698,
+    "median_admitting_lines_per_gene": 423.0,
+    "genes_with_at_least_3_lines": 2386
+   },
+   "log2tpm1_gt_2.0": {
+    "admission_density_among_usable": 0.8416,
+    "median_admitting_lines_per_gene": 422.0,
+    "genes_with_at_least_3_lines": 2353
+   }
+  },
+  "old_rule_density": 0.7015,
+  "expression_rule_density": 0.8698,
+  "note": "a threshold reported with a sweep is a declared choice; one reported alone is a free parameter"
+ },
+ "XE_5_admissibility": {
+  "spearman_expression_vs_contrast": -0.1402,
+  "rank_r2": 0.0197,
+  "n": 2417,
+  "criterion": "expression correlating weakly with the contrast is expected; expression DETERMINING it would make the endpoint inadmissible (refusal 27)",
+  "verdict": "ADMISSIBLE"
+ },
+ "XE_4_resolution": {
+  "design": "a known offset injected into a third of the genes (positive control) and the gene's own mean removed from another third (negative control), both put through the identical classifier",
+  "injected_offset": 0.6,
+  "positive_control_recovered_as_differs": 0.8061,
+  "negative_control_recovered_as_equivalent": 0.939,
+  "bar": 0.8,
+  "verdict": "RESOLVED",
+  "consequence": "the classifier can return both definite states at this line count, so a finding of 'information-insufficient' is about the data and not about the instrument"
+ },
+ "XE_1_class_survival": {
+  "criterion": "the three-state class must agree for at least 0.8 of the genes that had a definite class under the old entry rule. Bar INHERITED verbatim from Gate X's X-5",
+  "class_counts_old": {
+   "differs": 1888,
+   "equivalent": 360,
+   "information-insufficient": 212
+  },
+  "class_counts_expression": {
+   "differs": 1552,
+   "equivalent": 531,
+   "information-insufficient": 377
+  },
+  "genes_with_definite_old_class": 2248,
+  "survival": 0.8452,
+  "bar": 0.8,
+  "power_control": {
+   "design": "count-matched random entry, outcome-blind",
+   "draws": 100,
+   "mean": 0.8449,
+   "sd": 0.0025,
+   "min": 0.8372,
+   "max": 0.8505,
+   "bar_above_null_range": false,
+   "bar_below_null_range": true,
+   "observed_exceeds_null_maximum": false,
+   "power_rule": "a 'PASS if survival >= bar' criterion has power only if the bar lies ABOVE the null's range, so that an outcome-blind rule would fail it. A bar BELOW the null is outside it and still useless: everything passes. Refusal 23, third amendment"
+  },
+  "verdict": "NO VERDICT (the 0.80 bar lies BELOW the null's range [0.8372, 0.8505], so a count-matched random entry rule would pass it too; the criterion could only return PASS)",
+  "what_the_observed_value_means": "class survival under expression entry is 0.8452; an outcome-blind rule matched on each gene's admitting-line count achieves 0.8449 (range 0.8372 to 0.8505). The observed value is INSIDE that range, so expression entry reproduces the old classification no better than a random subset of the same size does. At an admission density of 0.87 the expression rule is close to the all-lines rule, and any two 87-percent subsets largely coincide - which is WHY this criterion cannot discriminate."
+ },
+ "XE_2_selection_inflation": {
+  "median_abs_contrast": {
+   "old_rule": 0.6438,
+   "expression_entry": 0.4057,
+   "random_count_matched_to_old": 0.4053
+  },
+  "selection_attributable": 0.2385,
+  "reported_as": "the DIFFERENCE from a selection-free rule matched on each gene's admitting-line count, never the raw value (refusal 31)"
+ },
+ "XE_3_precision_prediction": {
+  "features": [
+   "contrast_sd_over_admitted",
+   "d2_posterior_sd_mean",
+   "n_admitting_lines",
+   "se_of_contrast"
+  ],
+  "n": 2399,
+  "out_of_fold_r2": 0.1405,
+  "bar_r2": 0.2,
+  "per_feature_spearman": {
+   "contrast_sd_over_admitted": 0.269,
+   "d2_posterior_sd_mean": 0.1045,
+   "n_admitting_lines": -0.1748,
+   "se_of_contrast": 0.4135
+  },
+  "shrinkage_spearman": 0.1045,
+  "bar_shrinkage": -0.3,
+  "verdict": "PASS",
+  "note": "Gate X-double-prime asked this of the CONDITIONED RESIDUAL; Gate X-E asks it of the CONTRAST under the new entry rule. Related quantities, not the same one, and the bars are inherited rather than re-derived."
+ },
+ "gate_X_E": {
+  "verdict": "NO VERDICT on the verdict criterion (XE-1 had no power); the substantive findings are XE-2, XE-3, XE-4 and XE-5",
+  "carried_by": "XE-1 class survival, with XE-4 resolution and XE-5 admissibility as gates on whether XE-1's answer may be read at all",
+  "meaning": "a PASS would mean the three-state classification is a property of the genes rather than of an entry rule that conditioned on the outcome. A FAIL means the old inventory was largely a record of its own selection rule and may not be reported as a gene-level result.",
+  "not_permitted": [
+   "S* in any form",
+   "citing the voided criterion of pre-registration record 14 ruling 4",
+   "quoting stage 16's rho -0.8955 as a selection effect: 92% of it is the contrast's own arithmetic (stage 24, pre-registration record 18 ruling 2)"
+  ]
+ }
+}

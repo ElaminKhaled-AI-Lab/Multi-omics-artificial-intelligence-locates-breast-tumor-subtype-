@@ -1,0 +1,49 @@
+{
+  "stage": 33,
+  "generated_from": "results/ artifacts and literature/PDF_VERIFICATION.md",
+  "files": [
+    "F10a_prereg_attrition.csv",
+    "F10b_binding_constraint.csv",
+    "F10c_attrition_by_rule.csv",
+    "F10d_specificity_rule_vacuity.csv",
+    "F1a_census_ablation.csv",
+    "F1b_hypergraph_ladder.csv",
+    "F1c_pairwise_single_vs_fused.csv",
+    "F1d_fixed_input_comparison.csv",
+    "F1e_reporting_practice_matrix.csv",
+    "F2a_subtype_arms.csv",
+    "F2b_unsupervised_structure.csv",
+    "F2e_availability_marginals.csv",
+    "F2e_availability_patterns.csv",
+    "F2e_availability_selection_tests.csv",
+    "F3a_survival_arms.csv",
+    "F3b_endpoint_admissibility.csv",
+    "F4a_protocol_cost.csv",
+    "F4b_integration_gain.csv",
+    "F5a_predictor_forest.csv",
+    "F5b_null_and_power.csv",
+    "F5c_three_state_inventory.csv",
+    "F5d_mechanisms_tested.csv",
+    "F6a_performance_vs_null_heatmap.csv",
+    "F7a_survival_intervals.csv",
+    "F8a_admission_census.csv",
+    "F8b_admission_operating.csv",
+    "F8c_admission_bands.csv",
+    "F9a_duplex_match_split.csv",
+    "F9b_duplex_coverage.csv",
+    "F9c_duplex_match_union.csv",
+    "F9d_duplex_control.csv",
+    "MANIFEST.json"
+  ],
+  "protocol_cost": "F4a_protocol_cost.csv and F4b_integration_gain.csv are written from the stage-32 run named in results/32_protocol_cost/REPORTED.txt, and only when that run's convergence_warnings field is 0; a non-zero or missing count stops this export. The run is named in each row's source_file column.",
+  "survival_intervals": "F7a_survival_intervals.csv is written from the stage-34 run named in results/34_survival_bootstrap/REPORTED.txt. The intervals cover variability in the EVALUATION of fixed out-of-fold scores, not in the whole fit-and-evaluate procedure, and are therefore narrower than a refit bootstrap; the artifact states this and the legend must repeat it.",
+  "row_source_convention": {
+    "ours": "read programmatically from the named artifact under results/",
+    "published": "transcribed from the named paper, checked against the PDF on disk",
+    "control": "a deliberate negative control, drawn as such"
+  },
+  "verified_convention": {
+    "pdf_on_disk": "the value was read from a file in literature/ by this session",
+    "agent_sourced": "retrieved but not confirmable from a local file; draw with an open marker"
+  }
+}

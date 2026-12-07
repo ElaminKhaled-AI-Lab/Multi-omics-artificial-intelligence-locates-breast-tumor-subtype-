@@ -1,0 +1,101 @@
+{
+  "generated": "2026-11-22T07:46:59",
+  "criteria_fixed_by": "pre-registration record 14 section 4, before anything was fitted",
+  "gates": {
+    "cc1_pass_if_best_simple_auroc_below": 0.8,
+    "cc2_leak_if_permuted_auroc_above": 0.6,
+    "cc2_n_permutations": 10,
+    "variance_prefilter_per_modality": 5000,
+    "univariate_top_per_modality": 500,
+    "five_year_days": 1825,
+    "seed": 20261122
+  },
+  "question": "does the simple approach actually fail? PASS licenses complexity; FAIL means no novel architecture may be built or claimed",
+  "validation": "5 folds grouped by tissue source site, whole sites held out; all scaling, imputation and feature selection inside the training fold",
+  "prefilter_declared": "label-free variance prefilter to 5000 features per modality before any fold is formed, so it cannot leak the label",
+  "survival_source": {
+    "path": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)/TCGA-BRCA.survival.tsv.gz",
+    "md5": "b096f1e4f952a6e4a6f1f8617b29fc30",
+    "note": "read-only; not acquired by this programme"
+  },
+  "endpoints": {
+    "E1": {
+      "definition": "basal-like against the rest",
+      "positives": 88,
+      "evaluable": 528,
+      "label_caveat": "provenance OPEN (G5). Fit for purpose per stage 17b; this label may not be cited in a manuscript."
+    },
+    "E2": {
+      "definition": "death within 1825 days of follow-up start",
+      "positives": 46,
+      "evaluable": 165
+    }
+  },
+  "rppa_caveat": "487 antibodies. A panel, never 'the proteome'.",
+  "gate_C_E1": {
+    "baselines": {
+      "B0_degenerate_kmeans": 0.7943,
+      "B1_metadata_only": 0.5482,
+      "B2_single_expression": 0.9971,
+      "B2_single_methylation": 0.9942,
+      "B2_single_cnv": 0.878,
+      "B2_single_mutation": 0.8501,
+      "B2_single_mirna": 0.9874,
+      "B2_single_rppa": 0.9882,
+      "B3_concat_elasticnet": 0.9967,
+      "B4_concat_gbt": 0.9887
+    },
+    "best_baseline": "B2_single_expression",
+    "best_auroc": 0.9971,
+    "CC_1": {
+      "criterion": "PASS (complexity licensed) only if the best simple baseline's site-grouped AUROC is < 0.8",
+      "verdict": "FAIL"
+    },
+    "CC_2": {
+      "criterion": "label permutation must keep every baseline at or below 0.6 AUROC",
+      "n_permutations": 10,
+      "permuted_auroc_mean": 0.4859,
+      "permuted_auroc_max": 0.5558,
+      "verdict": "PASS"
+    },
+    "CC_3": {
+      "site_grouped_auroc": 0.9967,
+      "random_split_auroc": 0.9954,
+      "gap": -0.0013,
+      "reading": "a positive gap means the random split is optimistic and the site-grouped design was the right primary"
+    },
+    "CC_4": {
+      "participants": 528,
+      "positives": 88,
+      "features_offered_per_modality": 500,
+      "features_in_concatenation": 3000,
+      "reading": "88 positives against 3000 offered features. A deep architecture is not defensible as a contribution at this ratio; this is arithmetic, not taste."
+    },
+    "verdict": "FAIL"
+  },
+  "amendment": "stage 20 re-runs E1 ONLY, under the VERIFIED PanCanAtlas label source. Criteria unchanged from pre-registration record 14 section 4. E2 does not use PAM50 and is not re-run; its NO VERDICT from stage 18 stands.",
+  "gate_C": {
+    "E1_subtype": "FAIL",
+    "E2_survival": "unchanged from stage 18: NO VERDICT (underpowered)",
+    "meaning": "Complexity is licensed only where the simple approach failed. A FAIL on an endpoint forbids building or claiming a novel architecture for that endpoint.",
+    "not_permitted": [
+      "S* in any form",
+      "any architecture-novelty claim on a FAILED endpoint",
+      "citing brca_pam50_full.tsv (G5 open)"
+    ]
+  },
+  "AMENDMENT_label_caveat_is_stale": {
+    "type": "additive correction; no verdict changed",
+    "the_stale_text": "provenance OPEN (G5). Fit for purpose per stage 17b; this label may not be cited in a manuscript.",
+    "why_stale": "that sentence was inherited verbatim from the stage 18 script, which ran before G5 closed. It is WRONG for this run.",
+    "correct_status": "G5 is CLOSED (pre-registration record 16). This run's labels come from the VERIFIED PanCanAtlas table (TCGASubtype.20170308, md5 b1d07433e6009878ef2d3a14526535cb), identity test 0 mismatches of 981. The labels MAY be cited - citing that table and the rule 'BRCA primary tumours, sample-type code 01', never brca_pam50_full.tsv, which is deprecated under refusal 26.",
+    "consequence": "the numbers in this run are publishable; the stage 18 numbers were not."
+  },
+  "AMENDMENT_degenerate_baseline_moved": {
+    "type": "additive correction to a statement made after stage 18",
+    "claim_made_after_stage_18": "the degenerate baseline (concatenate, mean-impute, 2-means) clears the 0.80 bar at 0.8476, without seeing a label",
+    "on_the_corrected_label": 0.7943,
+    "status": "that claim NO LONGER HOLDS. 0.7943 is BELOW the 0.80 bar. Gate C E1 still FAILS, because the bar is set by the BEST simple baseline and expression alone reaches 0.9971 - but the degenerate baseline is no longer part of the argument and must not be quoted as clearing it.",
+    "note": "the stage 18 figure of 0.8476 is correct for stage 18's 509-patient label set and stands in that record. Only forward-looking statements are corrected."
+  }
+}

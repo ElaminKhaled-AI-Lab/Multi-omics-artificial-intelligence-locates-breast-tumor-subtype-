@@ -1,0 +1,12 @@
+duplex_id,gene,role,n_perfect_19nt,n_partial_16nt_only,matches_nothing,perfect_19nt_loci,partial_16nt_only_loci,source_file,source
+ARM0-RPL9-01,RPL9,primary,5,0,False,AC243919.1; RPL9P25; RPL9P32; RPL9P7; TIPIN,,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+ARM0-RPL9-02,RPL9,primary,7,0,False,AC243919.1; RPL9P18; RPL9P21; RPL9P25; RPL9P28; RPL9P7; TIPIN,,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+ARM0-RPL9-03,RPL9,primary,9,2,False,AC010469.1; AC243919.1; AL954705.1; RPL9P16; RPL9P18; RPL9P3; RPL9P32; RPL9P6; RPL9P7,RPL9P25; TIPIN,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+ARM0-RPL9-04,RPL9,reserve,13,4,False,AC005377.1; AC008716.1; AC079193.1; AC243919.1; AL163973.1; RPL9P14; RPL9P18; RPL9P25; RPL9P28; RPL9P3; RPL9P32; RPL9P7; TIPIN,AC013356.1; RPL9P16; RPL9P31; SNHG14,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+ARM0-RPS14-01,RPS14,primary,0,0,True,,,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+ARM0-RPS14-02,RPS14,primary,2,1,False,AL031727.1; AL591846.1,AL365357.1,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+ARM0-RPS14-03,RPS14,primary,4,1,False,AC093106.1; AL031727.1; AL121835.1; AL365357.1,RPS14P8,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+ARM0-ALDOA-01,ALDOA,primary,1,0,False,ALDOAP1,,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+ARM0-ALDOA-02,ALDOA,primary,1,0,False,ALDOAP1,,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+ARM0-ALDOA-03,ALDOA,primary,0,0,True,,,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+ARM0-ALDOA-04,ALDOA,reserve,0,0,True,,,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours

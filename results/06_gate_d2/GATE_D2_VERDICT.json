@@ -1,0 +1,193 @@
+{
+  "generated": "2026-11-21T21:57:44",
+  "criteria_fixed_by": "pre-registration record 6, before the data were examined",
+  "criteria": {
+    "min_map_fraction": 0.8,
+    "min_genes": 200,
+    "min_shared_lines": 20,
+    "dependency_threshold": -0.5
+  },
+  "era_gap": "DEMETER2 RNAi release 2020 (figshare 6025238 v6) against DepMap CRISPR 24Q4 (2024). Cross-pipeline and cross-era.",
+  "mapping": {
+    "d2_cell_lines": 712,
+    "mapped_to_ModelID": 701,
+    "fraction": 0.9846,
+    "unmapped_examples": [
+      "184A1_BREAST",
+      "184B5_BREAST",
+      "AZ521_STOMACH",
+      "COLO699_LUNG",
+      "GISTT1_GASTROINTESTINAL_TRACT",
+      "KP1NL_PANCREAS",
+      "LY2_BREAST",
+      "MB157_BREAST",
+      "NCIH1339_LUNG",
+      "SKRC20_KIDNEY"
+    ],
+    "verdict": "PASS"
+  },
+  "shared_lines": {
+    "n": 546,
+    "n_breast": 45,
+    "breast_ModelIDs": [
+      "ACH-000017",
+      "ACH-000019",
+      "ACH-000028",
+      "ACH-000097",
+      "ACH-000111",
+      "ACH-000147",
+      "ACH-000148",
+      "ACH-000212",
+      "ACH-000223",
+      "ACH-000248",
+      "ACH-000258",
+      "ACH-000276",
+      "ACH-000277",
+      "ACH-000288",
+      "ACH-000330",
+      "ACH-000352",
+      "ACH-000374",
+      "ACH-000554",
+      "ACH-000573",
+      "ACH-000621",
+      "ACH-000624",
+      "ACH-000668",
+      "ACH-000699",
+      "ACH-000711",
+      "ACH-000721",
+      "ACH-000725",
+      "ACH-000768",
+      "ACH-000783",
+      "ACH-000849",
+      "ACH-000856",
+      "ACH-000859",
+      "ACH-000876",
+      "ACH-000910",
+      "ACH-000934",
+      "ACH-001065",
+      "ACH-001388",
+      "ACH-001389",
+      "ACH-001390",
+      "ACH-001391",
+      "ACH-001392",
+      "ACH-001393",
+      "ACH-001394",
+      "ACH-001396",
+      "ACH-001819",
+      "ACH-002179"
+    ]
+  },
+  "genes": {
+    "d2_genes": 17309,
+    "genes_in_both_sources": 15205,
+    "genes_dependency_in_>=20_shared_lines": 3869,
+    "examples": [
+      {
+        "gene": "CDH2",
+        "lines_with_dependency": 43
+      },
+      {
+        "gene": "MED6",
+        "lines_with_dependency": 546
+      },
+      {
+        "gene": "NAALADL1",
+        "lines_with_dependency": 24
+      },
+      {
+        "gene": "ACOT8",
+        "lines_with_dependency": 102
+      },
+      {
+        "gene": "ABI1",
+        "lines_with_dependency": 21
+      },
+      {
+        "gene": "TANK",
+        "lines_with_dependency": 63
+      },
+      {
+        "gene": "POM121C",
+        "lines_with_dependency": 230
+      },
+      {
+        "gene": "TMEM170B",
+        "lines_with_dependency": 128
+      },
+      {
+        "gene": "PDCD6IP",
+        "lines_with_dependency": 189
+      },
+      {
+        "gene": "PDCD6",
+        "lines_with_dependency": 23
+      },
+      {
+        "gene": "SRRM5",
+        "lines_with_dependency": 95
+      },
+      {
+        "gene": "TROAP",
+        "lines_with_dependency": 89
+      },
+      {
+        "gene": "MED16",
+        "lines_with_dependency": 45
+      },
+      {
+        "gene": "ARHGEF33",
+        "lines_with_dependency": 21
+      },
+      {
+        "gene": "ANKRD66",
+        "lines_with_dependency": 44
+      },
+      {
+        "gene": "FRG2C",
+        "lines_with_dependency": 63
+      },
+      {
+        "gene": "CHAF1A",
+        "lines_with_dependency": 545
+      },
+      {
+        "gene": "DNAJB6",
+        "lines_with_dependency": 84
+      },
+      {
+        "gene": "SMC4",
+        "lines_with_dependency": 546
+      },
+      {
+        "gene": "UBA2",
+        "lines_with_dependency": 542
+      },
+      {
+        "gene": "SAE1",
+        "lines_with_dependency": 536
+      },
+      {
+        "gene": "FARSB",
+        "lines_with_dependency": 544
+      },
+      {
+        "gene": "DNM1L",
+        "lines_with_dependency": 347
+      },
+      {
+        "gene": "COX17",
+        "lines_with_dependency": 432
+      },
+      {
+        "gene": "SNUPN",
+        "lines_with_dependency": 525
+      }
+    ],
+    "verdict": "PASS"
+  },
+  "gate_D2": {
+    "verdict": "PASS",
+    "meaning": "The screen-contrast proxy inventory is constructible: enough genes and lines are shared between the RNAi and CRISPR modalities. This does NOT make the contrast a valid label - that is Gate X' - it only makes the inventory buildable, and it must be reported as cross-era.",
+    "breast_caveat": "Only 45 shared lines are breast. A pan-cancer overlap says nothing about the programme's application."
+  }
+}

@@ -1,0 +1,4 @@
+endpoint,modality,auroc_or_c_unsupervised_axis,inside_null,source_file,source
+Overall Survival,Lowest Of Six Modalities,0.5126,True,results/23_gate_cs/GATE_CS.md,ours
+Overall Survival,Highest Of Six Modalities,0.5653,True,results/23_gate_cs/GATE_CS.md,ours
+Basal-Like Subtype,Transcriptome,0.9897,False,results/21_cc1_admissibility/,ours

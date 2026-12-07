@@ -1,0 +1,786 @@
+{
+  "stage": "66b",
+  "title": "the noise-floor guard on the measured half-maximal residual",
+  "generated_utc": "2026-11-30T13:52:38+00:00",
+  "code_file": "code/66b_hmr_noise_floor_guard.py",
+  "code_sha256_16": "a4f4d585eae57e69",
+  "authority": "preregistration/record-32.md section 3.6 route L1A and Ruling 8 item 3; PROGRAMME/SIX_OBJECTIVES_POSITION_2026-11-30.md defect 1",
+  "inputs": {
+    "results/05_perturbseq_axis/sgrna_axis.tsv": "6862345a23b335c8",
+    "results/08_pseudobulk_and_hmr/PSEUDOBULK_AND_HMR.json": "b015f74d6f78cafc",
+    "GSE132080_sgRNA_barcode_sequences_and_phenotypes.csv.gz": "9ddc95fe2b668fe2"
+  },
+  "prereg_constants": {
+    "guard_rule": "emit a half-maximal residual only if the within-gene gamma RANGE (max gamma - min gamma) strictly exceeds the declared floor",
+    "floor_source": "the standard deviation of the per-sgRNA gamma_day5 minus gamma_day10 discrepancy, over every sgRNA in the phenotype table",
+    "floor_multiplier_k": 2.0,
+    "why_k_is_2": "two standard deviations of the only replicate-like discrepancy on disk; fixed before the floor was computed, and the same k is used for the simulation and for the re-emission",
+    "simulation_sigmas": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "simulation_draws_per_sigma": 20000,
+    "simulation_n_sgrna_grid": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "calibration_n_sgrna": 3,
+    "real_series_lengths_on_disk": "5 to 6 sgRNAs per gene",
+    "recorded_defect_band": [
+      0.8742,
+      0.878
+    ],
+    "recorded_no_bracket_ceiling": 0.001,
+    "seed": 20261130,
+    "axes": [
+      "median_primary",
+      "pseudobulk"
+    ]
+  },
+  "fixtures": [
+    {
+      "name": "at a THREE-point series the signal-free emission rate reproduces the recorded 87.42-87.80 % band",
+      "recomputed_range": [
+        0.8537,
+        0.8592
+      ],
+      "recorded_band": [
+        0.8742,
+        0.878
+      ],
+      "holds": false
+    },
+    {
+      "name": "the 'does not bracket' refusal fires under 0.1 % at every series length",
+      "recomputed_max": 0.0208,
+      "ceiling": 0.001,
+      "holds": false
+    },
+    {
+      "name": "the all-gamma-non-negative refusal rate matches 2^-n, which is what makes the series length the whole explanation",
+      "recomputed": {
+        "3": 0.1255,
+        "4": 0.06285,
+        "5": 0.0306,
+        "6": 0.0158
+      },
+      "theoretical": {
+        "3": 0.125,
+        "4": 0.0625,
+        "5": 0.03125,
+        "6": 0.01562
+      },
+      "holds": true
+    }
+  ],
+  "defect_reproduced_by_series_length": {
+    "3": {
+      "sigma_0.02": {
+        "emission_rate": 0.8537,
+        "no_bracket_rate": 0.0208,
+        "all_gamma_non_negative_refusal_rate": 0.1255,
+        "theoretical_all_non_negative_rate": 0.125,
+        "returned_value_min": 0.0014,
+        "returned_value_max": 0.996
+      },
+      "sigma_0.05": {
+        "emission_rate": 0.856,
+        "no_bracket_rate": 0.0194,
+        "all_gamma_non_negative_refusal_rate": 0.12455,
+        "theoretical_all_non_negative_rate": 0.125,
+        "returned_value_min": 0.003,
+        "returned_value_max": 0.9972
+      },
+      "sigma_0.1": {
+        "emission_rate": 0.8592,
+        "no_bracket_rate": 0.0191,
+        "all_gamma_non_negative_refusal_rate": 0.1217,
+        "theoretical_all_non_negative_rate": 0.125,
+        "returned_value_min": 0.0003,
+        "returned_value_max": 0.9982
+      },
+      "sigma_0.2": {
+        "emission_rate": 0.8562,
+        "no_bracket_rate": 0.019,
+        "all_gamma_non_negative_refusal_rate": 0.12475,
+        "theoretical_all_non_negative_rate": 0.125,
+        "returned_value_min": 0.001,
+        "returned_value_max": 0.9984
+      },
+      "sigma_0.5": {
+        "emission_rate": 0.8548,
+        "no_bracket_rate": 0.01975,
+        "all_gamma_non_negative_refusal_rate": 0.1254,
+        "theoretical_all_non_negative_rate": 0.125,
+        "returned_value_min": 0.0013,
+        "returned_value_max": 0.9989
+      }
+    },
+    "4": {
+      "sigma_0.02": {
+        "emission_rate": 0.9338,
+        "no_bracket_rate": 0.0033,
+        "all_gamma_non_negative_refusal_rate": 0.06285,
+        "theoretical_all_non_negative_rate": 0.0625,
+        "returned_value_min": 0.0017,
+        "returned_value_max": 0.9985
+      },
+      "sigma_0.05": {
+        "emission_rate": 0.9357,
+        "no_bracket_rate": 0.00345,
+        "all_gamma_non_negative_refusal_rate": 0.06085,
+        "theoretical_all_non_negative_rate": 0.0625,
+        "returned_value_min": 0.002,
+        "returned_value_max": 0.9984
+      },
+      "sigma_0.1": {
+        "emission_rate": 0.9319,
+        "no_bracket_rate": 0.0036,
+        "all_gamma_non_negative_refusal_rate": 0.06445,
+        "theoretical_all_non_negative_rate": 0.0625,
+        "returned_value_min": 0.0013,
+        "returned_value_max": 0.9957
+      },
+      "sigma_0.2": {
+        "emission_rate": 0.9364,
+        "no_bracket_rate": 0.0034,
+        "all_gamma_non_negative_refusal_rate": 0.06025,
+        "theoretical_all_non_negative_rate": 0.0625,
+        "returned_value_min": 0.0002,
+        "returned_value_max": 0.9981
+      },
+      "sigma_0.5": {
+        "emission_rate": 0.9321,
+        "no_bracket_rate": 0.0042,
+        "all_gamma_non_negative_refusal_rate": 0.06375,
+        "theoretical_all_non_negative_rate": 0.0625,
+        "returned_value_min": 0.0014,
+        "returned_value_max": 0.996
+      }
+    },
+    "5": {
+      "sigma_0.02": {
+        "emission_rate": 0.9688,
+        "no_bracket_rate": 0.0006,
+        "all_gamma_non_negative_refusal_rate": 0.0306,
+        "theoretical_all_non_negative_rate": 0.03125,
+        "returned_value_min": 0.001,
+        "returned_value_max": 0.9977
+      },
+      "sigma_0.05": {
+        "emission_rate": 0.9686,
+        "no_bracket_rate": 0.0006,
+        "all_gamma_non_negative_refusal_rate": 0.0308,
+        "theoretical_all_non_negative_rate": 0.03125,
+        "returned_value_min": 0.0002,
+        "returned_value_max": 0.9986
+      },
+      "sigma_0.1": {
+        "emission_rate": 0.9668,
+        "no_bracket_rate": 0.00085,
+        "all_gamma_non_negative_refusal_rate": 0.0323,
+        "theoretical_all_non_negative_rate": 0.03125,
+        "returned_value_min": 0.0034,
+        "returned_value_max": 0.9965
+      },
+      "sigma_0.2": {
+        "emission_rate": 0.9683,
+        "no_bracket_rate": 0.00055,
+        "all_gamma_non_negative_refusal_rate": 0.0312,
+        "theoretical_all_non_negative_rate": 0.03125,
+        "returned_value_min": 0.0009,
+        "returned_value_max": 0.9956
+      },
+      "sigma_0.5": {
+        "emission_rate": 0.9688,
+        "no_bracket_rate": 0.00065,
+        "all_gamma_non_negative_refusal_rate": 0.0305,
+        "theoretical_all_non_negative_rate": 0.03125,
+        "returned_value_min": 0.0011,
+        "returned_value_max": 0.9948
+      }
+    },
+    "6": {
+      "sigma_0.02": {
+        "emission_rate": 0.9841,
+        "no_bracket_rate": 5e-05,
+        "all_gamma_non_negative_refusal_rate": 0.0158,
+        "theoretical_all_non_negative_rate": 0.01562,
+        "returned_value_min": 0.0005,
+        "returned_value_max": 0.9985
+      },
+      "sigma_0.05": {
+        "emission_rate": 0.9853,
+        "no_bracket_rate": 0.0001,
+        "all_gamma_non_negative_refusal_rate": 0.0146,
+        "theoretical_all_non_negative_rate": 0.01562,
+        "returned_value_min": 0.0001,
+        "returned_value_max": 0.9982
+      },
+      "sigma_0.1": {
+        "emission_rate": 0.986,
+        "no_bracket_rate": 0.0001,
+        "all_gamma_non_negative_refusal_rate": 0.0139,
+        "theoretical_all_non_negative_rate": 0.01562,
+        "returned_value_min": 0.0016,
+        "returned_value_max": 0.9962
+      },
+      "sigma_0.2": {
+        "emission_rate": 0.9845,
+        "no_bracket_rate": 0.0001,
+        "all_gamma_non_negative_refusal_rate": 0.0154,
+        "theoretical_all_non_negative_rate": 0.01562,
+        "returned_value_min": 0.001,
+        "returned_value_max": 0.9924
+      },
+      "sigma_0.5": {
+        "emission_rate": 0.9839,
+        "no_bracket_rate": 0.0002,
+        "all_gamma_non_negative_refusal_rate": 0.0159,
+        "theoretical_all_non_negative_rate": 0.01562,
+        "returned_value_min": 0.0017,
+        "returned_value_max": 0.9964
+      }
+    }
+  },
+  "calibration_series_length": 3,
+  "rate_at_the_real_series_length_n5": [
+    0.9668,
+    0.9688
+  ],
+  "floor": {
+    "phenotype_rows": 128,
+    "distinct_genes_in_phenotype_table": 25,
+    "non_targeting_sgrnas_present": 0,
+    "non_targeting_check": "every row's gene field is one of the target genes; the file carries no non-targeting or negative-control sgRNA, so no empirical control gamma spread exists in this tree",
+    "discrepancy_n": 128,
+    "discrepancy_mean": -0.14737,
+    "discrepancy_sd": 0.14513,
+    "k": 2.0,
+    "FLOOR_on_within_gene_gamma_range": 0.29027,
+    "what_this_floor_is_not": "a measurement-noise estimate. Day 5 and day 10 are different biological timepoints and a real phenotype deepens between them, so this OVERSTATES the noise.",
+    "direction_of_bias_declared_before_the_number_was_read": "an overstated floor makes the guard MORE conservative: it refuses some series that carry real signal. A surviving value clears a bar that is too high, which is the safe direction; a refused value is NOT thereby shown to be noise."
+  },
+  "re_emission": {
+    "ALDOA": {
+      "median_primary": {
+        "published_hmr": 0.2909,
+        "recomputed_hmr": 0.2909,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.36625,
+        "clears_floor": true,
+        "guarded_hmr": 0.2909,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.3485,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "ATP5E": {
+      "median_primary": {
+        "published_hmr": 0.2028,
+        "recomputed_hmr": 0.2028,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.19331,
+        "clears_floor": false,
+        "guarded_hmr": null,
+        "note": "interpolated",
+        "guard_verdict": "REFUSED_BY_GUARD"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.2962,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "BCR": {
+      "median_primary": {
+        "published_hmr": null,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      },
+      "pseudobulk": {
+        "published_hmr": 0.5817,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "CAD": {
+      "median_primary": {
+        "published_hmr": null,
+        "recomputed_hmr": null,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.51918,
+        "clears_floor": true,
+        "guarded_hmr": null,
+        "note": "degenerate axis: the residual series has zero width",
+        "guard_verdict": "ALREADY_REFUSED_BY_THE_ESTIMATOR"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.4208,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "CDC23": {
+      "median_primary": {
+        "published_hmr": null,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      },
+      "pseudobulk": {
+        "published_hmr": 0.2699,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "COX11": {
+      "median_primary": {
+        "published_hmr": null,
+        "recomputed_hmr": null,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.1908,
+        "clears_floor": false,
+        "guarded_hmr": null,
+        "note": "degenerate axis: the residual series has zero width",
+        "guard_verdict": "ALREADY_REFUSED_BY_THE_ESTIMATOR"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.1848,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "DBR1": {
+      "median_primary": {
+        "published_hmr": null,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      },
+      "pseudobulk": {
+        "published_hmr": 0.3235,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "DUT": {
+      "median_primary": {
+        "published_hmr": 0.2087,
+        "recomputed_hmr": 0.2087,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.32616,
+        "clears_floor": true,
+        "guarded_hmr": 0.2087,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.2501,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "EIF2S1": {
+      "median_primary": {
+        "published_hmr": 0.5057,
+        "recomputed_hmr": 0.5057,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.47546,
+        "clears_floor": true,
+        "guarded_hmr": 0.5057,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.5264,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "GATA1": {
+      "median_primary": {
+        "published_hmr": 0.5188,
+        "recomputed_hmr": 0.5188,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.56264,
+        "clears_floor": true,
+        "guarded_hmr": 0.5188,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.6556,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "GINS1": {
+      "median_primary": {
+        "published_hmr": null,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      },
+      "pseudobulk": {
+        "published_hmr": 0.1956,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "GNB2L1": {
+      "median_primary": {
+        "published_hmr": 0.4421,
+        "recomputed_hmr": 0.4421,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.18825,
+        "clears_floor": false,
+        "guarded_hmr": null,
+        "note": "interpolated",
+        "guard_verdict": "REFUSED_BY_GUARD"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.4482,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "HSPA5": {
+      "median_primary": {
+        "published_hmr": 0.5189,
+        "recomputed_hmr": 0.5189,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.34514,
+        "clears_floor": true,
+        "guarded_hmr": 0.5189,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.7184,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "HSPA9": {
+      "median_primary": {
+        "published_hmr": 0.4378,
+        "recomputed_hmr": 0.4378,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.42344,
+        "clears_floor": true,
+        "guarded_hmr": 0.4378,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.4649,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "HSPE1": {
+      "median_primary": {
+        "published_hmr": 0.2603,
+        "recomputed_hmr": 0.2603,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.37066,
+        "clears_floor": true,
+        "guarded_hmr": 0.2603,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.3389,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "MTOR": {
+      "median_primary": {
+        "published_hmr": null,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      },
+      "pseudobulk": {
+        "published_hmr": 0.995,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "POLR1D": {
+      "median_primary": {
+        "published_hmr": 0.1939,
+        "recomputed_hmr": 0.1939,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.44036,
+        "clears_floor": true,
+        "guarded_hmr": 0.1939,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.2707,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "POLR2H": {
+      "median_primary": {
+        "published_hmr": 0.2269,
+        "recomputed_hmr": 0.2269,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.49658,
+        "clears_floor": true,
+        "guarded_hmr": 0.2269,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.3875,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "RAN": {
+      "median_primary": {
+        "published_hmr": 0.7146,
+        "recomputed_hmr": 0.7146,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.16988,
+        "clears_floor": false,
+        "guarded_hmr": null,
+        "note": "interpolated",
+        "guard_verdict": "REFUSED_BY_GUARD"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.7356,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "RPL9": {
+      "median_primary": {
+        "published_hmr": 0.2671,
+        "recomputed_hmr": 0.2671,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.46256,
+        "clears_floor": true,
+        "guarded_hmr": 0.2671,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.4088,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "RPS14": {
+      "median_primary": {
+        "published_hmr": 0.4157,
+        "recomputed_hmr": 0.4157,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.49888,
+        "clears_floor": true,
+        "guarded_hmr": 0.4157,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.4161,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "RPS15": {
+      "median_primary": {
+        "published_hmr": 0.5707,
+        "recomputed_hmr": 0.5707,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.38771,
+        "clears_floor": true,
+        "guarded_hmr": 0.5707,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.5759,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "RPS18": {
+      "median_primary": {
+        "published_hmr": 0.3095,
+        "recomputed_hmr": 0.3095,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.42228,
+        "clears_floor": true,
+        "guarded_hmr": 0.3095,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.3838,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "SEC61A1": {
+      "median_primary": {
+        "published_hmr": 0.169,
+        "recomputed_hmr": 0.169,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.4476,
+        "clears_floor": true,
+        "guarded_hmr": 0.169,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.363,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    },
+    "TUBB": {
+      "median_primary": {
+        "published_hmr": 0.371,
+        "recomputed_hmr": 0.371,
+        "recomputation_agrees": true,
+        "within_gene_gamma_range": 0.55483,
+        "clears_floor": true,
+        "guarded_hmr": 0.371,
+        "note": "interpolated",
+        "guard_verdict": "EMITTED"
+      },
+      "pseudobulk": {
+        "published_hmr": 0.4023,
+        "guard_verdict": "NOT_EVALUABLE_HERE: the pseudobulk axis is rebuilt from the 10X matrix inside stage 08 and its per-sgRNA gamma series is not written to disk, so this stage cannot re-emit it. Stage 08 must apply the same guard to that axis when it next runs."
+      }
+    }
+  },
+  "counts": {
+    "published_values_median_primary_axis": 18,
+    "published_values_pseudobulk_axis": 25,
+    "survive_the_guard_median_primary": 15,
+    "refused_by_the_guard_median_primary": 3,
+    "survivors": [
+      "ALDOA",
+      "DUT",
+      "EIF2S1",
+      "GATA1",
+      "HSPA5",
+      "HSPA9",
+      "HSPE1",
+      "POLR1D",
+      "POLR2H",
+      "RPL9",
+      "RPS14",
+      "RPS15",
+      "RPS18",
+      "SEC61A1",
+      "TUBB"
+    ],
+    "refused": [
+      "ATP5E",
+      "GNB2L1",
+      "RAN"
+    ],
+    "recomputation_disagreements": []
+  },
+  "guard_false_emission_rate_by_series_length": {
+    "3": {
+      "sigma_0.02": {
+        "false_emission_rate_with_guard": 0.0,
+        "false_emission_rate_without_guard": 0.8537
+      },
+      "sigma_0.05": {
+        "false_emission_rate_with_guard": 0.00015,
+        "false_emission_rate_without_guard": 0.856
+      },
+      "sigma_0.1": {
+        "false_emission_rate_with_guard": 0.10295,
+        "false_emission_rate_without_guard": 0.8592
+      },
+      "sigma_0.2": {
+        "false_emission_rate_with_guard": 0.53485,
+        "false_emission_rate_without_guard": 0.8562
+      },
+      "sigma_0.5": {
+        "false_emission_rate_with_guard": 0.81235,
+        "false_emission_rate_without_guard": 0.8548
+      }
+    },
+    "4": {
+      "sigma_0.02": {
+        "false_emission_rate_with_guard": 0.0,
+        "false_emission_rate_without_guard": 0.9338
+      },
+      "sigma_0.05": {
+        "false_emission_rate_with_guard": 0.0004,
+        "false_emission_rate_without_guard": 0.9357
+      },
+      "sigma_0.1": {
+        "false_emission_rate_with_guard": 0.16785,
+        "false_emission_rate_without_guard": 0.9319
+      },
+      "sigma_0.2": {
+        "false_emission_rate_with_guard": 0.7117,
+        "false_emission_rate_without_guard": 0.9364
+      },
+      "sigma_0.5": {
+        "false_emission_rate_with_guard": 0.92065,
+        "false_emission_rate_without_guard": 0.9321
+      }
+    },
+    "5": {
+      "sigma_0.02": {
+        "false_emission_rate_with_guard": 0.0,
+        "false_emission_rate_without_guard": 0.9688
+      },
+      "sigma_0.05": {
+        "false_emission_rate_with_guard": 0.0005,
+        "false_emission_rate_without_guard": 0.9686
+      },
+      "sigma_0.1": {
+        "false_emission_rate_with_guard": 0.24185,
+        "false_emission_rate_without_guard": 0.9668
+      },
+      "sigma_0.2": {
+        "false_emission_rate_with_guard": 0.8321,
+        "false_emission_rate_without_guard": 0.9683
+      },
+      "sigma_0.5": {
+        "false_emission_rate_with_guard": 0.96685,
+        "false_emission_rate_without_guard": 0.9688
+      }
+    },
+    "6": {
+      "sigma_0.02": {
+        "false_emission_rate_with_guard": 0.0,
+        "false_emission_rate_without_guard": 0.9841
+      },
+      "sigma_0.05": {
+        "false_emission_rate_with_guard": 0.00055,
+        "false_emission_rate_without_guard": 0.9853
+      },
+      "sigma_0.1": {
+        "false_emission_rate_with_guard": 0.31,
+        "false_emission_rate_without_guard": 0.986
+      },
+      "sigma_0.2": {
+        "false_emission_rate_with_guard": 0.89965,
+        "false_emission_rate_without_guard": 0.9845
+      },
+      "sigma_0.5": {
+        "false_emission_rate_with_guard": 0.9823,
+        "false_emission_rate_without_guard": 0.9839
+      }
+    }
+  },
+  "guard_limitation": {
+    "the_guard_only_works_for_small_sigma": "the floor is a FIXED range bar, so a signal-free series whose gamma noise is large clears it by chance. At n = 5 the guard's false-emission rate is sigma 0.02 -> 0.00000, sigma 0.05 -> 0.00050, sigma 0.1 -> 0.24185, sigma 0.2 -> 0.83210, sigma 0.5 -> 0.96685.",
+    "worst_rate_for_sigma_at_or_below_0_05": 0.0005,
+    "and_the_actual_gamma_noise_is_UNKNOWN": "this tree carries no non-targeting sgRNA, so the real gamma noise sigma has never been measured here. The guard is therefore NECESSARY BUT NOT CERTIFIED: it removes the failure mode only if the true noise is small relative to the floor, and nothing on disk establishes that it is.",
+    "named_data_gap": "a negative-control sgRNA set with gamma values, which would calibrate both the floor and the guard. It is NOT on disk and no stage can manufacture it."
+  },
+  "what_this_stage_does_NOT_establish": [
+    "any biological result; this is an errata-and-refusal finding plus a guard on an instrument",
+    "that a refused value is noise; the floor overstates the noise, so refusal is not evidence of absence",
+    "a suppression requirement, a threshold on residual level, or that quantity under any other name",
+    "anything about the pseudobulk axis, whose per-sgRNA series is not on disk",
+    "anything about cells; nothing was assayed and no reagent exists"
+  ],
+  "errata_fields": {
+    "AMENDMENT_hmr_noise_floor": "results/08_pseudobulk_and_hmr/PSEUDOBULK_AND_HMR.json emits a measured half-maximal residual for a series with no growth defect in the large majority of signal-free draws, because the half-maximal level is normalised within the gene's own series. Every value in part_b carries this precondition. Stage 66 measures the rate, declares a floor from the only replicate-like quantity on disk, and re-emits the primary-axis values through it. Nothing is deleted."
+  },
+  "touches_no_fail_artifact": true,
+  "reopens_no_gate": true,
+  "AMENDMENT_run2_band_not_reproducible": {
+    "what_happened": "restating the fixture at a three-point series did not rescue it. This re-derivation gives 0.8537-0.8592 at n = 3, against the recorded 0.8742-0.8780, and the no-bracket fixture then failed too because at n = 3 that branch fires in about 2.1 % of draws, not under 0.1 %.",
+    "the_arithmetic_that_settles_it": "the two recorded rates cannot both come from one series length. An emission rate near 0.875 requires n = 3, where the all-gamma-non-negative refusal takes 2^-3 = 12.5 %; but at n = 3 the no-bracket branch fires at about 2 %, not the recorded 0.05-0.08 %. A no-bracket rate that low requires n = 5 or more, where the emission rate is 0.969 or higher. So the recorded pair is not reproducible from any single series length under this estimator.",
+    "what_is_NOT_in_doubt": "the defect itself. At every series length and every sigma tested, a SIGNAL-FREE series yields an interpolated half-maximal residual in the large majority of draws - 0.854 at n = 3, 0.934 at n = 4, 0.969 at n = 5, 0.985 at n = 6 - and the rate is invariant to sigma, which is the scale-invariance the pre-registration record record claimed. The real series carry five to six sgRNAs, so the operative rate is 0.969-0.985.",
+    "status_of_the_recorded_band": "NOT REPRODUCED. It is a simulated panel's own number with no artifact on disk, and it is cited nowhere after this. The reproducible numbers are the ones in this stage's grid.",
+    "superseded_by": "results/66c_hmr_noise_floor_guard/HMR_GUARD.json (stage 66c)",
+    "amended_utc": "2026-11-30T13:53:28+00:00"
+  }
+}

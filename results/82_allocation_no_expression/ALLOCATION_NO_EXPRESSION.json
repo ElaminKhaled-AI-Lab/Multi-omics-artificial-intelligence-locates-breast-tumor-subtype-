@@ -1,0 +1,214 @@
+{
+  "stage": 82,
+  "title": "the allocation span over the five layers that did not generate the endpoint",
+  "generated_utc": "2026-12-01T02:35:05+00:00",
+  "code_file": "code/82_allocation_without_transcriptome.py",
+  "code_sha256_16": "77ecd35e82d3d48b",
+  "shared_machinery": "code/budgetlib.py",
+  "shared_machinery_sha256_16": "f1a6aa29cddb455d",
+  "prereg": {
+    "spec": "docs/STAGES_80_86_PREREG_2026-12-01.md",
+    "preregistration": "preregistration/record-34.md",
+    "written_before_this_stage_ran": true
+  },
+  "declared_bar_verbatim": "The budget effect is not an artifact of the expression-derived endpoint if |accuracy(E5) - accuracy(P5)| exceeds the noise floor of 0.0162 at both budgets. At one budget only, the finding is reported as holding at that budget and not the other. At neither, the circularity objection stands as v7.0 states it and the Limitations paragraph keeps it.",
+  "noise_floor": 0.0162,
+  "layers": [
+    "methylation",
+    "cnv",
+    "mutation",
+    "mirna",
+    "rppa"
+  ],
+  "layer_removed": "expression",
+  "why_removed": "the five-class endpoint is derived from expression, so removing expression from the predictors removes the channel through which the endpoint's derivation could produce the effect",
+  "budgets": [
+    500,
+    3000
+  ],
+  "partition": "site-grouped, splits_primary.tsv, unchanged",
+  "primary_condition": "whole_cohort variance prefilter, which is the convention of the stage 56 numbers this is compared with",
+  "results": {
+    "E5|b_500|whole_cohort": {
+      "accuracy": 0.8106,
+      "macro_f1": 0.6904,
+      "n_scored": 528,
+      "layers": [
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 500,
+      "rule": "equal",
+      "variance_prefilter_inside_fold": false
+    },
+    "E5|b_500|fold_internal": {
+      "accuracy": 0.8144,
+      "macro_f1": 0.6825,
+      "n_scored": 528,
+      "layers": [
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 500,
+      "rule": "equal",
+      "variance_prefilter_inside_fold": true
+    },
+    "P5|b_500|whole_cohort": {
+      "accuracy": 0.8277,
+      "macro_f1": 0.7609,
+      "n_scored": 528,
+      "layers": [
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 500,
+      "rule": "pooled",
+      "variance_prefilter_inside_fold": false,
+      "pooled_share_last_fold": {
+        "methylation": 440,
+        "cnv": 9,
+        "mutation": 1,
+        "mirna": 38,
+        "rppa": 12
+      }
+    },
+    "P5|b_500|fold_internal": {
+      "accuracy": 0.8314,
+      "macro_f1": 0.7756,
+      "n_scored": 528,
+      "layers": [
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 500,
+      "rule": "pooled",
+      "variance_prefilter_inside_fold": true,
+      "pooled_share_last_fold": {
+        "methylation": 436,
+        "cnv": 9,
+        "mutation": 1,
+        "mirna": 41,
+        "rppa": 13
+      }
+    },
+    "E5|b_3000|whole_cohort": {
+      "accuracy": 0.803,
+      "macro_f1": 0.6763,
+      "n_scored": 528,
+      "layers": [
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 3000,
+      "rule": "equal",
+      "variance_prefilter_inside_fold": false
+    },
+    "E5|b_3000|fold_internal": {
+      "accuracy": 0.7992,
+      "macro_f1": 0.6715,
+      "n_scored": 528,
+      "layers": [
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 3000,
+      "rule": "equal",
+      "variance_prefilter_inside_fold": true
+    },
+    "P5|b_3000|whole_cohort": {
+      "accuracy": 0.8068,
+      "macro_f1": 0.7136,
+      "n_scored": 528,
+      "layers": [
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 3000,
+      "rule": "pooled",
+      "variance_prefilter_inside_fold": false,
+      "pooled_share_last_fold": {
+        "methylation": 1838,
+        "cnv": 861,
+        "mutation": 1,
+        "mirna": 215,
+        "rppa": 85
+      }
+    },
+    "P5|b_3000|fold_internal": {
+      "accuracy": 0.8106,
+      "macro_f1": 0.715,
+      "n_scored": 528,
+      "layers": [
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 3000,
+      "rule": "pooled",
+      "variance_prefilter_inside_fold": true,
+      "pooled_share_last_fold": {
+        "methylation": 1837,
+        "cnv": 862,
+        "mutation": 1,
+        "mirna": 215,
+        "rppa": 85
+      }
+    }
+  },
+  "spans": {
+    "b_500|whole_cohort": {
+      "E5": 0.8106,
+      "P5": 0.8277,
+      "span": 0.0171,
+      "exceeds_noise_floor": true
+    },
+    "b_500|fold_internal": {
+      "E5": 0.8144,
+      "P5": 0.8314,
+      "span": 0.017,
+      "exceeds_noise_floor": true
+    },
+    "b_3000|whole_cohort": {
+      "E5": 0.803,
+      "P5": 0.8068,
+      "span": 0.0038,
+      "exceeds_noise_floor": false
+    },
+    "b_3000|fold_internal": {
+      "E5": 0.7992,
+      "P5": 0.8106,
+      "span": 0.0114,
+      "exceeds_noise_floor": false
+    }
+  },
+  "verdict": "PARTIAL",
+  "verdict_meaning": "the span exceeds the noise floor at budget [500] and not at the other, so the finding is reported as holding at that budget only",
+  "what_this_stage_does_NOT_establish": [
+    "that the endpoint is non-circular; the label is still expression-derived and only the predictors changed",
+    "that these five layers carry a clinically useful signal; the absolute accuracies here are far below the transcriptome's and are not the quantity of interest",
+    "that any allocation rule is preferable to any other"
+  ]
+}

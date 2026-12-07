@@ -1,0 +1,497 @@
+{
+  "stage": 83,
+  "title": "the triple-negative count as a two-sided interval over the indeterminate receptor calls",
+  "generated_utc": "2026-12-01T02:35:02+00:00",
+  "code_file": "code/83_receptor_interval.py",
+  "code_sha256_16": "d34303e84b780dcd",
+  "source_table": "results/68_receptor_label/RECEPTOR_LABEL_per_patient.tsv",
+  "source_sha256_16": "8c487142949ff562",
+  "prereg": {
+    "spec": "docs/STAGES_80_86_PREREG_2026-12-01.md",
+    "preregistration": "preregistration/record-34.md",
+    "declared_bar": "none; this stage is enumeration and cannot fail"
+  },
+  "this_is_not_a_criterion": "refusal 23: a procedure with only one possible answer is not a criterion. This stage is arithmetic over a stored table and is reported as such",
+  "n_patients": 528,
+  "label_counts": {
+    "non-TNBC": 405,
+    "TNBC": 77,
+    "INDETERMINATE": 46
+  },
+  "interval": {
+    "lower_bound": 77,
+    "upper_bound": 123,
+    "width": 46,
+    "lower_bound_definition": "patients whose oestrogen receptor, progesterone receptor and resolved HER2 call are all negative",
+    "upper_bound_definition": "the lower bound plus every indeterminate patient whose every RESOLVED receptor is negative, so that some resolution of the missing calls would make the patient triple-negative",
+    "as_a_fraction_of_the_cohort": {
+      "lower": 0.1458,
+      "upper": 0.233
+    }
+  },
+  "the_naive_upper_bound_and_why_it_is_wrong": {
+    "naive": 123,
+    "correct": 123,
+    "difference": 0,
+    "reason": "an indeterminate patient with a resolved POSITIVE receptor cannot be triple-negative under any resolution of the missing call, so adding every indeterminate patient overstates the bound by the number of such patients"
+  },
+  "indeterminate_patients": {
+    "n": 46,
+    "n_reachable": 46,
+    "n_blocked_by_a_resolved_positive": 0,
+    "which_receptor_is_unresolved_among_the_reachable": {
+      "her2": 8,
+      "pr": 2,
+      "er+her2+pr": 36
+    },
+    "blocked_by_which_positive_receptor": {},
+    "reachable": [
+      {
+        "patient": "TCGA-AC-A8OQ",
+        "resolved_positive": [],
+        "unresolved": [
+          "her2"
+        ],
+        "pam50": "BRCA_Basal"
+      },
+      {
+        "patient": "TCGA-B6-A0IK",
+        "resolved_positive": [],
+        "unresolved": [
+          "her2"
+        ],
+        "pam50": "BRCA_Her2"
+      },
+      {
+        "patient": "TCGA-B6-A0RG",
+        "resolved_positive": [],
+        "unresolved": [
+          "her2"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-B6-A0RN",
+        "resolved_positive": [],
+        "unresolved": [
+          "her2"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-B6-A0RT",
+        "resolved_positive": [],
+        "unresolved": [
+          "her2"
+        ],
+        "pam50": "BRCA_Basal"
+      },
+      {
+        "patient": "TCGA-B6-A0RU",
+        "resolved_positive": [],
+        "unresolved": [
+          "her2"
+        ],
+        "pam50": "BRCA_Basal"
+      },
+      {
+        "patient": "TCGA-B6-A0WX",
+        "resolved_positive": [],
+        "unresolved": [
+          "her2"
+        ],
+        "pam50": "BRCA_Basal"
+      },
+      {
+        "patient": "TCGA-BH-A1F0",
+        "resolved_positive": [],
+        "unresolved": [
+          "pr"
+        ],
+        "pam50": "BRCA_Basal"
+      },
+      {
+        "patient": "TCGA-BH-A203",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_Her2"
+      },
+      {
+        "patient": "TCGA-BH-A204",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumB"
+      },
+      {
+        "patient": "TCGA-BH-A208",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_Normal"
+      },
+      {
+        "patient": "TCGA-C8-A275",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_Her2"
+      },
+      {
+        "patient": "TCGA-C8-A8HR",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_Normal"
+      },
+      {
+        "patient": "TCGA-E9-A1N3",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A1N8",
+        "resolved_positive": [],
+        "unresolved": [
+          "pr"
+        ],
+        "pam50": "BRCA_Basal"
+      },
+      {
+        "patient": "TCGA-E9-A1QZ",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A1R0",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A1R3",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A1R4",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumB"
+      },
+      {
+        "patient": "TCGA-E9-A1R5",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A1R6",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A1R7",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumB"
+      },
+      {
+        "patient": "TCGA-E9-A1RA",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A1RB",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumB"
+      },
+      {
+        "patient": "TCGA-E9-A1RC",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A1RD",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A1RE",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumB"
+      },
+      {
+        "patient": "TCGA-E9-A1RF",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A1RG",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumB"
+      },
+      {
+        "patient": "TCGA-E9-A1RH",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_Her2"
+      },
+      {
+        "patient": "TCGA-E9-A1RI",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A228",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumB"
+      },
+      {
+        "patient": "TCGA-E9-A229",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A243",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_Basal"
+      },
+      {
+        "patient": "TCGA-E9-A244",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_Basal"
+      },
+      {
+        "patient": "TCGA-E9-A245",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A247",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A248",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_Her2"
+      },
+      {
+        "patient": "TCGA-E9-A24A",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A2JS",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumB"
+      },
+      {
+        "patient": "TCGA-E9-A2JT",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-E9-A5UO",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumB"
+      },
+      {
+        "patient": "TCGA-EW-A6SD",
+        "resolved_positive": [],
+        "unresolved": [
+          "her2"
+        ],
+        "pam50": "BRCA_Her2"
+      },
+      {
+        "patient": "TCGA-PL-A8LV",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_Basal"
+      },
+      {
+        "patient": "TCGA-PL-A8LX",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_LumA"
+      },
+      {
+        "patient": "TCGA-PL-A8LY",
+        "resolved_positive": [],
+        "unresolved": [
+          "er",
+          "her2",
+          "pr"
+        ],
+        "pam50": "BRCA_Normal"
+      }
+    ],
+    "blocked": []
+  },
+  "what_this_stage_does_NOT_establish": [
+    "anything about which end of the interval is nearer the truth; no resolution of a missing receptor call is attempted and none is implied",
+    "that the interval is a confidence interval; it is the exact range the data permits, with no sampling model",
+    "anything about basal-like status; the programme's standing constraint that basal-like and triple-negative are different labels is unaffected"
+  ]
+}

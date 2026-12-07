@@ -1,0 +1,56 @@
+{
+ "generated": "2026-11-22T11:09:11",
+ "stage": "22b - fixed-width no-signal null",
+ "why": "CS-1's positive control is two FIXED covariates with no screening. Stage 22's nulls select from 5000 candidates and are inflated by that selection, so they are the wrong reference for it. A null borrowed across widths is a different criterion.",
+ "config": {
+  "widths": [
+   1,
+   2
+  ],
+  "n_draws": 400,
+  "ridge_penalty": 1.0,
+  "seed": 20261122
+ },
+ "survival_source": {
+  "path": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)/TCGA-BRCA.survival.tsv.gz",
+  "md5": "b096f1e4f952a6e4a6f1f8617b29fc30"
+ },
+ "cohort": {
+  "evaluable": 523,
+  "events": 66
+ },
+ "instrument_validation": {
+  "our_gradient_norm": 1.3425237364289423e-14,
+  "gradient_tolerance": 1e-08,
+  "agreement_tolerance": 1e-06,
+  "tie_handling": "Efron",
+  "reference": "lifelines CoxPHFitter, penalizer 0, precision 1e-12",
+  "max_abs_coef_difference": 5.495603971894525e-15,
+  "reference_gradient_norm": 5.859648939398498e-13,
+  "concordance_ours": 0.63150356,
+  "concordance_lifelines": 0.63150356,
+  "max_abs_concordance_difference": 0.0,
+  "verdict": "AGREES"
+ },
+ "widths": {
+  "p1_fixed_no_screening": {
+   "draws": 400,
+   "mean": 0.4914,
+   "sd": 0.0496,
+   "min": 0.3564,
+   "max": 0.6173,
+   "p95": 0.5706,
+   "p99": 0.5942
+  },
+  "p2_fixed_no_screening": {
+   "draws": 400,
+   "mean": 0.4963,
+   "sd": 0.0566,
+   "min": 0.3298,
+   "max": 0.6438,
+   "p95": 0.5825,
+   "p99": 0.6293
+  }
+ },
+ "reading": "these nulls are the correct reference for criteria applied to a fixed, unscreened covariate set. Stage 22's wider nulls remain the correct reference for the screened omics baselines. Each criterion is judged against the null of its OWN width and selection rule."
+}

@@ -1,0 +1,7 @@
+layer,n_patients,fraction_of_base,base_n,source_file,source
+Transcriptome,1095,0.9973,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+DNA Methylation,782,0.7122,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+Copy Number,1060,0.9654,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+Somatic Mutation,969,0.8825,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+MicroRNA,1078,0.9818,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+Protein Array,881,0.8024,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours

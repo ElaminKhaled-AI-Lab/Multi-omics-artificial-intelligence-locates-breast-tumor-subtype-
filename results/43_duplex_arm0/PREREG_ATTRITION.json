@@ -1,0 +1,118 @@
+{
+  "stage": "43u_prereg_attrition",
+  "what_this_is": "the per-rule attrition of the PRE-REGISTERED stack, re-derived from its frozen instrument because the artifact it describes records only examined and admissible counts. Additive: DUPLEX_ARM0.json in this directory is untouched and its digest remains 5e54a80befbc9891.",
+  "frozen_instrument": {
+    "path": "code/_frozen/43_duplex_design.prereg.py",
+    "sha256_16": "bee3c91bfeea3778"
+  },
+  "figures_this_makes_reproducible": "the counts 457 of 483 (RPL9), 350 of 360 (RPS14) and 989 of 999 (ALDOA) quoted in ARCHITECTURE.md refusal 59, in DECISION_LOG.md and in the version-line narrative are the `removed_by_the_six_compositional_rules` entries below. Before this file they were recoverable from nothing in the repository.",
+  "contradiction_recorded_in_the_artifact_this_describes": "DUPLEX_ARM0.json's rule table says of scf_below_median that the count 'is used only to rank candidates within this run'. The run it describes used it as an ADMISSION CUT, and the `scf_below_median` entries below are the sites it removed. The artifact is immutable, so the correction lives here and in INSTRUMENT.txt beside it.",
+  "per_gene": {
+    "RPL9": {
+      "scaffold": "ENST00000645496.2",
+      "isoform_tier_1": {
+        "sites_examined": 483,
+        "removed_by_the_six_compositional_rules": 457,
+        "sites_that_reached_the_specificity_stage": 3,
+        "admissible": 0,
+        "attrition_in_rule_order": {
+          "gc_window": 154,
+          "isoform_complete": 15,
+          "asym_guide_5p_weak": 69,
+          "asym_sense_5p_strong": 64,
+          "asym_differential_au": 17,
+          "no_inverted_repeat": 71,
+          "no_homopolymer_run": 82,
+          "unique_19mer": 3,
+          "scf_below_median": 8
+        }
+      },
+      "isoform_tier_2": {
+        "sites_examined": 483,
+        "removed_by_the_six_compositional_rules": 457,
+        "sites_that_reached_the_specificity_stage": 6,
+        "admissible": 0,
+        "attrition_in_rule_order": {
+          "gc_window": 154,
+          "scf_below_median": 20,
+          "asym_guide_5p_weak": 69,
+          "asym_sense_5p_strong": 64,
+          "unique_19mer": 6,
+          "asym_differential_au": 17,
+          "no_inverted_repeat": 71,
+          "no_homopolymer_run": 82
+        }
+      }
+    },
+    "RPS14": {
+      "scaffold": "ENST00000401695.8",
+      "isoform_tier_1": {
+        "sites_examined": 360,
+        "removed_by_the_six_compositional_rules": 350,
+        "sites_that_reached_the_specificity_stage": 1,
+        "admissible": 0,
+        "attrition_in_rule_order": {
+          "asym_guide_5p_weak": 27,
+          "asym_sense_5p_strong": 29,
+          "asym_differential_au": 8,
+          "scf_below_median": 9,
+          "no_homopolymer_run": 17,
+          "gc_window": 255,
+          "unique_19mer": 1,
+          "no_inverted_repeat": 14
+        }
+      },
+      "isoform_tier_2": {
+        "sites_examined": 360,
+        "removed_by_the_six_compositional_rules": 350,
+        "sites_that_reached_the_specificity_stage": 1,
+        "admissible": 0,
+        "attrition_in_rule_order": {
+          "asym_guide_5p_weak": 27,
+          "asym_sense_5p_strong": 29,
+          "asym_differential_au": 8,
+          "scf_below_median": 9,
+          "no_homopolymer_run": 17,
+          "gc_window": 255,
+          "unique_19mer": 1,
+          "no_inverted_repeat": 14
+        }
+      }
+    },
+    "ALDOA": {
+      "scaffold": "ENST00000412304.6",
+      "isoform_tier_1": {
+        "sites_examined": 999,
+        "removed_by_the_six_compositional_rules": 989,
+        "sites_that_reached_the_specificity_stage": 0,
+        "admissible": 0,
+        "attrition_in_rule_order": {
+          "gc_window": 878,
+          "isoform_complete": 10,
+          "asym_guide_5p_weak": 32,
+          "asym_differential_au": 8,
+          "asym_sense_5p_strong": 23,
+          "no_homopolymer_run": 41,
+          "no_inverted_repeat": 7
+        }
+      },
+      "isoform_tier_2": {
+        "sites_examined": 999,
+        "removed_by_the_six_compositional_rules": 989,
+        "sites_that_reached_the_specificity_stage": 1,
+        "admissible": 0,
+        "attrition_in_rule_order": {
+          "gc_window": 878,
+          "scf_below_median": 4,
+          "asym_guide_5p_weak": 32,
+          "asym_differential_au": 8,
+          "asym_sense_5p_strong": 23,
+          "no_homopolymer_run": 41,
+          "unique_19mer": 1,
+          "no_inverted_repeat": 7,
+          "isoform_complete": 5
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+control_set,n_in_set,n_decided,n_admitted,n_not_admitted,fraction_admitted_of_decided,fraction_unresolved
+"Hart CEGv2 core-essential, the POSITIVE control",684,584,459,125,0.786,0.0803
+"Hart NEGv1 non-essential, the NEGATIVE control",926,803,13,790,0.0162,0.0395

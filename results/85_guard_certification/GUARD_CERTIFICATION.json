@@ -1,0 +1,272 @@
+{
+  "stage": 85,
+  "title": "the gamma noise at which the half-maximal guard stops holding, against the only bound on that noise on disk",
+  "generated_utc": "2026-12-01T02:40:31+00:00",
+  "code_file": "code/85_guard_certification.py",
+  "code_sha256_16": "9b6993e5d032001a",
+  "prereg": {
+    "spec": "docs/STAGES_80_86_PREREG_2026-12-01.md",
+    "amendment": "docs/STAGES_80_86_PREREG_AMENDMENT_2_2026-12-01.md",
+    "preregistration": "preregistration/record-34.md",
+    "the_design_changed_and_why": "the original design would have repeated stage 66c's simulation; amendment 2 records that, and the revised design and bar were written before any code here ran"
+  },
+  "revised_bar_verbatim": "The guard is certified if sigma-star is greater than or equal to the available upper bound on the true gamma noise. If sigma-star is below that bound, the guard is NOT certified, the manuscript reports the two numbers and says the guard holds only if the true noise is below sigma-star.",
+  "prereg_constants": {
+    "n_sgrna_headline": 5,
+    "n_sgrna_grid_for_reproduction": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "reproduction_sigmas": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "reproduction_draws_per_cell": 20000,
+    "reproduction_seed": 20261130,
+    "reproduction_tolerance_absolute": 0.01,
+    "why_a_tolerance_and_not_equality": "stage 66c draws its guarded simulation from a generator that has already been advanced by its unguarded simulation and its other draws, so the exact stream cannot be reproduced without rerunning stage 66c's whole main function. The rate is a Monte Carlo estimate over 20,000 draws, whose standard error is at most 0.0036, so a 0.01 absolute tolerance is about three standard errors and a disagreement larger than that is an implementation difference, not Monte Carlo noise.",
+    "target_false_emission_rate": 0.05,
+    "draws_per_sigma_on_the_fine_grid": 40000,
+    "fine_grid_seed": 20261201,
+    "bisection_tolerance_on_sigma": 0.001,
+    "bisection_bracket": [
+      0.0,
+      0.5
+    ],
+    "interval": "Wilson score, 95 percent, upper limit",
+    "why_wilson": "an exact Clopper-Pearson limit needs a beta quantile and no such routine is available in this environment; the Wilson score upper limit is closed form and is slightly conservative for the small rates that matter here, which is the safe direction for a certification",
+    "judged_on": "the Wilson upper limit, not the point estimate, so a certification is not granted by a lucky draw"
+  },
+  "inputs": {
+    "results/66c_hmr_noise_floor_guard/HMR_GUARD.json": "df5ee4cb260264b1"
+  },
+  "guard_floor_used": 0.29027,
+  "guard_floor_provenance": "the standard deviation of the per-sgRNA gamma_day5 minus gamma_day10 discrepancy, over every sgRNA in the phenotype table",
+  "reproduction_of_stage_66c": {
+    "n_cells": 20,
+    "worst_absolute_gap": 0.00465,
+    "tolerance": 0.01,
+    "all_within_tolerance": true,
+    "cells": {
+      "n3|sigma_0.02": {
+        "stage_66c": 0.0,
+        "reproduced_here": 0.0,
+        "absolute_gap": 0.0,
+        "within_tolerance": true
+      },
+      "n3|sigma_0.05": {
+        "stage_66c": 0.00015,
+        "reproduced_here": 5e-05,
+        "absolute_gap": 0.0001,
+        "within_tolerance": true
+      },
+      "n3|sigma_0.1": {
+        "stage_66c": 0.10295,
+        "reproduced_here": 0.09865,
+        "absolute_gap": 0.0043,
+        "within_tolerance": true
+      },
+      "n3|sigma_0.2": {
+        "stage_66c": 0.53485,
+        "reproduced_here": 0.53725,
+        "absolute_gap": 0.0024,
+        "within_tolerance": true
+      },
+      "n3|sigma_0.5": {
+        "stage_66c": 0.81235,
+        "reproduced_here": 0.81495,
+        "absolute_gap": 0.0026,
+        "within_tolerance": true
+      },
+      "n4|sigma_0.02": {
+        "stage_66c": 0.0,
+        "reproduced_here": 0.0,
+        "absolute_gap": 0.0,
+        "within_tolerance": true
+      },
+      "n4|sigma_0.05": {
+        "stage_66c": 0.0004,
+        "reproduced_here": 0.0002,
+        "absolute_gap": 0.0002,
+        "within_tolerance": true
+      },
+      "n4|sigma_0.1": {
+        "stage_66c": 0.16785,
+        "reproduced_here": 0.17065,
+        "absolute_gap": 0.0028,
+        "within_tolerance": true
+      },
+      "n4|sigma_0.2": {
+        "stage_66c": 0.7117,
+        "reproduced_here": 0.71635,
+        "absolute_gap": 0.00465,
+        "within_tolerance": true
+      },
+      "n4|sigma_0.5": {
+        "stage_66c": 0.92065,
+        "reproduced_here": 0.921,
+        "absolute_gap": 0.00035,
+        "within_tolerance": true
+      },
+      "n5|sigma_0.02": {
+        "stage_66c": 0.0,
+        "reproduced_here": 0.0,
+        "absolute_gap": 0.0,
+        "within_tolerance": true
+      },
+      "n5|sigma_0.05": {
+        "stage_66c": 0.0005,
+        "reproduced_here": 0.0002,
+        "absolute_gap": 0.0003,
+        "within_tolerance": true
+      },
+      "n5|sigma_0.1": {
+        "stage_66c": 0.24185,
+        "reproduced_here": 0.2401,
+        "absolute_gap": 0.00175,
+        "within_tolerance": true
+      },
+      "n5|sigma_0.2": {
+        "stage_66c": 0.8321,
+        "reproduced_here": 0.83005,
+        "absolute_gap": 0.00205,
+        "within_tolerance": true
+      },
+      "n5|sigma_0.5": {
+        "stage_66c": 0.96685,
+        "reproduced_here": 0.96225,
+        "absolute_gap": 0.0046,
+        "within_tolerance": true
+      },
+      "n6|sigma_0.02": {
+        "stage_66c": 0.0,
+        "reproduced_here": 0.0,
+        "absolute_gap": 0.0,
+        "within_tolerance": true
+      },
+      "n6|sigma_0.05": {
+        "stage_66c": 0.00055,
+        "reproduced_here": 0.0007,
+        "absolute_gap": 0.00015,
+        "within_tolerance": true
+      },
+      "n6|sigma_0.1": {
+        "stage_66c": 0.31,
+        "reproduced_here": 0.30845,
+        "absolute_gap": 0.00155,
+        "within_tolerance": true
+      },
+      "n6|sigma_0.2": {
+        "stage_66c": 0.89965,
+        "reproduced_here": 0.89955,
+        "absolute_gap": 0.0001,
+        "within_tolerance": true
+      },
+      "n6|sigma_0.5": {
+        "stage_66c": 0.9823,
+        "reproduced_here": 0.9846,
+        "absolute_gap": 0.0023,
+        "within_tolerance": true
+      }
+    }
+  },
+  "sigma_star": {
+    "value": 0.0742,
+    "definition": "the largest per-sgRNA gamma noise standard deviation at which the guarded false-emission rate on signal-free inputs has a 95 percent Wilson upper limit below 0.05, at 5 sgRNAs per gene",
+    "bracketed": true,
+    "if_not_bracketed": "the rate stayed below the target across the whole bracket, so sigma-star is reported at the bracket's top and is a lower bound",
+    "probes": {
+      "sigma_0.0000": {
+        "k": 0,
+        "n": 40000,
+        "point": 0.0,
+        "wilson_upper_95": 0.0001
+      },
+      "sigma_0.5000": {
+        "k": 38549,
+        "n": 40000,
+        "point": 0.96373,
+        "wilson_upper_95": 0.96551
+      },
+      "sigma_0.2500": {
+        "k": 36159,
+        "n": 40000,
+        "point": 0.90397,
+        "wilson_upper_95": 0.90682
+      },
+      "sigma_0.1250": {
+        "k": 18458,
+        "n": 40000,
+        "point": 0.46145,
+        "wilson_upper_95": 0.46634
+      },
+      "sigma_0.0625": {
+        "k": 383,
+        "n": 40000,
+        "point": 0.00958,
+        "wilson_upper_95": 0.01058
+      },
+      "sigma_0.0938": {
+        "k": 7231,
+        "n": 40000,
+        "point": 0.18077,
+        "wilson_upper_95": 0.18458
+      },
+      "sigma_0.0781": {
+        "k": 2611,
+        "n": 40000,
+        "point": 0.06527,
+        "wilson_upper_95": 0.06774
+      },
+      "sigma_0.0703": {
+        "k": 1127,
+        "n": 40000,
+        "point": 0.02817,
+        "wilson_upper_95": 0.02984
+      },
+      "sigma_0.0742": {
+        "k": 1798,
+        "n": 40000,
+        "point": 0.04495,
+        "wilson_upper_95": 0.04702
+      },
+      "sigma_0.0762": {
+        "k": 2195,
+        "n": 40000,
+        "point": 0.05488,
+        "wilson_upper_95": 0.05715
+      },
+      "sigma_0.0752": {
+        "k": 1966,
+        "n": 40000,
+        "point": 0.04915,
+        "wilson_upper_95": 0.05131
+      }
+    }
+  },
+  "upper_bound_on_the_true_gamma_noise": {
+    "value": 0.14513,
+    "what_it_is": "the standard deviation of the per-sgRNA day-5 minus day-10 gamma discrepancy over every sgRNA in the phenotype table",
+    "why_it_is_an_upper_bound_and_not_an_estimate": "day 5 and day 10 are different biological timepoints, so the discrepancy carries real phenotype deepening as well as measurement noise and therefore exceeds the noise",
+    "the_measurement_that_would_replace_it": "a non-targeting sgRNA set with gamma values, which this corpus does not contain",
+    "guard_rate_at_this_noise": {
+      "false_emissions": 24569,
+      "draws": 40000,
+      "point": 0.61423,
+      "wilson_upper_95": 0.61898
+    }
+  },
+  "verdict": "NOT_CERTIFIED",
+  "verdict_meaning": "CERTIFIED: every noise level the data permits leaves the guard below a 0.05 false-emission rate, and the guard's conditionality is discharged. NOT_CERTIFIED: the guard holds only if the true per-sgRNA gamma noise is below sigma-star, which is below the only bound available, so the conditionality stands and the named data gap stays open.",
+  "what_this_stage_does_NOT_establish": [
+    "a false-positive rate for the instrument on real measurements; pre-registration refusal 65 is binding",
+    "that the noise model is the noise of the assay; it is stage 66c's zero-mean Gaussian on the per-sgRNA gamma and is not a measurement",
+    "that the guard should or should not be used; this stage measures the condition under which it works",
+    "anything about the pseudobulk axis, whose per-sgRNA gamma series is not written to disk"
+  ]
+}

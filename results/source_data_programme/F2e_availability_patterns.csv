@@ -1,0 +1,24 @@
+rank,Transcriptome,DNA Methylation,Copy Number,Somatic Mutation,MicroRNA,Protein Array,layers_present,n_layers,observed,expected_if_independent,deviation,n_labelled,basal_fraction,n_deaths,n_followed,is_frozen_cohort,base_n,source_file,source
+1,1,1,1,1,1,1,Transcriptome; DNA Methylation; Copy Number; Somatic Mutation; MicroRNA; Protein Array,6,528,523.4,4.6,528,0.1667,66,523,True,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+2,1,0,1,1,1,1,Transcriptome; Copy Number; Somatic Mutation; MicroRNA; Protein Array,5,217,211.5,5.5,217,0.2074,36,208,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+3,1,1,1,1,1,0,Transcriptome; DNA Methylation; Copy Number; Somatic Mutation; MicroRNA,5,120,128.92,-8.92,120,0.1583,13,119,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+4,1,1,1,0,1,1,Transcriptome; DNA Methylation; Copy Number; MicroRNA; Protein Array,5,70,69.68,0.32,70,0.1429,9,70,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+5,1,0,1,1,1,0,Transcriptome; Copy Number; Somatic Mutation; MicroRNA,4,58,52.1,5.9,58,0.1034,6,55,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+6,1,1,1,0,1,0,Transcriptome; DNA Methylation; Copy Number; MicroRNA,4,27,17.16,9.84,27,0.2593,7,27,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+7,1,0,1,0,1,1,Transcriptome; Copy Number; MicroRNA; Protein Array,4,16,28.16,-12.16,16,0.125,1,14,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+8,1,1,0,1,1,1,Transcriptome; DNA Methylation; Somatic Mutation; MicroRNA; Protein Array,5,13,18.76,-5.76,13,0.1538,4,12,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+9,1,1,0,0,1,1,Transcriptome; DNA Methylation; MicroRNA; Protein Array,4,9,2.5,6.5,9,0.2222,1,8,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+10,1,0,0,1,1,1,Transcriptome; Somatic Mutation; MicroRNA; Protein Array,4,8,7.58,0.42,8,0.0,2,8,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+11,1,1,1,1,0,1,Transcriptome; DNA Methylation; Copy Number; Somatic Mutation; Protein Array,5,7,9.71,-2.71,7,0.7143,1,7,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+12,1,0,1,1,0,1,Transcriptome; Copy Number; Somatic Mutation; Protein Array,4,5,3.92,1.08,5,0.0,2,5,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+13,1,0,1,0,1,0,Transcriptome; Copy Number; MicroRNA,3,4,6.94,-2.94,4,0.5,1,4,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+14,1,0,1,1,0,0,Transcriptome; Copy Number; Somatic Mutation,3,3,0.97,2.03,3,0.0,0,3,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+15,1,1,0,1,1,0,Transcriptome; DNA Methylation; Somatic Mutation; MicroRNA,4,3,4.62,-1.62,3,0.0,0,3,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+16,0,1,1,1,1,1,DNA Methylation; Copy Number; Somatic Mutation; MicroRNA; Protein Array,5,2,1.43,0.57,0,,0,2,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+17,1,0,0,0,1,1,Transcriptome; MicroRNA; Protein Array,3,2,1.01,0.99,2,0.0,0,2,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+18,0,0,1,1,0,1,Copy Number; Somatic Mutation; Protein Array,3,1,0.01,0.99,1,1.0,0,1,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+19,1,0,0,1,0,1,Transcriptome; Somatic Mutation; Protein Array,3,1,0.14,0.86,1,0.0,0,1,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+20,1,0,0,1,1,0,Transcriptome; Somatic Mutation; MicroRNA,3,1,1.87,-0.87,1,0.0,0,1,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+21,1,1,0,1,0,1,Transcriptome; DNA Methylation; Somatic Mutation; Protein Array,4,1,0.35,0.65,1,1.0,1,1,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+22,1,1,1,0,0,1,Transcriptome; DNA Methylation; Copy Number; Protein Array,4,1,1.29,-0.29,1,0.0,0,1,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+23,1,1,1,1,0,0,Transcriptome; DNA Methylation; Copy Number; Somatic Mutation,4,1,2.39,-1.39,1,1.0,0,1,False,1098,results/35_availability/AVAILABILITY_PATTERNS.json,ours

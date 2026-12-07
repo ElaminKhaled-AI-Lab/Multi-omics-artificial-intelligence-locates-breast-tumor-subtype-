@@ -1,0 +1,2014 @@
+{
+  "stage": "29c",
+  "gate": "G6",
+  "run_utc": "2026-11-22T07:44:49Z",
+  "route_R1_neighbourhood": {
+    "anchors": {
+      "37612728": {
+        "anchor": "Krill-Burger 2023",
+        "n_related": 132,
+        "pmids": [
+          "38886809",
+          "27260157",
+          "30389920",
+          "38215750",
+          "28569207",
+          "33059726",
+          "28710008",
+          "31862961",
+          "29083409",
+          "26048892",
+          "33712601",
+          "34789150",
+          "26041264",
+          "30103702",
+          "27613601",
+          "31039782",
+          "26927085",
+          "31732481",
+          "26627737",
+          "30722791",
+          "30971826",
+          "29019352",
+          "30890156",
+          "32767816",
+          "33850477",
+          "24987113",
+          "28753430",
+          "36980521",
+          "33213345",
+          "34590280",
+          "35134533",
+          "29673923",
+          "26673779",
+          "33228647",
+          "32627965",
+          "32893711",
+          "34789568",
+          "29077937",
+          "32264803",
+          "26997589",
+          "28753431",
+          "33202035",
+          "34853037",
+          "29467179",
+          "33068406",
+          "35980577",
+          "34469736",
+          "30542996",
+          "33609360",
+          "38858785",
+          "35110534",
+          "31063922",
+          "30266091",
+          "33659353",
+          "33525637",
+          "29487145",
+          "35474966",
+          "35573771",
+          "27232487",
+          "26751173",
+          "31658850",
+          "33335681",
+          "33514392",
+          "36727483",
+          "32442401",
+          "32241274",
+          "30542997",
+          "31606751",
+          "28337968",
+          "30762338",
+          "30045635",
+          "32330068",
+          "31939193",
+          "30827888",
+          "35189910",
+          "37020597",
+          "35708734",
+          "35559673",
+          "37750448",
+          "33073517",
+          "38443409",
+          "33651980",
+          "39229040",
+          "35973998",
+          "34890975",
+          "29953899",
+          "38490212",
+          "39030569",
+          "38197697",
+          "24847648",
+          "28711281",
+          "36993440",
+          "36711964",
+          "37024492",
+          "36347254",
+          "28938087",
+          "33043516",
+          "38816517",
+          "32029722",
+          "38134284",
+          "26947069",
+          "34254730",
+          "34010657",
+          "35263578",
+          "38718125",
+          "38195844",
+          "36712129",
+          "29955178",
+          "38117798",
+          "37995688",
+          "38806246",
+          "37932451",
+          "39383772",
+          "38106093",
+          "39345444",
+          "39033209",
+          "37001527",
+          "37552676",
+          "31556487",
+          "32270227",
+          "37873383",
+          "35085500",
+          "38884087",
+          "31921397",
+          "38907113",
+          "38660246",
+          "39424923",
+          "39305483",
+          "38076921",
+          "37577538",
+          "38480981",
+          "38156245"
+        ]
+      },
+      "30389920": {
+        "anchor": "McFarland 2018 DEMETER2",
+        "n_related": 82,
+        "pmids": [
+          "37612728",
+          "31039782",
+          "28753430",
+          "28569207",
+          "24987113",
+          "31862961",
+          "31732481",
+          "30103702",
+          "39293806",
+          "28711281",
+          "29083409",
+          "38215750",
+          "35474966",
+          "32330068",
+          "33059726",
+          "27083490",
+          "30177380",
+          "28753431",
+          "16381916",
+          "33068406",
+          "36993440",
+          "37750448",
+          "29344886",
+          "34789150",
+          "33554860",
+          "30890156",
+          "29778836",
+          "33010154",
+          "29150005",
+          "25476604",
+          "26902267",
+          "26415723",
+          "21791555",
+          "33084874",
+          "28710008",
+          "16990807",
+          "29467179",
+          "30135277",
+          "34590277",
+          "19650760",
+          "16869781",
+          "34018332",
+          "22102578",
+          "26673779",
+          "28082455",
+          "25728500",
+          "15066188",
+          "20043720",
+          "25984343",
+          "22118275",
+          "26927085",
+          "34853037",
+          "30674557",
+          "27342126",
+          "17716236",
+          "24766065",
+          "26048892",
+          "17135194",
+          "16117679",
+          "23814141",
+          "30542997",
+          "27730578",
+          "33651980",
+          "29038160",
+          "38195844",
+          "37487655",
+          "16381918",
+          "28215525",
+          "36980521",
+          "24847648",
+          "37359725",
+          "18521077",
+          "34417181",
+          "35382456",
+          "35805023",
+          "36699394",
+          "31243057",
+          "30184045",
+          "38106093",
+          "24987117",
+          "38806246",
+          "32759351"
+        ]
+      }
+    },
+    "n_unique": 182,
+    "titles": {
+      "15066188": {
+        "title": "High-throughput RNAi in Caenorhabditis elegans: genome-wide screens and functional genomics.",
+        "journal": "Differentiation; research in biological diversity",
+        "year": "2004"
+      },
+      "16117679": {
+        "title": "Functional identification of cancer-relevant genes through large-scale RNA interference screens in mammalian cells.",
+        "journal": "Cold Spring Harbor symposia on quantitative biology",
+        "year": "2004"
+      },
+      "16381916": {
+        "title": "FLIGHT: database and tools for the integration and cross-correlation of large-scale RNAi phenotypic datasets.",
+        "journal": "Nucleic acids research",
+        "year": "2006"
+      },
+      "16381918": {
+        "title": "FlyRNAi: the Drosophila RNAi screening center database.",
+        "journal": "Nucleic acids research",
+        "year": "2006"
+      },
+      "16869781": {
+        "title": "Dissecting cancer pathways and vulnerabilities with RNAi.",
+        "journal": "Cold Spring Harbor symposia on quantitative biology",
+        "year": "2005"
+      },
+      "16990807": {
+        "title": "Minimizing the risk of reporting false positives in large-scale RNAi screens.",
+        "journal": "Nature methods",
+        "year": "2006"
+      },
+      "17135194": {
+        "title": "GenomeRNAi: a database for cell-based RNAi phenotypes.",
+        "journal": "Nucleic acids research",
+        "year": "2007"
+      },
+      "17716236": {
+        "title": "Increasing the robustness and validity of RNAi screens.",
+        "journal": "Pharmacogenomics",
+        "year": "2007"
+      },
+      "18521077": {
+        "title": "The art and design of genetic screens: RNA interference.",
+        "journal": "Nature reviews. Genetics",
+        "year": "2008"
+      },
+      "19650760": {
+        "title": "RNA interference screening for the discovery of oncology targets.",
+        "journal": "Expert opinion on therapeutic targets",
+        "year": "2009"
+      },
+      "20043720": {
+        "title": "Functional genomics to explore cancer cell vulnerabilities.",
+        "journal": "Neurosurgical focus",
+        "year": "2010"
+      },
+      "21791555": {
+        "title": "RNA interference in mammals: behind the screen.",
+        "journal": "Briefings in functional genomics",
+        "year": "2011"
+      },
+      "22102578": {
+        "title": "COLT-Cancer: functional genetic screening resource for essential genes in human cancer cell lines.",
+        "journal": "Nucleic acids research",
+        "year": "2012"
+      },
+      "22118275": {
+        "title": "RNAi methods and screening: RNAi based high-throughput genetic interaction screening.",
+        "journal": "Methods in cell biology",
+        "year": "2011"
+      },
+      "23814141": {
+        "title": "SbacHTS: spatial background noise correction for high-throughput RNAi screening.",
+        "journal": "Bioinformatics (Oxford, England)",
+        "year": "2013"
+      },
+      "24766065": {
+        "title": "The Sheffield RNAi Screening Facility (SRSF): portfolio growth and technology development.",
+        "journal": "Combinatorial chemistry & high throughput screening",
+        "year": "2014"
+      },
+      "24847648": {
+        "title": "Use of RNAi screens to uncover resistance mechanisms in cancer cells and identify synthetic lethal interactions.",
+        "journal": "Drug discovery today. Technologies",
+        "year": "2014"
+      },
+      "24987113": {
+        "title": "Measuring error rates in genomic perturbation screens: gold standards for human functional genomics.",
+        "journal": "Molecular systems biology",
+        "year": "2014"
+      },
+      "24987117": {
+        "title": "The Good, the Bad, and the Ugly: in search of gold standards for assessing functional genetic screen quality.",
+        "journal": "Molecular systems biology",
+        "year": "2014"
+      },
+      "25476604": {
+        "title": "MAGeCK enables robust identification of essential genes from genome-scale CRISPR/Cas9 knockout screens.",
+        "journal": "Genome biology",
+        "year": "2014"
+      },
+      "25728500": {
+        "title": "Genetic screens and functional genomics using CRISPR/Cas9 technology.",
+        "journal": "The FEBS journal",
+        "year": "2015"
+      },
+      "25984343": {
+        "title": "Parallel genome-scale loss of function screens in 216 cancer cell lines for the identification of context-specific genetic dependencies.",
+        "journal": "Scientific data",
+        "year": "2014"
+      },
+      "26041264": {
+        "title": "Functional genomic screening approaches in mechanistic toxicology and potential future applications of CRISPR-Cas9.",
+        "journal": "Mutation research. Reviews in mutation research",
+        "year": "2015"
+      },
+      "26048892": {
+        "title": "A Perspective on the Future of High-Throughput RNAi Screening: Will CRISPR Cut Out the Competition or Can RNAi Help Guide the Way?",
+        "journal": "Journal of biomolecular screening",
+        "year": "2015"
+      },
+      "26415723": {
+        "title": "ScreenBEAM: a novel meta-analysis algorithm for functional genomics screens via Bayesian hierarchical modeling.",
+        "journal": "Bioinformatics (Oxford, England)",
+        "year": "2016"
+      },
+      "26627737": {
+        "title": "High-Resolution CRISPR Screens Reveal Fitness Genes and Genotype-Specific Cancer Liabilities.",
+        "journal": "Cell",
+        "year": "2015"
+      },
+      "26673779": {
+        "title": "CRISPR-Cas9 for medical genetic screens: applications and future perspectives.",
+        "journal": "Journal of medical genetics",
+        "year": "2016"
+      },
+      "26751173": {
+        "title": "Functional genetic screens for enhancer elements in the human genome using CRISPR-Cas9.",
+        "journal": "Nature biotechnology",
+        "year": "2016"
+      },
+      "26902267": {
+        "title": "An interactive web-based application for Comprehensive Analysis of RNAi-screen Data.",
+        "journal": "Nature communications",
+        "year": "2016"
+      },
+      "26927085": {
+        "title": "RNA Interference in the Age of CRISPR: Will CRISPR Interfere with RNAi?",
+        "journal": "International journal of molecular sciences",
+        "year": "2016"
+      },
+      "26947069": {
+        "title": "Large-Scale Profiling of Kinase Dependencies in Cancer Cell Lines.",
+        "journal": "Cell reports",
+        "year": "2016"
+      },
+      "26997589": {
+        "title": "Functional Genomic Strategies for Elucidating Human-Virus Interactions: Will CRISPR Knockout RNAi and Haploid Cells?",
+        "journal": "Advances in virus research",
+        "year": "2016"
+      },
+      "27083490": {
+        "title": "BAGEL: a computational framework for identifying essential genes from pooled library screens.",
+        "journal": "BMC bioinformatics",
+        "year": "2016"
+      },
+      "27232487": {
+        "title": "[High-throughput functional screening using CRISPR/Cas9 system].",
+        "journal": "Yi chuan = Hereditas",
+        "year": "2016"
+      },
+      "27260157": {
+        "title": "CRISPR Screens Provide a Comprehensive Assessment of Cancer Vulnerabilities but Generate False-Positive Hits for Highly Amplified Genomic Regions.",
+        "journal": "Cancer discovery",
+        "year": "2016"
+      },
+      "27342126": {
+        "title": "Identification of Zika Virus and Dengue Virus Dependency Factors using Functional Genomics.",
+        "journal": "Cell reports",
+        "year": "2016"
+      },
+      "27613601": {
+        "title": "Identification of oncogenic driver mutations by genome-wide CRISPR-Cas9 dropout screening.",
+        "journal": "BMC genomics",
+        "year": "2016"
+      },
+      "27730578": {
+        "title": "A Guide to Genome-Wide In Vivo RNAi Applications in Drosophila.",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "year": "2016"
+      },
+      "28082455": {
+        "title": "Modeling gene-wise dependencies improves the identification of drug response biomarkers in cancer studies.",
+        "journal": "Bioinformatics (Oxford, England)",
+        "year": "2017"
+      },
+      "28215525": {
+        "title": "Explicit Modeling of siRNA-Dependent On- and Off-Target Repression Improves the Interpretation of Screening Results.",
+        "journal": "Cell systems",
+        "year": "2017"
+      },
+      "28337968": {
+        "title": "CRISPR/Cas9 mutagenesis invalidates a putative cancer dependency targeted in on-going clinical trials.",
+        "journal": "eLife",
+        "year": "2017"
+      },
+      "28569207": {
+        "title": "Seed-effect modeling improves the consistency of genome-wide loss-of-function screens and identifies synthetic lethal vulnerabilities in cancer cells.",
+        "journal": "Genome medicine",
+        "year": "2017"
+      },
+      "28710008": {
+        "title": "Identifying synthetic lethal targets using CRISPR/Cas9 system.",
+        "journal": "Methods (San Diego, Calif.)",
+        "year": "2017"
+      },
+      "28711281": {
+        "title": "CancerGD: A Resource for Identifying and Interpreting Genetic Dependencies in Cancer.",
+        "journal": "Cell systems",
+        "year": "2017"
+      },
+      "28753430": {
+        "title": "Defining a Cancer Dependency Map.",
+        "journal": "Cell",
+        "year": "2017"
+      },
+      "28753431": {
+        "title": "Project DRIVE: A Compendium of Cancer Dependencies and Synthetic Lethal Relationships Uncovered by Large-Scale, Deep RNAi Screening.",
+        "journal": "Cell",
+        "year": "2017"
+      },
+      "28938087": {
+        "title": "Emerging Opportunities for Target Discovery in Rare Cancers.",
+        "journal": "Cell chemical biology",
+        "year": "2017"
+      },
+      "29019352": {
+        "title": "Gene Therapy with CRISPR/Cas9 Coming to Age for HIV Cure.",
+        "journal": "AIDS reviews",
+        "year": "2017"
+      },
+      "29038160": {
+        "title": "A High-Resolution Genome-Wide CRISPR/Cas9 Viability Screen Reveals Structural Features and Contextual Diversity of the Human Cell-Essential Proteome.",
+        "journal": "Molecular and cellular biology",
+        "year": "2018"
+      },
+      "29077937": {
+        "title": "PICKLES: the database of pooled in-vitro CRISPR knockout library essentiality screens.",
+        "journal": "Nucleic acids research",
+        "year": "2018"
+      },
+      "29083409": {
+        "title": "Computational correction of copy number effect improves specificity of CRISPR-Cas9 essentiality screens in cancer cells.",
+        "journal": "Nature genetics",
+        "year": "2017"
+      },
+      "29150005": {
+        "title": "CRISPR Libraries and Screening.",
+        "journal": "Progress in molecular biology and translational science",
+        "year": "2017"
+      },
+      "29344886": {
+        "title": "Identifying Genetic Dependencies in Cancer by Analyzing siRNA Screens in Tumor Cell Line Panels.",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "year": "2018"
+      },
+      "29467179": {
+        "title": "Toward an integrated map of genetic interactions in cancer cells.",
+        "journal": "Molecular systems biology",
+        "year": "2018"
+      },
+      "29487145": {
+        "title": "RNA Interference (RNAi) Screening in Drosophila.",
+        "journal": "Genetics",
+        "year": "2018"
+      },
+      "29673923": {
+        "title": "CRISPR/Cas9 for cancer research and therapy.",
+        "journal": "Seminars in cancer biology",
+        "year": "2019"
+      },
+      "29778836": {
+        "title": "Interrogation of Mammalian Protein Complex Structure, Function, and Membership Using Genome-Scale Fitness Screens.",
+        "journal": "Cell systems",
+        "year": "2018"
+      },
+      "29953899": {
+        "title": "More than fishing for a cure: The promises and pitfalls of high throughput cancer cell line screens.",
+        "journal": "Pharmacology & therapeutics",
+        "year": "2018"
+      },
+      "29955178": {
+        "title": "Genome-scale analysis identifies paralog lethality as a vulnerability of chromosome 1p loss in cancer.",
+        "journal": "Nature genetics",
+        "year": "2018"
+      },
+      "30045635": {
+        "title": "Application of CRISPR-Cas9 for Long Noncoding RNA Genes in Cancer Research.",
+        "journal": "Human gene therapy",
+        "year": "2019"
+      },
+      "30103702": {
+        "title": "Unsupervised correction of gene-independent cell responses to CRISPR-Cas9 targeting.",
+        "journal": "BMC genomics",
+        "year": "2018"
+      },
+      "30135277": {
+        "title": "[Searching for essential genes in cancer genomes].",
+        "journal": "Biomeditsinskaia khimiia",
+        "year": "2018"
+      },
+      "30177380": {
+        "title": "RNAi/CRISPR Screens: from a Pool to a Valid Hit.",
+        "journal": "Trends in biotechnology",
+        "year": "2019"
+      },
+      "30184045": {
+        "title": "Deconvoluting essential gene signatures for cancer growth from genomic expression in compound-treated cells.",
+        "journal": "Bioinformatics (Oxford, England)",
+        "year": "2019"
+      },
+      "30266091": {
+        "title": "Manipulating plant RNA-silencing pathways to improve the gene editing efficiency of CRISPR/Cas9 systems.",
+        "journal": "Genome biology",
+        "year": "2018"
+      },
+      "30389920": {
+        "title": "Improved estimation of cancer dependencies from large-scale RNAi screens using model-based normalization and data integration.",
+        "journal": "Nature communications",
+        "year": "2018"
+      },
+      "30542996": {
+        "title": "Genome-Wide CRISPR/Cas9 Screening for Identification of Cancer Genes in Cell Lines.",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "year": "2019"
+      },
+      "30542997": {
+        "title": "CRISPR/Cas9-Based Positive Screens for Cancer-Related Traits.",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "year": "2019"
+      },
+      "30674557": {
+        "title": "JACKS: joint analysis of CRISPR/Cas9 knockout screens.",
+        "journal": "Genome research",
+        "year": "2019"
+      },
+      "30722791": {
+        "title": "Structural rearrangements generate cell-specific, gene-independent CRISPR-Cas9 loss of fitness effects.",
+        "journal": "Genome biology",
+        "year": "2019"
+      },
+      "30762338": {
+        "title": "Network-Based Combinatorial CRISPR-Cas9 Screens Identify Synergistic Modules in Human Cells.",
+        "journal": "ACS synthetic biology",
+        "year": "2019"
+      },
+      "30827888": {
+        "title": "Hacking the Cancer Genome: Profiling Therapeutically Actionable Long Non-coding RNAs Using CRISPR-Cas9 Screening.",
+        "journal": "Cancer cell",
+        "year": "2019"
+      },
+      "30890156": {
+        "title": "Development of drug-inducible CRISPR-Cas9 systems for large-scale functional screening.",
+        "journal": "BMC genomics",
+        "year": "2019"
+      },
+      "30971826": {
+        "title": "Prioritization of cancer therapeutic targets using CRISPR-Cas9 screens.",
+        "journal": "Nature",
+        "year": "2019"
+      },
+      "31039782": {
+        "title": "Inferring cancer dependencies on metabolic genes from large-scale genetic screens.",
+        "journal": "BMC biology",
+        "year": "2019"
+      },
+      "31063922": {
+        "title": "Genome-scale drop-out screens to identify cancer cell vulnerabilities in AML.",
+        "journal": "Current opinion in genetics & development",
+        "year": "2019"
+      },
+      "31243057": {
+        "title": "Matrix Linear Models for High-Throughput Chemical Genetic Screens.",
+        "journal": "Genetics",
+        "year": "2019"
+      },
+      "31556487": {
+        "title": "Paralog dependency indirectly affects the robustness of human cells.",
+        "journal": "Molecular systems biology",
+        "year": "2019"
+      },
+      "31606751": {
+        "title": "CRISPR/Cas9 facilitates genomic editing for large-scale functional studies in pluripotent stem cell cultures.",
+        "journal": "Human genetics",
+        "year": "2019"
+      },
+      "31658850": {
+        "title": "CRISPR: A Screener's Guide.",
+        "journal": "SLAS discovery : advancing life sciences R & D",
+        "year": "2020"
+      },
+      "31732481": {
+        "title": "Combined gene essentiality scoring improves the prediction of cancer dependency maps.",
+        "journal": "EBioMedicine",
+        "year": "2019"
+      },
+      "31862961": {
+        "title": "Agreement between two large pan-cancer CRISPR-Cas9 gene dependency data sets.",
+        "journal": "Nature communications",
+        "year": "2019"
+      },
+      "31921397": {
+        "title": "Chemogenetic interactions in human cancer cells.",
+        "journal": "Computational and structural biotechnology journal",
+        "year": "2019"
+      },
+      "31939193": {
+        "title": "Generation of IL17RB Knockout Cell Lines Using CRISPR/Cas9-Based Genome Editing.",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "year": "2020"
+      },
+      "32029722": {
+        "title": "Genetic screens in isogenic mammalian cell lines without single cell cloning.",
+        "journal": "Nature communications",
+        "year": "2020"
+      },
+      "32241274": {
+        "title": "SCNrank: spectral clustering for network-based ranking to reveal potential drug targets and its application in pancreatic ductal adenocarcinoma.",
+        "journal": "BMC medical genomics",
+        "year": "2020"
+      },
+      "32264803": {
+        "title": "CRISPR-Cas9, A Promising Therapeutic Tool for Cancer Therapy: A Review.",
+        "journal": "Protein and peptide letters",
+        "year": "2020"
+      },
+      "32270227": {
+        "title": "High-throughput synthetic rescue for exhaustive characterization of suppressor mutations in human genes.",
+        "journal": "Cellular and molecular life sciences : CMLS",
+        "year": "2020"
+      },
+      "32330068": {
+        "title": "Predicting Cancer Cell Line Dependencies From the Protein Expression Data of Reverse-Phase Protein Arrays.",
+        "journal": "JCO clinical cancer informatics",
+        "year": "2020"
+      },
+      "32442401": {
+        "title": "Functional Genomics for Cancer Drug Target Discovery.",
+        "journal": "Cancer cell",
+        "year": "2020"
+      },
+      "32627965": {
+        "title": "Drug mechanism-of-action discovery through the integration of pharmacological and CRISPR screens.",
+        "journal": "Molecular systems biology",
+        "year": "2020"
+      },
+      "32759351": {
+        "title": "Correction to \"Functional RNAi Screens Define Distinct Protein Kinase Vulnerabilities in EGFR-Dependent HNSCC Cell Lines\".",
+        "journal": "Molecular pharmacology",
+        "year": "2020"
+      },
+      "32767816": {
+        "title": "Analysis of CRISPR-Cas9 screens identifies genetic dependencies in melanoma.",
+        "journal": "Pigment cell & melanoma research",
+        "year": "2021"
+      },
+      "32893711": {
+        "title": "Genome-wide CRISPR screens for the identification of therapeutic targets for cancer treatment.",
+        "journal": "Expert opinion on therapeutic targets",
+        "year": "2020"
+      },
+      "33010154": {
+        "title": "CRISP-view: a database of functional genetic screens spanning multiple phenotypes.",
+        "journal": "Nucleic acids research",
+        "year": "2021"
+      },
+      "33043516": {
+        "title": "Cancer biology functional genomics: From small RNAs to big dreams.",
+        "journal": "Molecular carcinogenesis",
+        "year": "2020"
+      },
+      "33059726": {
+        "title": "Multiplex enCas12a screens detect functional buffering among paralogs otherwise masked in monogenic Cas9 knockout screens.",
+        "journal": "Genome biology",
+        "year": "2020"
+      },
+      "33068406": {
+        "title": "Project Score database: a resource for investigating cancer cell dependencies and prioritizing therapeutic targets.",
+        "journal": "Nucleic acids research",
+        "year": "2021"
+      },
+      "33073517": {
+        "title": "CEN-tools: an integrative platform to identify the contexts of essential genes.",
+        "journal": "Molecular systems biology",
+        "year": "2020"
+      },
+      "33084874": {
+        "title": "OGEE v3: Online GEne Essentiality database with increased coverage of organisms and human cell lines.",
+        "journal": "Nucleic acids research",
+        "year": "2021"
+      },
+      "33202035": {
+        "title": "Critical cancer vulnerabilities identified by unbiased CRISPR/Cas9 screens inform on efficient cancer Immunotherapy.",
+        "journal": "European journal of immunology",
+        "year": "2020"
+      },
+      "33213345": {
+        "title": "Genome Editing with CRISPR-Cas9: A Budding Biological Contrivance for Colorectal Carcinoma Research and its Perspective in Molecular Medicine.",
+        "journal": "Current molecular medicine",
+        "year": "2021"
+      },
+      "33228647": {
+        "title": "Genome-scale CRISPR screening at high sensitivity with an empirically designed sgRNA library.",
+        "journal": "BMC biology",
+        "year": "2020"
+      },
+      "33335681": {
+        "title": "Systematic mapping of cancer cell target dependencies using high-throughput drug screening in triple-negative breast cancer.",
+        "journal": "Computational and structural biotechnology journal",
+        "year": "2020"
+      },
+      "33514392": {
+        "title": "CRISPR/Cas9-mediated knockout of clinically relevant alloantigenes in human primary T cells.",
+        "journal": "BMC biotechnology",
+        "year": "2021"
+      },
+      "33525637": {
+        "title": "Functional Genomics Approaches to Elucidate Vulnerabilities of Intrinsic and Acquired Chemotherapy Resistance.",
+        "journal": "Cells",
+        "year": "2021"
+      },
+      "33554860": {
+        "title": "shinyDepMap, a tool to identify targetable cancer genes and their functional connections from Cancer Dependency Map data.",
+        "journal": "eLife",
+        "year": "2021"
+      },
+      "33609360": {
+        "title": "Comparative analysis of mouse and human preimplantation development following POU5F1 CRISPR/Cas9 targeting reveals interspecies differences.",
+        "journal": "Human reproduction (Oxford, England)",
+        "year": "2021"
+      },
+      "33651980": {
+        "title": "CRISPR screens in physiologic medium reveal conditionally essential genes in human cells.",
+        "journal": "Cell metabolism",
+        "year": "2021"
+      },
+      "33659353": {
+        "title": "A CRISPR Competition Assay to Identify Cancer Genetic Dependencies.",
+        "journal": "Bio-protocol",
+        "year": "2020"
+      },
+      "33712601": {
+        "title": "Integrated cross-study datasets of genetic dependencies in cancer.",
+        "journal": "Nature communications",
+        "year": "2021"
+      },
+      "33850477": {
+        "title": "Characteristics and prognostic value of potential dependency genes in clear cell renal cell carcinoma based on a large-scale CRISPR-Cas9 and RNAi screening database DepMap.",
+        "journal": "International journal of medical sciences",
+        "year": "2021"
+      },
+      "34010657": {
+        "title": "Copy number aberrations drive kinase rewiring, leading to genetic vulnerabilities in cancer.",
+        "journal": "Cell reports",
+        "year": "2021"
+      },
+      "34018332": {
+        "title": "A method for benchmarking genetic screens reveals a predominant mitochondrial bias.",
+        "journal": "Molecular systems biology",
+        "year": "2021"
+      },
+      "34254730": {
+        "title": "Functional genomics approaches to improve pre-clinical drug screening and biomarker discovery.",
+        "journal": "EMBO molecular medicine",
+        "year": "2021"
+      },
+      "34417181": {
+        "title": "Predicting and characterizing a cancer dependency map of tumors with deep learning.",
+        "journal": "Science advances",
+        "year": "2021"
+      },
+      "34469736": {
+        "title": "Discovery of synthetic lethal and tumor suppressor paralog pairs in the human genome.",
+        "journal": "Cell reports",
+        "year": "2021"
+      },
+      "34590277": {
+        "title": "In Vivo Genome-Wide Pooled RNAi Screens in Cancer Cells to Identify Determinants of Chemotherapy/Drug Response.",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "year": "2021"
+      },
+      "34590280": {
+        "title": "Identification of Drug Resistance Genes Using a Pooled Lentiviral CRISPR/Cas9 Screening Approach.",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "year": "2021"
+      },
+      "34789150": {
+        "title": "CoRe: a robustly benchmarked R package for identifying core-fitness genes in genome-wide pooled CRISPR-Cas9 screens.",
+        "journal": "BMC genomics",
+        "year": "2021"
+      },
+      "34789568": {
+        "title": "CRISPR-SID: Identifying EZH2 as a druggable target for desmoid tumors via in\u00a0vivo dependency mapping.",
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "year": "2021"
+      },
+      "34853037": {
+        "title": "Are CRISPR Screens Providing the Next Generation of Therapeutic Targets?",
+        "journal": "Cancer research",
+        "year": "2021"
+      },
+      "34890975": {
+        "title": "Integrated genome and tissue engineering enables screening of cancer vulnerabilities in physiologically relevant perfusable ex vivo cultures.",
+        "journal": "Biomaterials",
+        "year": "2022"
+      },
+      "35085500": {
+        "title": "Sparse dictionary learning recovers pleiotropy from human cell fitness screens.",
+        "journal": "Cell systems",
+        "year": "2022"
+      },
+      "35110534": {
+        "title": "A pan-CRISPR analysis of mammalian cell specificity identifies ultra-compact sgRNA subsets for genome-scale experiments.",
+        "journal": "Nature communications",
+        "year": "2022"
+      },
+      "35134533": {
+        "title": "Insights into gene manipulation techniques for Acari functional genomics.",
+        "journal": "Insect biochemistry and molecular biology",
+        "year": "2022"
+      },
+      "35189910": {
+        "title": "Current applications and future perspective of CRISPR/Cas9 gene editing in cancer.",
+        "journal": "Molecular cancer",
+        "year": "2022"
+      },
+      "35263578": {
+        "title": "CRISPR-Cas9 screen identifies oxidative phosphorylation as essential for cancer cell survival at low extracellular pH.",
+        "journal": "Cell reports",
+        "year": "2022"
+      },
+      "35382456": {
+        "title": "SuperDendrix algorithm integrates genetic dependencies and genomic alterations across pathways and cancer types.",
+        "journal": "Cell genomics",
+        "year": "2022"
+      },
+      "35474966": {
+        "title": "Extracting functional insights from loss-of-function screens using deep link prediction.",
+        "journal": "Cell reports methods",
+        "year": "2022"
+      },
+      "35559673": {
+        "title": "Genome-wide CRISPR screens using isogenic cells reveal vulnerabilities conferred by loss of tumor suppressors.",
+        "journal": "Science advances",
+        "year": "2022"
+      },
+      "35573771": {
+        "title": "CRISPR/Cas9-Mediated Knockout of the Dicer and Ago2 Genes in BHK-21 Cell Promoted Seneca Virus A Replication and Enhanced Autophagy.",
+        "journal": "Frontiers in cellular and infection microbiology",
+        "year": "2022"
+      },
+      "35708734": {
+        "title": "Exploring the genetic space of the DNA damage response for cancer therapy through CRISPR-based screens.",
+        "journal": "Molecular oncology",
+        "year": "2022"
+      },
+      "35805023": {
+        "title": "Identifying Lethal Dependencies with HUGE Predictive Power.",
+        "journal": "Cancers",
+        "year": "2022"
+      },
+      "35973998": {
+        "title": "EPIKOL, a chromatin-focused CRISPR/Cas9-based screening platform, to identify cancer-specific epigenetic vulnerabilities.",
+        "journal": "Cell death & disease",
+        "year": "2022"
+      },
+      "35980577": {
+        "title": "Tissue-Specific CRISPR-Cas9 Screening in Drosophila.",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "year": "2022"
+      },
+      "36347254": {
+        "title": "The phenotypic landscape of essential human genes.",
+        "journal": "Cell",
+        "year": "2022"
+      },
+      "36699394": {
+        "title": "Biological network topology features predict gene dependencies in cancer cell-lines.",
+        "journal": "Bioinformatics advances",
+        "year": "2022"
+      },
+      "36711964": {
+        "title": "Functional genomic analysis of adult and pediatric brain tumor isolates.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2023"
+      },
+      "36712129": {
+        "title": "Efficient gene knockout and genetic interactions: the IN4MER CRISPR/Cas12a multiplex knockout platform.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2023"
+      },
+      "36727483": {
+        "title": "Recovering false negatives in CRISPR fitness screens with JLOE.",
+        "journal": "Nucleic acids research",
+        "year": "2023"
+      },
+      "36980521": {
+        "title": "Analysis of Cancer Genomic Amplifications Identifies Druggable Collateral Dependencies within the Amplicon.",
+        "journal": "Cancers",
+        "year": "2023"
+      },
+      "36993440": {
+        "title": "Dimensionality reduction methods for extracting functional networks from large-scale CRISPR screens.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2023"
+      },
+      "37001527": {
+        "title": "Generation and multi-dimensional profiling of a childhood cancer cell line atlas defines new therapeutic opportunities.",
+        "journal": "Cancer cell",
+        "year": "2023"
+      },
+      "37020597": {
+        "title": "Application of CRISPR-Cas9 gene editing technology in basic research, diagnosis and treatment of colon cancer.",
+        "journal": "Frontiers in endocrinology",
+        "year": "2023"
+      },
+      "37024492": {
+        "title": "Mapping the landscape of genetic dependencies in chordoma.",
+        "journal": "Nature communications",
+        "year": "2023"
+      },
+      "37359725": {
+        "title": "DepLink: an R Shiny app to systematically link genetic and pharmacologic dependencies of cancer.",
+        "journal": "Bioinformatics advances",
+        "year": "2023"
+      },
+      "37487655": {
+        "title": "Highlights from the 1st European cancer dependency map symposium and workshop.",
+        "journal": "FEBS letters",
+        "year": "2023"
+      },
+      "37552676": {
+        "title": "Functional unknomics: Systematic screening of conserved genes of unknown function.",
+        "journal": "PLoS biology",
+        "year": "2023"
+      },
+      "37577538": {
+        "title": "Systematic characterization of therapeutic vulnerabilities in Multiple Myeloma with Amp1q reveals increased sensitivity to the combination of MCL1 and PI3K inhibitors.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2023"
+      },
+      "37612728": {
+        "title": "Partial gene suppression improves identification of cancer vulnerabilities when CRISPR-Cas9 knockout is pan-lethal.",
+        "journal": "Genome biology",
+        "year": "2023"
+      },
+      "37750448": {
+        "title": "Dimensionality reduction methods for extracting functional networks from large-scale CRISPR screens.",
+        "journal": "Molecular systems biology",
+        "year": "2023"
+      },
+      "37873383": {
+        "title": "Functional genomics reveals an off-target dependency of drug synergy in gastric cancer therapy.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2023"
+      },
+      "37932451": {
+        "title": "CRISPR-Cas9-based functional interrogation of unconventional translatome reveals human cancer dependency on cryptic non-canonical open reading frames.",
+        "journal": "Nature structural & molecular biology",
+        "year": "2023"
+      },
+      "37995688": {
+        "title": "Unbiased interrogation of functional lysine residues in human proteome.",
+        "journal": "Molecular cell",
+        "year": "2023"
+      },
+      "38076921": {
+        "title": "Multivariate analysis of metabolic state vulnerabilities across diverse cancer contexts reveals synthetically lethal associations.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2024"
+      },
+      "38106093": {
+        "title": "Synthetic Lethality Screening with Recursive Feature Machines.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2023"
+      },
+      "38117798": {
+        "title": "Shedding light on the dark genome: Insights into the genetic, CRISPR-based, and pharmacological dependencies of human cancers and disease aggressiveness.",
+        "journal": "PloS one",
+        "year": "2023"
+      },
+      "38134284": {
+        "title": "Chromosome 8p engineering reveals increased metastatic potential targetable by patient-specific synthetic lethality in liver cancer.",
+        "journal": "Science advances",
+        "year": "2023"
+      },
+      "38156245": {
+        "title": "Erratum: Correction Notice: A CRISPR Competition Assay to Identify Cancer Genetic Dependencies.",
+        "journal": "Bio-protocol",
+        "year": "2021"
+      },
+      "38195844": {
+        "title": "Uncovering hidden cancer self-dependencies through analysis of shRNA-level dependency scores.",
+        "journal": "Scientific reports",
+        "year": "2024"
+      },
+      "38197697": {
+        "title": "Passenger Gene Coamplifications Create Collateral Therapeutic Vulnerabilities in Cancer.",
+        "journal": "Cancer discovery",
+        "year": "2024"
+      },
+      "38215750": {
+        "title": "A comprehensive clinically informed map of dependencies in cancer cells and framework for target prioritization.",
+        "journal": "Cancer cell",
+        "year": "2024"
+      },
+      "38443409": {
+        "title": "Investigating the mechanisms underlying resistance to chemoterapy and to CRISPR-Cas9 in cancer cell lines.",
+        "journal": "Scientific reports",
+        "year": "2024"
+      },
+      "38480981": {
+        "title": "Functional genomic screens with death rate analyses reveal mechanisms of drug action.",
+        "journal": "Nature chemical biology",
+        "year": "2024"
+      },
+      "38490212": {
+        "title": "Multimodal stimulation screens reveal unique and shared genes limiting T\u00a0cell fitness.",
+        "journal": "Cancer cell",
+        "year": "2024"
+      },
+      "38660246": {
+        "title": "CRISPR screens in mechanism and target discovery for AML.",
+        "journal": "Heliyon",
+        "year": "2024"
+      },
+      "38718125": {
+        "title": "Phenotypic targeting using magnetic nanoparticles for rapid characterization of cellular proliferation regulators.",
+        "journal": "Science advances",
+        "year": "2024"
+      },
+      "38806246": {
+        "title": "Lineage-Selective Dependencies in Pediatric Cancers.",
+        "journal": "Cold Spring Harbor perspectives in medicine",
+        "year": "2025"
+      },
+      "38816517": {
+        "title": "Integrating genome-wide CRISPR screens and in silico drug profiling for targeted antidote development.",
+        "journal": "Nature protocols",
+        "year": "2024"
+      },
+      "38858785": {
+        "title": "Genome wide-scale CRISPR-Cas9 knockout screens identify a fitness score for optimized risk stratification in colorectal cancer.",
+        "journal": "Journal of translational medicine",
+        "year": "2024"
+      },
+      "38884087": {
+        "title": "ReCorDE: a framework for identifying drug classes targeting shared vulnerabilities with applications to synergistic drug discovery.",
+        "journal": "Frontiers in oncology",
+        "year": "2024"
+      },
+      "38886809": {
+        "title": "CRISPR-Cas9 screens reveal common essential miRNAs in human cancer cell lines.",
+        "journal": "Genome medicine",
+        "year": "2024"
+      },
+      "38907113": {
+        "title": "Orpinolide disrupts a leukemic dependency on cholesterol transport by inhibiting OSBP.",
+        "journal": "Nature chemical biology",
+        "year": "2025"
+      },
+      "39030569": {
+        "title": "A benchmark of computational methods for correcting biases of established and unknown origin in CRISPR-Cas9 screening data.",
+        "journal": "Genome biology",
+        "year": "2024"
+      },
+      "39033209": {
+        "title": "Functional genomics reveals an off-target dependency of drug synergy in gastric cancer therapy.",
+        "journal": "Gastric cancer : official journal of the International Gastric Cancer Association and the Japanese Gastric Cancer Association",
+        "year": "2024"
+      },
+      "39229040": {
+        "title": "Optimal methods for analyzing targeted pairwise knockout screens.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2024"
+      },
+      "39293806": {
+        "title": "GeneRaMeN enables integration, comparison, and meta-analysis of multiple ranked gene lists to identify consensus, unique, and correlated genes.",
+        "journal": "Briefings in bioinformatics",
+        "year": "2024"
+      },
+      "39305483": {
+        "title": "Multivariate analysis of metabolic state vulnerabilities across diverse cancer contexts reveals synthetically lethal associations.",
+        "journal": "Cell reports",
+        "year": "2024"
+      },
+      "39345444": {
+        "title": "Integrative multiomic approaches reveal ZMAT3 and p21 as conserved hubs in the p53 tumor suppression network.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2024"
+      },
+      "39383772": {
+        "title": "Crispr-mediated genome editing reveals a preponderance of non-oncogene addictions as targetable vulnerabilities in pleural mesothelioma.",
+        "journal": "Lung cancer (Amsterdam, Netherlands)",
+        "year": "2024"
+      },
+      "39424923": {
+        "title": "Base editing screens define the genetic landscape of cancer drug resistance mechanisms.",
+        "journal": "Nature genetics",
+        "year": "2024"
+      }
+    },
+    "keyword_sieve": {
+      "C1": [
+        [
+          "39030569",
+          "2024",
+          "Genome biology",
+          "A benchmark of computational methods for correcting biases of established and unknown origin in CRISPR-Cas9 screening data."
+        ],
+        [
+          "37995688",
+          "2023",
+          "Molecular cell",
+          "Unbiased interrogation of functional lysine residues in human proteome."
+        ],
+        [
+          "35110534",
+          "2022",
+          "Nature communications",
+          "A pan-CRISPR analysis of mammalian cell specificity identifies ultra-compact sgRNA subsets for genome-scale experiments."
+        ],
+        [
+          "34018332",
+          "2021",
+          "Molecular systems biology",
+          "A method for benchmarking genetic screens reveals a predominant mitochondrial bias."
+        ],
+        [
+          "33202035",
+          "2020",
+          "European journal of immunology",
+          "Critical cancer vulnerabilities identified by unbiased CRISPR/Cas9 screens inform on efficient cancer Immunotherapy."
+        ]
+      ],
+      "C2": [
+        [
+          "38858785",
+          "2024",
+          "Journal of translational medicine",
+          "Genome wide-scale CRISPR-Cas9 knockout screens identify a fitness score for optimized risk stratification in colorectal cancer."
+        ],
+        [
+          "36993440",
+          "2023",
+          "bioRxiv : the preprint server for biology",
+          "Dimensionality reduction methods for extracting functional networks from large-scale CRISPR screens."
+        ],
+        [
+          "37750448",
+          "2023",
+          "Molecular systems biology",
+          "Dimensionality reduction methods for extracting functional networks from large-scale CRISPR screens."
+        ],
+        [
+          "35110534",
+          "2022",
+          "Nature communications",
+          "A pan-CRISPR analysis of mammalian cell specificity identifies ultra-compact sgRNA subsets for genome-scale experiments."
+        ],
+        [
+          "33850477",
+          "2021",
+          "International journal of medical sciences",
+          "Characteristics and prognostic value of potential dependency genes in clear cell renal cell carcinoma based on a large-scale CRISPR-Cas9 and RNAi screening database DepMap."
+        ],
+        [
+          "33228647",
+          "2020",
+          "BMC biology",
+          "Genome-scale CRISPR screening at high sensitivity with an empirically designed sgRNA library."
+        ],
+        [
+          "30722791",
+          "2019",
+          "Genome biology",
+          "Structural rearrangements generate cell-specific, gene-independent CRISPR-Cas9 loss of fitness effects."
+        ],
+        [
+          "30890156",
+          "2019",
+          "BMC genomics",
+          "Development of drug-inducible CRISPR-Cas9 systems for large-scale functional screening."
+        ],
+        [
+          "31039782",
+          "2019",
+          "BMC biology",
+          "Inferring cancer dependencies on metabolic genes from large-scale genetic screens."
+        ],
+        [
+          "31063922",
+          "2019",
+          "Current opinion in genetics & development",
+          "Genome-scale drop-out screens to identify cancer cell vulnerabilities in AML."
+        ],
+        [
+          "31606751",
+          "2019",
+          "Human genetics",
+          "CRISPR/Cas9 facilitates genomic editing for large-scale functional studies in pluripotent stem cell cultures."
+        ],
+        [
+          "29778836",
+          "2018",
+          "Cell systems",
+          "Interrogation of Mammalian Protein Complex Structure, Function, and Membership Using Genome-Scale Fitness Screens."
+        ],
+        [
+          "29955178",
+          "2018",
+          "Nature genetics",
+          "Genome-scale analysis identifies paralog lethality as a vulnerability of chromosome 1p loss in cancer."
+        ],
+        [
+          "30389920",
+          "2018",
+          "Nature communications",
+          "Improved estimation of cancer dependencies from large-scale RNAi screens using model-based normalization and data integration."
+        ],
+        [
+          "28753431",
+          "2017",
+          "Cell",
+          "Project DRIVE: A Compendium of Cancer Dependencies and Synthetic Lethal Relationships Uncovered by Large-Scale, Deep RNAi Screening."
+        ],
+        [
+          "26947069",
+          "2016",
+          "Cell reports",
+          "Large-Scale Profiling of Kinase Dependencies in Cancer Cell Lines."
+        ],
+        [
+          "25476604",
+          "2014",
+          "Genome biology",
+          "MAGeCK enables robust identification of essential genes from genome-scale CRISPR/Cas9 knockout screens."
+        ],
+        [
+          "25984343",
+          "2014",
+          "Scientific data",
+          "Parallel genome-scale loss of function screens in 216 cancer cell lines for the identification of context-specific genetic dependencies."
+        ],
+        [
+          "16381916",
+          "2006",
+          "Nucleic acids research",
+          "FLIGHT: database and tools for the integration and cross-correlation of large-scale RNAi phenotypic datasets."
+        ],
+        [
+          "16381918",
+          "2006",
+          "Nucleic acids research",
+          "FlyRNAi: the Drosophila RNAi screening center database."
+        ],
+        [
+          "16990807",
+          "2006",
+          "Nature methods",
+          "Minimizing the risk of reporting false positives in large-scale RNAi screens."
+        ],
+        [
+          "16117679",
+          "2004",
+          "Cold Spring Harbor symposia on quantitative biology",
+          "Functional identification of cancer-relevant genes through large-scale RNA interference screens in mammalian cells."
+        ]
+      ],
+      "C3": [
+        [
+          "37612728",
+          "2023",
+          "Genome biology",
+          "Partial gene suppression improves identification of cancer vulnerabilities when CRISPR-Cas9 knockout is pan-lethal."
+        ],
+        [
+          "29487145",
+          "2018",
+          "Genetics",
+          "RNA Interference (RNAi) Screening in Drosophila."
+        ],
+        [
+          "26927085",
+          "2016",
+          "International journal of molecular sciences",
+          "RNA Interference in the Age of CRISPR: Will CRISPR Interfere with RNAi?"
+        ],
+        [
+          "21791555",
+          "2011",
+          "Briefings in functional genomics",
+          "RNA interference in mammals: behind the screen."
+        ],
+        [
+          "19650760",
+          "2009",
+          "Expert opinion on therapeutic targets",
+          "RNA interference screening for the discovery of oncology targets."
+        ],
+        [
+          "18521077",
+          "2008",
+          "Nature reviews. Genetics",
+          "The art and design of genetic screens: RNA interference."
+        ],
+        [
+          "16117679",
+          "2004",
+          "Cold Spring Harbor symposia on quantitative biology",
+          "Functional identification of cancer-relevant genes through large-scale RNA interference screens in mammalian cells."
+        ]
+      ],
+      "C4": [
+        [
+          "39030569",
+          "2024",
+          "Genome biology",
+          "A benchmark of computational methods for correcting biases of established and unknown origin in CRISPR-Cas9 screening data."
+        ],
+        [
+          "37577538",
+          "2023",
+          "bioRxiv : the preprint server for biology",
+          "Systematic characterization of therapeutic vulnerabilities in Multiple Myeloma with Amp1q reveals increased sensitivity to the combination of MCL1 and PI3K inhibitors."
+        ],
+        [
+          "35805023",
+          "2022",
+          "Cancers",
+          "Identifying Lethal Dependencies with HUGE Predictive Power."
+        ],
+        [
+          "34018332",
+          "2021",
+          "Molecular systems biology",
+          "A method for benchmarking genetic screens reveals a predominant mitochondrial bias."
+        ],
+        [
+          "34789150",
+          "2021",
+          "BMC genomics",
+          "CoRe: a robustly benchmarked R package for identifying core-fitness genes in genome-wide pooled CRISPR-Cas9 screens."
+        ],
+        [
+          "33228647",
+          "2020",
+          "BMC biology",
+          "Genome-scale CRISPR screening at high sensitivity with an empirically designed sgRNA library."
+        ],
+        [
+          "30177380",
+          "2019",
+          "Trends in biotechnology",
+          "RNAi/CRISPR Screens: from a Pool to a Valid Hit."
+        ],
+        [
+          "31556487",
+          "2019",
+          "Molecular systems biology",
+          "Paralog dependency indirectly affects the robustness of human cells."
+        ],
+        [
+          "28337968",
+          "2017",
+          "eLife",
+          "CRISPR/Cas9 mutagenesis invalidates a putative cancer dependency targeted in on-going clinical trials."
+        ],
+        [
+          "25476604",
+          "2014",
+          "Genome biology",
+          "MAGeCK enables robust identification of essential genes from genome-scale CRISPR/Cas9 knockout screens."
+        ],
+        [
+          "17716236",
+          "2007",
+          "Pharmacogenomics",
+          "Increasing the robustness and validity of RNAi screens."
+        ]
+      ],
+      "C5": [
+        [
+          "39293806",
+          "2024",
+          "Briefings in bioinformatics",
+          "GeneRaMeN enables integration, comparison, and meta-analysis of multiple ranked gene lists to identify consensus, unique, and correlated genes."
+        ],
+        [
+          "33609360",
+          "2021",
+          "Human reproduction (Oxford, England)",
+          "Comparative analysis of mouse and human preimplantation development following POU5F1 CRISPR/Cas9 targeting reveals interspecies differences."
+        ],
+        [
+          "31862961",
+          "2019",
+          "Nature communications",
+          "Agreement between two large pan-cancer CRISPR-Cas9 gene dependency data sets."
+        ],
+        [
+          "28569207",
+          "2017",
+          "Genome medicine",
+          "Seed-effect modeling improves the consistency of genome-wide loss-of-function screens and identifies synthetic lethal vulnerabilities in cancer cells."
+        ],
+        [
+          "16381916",
+          "2006",
+          "Nucleic acids research",
+          "FLIGHT: database and tools for the integration and cross-correlation of large-scale RNAi phenotypic datasets."
+        ]
+      ]
+    },
+    "sieve_caveat": "The sieve decides what to READ. Keyword presence is not a collision and keyword absence is not clearance - pre-registration record 20 ruling 1, applied to this census."
+  },
+  "route_R2_mechanism_queries": [
+    {
+      "claim": "C1",
+      "query_id": "C1-R2-1",
+      "query_verbatim": "winner curse effect size inflation selected variants",
+      "records_returned": 2,
+      "pmids": [
+        "27053236",
+        "22373407"
+      ],
+      "titles": {
+        "27053236": {
+          "title": "Evaluation of type 2 diabetes genetic risk variants in Chinese adults: findings from 93,000 individuals from the China Kadoorie Biobank.",
+          "journal": "Diabetologia",
+          "year": "2016"
+        },
+        "22373407": {
+          "title": "Two-stage study designs combining genome-wide association studies, tag single-nucleotide polymorphisms, and exome sequencing: accuracy of genetic effect estimates.",
+          "journal": "BMC proceedings",
+          "year": "2011"
+        }
+      }
+    },
+    {
+      "claim": "C1",
+      "query_id": "C1-R2-2",
+      "query_verbatim": "conditioning on the outcome biases comparison of two measurements",
+      "records_returned": 11,
+      "pmids": [
+        "39853660",
+        "37331495",
+        "37235704",
+        "35453809",
+        "36950343",
+        "31935047",
+        "30640570",
+        "28423165",
+        "23235646",
+        "22764070",
+        "21368340"
+      ],
+      "titles": {
+        "39853660": {
+          "title": "Optimizing Post-activation Performance Enhancement in Athletic Tasks: A Systematic Review with Meta-analysis for Prescription Variables and Research Methods.",
+          "journal": "Sports medicine (Auckland, N.Z.)",
+          "year": "2025"
+        },
+        "37331495": {
+          "title": "Semi-supervised calibration of noisy event risk (SCANER) with electronic health records.",
+          "journal": "Journal of biomedical informatics",
+          "year": "2023"
+        },
+        "37235704": {
+          "title": "Comparison of Four Active SARS-CoV-2 Surveillance Strategies in Representative Population Sample Points: Two-Factor Factorial Randomized Controlled Trial.",
+          "journal": "JMIR public health and surveillance",
+          "year": "2023"
+        },
+        "35453809": {
+          "title": "Aquatic Therapy versus Standard Rehabilitation after Surgical Rotator Cuff Repair: A Randomized Prospective Study.",
+          "journal": "Biology",
+          "year": "2022"
+        },
+        "36950343": {
+          "title": "Residential energy efficiency interventions: A meta-analysis of effectiveness studies.",
+          "journal": "Campbell systematic reviews",
+          "year": "2021"
+        },
+        "31935047": {
+          "title": "Motor neuroprosthesis for promoting recovery of function after stroke.",
+          "journal": "The Cochrane database of systematic reviews",
+          "year": "2020"
+        },
+        "30640570": {
+          "title": "Reliability and validity evidence of a new interpretation bias task in patients diagnosed with drug use disorder: a preliminary study of the Word Association Task for Drug Use Disorder (WAT-DUD).",
+          "journal": "The American journal of drug and alcohol abuse",
+          "year": "2019"
+        },
+        "28423165": {
+          "title": "A randomized comparison between league tables and funnel plots to inform health care decision-making.",
+          "journal": "International journal for quality in health care : journal of the International Society for Quality in Health Care",
+          "year": "2016"
+        },
+        "23235646": {
+          "title": "Psychological interventions for adults who have sexually offended or are at risk of offending.",
+          "journal": "The Cochrane database of systematic reviews",
+          "year": "2012"
+        },
+        "22764070": {
+          "title": "Comparing and combining data across multiple sources via integration of paired-sample data to correct for measurement error.",
+          "journal": "Statistics in medicine",
+          "year": "2012"
+        },
+        "21368340": {
+          "title": "Behavioral healthcare services use in health savings accounts versus traditional health plans.",
+          "journal": "The journal of mental health policy and economics",
+          "year": "2010"
+        }
+      }
+    },
+    {
+      "claim": "C1",
+      "query_id": "C1-R2-3",
+      "query_verbatim": "selecting hits from either assay biases concordance estimate",
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {}
+    },
+    {
+      "claim": "C1",
+      "query_id": "C1-R2-4",
+      "query_verbatim": "gene set restricted to dependencies comparison CRISPR RNAi bias",
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {}
+    },
+    {
+      "claim": "C2",
+      "query_id": "C2-R2-1",
+      "query_verbatim": "rescaling required before comparing CRISPR and RNAi gene effect",
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {}
+    },
+    {
+      "claim": "C2",
+      "query_id": "C2-R2-2",
+      "query_verbatim": "cross platform screen comparison requires common scale",
+      "records_returned": 11,
+      "pmids": [
+        "42942326",
+        "42310676",
+        "42210113",
+        "42185765",
+        "42111357",
+        "41932580",
+        "36321557",
+        "31334564",
+        "25855461",
+        "26989485",
+        "24142399"
+      ],
+      "titles": {
+        "42942326": {
+          "title": "Manufacturing of Placenta- and Umbilical Cord-Derived Mesenchymal Stromal Cells: A Systematic Scoping Review of Process Parameters, Quality Attributes, and Evidence-to-Control Relationships.",
+          "journal": "Life (Basel, Switzerland)",
+          "year": "2026"
+        },
+        "42310676": {
+          "title": "Quality, content structure, and reliability of prostatitis-related information on short-video platforms: a cross-platform analysis of TikTok and Bilibili.",
+          "journal": "BMC urology",
+          "year": "2026"
+        },
+        "42210113": {
+          "title": "Urban-rural disparities in HPV prevalence and genotype distribution: a large-scale cervical cancer screening study in Xi'an, China.",
+          "journal": "BMC infectious diseases",
+          "year": "2026"
+        },
+        "42185765": {
+          "title": "The reach-rigor paradox in health communication: a comparative analysis of congenital heart disease content quality and engagement on TikTok and Bilibili.",
+          "journal": "BMC cardiovascular disorders",
+          "year": "2026"
+        },
+        "42111357": {
+          "title": "Decoding allergy in vitro: Challenges and clinical use of humoral and cellular methods.",
+          "journal": "Allergologie select",
+          "year": "2026"
+        },
+        "41932580": {
+          "title": "Cytokine release symptoms rather than syndromes: a call for granular reporting of cytokine-related adverse events in clinical trials.",
+          "journal": "Annals of oncology : official journal of the European Society for Medical Oncology",
+          "year": "2026"
+        },
+        "36321557": {
+          "title": "Folic acid supplementation and malaria susceptibility and severity among people taking antifolate antimalarial drugs in endemic areas.",
+          "journal": "The Cochrane database of systematic reviews",
+          "year": "2022"
+        },
+        "31334564": {
+          "title": "Work-break schedules for preventing musculoskeletal symptoms and disorders in healthy workers.",
+          "journal": "The Cochrane database of systematic reviews",
+          "year": "2019"
+        },
+        "25855461": {
+          "title": "Pharmacological treatment for pain in Guillain-Barr\u00e9 syndrome.",
+          "journal": "The Cochrane database of systematic reviews",
+          "year": "2015"
+        },
+        "26989485": {
+          "title": "Establishment of a Long-Term Chick Forebrain Neuronal Culture on a Microelectrode Array Platform.",
+          "journal": "RSC advances",
+          "year": "2015"
+        },
+        "24142399": {
+          "title": "Pharmacological treatment for pain in Guillain-Barr\u00e9 syndrome.",
+          "journal": "The Cochrane database of systematic reviews",
+          "year": "2013"
+        }
+      }
+    },
+    {
+      "claim": "C2",
+      "query_id": "C2-R2-3",
+      "query_verbatim": "sign reversal gene effect normalization choice screens",
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {}
+    },
+    {
+      "claim": "C3",
+      "query_id": "C3-R2-1",
+      "query_verbatim": "graded sgRNA activity series gene essentiality dose response",
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {}
+    },
+    {
+      "claim": "C3",
+      "query_id": "C3-R2-2",
+      "query_verbatim": "CRISPR interference mismatched guides partial knockdown essential",
+      "records_returned": 1,
+      "pmids": [
+        "32978126"
+      ],
+      "titles": {
+        "32978126": {
+          "title": "A High-Efficacy CRISPR Interference System for Gene Function Discovery in Zymomonas mobilis.",
+          "journal": "Applied and environmental microbiology",
+          "year": "2020"
+        }
+      }
+    },
+    {
+      "claim": "C3",
+      "query_id": "C3-R2-3",
+      "query_verbatim": "intermediate expression threshold gene fitness titration",
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {}
+    },
+    {
+      "claim": "C4",
+      "query_id": "C4-R2-1",
+      "query_verbatim": "criterion without power negative control methods evaluation",
+      "records_returned": 27,
+      "pmids": [
+        "42774377",
+        "42692866",
+        "42181185",
+        "41260209",
+        "40821193",
+        "39624405",
+        "36106702",
+        "35389187",
+        "34568673",
+        "33441228",
+        "33430924",
+        "33173359",
+        "33115543",
+        "31184783",
+        "28274014",
+        "25865665",
+        "25381598",
+        "25243540",
+        "24848494",
+        "21261436",
+        "18584117",
+        "16735004",
+        "16464453",
+        "14564823",
+        "10520331"
+      ],
+      "titles": {
+        "42774377": {
+          "title": "Sleepless in Germany: psychometric validation of a German version of the Bedtime Procrastination Scale.",
+          "journal": "Frontiers in psychology",
+          "year": "2026"
+        },
+        "42692866": {
+          "title": "Translation and Validation of the Dutch Version of the Reflux Symptom Score (RSS).",
+          "journal": "Journal of voice : official journal of the Voice Foundation",
+          "year": "2026"
+        },
+        "42181185": {
+          "title": "Comparison of euploidy rates between progestin-primed ovarian stimulation and GnRH antagonist protocols: a single-center study in a mixed-ethnicity population.",
+          "journal": "Frontiers in endocrinology",
+          "year": "2026"
+        },
+        "41260209": {
+          "title": "Development of a glycated hemoglobin prediction model using continuous glucose monitoring metrics in pediatric type 1 diabetes mellitus: insights into average glucose and recent glycemic trends.",
+          "journal": "Annals of pediatric endocrinology & metabolism",
+          "year": "2026"
+        },
+        "40821193": {
+          "title": "Evaluating the Diagnostic Value of Absolute Eosinopenia in Culture-Positive Enteric Fever: A Retrospective Case-Control Study.",
+          "journal": "Cureus",
+          "year": "2025"
+        },
+        "39624405": {
+          "title": "Development and validation of the Integrative Vitality Scale.",
+          "journal": "Frontiers in public health",
+          "year": "2024"
+        },
+        "36106702": {
+          "title": "Mortality and Morbidity Effects of Long-Term Exposure to Low-Level PM(2.5), BC, NO(2), and O(3): An Analysis of European Cohorts in the ELAPSE Project.",
+          "journal": "Research report (Health Effects Institute)",
+          "year": "2021"
+        },
+        "35389187": {
+          "title": "A comparison of methods to address item non-response when testing for differential item functioning in multidimensional patient-reported outcome measures.",
+          "journal": "Quality of life research : an international journal of quality of life aspects of treatment, care and rehabilitation",
+          "year": "2022"
+        },
+        "34568673": {
+          "title": "Modeling and Durability Behavior of Erosion-Corrosion of Sand Control Screens in Deepwater Gas Wells.",
+          "journal": "ACS omega",
+          "year": "2021"
+        },
+        "33441228": {
+          "title": "[Consistency of two commercial secondary antibodies for immunohistochemistry].",
+          "journal": "Xi bao yu fen zi mian yi xue za zhi = Chinese journal of cellular and molecular immunology",
+          "year": "2021"
+        },
+        "33430924": {
+          "title": "Testing the efficacy and safety of BIO101, for the prevention of respiratory deterioration, in patients with COVID-19 pneumonia (COVA study): a structured summary of a study protocol for a randomised controlled trial.",
+          "journal": "Trials",
+          "year": "2021"
+        },
+        "33173359": {
+          "title": "Value of Albumin-Fibrinogen Ratio and CRP-Albumin Ratio as Predictor Marker of Disease Activity in Egyptian RA Patients, Correlated with Musculoskeletal Sonography.",
+          "journal": "Open access rheumatology : research and reviews",
+          "year": "2020"
+        }
+      }
+    },
+    {
+      "claim": "C4",
+      "query_id": "C4-R2-2",
+      "query_verbatim": "benchmark can not fail circularity method evaluation genomics",
+      "records_returned": 123512,
+      "pmids": [
+        "43067541",
+        "43067517",
+        "43067512",
+        "43067406",
+        "43067262",
+        "43067224",
+        "43067180",
+        "43067142",
+        "43067106",
+        "43067101",
+        "43067094",
+        "43067006",
+        "43066976",
+        "43066929",
+        "43066872",
+        "43066817",
+        "43066814",
+        "43066793",
+        "43066707",
+        "43066700",
+        "43066595",
+        "43066529",
+        "43066424",
+        "43066379",
+        "43066359"
+      ],
+      "titles": {
+        "43067541": {
+          "title": "A mechanism-to-decision modelling chain for the fluoride caries-fluorosis trade-off in China.",
+          "journal": "Journal of dentistry",
+          "year": "2026"
+        },
+        "43067517": {
+          "title": "Germline pharmacogenomics of platinum, radiotherapy and immune checkpoint inhibitor toxicity in non-small cell lung cancer: a mechanism-based systematic review and appraisal against CPIC evidence standards.",
+          "journal": "Pharmacological research",
+          "year": "2026"
+        },
+        "43067512": {
+          "title": "DNA-linked inhibitor antibody assay (DIANA): An advanced method for screening influenza endonuclease inhibitors.",
+          "journal": "European journal of pharmaceutical sciences : official journal of the European Federation for Pharmaceutical Sciences",
+          "year": "2026"
+        },
+        "43067406": {
+          "title": "Machine learning-based prediction of mortality at candidemia diagnosis: development and external validation across multicentre cohorts.",
+          "journal": "Clinical microbiology and infection : the official publication of the European Society of Clinical Microbiology and Infectious Diseases",
+          "year": "2026"
+        },
+        "43067262": {
+          "title": "Concentration-Dependent chlorine tolerance despite equivalent CT exposures in multidrug-resistant Stenotrophomonas maltophilia isolate: Associated with putative ribosomal remodeling.",
+          "journal": "Water research",
+          "year": "2026"
+        },
+        "43067224": {
+          "title": "Phenotypic and morphometric characterisation of the 'Bangkok Ekor Lidi' Gamefowl population in East Java, Indonesia.",
+          "journal": "Poultry science",
+          "year": "2026"
+        },
+        "43067180": {
+          "title": "Recent advances in the discovery and optimization of novel NLRP3 inhibitors derived from natural products and their derivatives.",
+          "journal": "Bioorganic chemistry",
+          "year": "2026"
+        },
+        "43067142": {
+          "title": "PIRPath: A region-guided weakly supervised pathomics framework for neoadjuvant immunotherapy response prediction across multiple cancer types.",
+          "journal": "Translational oncology",
+          "year": "2026"
+        },
+        "43067106": {
+          "title": "Faculty Productivity Incentives and Medical Education Quality: A 6-Year Survey Study.",
+          "journal": "Journal of surgical education",
+          "year": "2026"
+        },
+        "43067101": {
+          "title": "LA-THP: Link-activity topological Hawkes processes for learning labeled granger causal graphs on topological event sequences.",
+          "journal": "Neural networks : the official journal of the International Neural Network Society",
+          "year": "2026"
+        },
+        "43067094": {
+          "title": "Dual-model-optimized ultrasonic sensor for high-contrast under-display human fingerprint imaging.",
+          "journal": "Ultrasonics",
+          "year": "2026"
+        },
+        "43067006": {
+          "title": "Harnessing AI for plastic waste solutions: Trends in smart sorting and biodegradation.",
+          "journal": "Journal of environmental management",
+          "year": "2026"
+        }
+      }
+    },
+    {
+      "claim": "C4",
+      "query_id": "C4-R2-3",
+      "query_verbatim": "preregistered failure criterion computational biology benchmark",
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {}
+    },
+    {
+      "claim": "C5",
+      "query_id": "C5-R2-1",
+      "query_verbatim": "equivalence test rather than significance screen platform comparison",
+      "records_returned": 21,
+      "pmids": [
+        "42796760",
+        "42512039",
+        "42369123",
+        "42232781",
+        "41123580",
+        "40965122",
+        "40654002",
+        "40404791",
+        "40179369",
+        "38823322",
+        "38291389",
+        "37980205",
+        "36578024",
+        "36055812",
+        "34859456",
+        "31255795",
+        "29692375",
+        "29046670",
+        "27542847",
+        "26212714",
+        "23091878"
+      ],
+      "titles": {
+        "42796760": {
+          "title": "Validation of the Mycelium Transfer Method Coupled with MALDI-TOF MS for Rapid Identification of Filamentous Fungi.",
+          "journal": "Pathogens (Basel, Switzerland)",
+          "year": "2026"
+        },
+        "42512039": {
+          "title": "Manual and Fully Automated Chemotaxis-Based Cancer Screening Yield Equivalent Performance: A Nine-Month Real-World, Side-by-Side Study of the N-NOSE Workflow.",
+          "journal": "Biomedicines",
+          "year": "2026"
+        },
+        "42369123": {
+          "title": "Preliminary evaluation of DeepSeek-R1 and GPT-5.3 in selected PET/CT clinical scenarios: patient preparation, report interpretation, and diagnostic reasoning.",
+          "journal": "Frontiers in medicine",
+          "year": "2026"
+        },
+        "42232781": {
+          "title": "Carbon footprint of a clinical biochemistry platform in a French university hospital: Identifying the main greenhouse gas emission sources.",
+          "journal": "The journal of climate change and health",
+          "year": "2026"
+        },
+        "41123580": {
+          "title": "Imageless and image-based robotic-assisted total knee arthroplasty achieve equivalent radiographic accuracy: A randomised controlled trial.",
+          "journal": "Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA",
+          "year": "2026"
+        },
+        "40965122": {
+          "title": "Sex matters in CSU: Women face greater burden and poorer urticaria control, especially in midlife-CURE insights.",
+          "journal": "Journal of the European Academy of Dermatology and Venereology : JEADV",
+          "year": "2026"
+        },
+        "40654002": {
+          "title": "Variation within and between digital pathology and light microscopy for the diagnosis of histopathology slides: blinded crossover comparison study.",
+          "journal": "Health technology assessment (Winchester, England)",
+          "year": "2025"
+        },
+        "40404791": {
+          "title": "Application of IVDr NMR spectroscopy to stratify Parkinson's disease with absolute quantitation of blood serum metabolites and lipoproteins.",
+          "journal": "Scientific reports",
+          "year": "2025"
+        },
+        "40179369": {
+          "title": "Investigating Measurement Equivalence of Smartphone Sensor-Based Assessments: Remote, Digital, Bring-Your-Own-Device Study.",
+          "journal": "Journal of medical Internet research",
+          "year": "2025"
+        },
+        "38823322": {
+          "title": "A novel integrated lateral flow immunoassay platform for the detection of cardiac troponin I using hierarchical dendritic copper-nickel nanostructures.",
+          "journal": "Talanta",
+          "year": "2024"
+        },
+        "38291389": {
+          "title": "Development of a mobile application to represent food intake in inpatients: dietary data systematization.",
+          "journal": "BMC medical informatics and decision making",
+          "year": "2024"
+        },
+        "37980205": {
+          "title": "A 1:1 matched comparison of posterior retroperitoneal and lateral transabdominal adrenalectomy using a robotic platform.",
+          "journal": "Surgery",
+          "year": "2024"
+        }
+      }
+    },
+    {
+      "claim": "C5",
+      "query_id": "C5-R2-2",
+      "query_verbatim": "statistically equivalent gene effects two screening platforms",
+      "records_returned": 1,
+      "pmids": [
+        "27846229"
+      ],
+      "titles": {
+        "27846229": {
+          "title": "MicroRNA Expression for Early Prediction of Late Occurring Hematologic Acute Radiation Syndrome in Baboons.",
+          "journal": "PloS one",
+          "year": "2016"
+        }
+      }
+    },
+    {
+      "claim": "C5",
+      "query_id": "C5-R2-3",
+      "query_verbatim": "indeterminate class insufficient precision gene comparison",
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {}
+    }
+  ]
+}

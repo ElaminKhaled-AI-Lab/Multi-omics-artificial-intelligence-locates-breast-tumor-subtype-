@@ -1,0 +1,163 @@
+{
+ "generated": "2026-11-22T00:16:27",
+ "criteria_fixed_by": "pre-registration record 9, before any confounder file was joined",
+ "design": "adjustment stability, not predictive power (session 9 ruling 1)",
+ "gates": {
+  "x2_fail_spearman_below": 0.8,
+  "x2_fail_signflip_above": 0.2,
+  "x3_fail_neighbour_rho_at_or_above": 0.3,
+  "x3_caution_band": [
+   0.2,
+   0.3
+  ],
+  "x3_n_neighbours": 10,
+  "x4_fail_abs_rho_at_or_above": 0.3,
+  "x5_fail_spearman_below": 0.8,
+  "x5_fail_class_survival_below": 0.8,
+  "x6_fail_spearman_below": 0.7,
+  "entry_dep_threshold": -0.5,
+  "entry_min_share_dep_lines": 0.3,
+  "delta_equivalence": 0.25,
+  "alpha_one_sided": 0.05,
+  "min_calibration_separation": 0.2,
+  "cv_folds": 5
+ },
+ "declared_limitations": [
+  "seed-family abundance: DEMETER2 models seed effects internally and ships seed_dep_scores, so the dominant seed confound is removed inside the source; a residual after the model's own correction is not interpretable alone, so seed-family size is a diagnostic here, not a verdict",
+  "mismatch tolerance: no per-guide off-target measurement independent of the screen phenotype exists for Avana; guide multiplicity is the proxy and is labelled as a proxy",
+  "assay format (MELK-style): not a covariate but the cross-platform difference itself, already measured by the external calibration at a 2.68x dynamic-range ratio with 31 % of genes flipping sign. GATE X CANNOT CLEAR THIS. Only a within-platform graded titration can - G8",
+  "p53: a damaging TP53 mutation is a proxy for pathway status, not a functional measurement"
+ ],
+ "era_gap": "DEMETER2 RNAi (2020) vs DepMap CRISPR 24Q4 (2024); cross-era.",
+ "copy_number_coverage": {
+  "lines_with_cn": 423,
+  "lines_total": 546,
+  "lines_without_cn": 123,
+  "genes_in_cn_file": 36700,
+  "crispr_genes_matched": 17061,
+  "crispr_genes_total": 17916,
+  "uncomfortable_output": "123 of 546 shared lines have no copy-number profile in 24Q4, so their contribution to the adjusted contrast is dropped; the adjusted and unadjusted contrasts are therefore not computed on identical lines and X-2 is bounded by that"
+ },
+ "tp53": {
+  "damaging_lines": 372,
+  "wildtype_lines": 174,
+  "unknown": 0
+ },
+ "genes": {
+  "n": 2460,
+  "with_cn_adjusted_contrast": 2357
+ },
+ "X_1": {
+  "criterion": "diagnostic only, by session 9 ruling 1",
+  "features": [
+   "cn_mean",
+   "n_guides",
+   "guide_multitarget_mean",
+   "guide_alignments_mean",
+   "n_paralogs",
+   "closest_paralog_id",
+   "hgnc_family_size",
+   "expression_mean",
+   "genes_within_1mb",
+   "loeuf"
+  ],
+  "block_oos_r2": 0.1344,
+  "per_feature_oos_r2": {
+   "cn_mean": -0.0767,
+   "n_guides": -0.0019,
+   "guide_multitarget_mean": -0.0039,
+   "guide_alignments_mean": -0.0051,
+   "n_paralogs": 0.0323,
+   "closest_paralog_id": 0.0055,
+   "hgnc_family_size": 0.0112,
+   "expression_mean": 0.1185,
+   "genes_within_1mb": -0.0218,
+   "loeuf": -0.0165
+  },
+  "verdict": "DIAGNOSTIC"
+ },
+ "X_2": {
+  "criterion": "Spearman >= 0.8 and sign-flip share <= 0.2 after per-line copy-number adjustment",
+  "n": 2357,
+  "spearman": 0.9994,
+  "sign_flip_share": 0.0047,
+  "median_contrast_raw": 0.4606,
+  "median_contrast_cn_adjusted": 0.4577,
+  "asymmetry_declared": "the CRISPR side is residualised on copy number per line; the RNAi side is not, because DEMETER2 scores are posterior means from a model with its own per-line terms and residualising them again would double-correct. The asymmetry is stated rather than hidden and bounds this criterion.",
+  "verdict": "PASS"
+ },
+ "X_3": {
+  "criterion": "Spearman with the mean contrast of the 10 nearest genomic neighbours, self excluded, must be < 0.3",
+  "n_genes": 2392,
+  "spearman": 0.0853,
+  "verdict": "PASS",
+  "caution": false,
+  "note": "a value in the 0.20-0.30 band is reported as a caution rather than a silent pass; neighbouring genes do share real biology (M5, session 9)"
+ },
+ "X_4": {
+  "criterion": "|Spearman| < 0.3 for guides per gene and mean genes per guide",
+  "spearman": {
+   "n_guides": -0.0088,
+   "guide_multitarget_mean": NaN,
+   "guide_alignments_mean": -0.0907
+  },
+  "max_abs": 0.0907,
+  "verdict": "PASS"
+ },
+ "X_5": {
+  "criterion": "Spearman >= 0.8 after adjusting for paralogue count and closest-paralogue identity, and equivalence-class survival >= 0.8",
+  "spearman": 0.9035,
+  "equivalent_class_n": 393,
+  "equivalent_class_surviving": 183,
+  "class_survival": 0.4656,
+  "genes_with_a_paralogue": 1554,
+  "genes_without": 906,
+  "role": "COVARIATE ONLY here (pre-registration record 7 ruling 3). A mechanistic reading is permitted afterwards only for genes whose contrast survived this adjustment, and must be written as consistent with rather than demonstrating the mechanism.",
+  "verdict": "FAIL"
+ },
+ "X_6": {
+  "criterion": "Spearman >= 0.7 between the gene-level contrast computed in TP53-damaging lines and in TP53-wild-type lines",
+  "n_genes": 2459,
+  "spearman": 0.9843,
+  "mean_contrast_tp53_mutant": 0.2992,
+  "mean_contrast_tp53_wildtype": 0.2931,
+  "verdict": "PASS"
+ },
+ "gate_X": {
+  "sub_verdicts": {
+   "X_2": "PASS",
+   "X_3": "PASS",
+   "X_4": "PASS",
+   "X_5": "FAIL",
+   "X_6": "PASS"
+  },
+  "x1": "DIAGNOSTIC",
+  "verdict": "FAIL",
+  "permitted_sentence_on_pass": "a screen-contrast estimate of the suppression requirement, adjusted for copy number, genomic position, reagent multiplicity, paralogue dosage, expression and p53 status, in pan-cancer cell lines, whose agreement with a measured suppression requirement is untested at adequate power",
+  "not_permitted": [
+   "S* for gene X",
+   "dosage-sensitive",
+   "any weakening of G8's priority"
+  ],
+  "assay_format_caveat": "Gate X cannot clear the assay-format concern; only G8 can."
+ },
+ "AMENDMENT_1_X4_restated_and_X5_power_control": {
+  "type": "additive; no number edited, and Gate X's FAIL on X-5 is UNCHANGED",
+  "X_4_restated": {
+   "what_the_artifact_says": "criterion '|Spearman| < 0.3 for guides per gene and mean genes per guide'; spearman n_guides -0.0088, guide_multitarget_mean NaN, guide_alignments_mean -0.0907; max_abs 0.0907; verdict PASS",
+   "the_defect": "the PASS was taken from max_abs, which silently dropped the NaN. A verdict may not rest on a quantity the run failed to compute (refusal 29).",
+   "measured_at_source": "AvanaGuideMap.csv holds 170,429 rows, of which 69,863 are used by Chronos - all 69,863 distinct sgRNAs, each mapping to EXACTLY ONE gene. Genes-per-guide is constant at 1 by construction, so a Spearman on it does not exist.",
+   "correct_status": "PASS on two of three named quantities: n_guides -0.0088 and guide_alignments_mean -0.0907, both inside the 0.3 bar. guide_multitarget_mean is NOT APPLICABLE.",
+   "what_may_and_may_not_be_claimed": "the multi-targeting confounder IS addressed on the genomic-alignment axis - nAlignments is not constant: 67,226 guides align once, 2,248 twice, 259 three times, 93 four, 37 five - and is UNTESTABLE on the gene-assignment axis from this release. Do not write 'we adjusted for guide multiplicity' without that distinction.",
+   "ruled_by": "pre-registration record 20, ruling 4"
+  },
+  "X_5_now_has_its_power_control": {
+   "ran_at": "stage 27, results/27_adjustment_stability_control/",
+   "why_it_was_missing": "X-5's class-survival leg had no null. It is the statistic Gate X FAILED on, and the reason S* is forbidden.",
+   "result": "the criterion HAS POWER and the FAIL STANDS. Real adjuster class survival 0.6912; the same adjuster PERMUTED gives 0.8342 (range 0.7904-0.8924) and PURE NOISE 0.8250 (range 0.7677-0.8782), both above the 0.80 bar.",
+   "false_fail_rate": "10% of unrelated adjusters would nonetheless have failed this criterion. The real value sits below the null's minimum by a margin of 0.077, which must be quoted whenever X-5 is.",
+   "the_pre_registered_hypothesis_was_refuted": "the pre-registration record expected the narrow equivalence band to churn under any shift, which would have voided the criterion. It does not.",
+   "ruled_by": "pre-registration record 20, rulings 2 and 3"
+  }
+ }
+}

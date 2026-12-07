@@ -1,0 +1,285 @@
+{
+  "stage": "80r",
+  "title": "the allocation comparison on the external three-layer cohort, reduced and judged",
+  "generated_utc": "2026-12-01T02:33:51+00:00",
+  "code_file": "code/80r_metabric_reduce.py",
+  "code_sha256_16": "8af22d1301ec53dc",
+  "chunk_code_sha256_16": "fa062a661f8f07f3",
+  "prereg": {
+    "spec": "docs/STAGES_80_86_PREREG_2026-12-01.md",
+    "amendment": "docs/STAGES_80_86_PREREG_AMENDMENT_1_2026-12-01.md",
+    "preregistration": "preregistration/record-34.md",
+    "written_before_any_model_was_fitted": true
+  },
+  "cohort": {
+    "source": "cbio_brca_metabric on the read-only store",
+    "n": 1756,
+    "class_counts": {
+      "Basal": 209,
+      "Her2": 224,
+      "LumA": 700,
+      "LumB": 475,
+      "Normal": 148
+    },
+    "layers": {
+      "expression": 20384,
+      "cnv": 22542,
+      "mutation": 173
+    },
+    "zero_TCGA_identifiers": true
+  },
+  "noise_floor": 0.0162,
+  "completeness": {
+    "n_chunks_required": 13,
+    "n_chunks_present": 13,
+    "n_cells_required": 240,
+    "n_cells_present": 240,
+    "chunks": [
+      {
+        "chunk": 1,
+        "n_jobs": 7,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:30:27+00:00"
+      },
+      {
+        "chunk": 2,
+        "n_jobs": 7,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:32:11+00:00"
+      },
+      {
+        "chunk": 3,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:31:40+00:00"
+      },
+      {
+        "chunk": 4,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:30:50+00:00"
+      },
+      {
+        "chunk": 5,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:28:53+00:00"
+      },
+      {
+        "chunk": 6,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:30:17+00:00"
+      },
+      {
+        "chunk": 7,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:31:30+00:00"
+      },
+      {
+        "chunk": 8,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:30:35+00:00"
+      },
+      {
+        "chunk": 9,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:28:56+00:00"
+      },
+      {
+        "chunk": 10,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:30:06+00:00"
+      },
+      {
+        "chunk": 11,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:31:33+00:00"
+      },
+      {
+        "chunk": 12,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:30:43+00:00"
+      },
+      {
+        "chunk": 13,
+        "n_jobs": 6,
+        "code_sha256_16": "fa062a661f8f07f3",
+        "generated_utc": "2026-12-01T02:28:51+00:00"
+      }
+    ]
+  },
+  "primary_partition": "random stratified five-fold, 20 draws, seed base 20261201",
+  "per_budget": {
+    "b_500": {
+      "median_accuracy_per_arm": {
+        "T": 0.8195,
+        "P": 0.8192,
+        "E": 0.7922
+      },
+      "sd_accuracy_per_arm": {
+        "T": 0.0044,
+        "P": 0.0039,
+        "E": 0.006
+      },
+      "span_of_medians": 0.0273,
+      "per_draw_span_median": 0.028,
+      "per_draw_span_sd": 0.007,
+      "per_draw_span_min": 0.0114,
+      "per_draw_span_max": 0.0382,
+      "n_draws_whose_span_exceeds_the_floor": 18,
+      "span_exceeds_floor_on_the_median_draw": true
+    },
+    "b_1000": {
+      "median_accuracy_per_arm": {
+        "T": 0.8098,
+        "P": 0.8098,
+        "E": 0.8038
+      },
+      "sd_accuracy_per_arm": {
+        "T": 0.0052,
+        "P": 0.0054,
+        "E": 0.0041
+      },
+      "span_of_medians": 0.006,
+      "per_draw_span_median": 0.0066,
+      "per_draw_span_sd": 0.004,
+      "per_draw_span_min": 0.0028,
+      "per_draw_span_max": 0.0165,
+      "n_draws_whose_span_exceeds_the_floor": 1,
+      "span_exceeds_floor_on_the_median_draw": false
+    },
+    "b_2000": {
+      "median_accuracy_per_arm": {
+        "T": 0.8053,
+        "P": 0.8063,
+        "E": 0.8112
+      },
+      "sd_accuracy_per_arm": {
+        "T": 0.0047,
+        "P": 0.0049,
+        "E": 0.0063
+      },
+      "span_of_medians": 0.0059,
+      "per_draw_span_median": 0.0063,
+      "per_draw_span_sd": 0.0056,
+      "per_draw_span_min": 0.0005,
+      "per_draw_span_max": 0.0251,
+      "n_draws_whose_span_exceeds_the_floor": 1,
+      "span_exceeds_floor_on_the_median_draw": false
+    },
+    "b_3000": {
+      "median_accuracy_per_arm": {
+        "T": 0.807,
+        "P": 0.8093,
+        "E": 0.8129
+      },
+      "sd_accuracy_per_arm": {
+        "T": 0.0049,
+        "P": 0.0049,
+        "E": 0.0048
+      },
+      "span_of_medians": 0.0059,
+      "per_draw_span_median": 0.0083,
+      "per_draw_span_sd": 0.0037,
+      "per_draw_span_min": 0.0045,
+      "per_draw_span_max": 0.02,
+      "n_draws_whose_span_exceeds_the_floor": 1,
+      "span_exceeds_floor_on_the_median_draw": false
+    }
+  },
+  "bar_one_allocation_span": {
+    "verbatim": "The allocation-rule claim replicates if, at a fixed total budget, the maximum minus the minimum accuracy across the three allocation rules exceeds the noise floor of 0.0162 in at least three of the four budgets.",
+    "n_budgets_over": 1,
+    "required": 3,
+    "verdict": "FAIL"
+  },
+  "bar_two_concatenation_deficit": {
+    "verbatim": "The concatenation deficit replicates if arm E or arm P is below arm T at the same total budget by more than 0.0162, at the budget where the TCGA deficit was measured (b = 3000).",
+    "paired_differences": {
+      "T_minus_E_at_b3000": {
+        "median": -0.0051,
+        "sd": 0.006,
+        "n_draws_positive": 3,
+        "exceeds_floor_on_the_median_draw": false
+      },
+      "T_minus_P_at_b3000": {
+        "median": -0.0052,
+        "sd": 0.0053,
+        "n_draws_positive": 6,
+        "exceeds_floor_on_the_median_draw": false
+      }
+    },
+    "verdict": "FAIL"
+  },
+  "secondary_partition_grouped_by_COHORT": {
+    "fold_sizes": {
+      "1": 426,
+      "2": 247,
+      "3": 708,
+      "4": 218,
+      "5": 157
+    },
+    "per_budget": {
+      "b_500": {
+        "accuracy_per_arm": {
+          "T": 0.791,
+          "P": 0.7916,
+          "E": 0.7808
+        },
+        "span": 0.0108,
+        "span_exceeds_floor": false,
+        "T_minus_E": 0.0102,
+        "T_minus_P": -0.0006
+      },
+      "b_1000": {
+        "accuracy_per_arm": {
+          "T": 0.7847,
+          "P": 0.787,
+          "E": 0.7756
+        },
+        "span": 0.0114,
+        "span_exceeds_floor": false,
+        "T_minus_E": 0.0091,
+        "T_minus_P": -0.0023
+      },
+      "b_2000": {
+        "accuracy_per_arm": {
+          "T": 0.783,
+          "P": 0.7773,
+          "E": 0.7842
+        },
+        "span": 0.0069,
+        "span_exceeds_floor": false,
+        "T_minus_E": -0.0012,
+        "T_minus_P": 0.0057
+      },
+      "b_3000": {
+        "accuracy_per_arm": {
+          "T": 0.7819,
+          "P": 0.7847,
+          "E": 0.7802
+        },
+        "span": 0.0045,
+        "span_exceeds_floor": false,
+        "T_minus_E": 0.0017,
+        "T_minus_P": -0.0028
+      }
+    },
+    "n_budgets_whose_span_exceeds_the_floor": 0,
+    "this_partition_may_not_select_the_answer": true
+  },
+  "the_framing_constraint_that_binds_every_sentence_built_from_this": "pre-registration refusal 63: a result here may not be called validation of the six-layer finding, in the abstract, a heading, a figure title or the conclusion. It bears on the budget-and-allocation claim under a three-layer restriction, on a different platform, against a differently derived label.",
+  "what_this_stage_does_NOT_establish": [
+    "that the six-layer result validates externally; three layers are not six",
+    "that the TCGA numbers are reproduced; the platform, gene space, label derivation and population all differ, and every one of those differences works against reproducing an effect",
+    "that any allocation rule is preferable to any other",
+    "that a failure to replicate here means the effect is absent in this cohort; a cross-platform three-layer restriction is a harsher test and a negative is ambiguous in a way a positive is not"
+  ]
+}

@@ -1,0 +1,5 @@
+state,n_genes,fraction_of_total,total_genes,panel_lines,panel_suffix,z_cut,source_file,source
+Admitted,1345,0.0777,17309,82,_BREAST,-2.0,results/39_admission/ADMISSION.json,ours
+Not Admitted,14497,0.8375,17309,82,_BREAST,-2.0,results/39_admission/ADMISSION.json,ours
+Not Resolved At This Reagent Depth,1181,0.0682,17309,82,_BREAST,-2.0,results/39_admission/ADMISSION.json,ours
+Information Insufficient,286,0.0165,17309,82,_BREAST,-2.0,results/39_admission/ADMISSION.json,ours

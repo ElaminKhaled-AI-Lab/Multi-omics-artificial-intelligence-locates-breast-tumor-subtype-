@@ -1,0 +1,37 @@
+{
+ "artifact": "Gate X-R re-adjudication record",
+ "generated": "2026-11-22T00:41:36",
+ "authority": "pre-registration record 12 ruling 1",
+ "original_verdict": {
+  "date": "2026-11-22",
+  "verdict": "FAIL",
+  "failing_criterion": "calibration stability, class agreement 0.637 against a bar of 0.80",
+  "passing_criteria": {
+   "XR_2_copy_number": 0.9996,
+   "XR_3_proximity": 0.0746,
+   "XR_4_multiplicity": 0.0519,
+   "XR_6_p53": 0.9873,
+   "XR_class_size": 175
+  }
+ },
+ "why_the_criterion_was_withdrawn": "it compared class membership under the calibrated contrast, which has a unit, against class membership under the raw contrast, which has none: the same nominal margin of 0.25 is 0.181 anchor-units on the raw CRISPR scale and 0.486 on the raw DEMETER2 scale. Arithmetic and outcome-independent - the objection would have applied had the criterion passed at 0.95.",
+ "distinguished_from_the_refused_move_at_session_7": "there, the estimator question arose FROM INSPECTING THE GATE'S FAILURES - the two genes that failed were the two the new estimator would rescue. Here the flaw is a property of the two screens' dynamic ranges, not of any gene's class.",
+ "successor": {
+  "gate": "X-C",
+  "criteria_fixed_by": "pre-registration record 11 ruling 2, before the run",
+  "verdict": "PASS",
+  "XC_1_anchor_resampling_stable_share": 0.9272,
+  "XC_2_anchor_choice_agreement": 0.9963,
+  "XC_3_sign_flip_between_anchorings": 0.0057,
+  "XC_4_anchors_calibrate": "PASS both schemes"
+ },
+ "re_adjudicated_verdict": "PASS on substantive criteria",
+ "binding_conditions": [
+  "the record keeps BOTH verdicts; this is not a silent upgrade",
+  "Gate X's full-set FAIL on paralogue buffering is named in the same sentence, every time",
+  "S* stays forbidden - session 10 ruling 2 fixed this for a Gate X-R pass in advance",
+  "the unit check now happens before a criterion is fixed; no second re-adjudication on these grounds"
+ ],
+ "what_it_does_not_say": "that Gate X passed. Gate X was the full-set gate and it failed on paralogue buffering, which the paralogue-free scope excludes by definition rather than defeats.",
+ "dissent_unresolved": "M5: the programme should carry the full-set failure as its headline and treat the restricted pass as a footnote, because readers remember scopes poorly."
+}

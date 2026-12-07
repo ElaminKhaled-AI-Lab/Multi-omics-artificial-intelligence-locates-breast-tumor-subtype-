@@ -1,0 +1,4 @@
+mechanism,statistic,observed,prespecified_bar,explains_contrast,n,note,source_file,source
+Measurement Precision,Out-Of-Fold R^2,0.1405,0.2,False,2399,four features; the strongest single one is the standard error of the contrast at 0.4135 Spearman,results/25_gate_xe/GATE_XE_VERDICT.json,ours
+Hierarchical Shrinkage,Spearman vs Posterior SD,0.1045,-0.3,False,2399,opposite sign to the prediction,results/25_gate_xe/GATE_XE_VERDICT.json,ours
+Expression,Rank R^2,0.0197,,False,2417,"the artifact states a criterion, not a bar: expression correlating weakly with the contrast is expected, expression DETERMINING it would make the endpoint inadmissible; verdict ADMISSIBLE",results/25_gate_xe/GATE_XE_VERDICT.json,ours

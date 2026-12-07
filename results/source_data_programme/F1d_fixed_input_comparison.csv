@@ -1,0 +1,6 @@
+input,architecture,n_modalities,accuracy,accuracy_sd,accuracy_sd_in_main_text,main_text_agrees,source_file,verified
+mRNA + Meth + miRNA,Hypergraph 2024,1,0.8411,0.0203,,not in the main text table,Supplemental_Tables.XLSX sheet FigureS2(b),pdf_on_disk
+mRNA + Meth + miRNA,MOGONET,3,0.8152,0.0362,0.036,True,Supplemental_Tables.XLSX sheet Figure4 cell E11; main text fulltext.txt line 446,pdf_on_disk
+mRNA + Meth + miRNA,Graph convolutional 2022,3,0.8044,0.0196,0.039,False,Supplemental_Tables.XLSX sheet Figure4 cell H11; main text fulltext.txt line 445 prints the same mean with a different SD,pdf_on_disk
+mRNA + Meth + miRNA,Gradient Boosting,3,0.781,0.008,0.008,True,btae159 fulltext.txt comparison table line 442,pdf_on_disk
+mRNA + Meth + miRNA,Block Sparse PLS-DA,3,0.639,0.008,0.008,True,btae159 fulltext.txt comparison table line 444,pdf_on_disk

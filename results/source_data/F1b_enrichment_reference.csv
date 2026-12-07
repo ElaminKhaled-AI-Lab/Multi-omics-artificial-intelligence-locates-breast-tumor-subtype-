@@ -1,0 +1,7 @@
+layer,selected_share,pool_share,enrichment,pool_columns
+expression,0.5944,0.2235,2.659,5000
+methylation,0.3812,0.2235,1.705,5000
+cnv,0.0,0.2235,0.0,5000
+mutation,0.0012,0.2235,0.005,5000
+mirna,0.016,0.0841,0.19,1881
+rppa,0.0072,0.0218,0.331,487

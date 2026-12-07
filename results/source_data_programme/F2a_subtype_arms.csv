@@ -1,0 +1,11 @@
+arm,family,auroc,source_file,source
+"Clinical Metadata Only (Purity, Ploidy)",clinical,0.5482,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+"Label-Free: Concatenate, Impute, 2-Means",label_free,0.7943,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+Mutation Alone,single,0.8501,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+Copy Number Alone,single,0.878,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+miRNA Alone,single,0.9874,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+Protein Array Alone,single,0.9882,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+"All Six, Gradient Boosting",integrated,0.9887,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+Methylation Alone,single,0.9942,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+"All Six, Penalized Linear",integrated,0.9967,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+Transcriptome Alone,single,0.9971,results/20_gate_c_amended/GATE_C_VERDICT.json,ours

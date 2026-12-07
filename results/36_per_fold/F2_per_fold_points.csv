@@ -1,0 +1,56 @@
+arm,label,family,kind,fold,n_held_out,n_positive_held_out,auroc,source_file,source
+B1_metadata_only,"Clinical Metadata Only (Purity, Ploidy)",clinical,fold,0,106,18,0.5287,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B1_metadata_only,"Clinical Metadata Only (Purity, Ploidy)",clinical,fold,1,106,16,0.6125,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B1_metadata_only,"Clinical Metadata Only (Purity, Ploidy)",clinical,fold,2,106,15,0.4242,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B1_metadata_only,"Clinical Metadata Only (Purity, Ploidy)",clinical,fold,3,105,20,0.6212,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B1_metadata_only,"Clinical Metadata Only (Purity, Ploidy)",clinical,fold,4,105,19,0.5750,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B1_metadata_only,"Clinical Metadata Only (Purity, Ploidy)",clinical,pooled,,528,88,0.5482,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+B2_single_expression,Expression Only,single,fold,0,106,18,0.9987,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_expression,Expression Only,single,fold,1,106,16,0.9979,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_expression,Expression Only,single,fold,2,106,15,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_expression,Expression Only,single,fold,3,105,20,0.9918,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_expression,Expression Only,single,fold,4,105,19,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_expression,Expression Only,single,pooled,,528,88,0.9971,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+B2_single_methylation,Methylation Only,single,fold,0,106,18,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_methylation,Methylation Only,single,fold,1,106,16,0.9938,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_methylation,Methylation Only,single,fold,2,106,15,0.9993,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_methylation,Methylation Only,single,fold,3,105,20,0.9841,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_methylation,Methylation Only,single,fold,4,105,19,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_methylation,Methylation Only,single,pooled,,528,88,0.9942,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+B2_single_cnv,Copy Number Only,single,fold,0,106,18,0.8677,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_cnv,Copy Number Only,single,fold,1,106,16,0.8597,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_cnv,Copy Number Only,single,fold,2,106,15,0.9267,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_cnv,Copy Number Only,single,fold,3,105,20,0.8285,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_cnv,Copy Number Only,single,fold,4,105,19,0.9480,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_cnv,Copy Number Only,single,pooled,,528,88,0.8780,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+B2_single_mutation,Mutation Only,single,fold,0,106,18,0.8892,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_mutation,Mutation Only,single,fold,1,106,16,0.8333,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_mutation,Mutation Only,single,fold,2,106,15,0.8172,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_mutation,Mutation Only,single,fold,3,105,20,0.9165,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_mutation,Mutation Only,single,fold,4,105,19,0.8213,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_mutation,Mutation Only,single,pooled,,528,88,0.8501,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+B2_single_mirna,miRNA Only,single,fold,0,106,18,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_mirna,miRNA Only,single,fold,1,106,16,0.9896,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_mirna,miRNA Only,single,fold,2,106,15,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_mirna,miRNA Only,single,fold,3,105,20,0.9941,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_mirna,miRNA Only,single,fold,4,105,19,0.9651,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_mirna,miRNA Only,single,pooled,,528,88,0.9874,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+B2_single_rppa,Protein (RPPA) Only,single,fold,0,106,18,0.9905,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_rppa,Protein (RPPA) Only,single,fold,1,106,16,0.9903,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_rppa,Protein (RPPA) Only,single,fold,2,106,15,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_rppa,Protein (RPPA) Only,single,fold,3,105,20,0.9841,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_rppa,Protein (RPPA) Only,single,fold,4,105,19,0.9969,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B2_single_rppa,Protein (RPPA) Only,single,pooled,,528,88,0.9882,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+B3_concat_elasticnet,"All Six, Penalized Linear",integrated,fold,0,106,18,0.9994,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B3_concat_elasticnet,"All Six, Penalized Linear",integrated,fold,1,106,16,0.9944,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B3_concat_elasticnet,"All Six, Penalized Linear",integrated,fold,2,106,15,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B3_concat_elasticnet,"All Six, Penalized Linear",integrated,fold,3,105,20,0.9941,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B3_concat_elasticnet,"All Six, Penalized Linear",integrated,fold,4,105,19,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B3_concat_elasticnet,"All Six, Penalized Linear",integrated,pooled,,528,88,0.9967,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+B4_concat_gbt,"All Six, Gradient Boosting",integrated,fold,0,106,18,0.9981,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B4_concat_gbt,"All Six, Gradient Boosting",integrated,fold,1,106,16,0.9986,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B4_concat_gbt,"All Six, Gradient Boosting",integrated,fold,2,106,15,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B4_concat_gbt,"All Six, Gradient Boosting",integrated,fold,3,105,20,0.9691,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B4_concat_gbt,"All Six, Gradient Boosting",integrated,fold,4,105,19,1.0000,results/36_per_fold/PER_FOLD_SUBTYPE.json,ours
+B4_concat_gbt,"All Six, Gradient Boosting",integrated,pooled,,528,88,0.9887,results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+B0_degenerate_kmeans,"Concatenate, Impute, 2-Means (No Folds)",label_free,pooled_no_folds,,528,88,0.7943,results/20_gate_c_amended/GATE_C_VERDICT.json,ours

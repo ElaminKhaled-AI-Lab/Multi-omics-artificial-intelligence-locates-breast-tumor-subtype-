@@ -1,0 +1,9 @@
+framework,metric,single_layer,single_sd,multi_layer,multi_sd,difference,difference_in_sd,test_reported,test_detail,source_file,verified
+Hypergraph 2024,Accuracy,0.8411,0.0203,0.8583,0.0225,0.0172,0.76,no,exhaustive search of text and supplement found only an ANOVA F used for feature pre-screening,Supplemental_Tables.XLSX sheet FigureS2(b),pdf_on_disk
+Hypergraph 2024,Weighted F1,0.8574,0.0217,0.8625,0.0226,0.0051,0.23,no,as above,Supplemental_Tables.XLSX sheet FigureS2(b),pdf_on_disk
+Hypergraph 2024,Macro F1,0.837,0.0163,0.8411,0.0191,0.0041,0.21,no,as above,Supplemental_Tables.XLSX sheet FigureS2(b),pdf_on_disk
+Graph convolutional 2022,Accuracy,0.8357,0.0396,0.8787,0.0477,0.043,0.9,no,no test on the single-versus-fused contrast,fgene-13-806842.pdf Table 2 line 324-327,pdf_on_disk
+Graph convolutional 2022,F1,0.8144,0.052,0.8722,0.0529,0.0578,1.09,no,no test on the single-versus-fused contrast,fgene-13-806842.pdf Table 3 line 338-341,pdf_on_disk
+Deep neural network 2020,Mean AUC,0.953,,0.962,,0.009,,no,no dispersion statistic reported anywhere in the paper,genes-11-00888.pdf Table 5 line 389,pdf_on_disk
+Canonical correlation 2021,Accuracy,0.8874,,0.948,,0.0606,,yes,Wilcoxon signed-rank P < 0.001,Qi 2021 main text,agent_sourced
+Integrative clustering 2017,none on a labelled endpoint,,,,,,,n/a,the only comparator is another integrative method,"kxw039.pdf, 775 lines searched",pdf_on_disk

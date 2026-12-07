@@ -1,0 +1,386 @@
+{
+  "stage": "62d",
+  "gate": "G6_amended",
+  "route": "arXiv",
+  "run_utc": "2026-11-30T11:20:55Z",
+  "why": "stage 62b's three controls are all PubMed indexed, so G6b-0 measured the PubMed route only; pre-registration record 32 route M3 required a control retrievable only outside PubMed",
+  "controls": {
+    "X1": {
+      "id": "2608.01665",
+      "what": "Macer, allocation before ranking for OmniLLM token compression",
+      "relevance": "assigns explicit per-modality budgets and then ranks within each modality - arm P's two-step structure",
+      "blinded": [
+        "allocation before ranking",
+        "decoupled token compression",
+        "macer",
+        "omnillm"
+      ]
+    },
+    "X2": {
+      "id": "2609.01406",
+      "what": "ModalShare, contribution-aware bandwidth allocation for multimodal split learning",
+      "relevance": "sets each modality's keep-ratio from a contribution score and benchmarks against equal keep-ratios - arm E by another name",
+      "blinded": [
+        "contribution-aware",
+        "bandwidth allocation",
+        "split learning",
+        "modalshare"
+      ]
+    },
+    "X3": {
+      "id": "2103.03098",
+      "what": "Accounting for Variance in Machine Learning Benchmarks",
+      "relevance": "per-source benchmark variance as a fraction of data-sampling variance - the design-variance quantity pre-registration record 33 ruled a reparametrisation",
+      "blinded": [
+        "accounting for variance",
+        "machine learning benchmarks",
+        "bouthillier"
+      ]
+    }
+  },
+  "power": {
+    "X1": {
+      "target": "Macer, allocation before ranking for OmniLLM token compression",
+      "arxiv": "2608.01665",
+      "relevance": "assigns explicit per-modality budgets and then ranks within each modality - arm P's two-step structure",
+      "retrieved": true,
+      "hits": [
+        {
+          "rung": 1,
+          "term": "abs:\"budget\" AND abs:\"modality\" AND abs:\"ranking\"",
+          "rank": 1,
+          "records": 52
+        },
+        {
+          "rung": 3,
+          "term": "abs:\"budget\" AND abs:\"modality\" AND abs:\"compression\"",
+          "rank": 24,
+          "records": 84
+        }
+      ],
+      "rungs_run": 3
+    },
+    "X2": {
+      "target": "ModalShare, contribution-aware bandwidth allocation for multimodal split learning",
+      "arxiv": "2609.01406",
+      "relevance": "sets each modality's keep-ratio from a contribution score and benchmarks against equal keep-ratios - arm E by another name",
+      "retrieved": true,
+      "hits": [
+        {
+          "rung": 1,
+          "term": "abs:\"budget\" AND abs:\"modality\" AND abs:\"equal\"",
+          "rank": 1,
+          "records": 15
+        },
+        {
+          "rung": 2,
+          "term": "abs:\"keep-ratio\" AND abs:\"modality\"",
+          "rank": 1,
+          "records": 4
+        }
+      ],
+      "rungs_run": 3
+    },
+    "X3": {
+      "target": "Accounting for Variance in Machine Learning Benchmarks",
+      "arxiv": "2103.03098",
+      "relevance": "per-source benchmark variance as a fraction of data-sampling variance - the design-variance quantity pre-registration record 33 ruled a reparametrisation",
+      "retrieved": true,
+      "hits": [
+        {
+          "rung": 1,
+          "term": "abs:\"variance\" AND abs:\"benchmark\" AND abs:\"sources of variation\"",
+          "rank": 1,
+          "records": 1
+        }
+      ],
+      "rungs_run": 3
+    }
+  },
+  "retrieved": 3,
+  "verdict": "PASS - the arXiv route has measured power",
+  "query_log": [
+    {
+      "query_id": "X1-1",
+      "query_verbatim": "abs:\"budget\" AND abs:\"modality\" AND abs:\"ranking\"",
+      "date": "2026-11-30T11:20:55Z",
+      "answered": true,
+      "records_returned": 52,
+      "ids": [
+        "2608.01665",
+        "2608.09227",
+        "2606.03075",
+        "2610.21779",
+        "2608.08060",
+        "2606.29464",
+        "2104.08026",
+        "2607.06651",
+        "2509.19391",
+        "2401.05426",
+        "2604.04243",
+        "2605.08288",
+        "2610.10808",
+        "2602.18990",
+        "2503.22517",
+        "2607.16848",
+        "2610.13263",
+        "2606.05257",
+        "2603.27852",
+        "2512.00878",
+        "2602.00946",
+        "2606.29328",
+        "2609.33561",
+        "2603.13326",
+        "2604.12502"
+      ],
+      "titles": {
+        "2608.01665": "Allocation Before Ranking: Decoupled Token Compression for OmniLLMs",
+        "2608.09227": "Omni2LoRA: Coherence-Preserving Parametric Memory for Efficient Omni Language Models",
+        "2606.03075": "TGV-KV: Text-Grounded KV Eviction for Vision-Language Models",
+        "2610.21779": "FuseAdapt: Parameter-Efficient Multimodal Fusion for Semantic Segmentation with Missing Modalities",
+        "2608.08060": "ZOMP: Zeroth-Order Multi-Modal Prompt Tuning for Vision-Language Models",
+        "2606.29464": "Rank-Aware Hyperbolic Alignment for Vision-Language Dataset Distillation",
+        "2104.08026": "NoisyCUR: An algorithm for two-cost budgeted matrix completion",
+        "2607.06651": "Entropy-Guided Tensor Compression for Multimodal Federated Learning on Edge Devices",
+        "2509.19391": "TensLoRA: Tensor Alternatives for Low-Rank Adaptation",
+        "2401.05426": "CoSS: Co-optimizing Sensor and Sampling Rate for Data-Efficient AI in Human Activity Recognition",
+        "2604.04243": "RELIEF: Turning Missing Modalities into Training Acceleration for Federated Learning on Heterogeneous IoT Edge",
+        "2605.08288": "UMEDA: Unified Multi-modal Efficient Data Fusion for Privacy-Preserving Graph Federated Learning via Spectral-Gated Attention and Diffusion-Based Operator Alignment",
+        "2610.10808": "Controlled Acquisition and Abstention in Three-Channel Score Conflicts",
+        "2602.18990": "IDSelect: A RL-Based Cost-Aware Selection Agent for Video-based Multi-Modal Person Recognition",
+        "2503.22517": "Exploiting Mixture-of-Experts Redundancy Unlocks Multimodal Generative Abilities",
+        "2607.16848": "Beyond Memory Leaderboards: Evaluating Scientific Memory as Budgeted Context Restoration",
+        "2610.13263": "SheafPrune: Sheaf-Guided Graph Propagation for Visual Token Pruning",
+        "2606.05257": "Scaling Laws for Behavioral Foundation Models over User Event Sequences",
+        "2603.27852": "A Resource-Aligned Hybrid Quantum-Classical Framework for Multimodal Face Anti-Spoofing",
+        "2512.00878": "Less is More: Resource-Efficient Low-Rank Adaptation",
+        "2602.00946": "ConsensusDrop: Fusing Visual and Cross-Modal Saliency for Efficient Vision Language Models",
+        "2606.29328": "Covering the Unseen: Information Demand Coverage Optimization for Retrieval-Augmented Generation",
+        "2609.33561": "GraphSelect for Budgeted Representation Selection in Multimodal Graph Inference",
+        "2603.13326": "Feature-level Interaction Explanations in Multimodal Transformers",
+        "2604.12502": "SEATrack: Simple, Efficient, and Adaptive Multimodal Tracker"
+      },
+      "note": "must retrieve arXiv:2608.01665"
+    },
+    {
+      "query_id": "X1-2",
+      "query_verbatim": "abs:\"per-modality budget\"",
+      "date": "2026-11-30T11:20:55Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": "must retrieve arXiv:2608.01665"
+    },
+    {
+      "query_id": "X1-3",
+      "query_verbatim": "abs:\"budget\" AND abs:\"modality\" AND abs:\"compression\"",
+      "date": "2026-11-30T11:20:55Z",
+      "answered": true,
+      "records_returned": 84,
+      "ids": [
+        "2609.37052",
+        "2609.01406",
+        "2611.23695",
+        "2607.25669",
+        "2608.09227",
+        "2607.06651",
+        "2402.15345",
+        "2602.02780",
+        "2606.07577",
+        "2603.27852",
+        "2611.36644",
+        "2503.04982",
+        "2607.23193",
+        "2610.32427",
+        "2605.29535",
+        "2604.08971",
+        "2510.20707",
+        "2609.35232",
+        "2607.19932",
+        "2607.20981",
+        "2602.03538",
+        "2606.17118",
+        "2609.32831",
+        "2608.01665",
+        "2608.03812"
+      ],
+      "titles": {
+        "2609.37052": "OmniRoute: Mapping Temporal Semantic Evidence to Audio-Visual Token Budgets for Efficient Omnimodal Large Language Models",
+        "2609.01406": "Contribution-Aware Bandwidth Allocation for Multimodal Split Learning",
+        "2611.23695": "MoMoVL: Modality-Aware Adaptive Compression for On-Device Sparsely-Activated Vision-Language Models",
+        "2607.25669": "OmniDelta: Skill-Driven Budget Allocation for Token Compression in OmniLLMs",
+        "2608.09227": "Omni2LoRA: Coherence-Preserving Parametric Memory for Efficient Omni Language Models",
+        "2607.06651": "Entropy-Guided Tensor Compression for Multimodal Federated Learning on Edge Devices",
+        "2402.15345": "Fourier Basis Density Model",
+        "2602.02780": "Scaling-Aware Adapter for Structure-Grounded LLM Reasoning",
+        "2606.07577": "OmniMem: Perturbation-aware Memory Compression for Streaming Audio-Visual LLMs",
+        "2603.27852": "A Resource-Aligned Hybrid Quantum-Classical Framework for Multimodal Face Anti-Spoofing",
+        "2611.36644": "MMPact: Autonomous Multimodal Context Compaction for LLM Agents",
+        "2503.04982": "LVLM-Compress-Bench: Benchmarking the Broader Impact of Large Vision-Language Model Compression",
+        "2607.23193": "OmniScope: Modality-Decoupled Token Compression for Omnimodal Large Language Models",
+        "2610.32427": "Compression of turbulent flow data through an extended space-time correlation: certification against the modal energy budget",
+        "2605.29535": "AsymVLM: Asymmetric Token Pruning for Efficient Vision-Language Model Inference",
+        "2604.08971": "Modality-Aware Zero-Shot Pruning and Sparse Attention for Efficient Multimodal Edge Inference",
+        "2510.20707": "Mixing Importance with Diversity: Joint Optimization for KV Cache Compression in Large Vision-Language Models",
+        "2609.35232": "Beyond Selection: Token Parameterization for Extreme Visual Token Compression",
+        "2607.19932": "Efficient Chain-of-Modality Reasoning via Progressive Compression for Spoken Language Models",
+        "2607.20981": "Beyond Independent Optimization: Compression, MoE Routing, and Quantization Interactions in Multimodal Edge Intelligence",
+        "2602.03538": "Constrained Dynamic Gaussian Splatting",
+        "2606.17118": "MODE: Modality-Decomposed Expert-Level Mixed-Precision Quantization for MoE Multimodal LLMs",
+        "2609.32831": "UniCache: Task- and Type-Aware KV Cache Compression for Unified Multimodal Models",
+        "2608.01665": "Allocation Before Ranking: Decoupled Token Compression for OmniLLMs",
+        "2608.03812": "OmniPack: Unified Token Compression for Efficient Omni-modal Large Language Models"
+      },
+      "note": "must retrieve arXiv:2608.01665"
+    },
+    {
+      "query_id": "X2-1",
+      "query_verbatim": "abs:\"budget\" AND abs:\"modality\" AND abs:\"equal\"",
+      "date": "2026-11-30T11:20:55Z",
+      "answered": true,
+      "records_returned": 15,
+      "ids": [
+        "2609.01406",
+        "2609.18958",
+        "1502.00813",
+        "2411.02545",
+        "2610.05684",
+        "2611.12137",
+        "2409.17310",
+        "2607.10666",
+        "2606.20680",
+        "2606.03598",
+        "2608.06516",
+        "2606.23511",
+        "2603.07279",
+        "2609.31637",
+        "2606.23527"
+      ],
+      "titles": {
+        "2609.01406": "Contribution-Aware Bandwidth Allocation for Multimodal Split Learning",
+        "2609.18958": "Transcribe, Then Reason: Two-Pass Decomposition for Multimodal Review",
+        "1502.00813": "Mechanical and statistical study of the laminar hole formation in transitional plane Couette flow",
+        "2411.02545": "TripletCLIP: Improving Compositional Reasoning of CLIP via Synthetic Vision-Language Negatives",
+        "2610.05684": "Two-Sample Testing via Path-based Inference",
+        "2611.12137": "Good Views Are Not Enough: Global Counterexamples for Gaussian-Regularized JEPAs",
+        "2409.17310": "Linear stability analysis of wall-bounded high-pressure transcritical fluids",
+        "2607.10666": "Answer-Conditioned Chain-of-Thought Distillation for Few-Shot Industrial Vision with Small VLMs",
+        "2606.20680": "Beyond ROC-AUC: Operating-Point Performance Reporting for Biometric Verification",
+        "2606.03598": "PHASER: Phase-Aware and Semantic Experience Replay for Vision-Language-Action Models",
+        "2608.06516": "CertBind from Multimodal Connectivity to Certifiable Retrieval Decisions",
+        "2606.23511": "Hollow-Core Fiber in Direct-Detection Optical Networks: Technology Readiness, Deployment Drivers, and Adoption Outlook",
+        "2603.07279": "Learning When Visual Context Matters for Mouse Behavior Analysis",
+        "2609.31637": "FIDAL: Diversity-Aware Federated Active Learning Under Real-World Distribution Shifts",
+        "2606.23527": "System-Level Limits of Higher-Order QAM in Hollow-Core Fiber Systems"
+      },
+      "note": "must retrieve arXiv:2609.01406"
+    },
+    {
+      "query_id": "X2-2",
+      "query_verbatim": "abs:\"keep-ratio\" AND abs:\"modality\"",
+      "date": "2026-11-30T11:20:55Z",
+      "answered": true,
+      "records_returned": 4,
+      "ids": [
+        "2609.01406",
+        "2604.18965",
+        "2606.02631",
+        "2507.19354"
+      ],
+      "titles": {
+        "2609.01406": "Contribution-Aware Bandwidth Allocation for Multimodal Split Learning",
+        "2604.18965": "Transformer Architecture with Minimal Inference Latency for Multi-Modal Wireless Networks",
+        "2606.02631": "Wavelet as Tokenizer: Preliminary Results on a Shared Wavelet Token Schema for Natural Signals",
+        "2507.19354": "EffiComm: Bandwidth Efficient Multi Agent Communication"
+      },
+      "note": "must retrieve arXiv:2609.01406"
+    },
+    {
+      "query_id": "X2-3",
+      "query_verbatim": "abs:\"allocation\" AND abs:\"modality\" AND abs:\"fixed budget\"",
+      "date": "2026-11-30T11:20:55Z",
+      "answered": true,
+      "records_returned": 6,
+      "ids": [
+        "2607.25669",
+        "2611.37120",
+        "1905.00060",
+        "2608.09227",
+        "2508.01587",
+        "2602.03538"
+      ],
+      "titles": {
+        "2607.25669": "OmniDelta: Skill-Driven Budget Allocation for Token Compression in OmniLLMs",
+        "2611.37120": "Interference-Aware Frequency-Domain Fusion for Multi-Modal Saliency Detection",
+        "1905.00060": "Predicting How to Distribute Work Between Algorithms and Humans to Segment an Image Batch",
+        "2608.09227": "Omni2LoRA: Coherence-Preserving Parametric Memory for Efficient Omni Language Models",
+        "2508.01587": "Beyond Discrete Samples: High Information Density Replay for Efficient Lifelong Person Re-Identification",
+        "2602.03538": "Constrained Dynamic Gaussian Splatting"
+      },
+      "note": "must retrieve arXiv:2609.01406"
+    },
+    {
+      "query_id": "X3-1",
+      "query_verbatim": "abs:\"variance\" AND abs:\"benchmark\" AND abs:\"sources of variation\"",
+      "date": "2026-11-30T11:20:55Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "2103.03098"
+      ],
+      "titles": {
+        "2103.03098": "Accounting for Variance in Machine Learning Benchmarks"
+      },
+      "note": "must retrieve arXiv:2103.03098"
+    },
+    {
+      "query_id": "X3-2",
+      "query_verbatim": "abs:\"benchmark\" AND abs:\"seed\" AND abs:\"data sampling\" AND abs:\"variance\"",
+      "date": "2026-11-30T11:20:55Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "2503.09499"
+      ],
+      "titles": {
+        "2503.09499": "MindGYM: What Matters in Question Synthesis for Thinking-Centric Fine-Tuning?"
+      },
+      "note": "must retrieve arXiv:2103.03098"
+    },
+    {
+      "query_id": "X3-3",
+      "query_verbatim": "abs:\"performance differences\" AND abs:\"variance\" AND abs:\"benchmarking\"",
+      "date": "2026-11-30T11:20:55Z",
+      "answered": true,
+      "records_returned": 9,
+      "ids": [
+        "2608.15425",
+        "2407.10457",
+        "2611.15105",
+        "2610.00651",
+        "1911.01875",
+        "2606.16050",
+        "2602.07814",
+        "2409.02370",
+        "2511.19638"
+      ],
+      "titles": {
+        "2608.15425": "NumerosityVLM: A Cognitively Inspired Benchmark for Interpreting Numerosity Representations in Vision-Language Models",
+        "2407.10457": "The Good, The Bad, and The Greedy: Evaluation of LLMs Should Not Ignore Non-Determinism",
+        "2611.15105": "VecDBLens: An Evaluatology-Based Framework for Vector Database Diagnosis",
+        "2610.00651": "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard",
+        "1911.01875": "Metrology for AI: From Benchmarks to Instruments",
+        "2606.16050": "Robust Learning under Non-Gaussian Noise with Adaptive Log-Correntropy Loss",
+        "2602.07814": "How well are open sourced AI-generated image detection models out-of-the-box: A comprehensive benchmark study",
+        "2409.02370": "Do Large Language Models Possess Sensitive to Sentiment?",
+        "2511.19638": "Concept drift of simple forecast models as a diagnostic of low-frequency, regime-dependent atmospheric reorganisation"
+      },
+      "note": "must retrieve arXiv:2103.03098"
+    }
+  ],
+  "what_this_does_not_do": [
+    "It does not measure the Europe PMC preprint route, which remains uncalibrated.",
+    "A retrieval here is retrieval of a record already known to this programme; it tests the route, not the completeness of the literature."
+  ]
+}

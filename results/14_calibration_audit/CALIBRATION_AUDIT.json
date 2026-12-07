@@ -1,0 +1,127 @@
+{
+  "generated": "2026-11-22T06:52:32",
+  "status": "DIAGNOSTIC ONLY - changes no verdict",
+  "question": "is XC-4 falsifiable, and do XC-1/2/3 inherit the defect?",
+  "identity_proof": {
+    "algebra": "the Hart map is x -> (x - med_NEG)/(med_NEG - med_CEG) per line. Evaluated at the NEG median it returns 0 for every line; evaluated at the CEG median it returns (med_CEG - med_NEG)/(med_NEG - med_CEG) = -1 for every line. Both are identities in the map's own definition and hold for ANY two gene sets whatsoever, including random ones.",
+    "numerically": {
+      "crispr": {
+        "ceg_median": -1.0,
+        "neg_median": 0.0
+      },
+      "demeter2": {
+        "ceg_median": -1.0,
+        "neg_median": 0.0
+      }
+    },
+    "max_abs_deviation_from_identity": 0.0,
+    "xc4_numbers_that_are_identities": 6,
+    "xc4_numbers_that_are_measurements": 2,
+    "which_are_measured": "only the NEG median under the not-expressed scheme, one per screen: 0.0008 (CRISPR) and 0.0178 (DEMETER2). Everything else XC-4 printed is its own arithmetic read back."
+  },
+  "how_different_are_the_two_anchorings": {
+    "shared_component": "both schemes use the SAME minus-one anchor, the per-line Hart CEGv2 median. Only the zero anchor differs. XC-2 and XC-3 therefore vary ONE of the two anchor points, not the calibration as a whole.",
+    "zero_shift_in_hart_anchor_units": {
+      "crispr": {
+        "median": -0.001,
+        "p95_abs": 0.008
+      },
+      "demeter2": {
+        "median": -0.0178,
+        "p95_abs": 0.0468
+      }
+    },
+    "scale_ratio_not_expressed_over_hart": {
+      "crispr_median": 0.999,
+      "demeter2_median": 0.9822
+    },
+    "reading": "if the zero shift is a small fraction of an anchor unit and the scale ratio is near 1, then XC-2's agreement is close to a restatement that the two zero anchors nearly coincide, not independent corroboration of the classification."
+  },
+  "NC_A_role_swap": {
+    "what": "zero <- CEG median, minus-one <- NEG median; a deliberately wrong anchoring",
+    "xc4_style_medians": {
+      "crispr": {
+        "ceg_median": 0.0,
+        "neg_median": -1.0
+      },
+      "demeter2": {
+        "ceg_median": 0.0,
+        "neg_median": -1.0
+      }
+    },
+    "would_pass_xc4": false,
+    "class_agreement_with_hart": 1.0,
+    "sign_flip_share_vs_hart": 1.0
+  },
+  "NC_B_random_anchors": {
+    "what": "200 draws of size-matched random gene sets (655 pseudo-core-essential, 785 pseudo-non-essential) from the gene axis with the true anchors excluded; the SAME affine map is built from them",
+    "draws_passing_xc4_as_written": 200,
+    "draws_passing_xc4_share": 1.0,
+    "median_absolute_separation_achieved": {
+      "crispr": 0.0064,
+      "demeter2": 0.0076
+    },
+    "draws_clearing_the_separation_guard_on_90pct_of_lines": 0,
+    "class_agreement_with_hart_among_those": "none clear the guard",
+    "sign_flip_share_among_those": "none clear the guard"
+  },
+  "NC_C_global_not_per_line": {
+    "what": "one scalar anchoring for all lines (pooled medians) instead of per-line",
+    "class_agreement_with_hart": 0.989,
+    "sign_flip_share_vs_hart": 0.0065,
+    "reading": "measures how much of the calibration's work is per-line rather than global"
+  },
+  "split_half_non_identity_check": {
+    "what": "calibrate with HALF of each anchor set, then read the medians of the OTHER, disjoint half. These numbers are not identities and can fail.",
+    "n_calibrating": {
+      "ceg": 327,
+      "neg": 392
+    },
+    "n_held_out": {
+      "ceg": 328,
+      "neg": 393
+    },
+    "held_out_medians": {
+      "crispr": {
+        "ceg_median": -0.9974,
+        "neg_median": -0.0077
+      },
+      "demeter2": {
+        "ceg_median": -0.9447,
+        "neg_median": 0.0133
+      }
+    },
+    "deviation_from_minus_one": {
+      "crispr": 0.0026,
+      "demeter2": 0.0553
+    },
+    "deviation_from_zero": {
+      "crispr": 0.0077,
+      "demeter2": 0.0133
+    }
+  },
+  "XC_2_with_no_shared_anchor": {
+    "scheme_P": "zero <- Hart NEG half A, minus-one <- Hart CEG half A",
+    "scheme_Q": "zero <- not-expressed genes in that line, minus-one <- Hart CEG half B",
+    "gene_sets_disjoint": true,
+    "n": 2460,
+    "class_agreement": 0.965,
+    "sign_flip_share": 0.0191,
+    "spearman": 0.9983,
+    "paralogue_free_class_agreement": 0.9592
+  },
+  "raw_scale_facts": {
+    "note": "needed to state the calibration claim accurately. DepMap's own Chronos pipeline already scales CRISPR gene effect using ITS common-essential list; DEMETER2 does not use Hart CEGv2. These are the per-line medians BEFORE any calibration here.",
+    "crispr": {
+      "ceg_median_of_per_line": -1.3787,
+      "neg_median_of_per_line": 0.0023,
+      "separation_median": 1.3799
+    },
+    "demeter2": {
+      "ceg_median_of_per_line": -0.5327,
+      "neg_median_of_per_line": -0.0061,
+      "separation_median": 0.5208
+    },
+    "dynamic_range_ratio": 2.6496
+  }
+}

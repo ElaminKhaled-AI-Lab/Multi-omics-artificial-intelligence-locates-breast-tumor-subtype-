@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# The raw third-party matrices are not redistributed here. They are fetched
+# from their own sources, under their own terms, into these directories.
+data/
+raw/
+results/02_acquire/
+
+# Derived files larger than this release carries
+*.h5
+*.npz
+*.parquet
+*.tar.gz
+*.zip
+
+# Editor and operating system
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,4172 @@
+{
+  "stage": 84,
+  "title": "the blind spot of an ungapped nucleotide rule, measured against a gapped alignment on the same corpus",
+  "generated_utc": "2026-12-01T02:39:14+00:00",
+  "code_file": "code/84_gapped_blind_spot.py",
+  "code_sha256_16": "5405f07b684afa92",
+  "prereg": {
+    "spec": "docs/STAGES_80_86_PREREG_2026-12-01.md",
+    "preregistration": "preregistration/record-34.md",
+    "written_before_this_stage_ran": true
+  },
+  "declared_bar_verbatim": "The ungapped rule has a measurable blind spot if at least one duplex acquires at least one off-target site under the gapped alignment that the ungapped rule did not report. If no duplex acquires a site, the blind spot is empty on this corpus for these duplexes, and that is a reportable negative.",
+  "prereg_constants": {
+    "duplex_bp": 19,
+    "error_model": "exactly one single-nucleotide indel, plus at most one mismatch (edit distance at most two, indel present)",
+    "max_mismatches_beside_the_indel": 1,
+    "seed_block_offsets": [
+      0,
+      6,
+      12
+    ],
+    "seed_block_len": 6,
+    "orientation_screened": "guide_complement_site, which is the orientation stage 65 reports as primary",
+    "ungapped_comparison_distance": 3,
+    "transcriptome_expected_bytes": 74589847,
+    "transcriptome_expected_sha256_16": "d466d80c567789d4",
+    "coverage_bound_declared": "two indels, or one indel with two or more mismatches, are not screened; every count is a lower bound on the blind spot"
+  },
+  "why_the_seed_scheme_is_complete_for_the_error_model": "three disjoint six-nucleotide blocks at offsets 0, 6 and 12; with at most two errors across the 19-mer at most two blocks can contain an error, so at least one is error-free and anchors the alignment exactly",
+  "corpus": {
+    "path": "/path/to/project1/reference/transcriptome.fa.gz",
+    "bytes": 74589847,
+    "sha256_16": "d466d80c567789d4",
+    "n_transcripts": 232117,
+    "sum_of_transcript_lengths": 374663163,
+    "identical_to_the_corpus_stage_65_screened": true
+  },
+  "n_duplexes_screened": 17,
+  "n_duplexes_with_at_least_one_new_site": 12,
+  "totals": {
+    "gapped_other_gene_sites": 328,
+    "invisible_to_the_ungapped_rule": 208
+  },
+  "per_duplex": {
+    "ARM0-ALDOA-01": {
+      "role": "primary",
+      "role_class": "designated",
+      "gene_symbol": "ALDOA",
+      "ensembl_gene": "ENSG00000149925",
+      "n_candidate_positions": 1110124,
+      "n_gapped_sites_any_gene": 72,
+      "n_in_other_genes": 27,
+      "n_invisible_to_the_ungapped_rule": 23,
+      "distinct_other_genes_hit": [
+        "AC010325.3",
+        "AC011124.1",
+        "AC093512.2",
+        "ALDOAP1",
+        "ARHGEF26-AS1",
+        "FAM102B",
+        "HNMT",
+        "OR5P2",
+        "ZFAND1"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 16343368,
+          "transcript": "ENST00000483371.1",
+          "gene": "FAM102B",
+          "ensembl_gene": "ENSG00000162636.16",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 5,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 6,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 49949201,
+          "transcript": "ENST00000329366.8",
+          "gene": "HNMT",
+          "ensembl_gene": "ENSG00000150540.14",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 7,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 8,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 10,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 7,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 71462279,
+          "transcript": "ENST00000491506.2",
+          "gene": "ALDOAP1",
+          "ensembl_gene": "ENSG00000242849.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 71462281,
+          "transcript": "ENST00000491506.2",
+          "gene": "ALDOAP1",
+          "ensembl_gene": "ENSG00000242849.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 80987414,
+          "transcript": "ENST00000601822.6",
+          "gene": "ARHGEF26-AS1",
+          "ensembl_gene": "ENSG00000243069.8",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 5,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 163559535,
+          "transcript": "ENST00000521221.6",
+          "gene": "AC011124.1",
+          "ensembl_gene": "ENSG00000253205.6",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 15,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 5,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 163561618,
+          "transcript": "ENST00000522265.6",
+          "gene": "AC011124.1",
+          "ensembl_gene": "ENSG00000253205.6",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 15,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 5,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 163563316,
+          "transcript": "ENST00000658341.1",
+          "gene": "AC011124.1",
+          "ensembl_gene": "ENSG00000253205.6",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 15,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 5,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 163564528,
+          "transcript": "ENST00000517829.1",
+          "gene": "AC011124.1",
+          "ensembl_gene": "ENSG00000253205.6",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 15,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 5,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 165315082,
+          "transcript": "ENST00000524305.5",
+          "gene": "ZFAND1",
+          "ensembl_gene": "ENSG00000104231.11",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 13,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 165317270,
+          "transcript": "ENST00000220669.10",
+          "gene": "ZFAND1",
+          "ensembl_gene": "ENSG00000104231.11",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 13,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 165319434,
+          "transcript": "ENST00000523096.5",
+          "gene": "ZFAND1",
+          "ensembl_gene": "ENSG00000104231.11",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 13,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 165321183,
+          "transcript": "ENST00000522520.5",
+          "gene": "ZFAND1",
+          "ensembl_gene": "ENSG00000104231.11",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 13,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 165322469,
+          "transcript": "ENST00000519338.1",
+          "gene": "ZFAND1",
+          "ensembl_gene": "ENSG00000104231.11",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 13,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 165323419,
+          "transcript": "ENST00000522032.1",
+          "gene": "ZFAND1",
+          "ensembl_gene": "ENSG00000104231.11",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 13,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 202531513,
+          "transcript": "ENST00000329434.2",
+          "gene": "OR5P2",
+          "ensembl_gene": "ENSG00000183303.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 13,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 14,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282366809,
+          "transcript": "ENST00000338110.10",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282366811,
+          "transcript": "ENST00000338110.10",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282369257,
+          "transcript": "ENST00000395248.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282369259,
+          "transcript": "ENST00000395248.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282372270,
+          "transcript": "ENST00000566897.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282372272,
+          "transcript": "ENST00000566897.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 335266631,
+          "transcript": "ENST00000641084.1",
+          "gene": "AC010325.3",
+          "ensembl_gene": "ENSG00000284711.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 15,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 5,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 23,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-ALDOA-02": {
+      "role": "primary",
+      "role_class": "designated",
+      "gene_symbol": "ALDOA",
+      "ensembl_gene": "ENSG00000149925",
+      "n_candidate_positions": 1028943,
+      "n_gapped_sites_any_gene": 86,
+      "n_in_other_genes": 44,
+      "n_invisible_to_the_ungapped_rule": 30,
+      "distinct_other_genes_hit": [
+        "AC083899.1",
+        "AC093512.2",
+        "AC133644.2",
+        "ALDOAP1",
+        "ANAPC1",
+        "ANAPC1P2",
+        "ANAPC1P3",
+        "ANAPC1P4",
+        "KCNJ6"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 45045507,
+          "transcript": "ENST00000648819.1",
+          "gene": "ANAPC1P2",
+          "ensembl_gene": "ENSG00000285793.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45045509,
+          "transcript": "ENST00000648819.1",
+          "gene": "ANAPC1P2",
+          "ensembl_gene": "ENSG00000285793.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45047071,
+          "transcript": "ENST00000452554.3",
+          "gene": "ANAPC1P2",
+          "ensembl_gene": "ENSG00000231259.5",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45047073,
+          "transcript": "ENST00000452554.3",
+          "gene": "ANAPC1P2",
+          "ensembl_gene": "ENSG00000231259.5",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45048948,
+          "transcript": "ENST00000426110.1",
+          "gene": "ANAPC1P3",
+          "ensembl_gene": "ENSG00000230395.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45048950,
+          "transcript": "ENST00000426110.1",
+          "gene": "ANAPC1P3",
+          "ensembl_gene": "ENSG00000230395.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45051052,
+          "transcript": "ENST00000454465.2",
+          "gene": "AC083899.1",
+          "ensembl_gene": "ENSG00000204745.4",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45051054,
+          "transcript": "ENST00000454465.2",
+          "gene": "AC083899.1",
+          "ensembl_gene": "ENSG00000204745.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45101033,
+          "transcript": "ENST00000643276.1",
+          "gene": "AC133644.2",
+          "ensembl_gene": "ENSG00000284879.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45101035,
+          "transcript": "ENST00000643276.1",
+          "gene": "AC133644.2",
+          "ensembl_gene": "ENSG00000284879.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45103546,
+          "transcript": "ENST00000646855.1",
+          "gene": "AC133644.2",
+          "ensembl_gene": "ENSG00000284879.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45103548,
+          "transcript": "ENST00000646855.1",
+          "gene": "AC133644.2",
+          "ensembl_gene": "ENSG00000284879.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45108743,
+          "transcript": "ENST00000427434.2",
+          "gene": "ANAPC1P4",
+          "ensembl_gene": "ENSG00000234231.4",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 45108745,
+          "transcript": "ENST00000427434.2",
+          "gene": "ANAPC1P4",
+          "ensembl_gene": "ENSG00000234231.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 47666211,
+          "transcript": "ENST00000427997.5",
+          "gene": "ANAPC1",
+          "ensembl_gene": "ENSG00000153107.13",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 47666213,
+          "transcript": "ENST00000427997.5",
+          "gene": "ANAPC1",
+          "ensembl_gene": "ENSG00000153107.13",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 47672932,
+          "transcript": "ENST00000341068.8",
+          "gene": "ANAPC1",
+          "ensembl_gene": "ENSG00000153107.13",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 47672934,
+          "transcript": "ENST00000341068.8",
+          "gene": "ANAPC1",
+          "ensembl_gene": "ENSG00000153107.13",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 47681041,
+          "transcript": "ENST00000485325.1",
+          "gene": "ANAPC1",
+          "ensembl_gene": "ENSG00000153107.13",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 47681043,
+          "transcript": "ENST00000485325.1",
+          "gene": "ANAPC1",
+          "ensembl_gene": "ENSG00000153107.13",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 71462336,
+          "transcript": "ENST00000491506.2",
+          "gene": "ALDOAP1",
+          "ensembl_gene": "ENSG00000242849.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 5,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 71462338,
+          "transcript": "ENST00000491506.2",
+          "gene": "ALDOAP1",
+          "ensembl_gene": "ENSG00000242849.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282366866,
+          "transcript": "ENST00000338110.10",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 5,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282366868,
+          "transcript": "ENST00000338110.10",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282369314,
+          "transcript": "ENST00000395248.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 5,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282369316,
+          "transcript": "ENST00000395248.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282372327,
+          "transcript": "ENST00000566897.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 5,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 10,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282372329,
+          "transcript": "ENST00000566897.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 350276112,
+          "transcript": "ENST00000609713.2",
+          "gene": "KCNJ6",
+          "ensembl_gene": "ENSG00000157542.11",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 8,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 8,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 350295518,
+          "transcript": "ENST00000645093.1",
+          "gene": "KCNJ6",
+          "ensembl_gene": "ENSG00000157542.11",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 8,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 8,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 30,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-ALDOA-03": {
+      "role": "primary",
+      "role_class": "designated",
+      "gene_symbol": "ALDOA",
+      "ensembl_gene": "ENSG00000149925",
+      "n_candidate_positions": 1100483,
+      "n_gapped_sites_any_gene": 48,
+      "n_in_other_genes": 9,
+      "n_invisible_to_the_ungapped_rule": 6,
+      "distinct_other_genes_hit": [
+        "AC093512.2"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 282367026,
+          "transcript": "ENST00000338110.10",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282367028,
+          "transcript": "ENST00000338110.10",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282369474,
+          "transcript": "ENST00000395248.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282369476,
+          "transcript": "ENST00000395248.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282372487,
+          "transcript": "ENST00000566897.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282372489,
+          "transcript": "ENST00000566897.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 6,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-ALDOA-04": {
+      "role": "reserve",
+      "role_class": "designated",
+      "gene_symbol": "ALDOA",
+      "ensembl_gene": "ENSG00000149925",
+      "n_candidate_positions": 675625,
+      "n_gapped_sites_any_gene": 42,
+      "n_in_other_genes": 9,
+      "n_invisible_to_the_ungapped_rule": 6,
+      "distinct_other_genes_hit": [
+        "AC093512.2"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 282367086,
+          "transcript": "ENST00000338110.10",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282367088,
+          "transcript": "ENST00000338110.10",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282369534,
+          "transcript": "ENST00000395248.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282369536,
+          "transcript": "ENST00000395248.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282372547,
+          "transcript": "ENST00000566897.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 282372549,
+          "transcript": "ENST00000566897.6",
+          "gene": "AC093512.2",
+          "ensembl_gene": "ENSG00000285043.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 6,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-ANKRD60-01": {
+      "role": "primary",
+      "role_class": "absent_target_control",
+      "gene_symbol": "ANKRD60",
+      "ensembl_gene": "ENSG00000124227",
+      "n_candidate_positions": 414515,
+      "n_gapped_sites_any_gene": 3,
+      "n_in_other_genes": 0,
+      "n_invisible_to_the_ungapped_rule": 0,
+      "distinct_other_genes_hit": [],
+      "sites_invisible_to_the_ungapped_rule": [],
+      "n_sites_listed": 0,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-ANKRD60-02": {
+      "role": "primary",
+      "role_class": "absent_target_control",
+      "gene_symbol": "ANKRD60",
+      "ensembl_gene": "ENSG00000124227",
+      "n_candidate_positions": 615401,
+      "n_gapped_sites_any_gene": 3,
+      "n_in_other_genes": 0,
+      "n_invisible_to_the_ungapped_rule": 0,
+      "distinct_other_genes_hit": [],
+      "sites_invisible_to_the_ungapped_rule": [],
+      "n_sites_listed": 0,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-ANKRD60-03": {
+      "role": "primary",
+      "role_class": "absent_target_control",
+      "gene_symbol": "ANKRD60",
+      "ensembl_gene": "ENSG00000124227",
+      "n_candidate_positions": 603078,
+      "n_gapped_sites_any_gene": 3,
+      "n_in_other_genes": 0,
+      "n_invisible_to_the_ungapped_rule": 0,
+      "distinct_other_genes_hit": [],
+      "sites_invisible_to_the_ungapped_rule": [],
+      "n_sites_listed": 0,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-ANKRD60-04": {
+      "role": "reserve",
+      "role_class": "absent_target_control",
+      "gene_symbol": "ANKRD60",
+      "ensembl_gene": "ENSG00000124227",
+      "n_candidate_positions": 808830,
+      "n_gapped_sites_any_gene": 3,
+      "n_in_other_genes": 0,
+      "n_invisible_to_the_ungapped_rule": 0,
+      "distinct_other_genes_hit": [],
+      "sites_invisible_to_the_ungapped_rule": [],
+      "n_sites_listed": 0,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-ANKRD60-05": {
+      "role": "reserve",
+      "role_class": "absent_target_control",
+      "gene_symbol": "ANKRD60",
+      "ensembl_gene": "ENSG00000124227",
+      "n_candidate_positions": 467687,
+      "n_gapped_sites_any_gene": 4,
+      "n_in_other_genes": 1,
+      "n_invisible_to_the_ungapped_rule": 1,
+      "distinct_other_genes_hit": [
+        "PSD2"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 114817977,
+          "transcript": "ENST00000274710.4",
+          "gene": "PSD2",
+          "ensembl_gene": "ENSG00000146005.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 14,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 5,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 1,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-NTC-01": {
+      "role": "non_targeting_control",
+      "role_class": "non_targeting_control",
+      "gene_symbol": null,
+      "ensembl_gene": null,
+      "n_candidate_positions": 387435,
+      "n_gapped_sites_any_gene": 0,
+      "n_in_other_genes": 0,
+      "n_invisible_to_the_ungapped_rule": 0,
+      "distinct_other_genes_hit": [],
+      "sites_invisible_to_the_ungapped_rule": [],
+      "n_sites_listed": 0,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-RPL9-01": {
+      "role": "primary",
+      "role_class": "designated",
+      "gene_symbol": "RPL9",
+      "ensembl_gene": "ENSG00000163682",
+      "n_candidate_positions": 392985,
+      "n_gapped_sites_any_gene": 57,
+      "n_in_other_genes": 24,
+      "n_invisible_to_the_ungapped_rule": 15,
+      "distinct_other_genes_hit": [
+        "AC010469.1",
+        "AC243919.1",
+        "RPL9P18",
+        "RPL9P25",
+        "RPL9P3",
+        "RPL9P32",
+        "RPL9P7",
+        "TIPIN"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 104949966,
+          "transcript": "ENST00000463864.1",
+          "gene": "AC010469.1",
+          "ensembl_gene": "ENSG00000224282.3",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129789857,
+          "transcript": "ENST00000439124.1",
+          "gene": "RPL9P18",
+          "ensembl_gene": "ENSG00000213309.3",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 251249824,
+          "transcript": "ENST00000475906.1",
+          "gene": "RPL9P3",
+          "ensembl_gene": "ENSG00000240392.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268963931,
+          "transcript": "ENST00000561773.1",
+          "gene": "TIPIN",
+          "ensembl_gene": "ENSG00000075131.10",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268963933,
+          "transcript": "ENST00000561773.1",
+          "gene": "TIPIN",
+          "ensembl_gene": "ENSG00000075131.10",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268964816,
+          "transcript": "ENST00000489563.1",
+          "gene": "RPL9P25",
+          "ensembl_gene": "ENSG00000240821.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268964818,
+          "transcript": "ENST00000489563.1",
+          "gene": "RPL9P25",
+          "ensembl_gene": "ENSG00000240821.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272198146,
+          "transcript": "ENST00000418824.3",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272198148,
+          "transcript": "ENST00000418824.3",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272198759,
+          "transcript": "ENST00000466501.1",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272198761,
+          "transcript": "ENST00000466501.1",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 328108808,
+          "transcript": "ENST00000464118.2",
+          "gene": "RPL9P32",
+          "ensembl_gene": "ENSG00000242100.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 328108810,
+          "transcript": "ENST00000464118.2",
+          "gene": "RPL9P32",
+          "ensembl_gene": "ENSG00000242100.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 362372866,
+          "transcript": "ENST00000330965.4",
+          "gene": "RPL9P7",
+          "ensembl_gene": "ENSG00000238103.4",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 362372868,
+          "transcript": "ENST00000330965.4",
+          "gene": "RPL9P7",
+          "ensembl_gene": "ENSG00000238103.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 15,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 15,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-RPL9-02": {
+      "role": "primary",
+      "role_class": "designated",
+      "gene_symbol": "RPL9",
+      "ensembl_gene": "ENSG00000163682",
+      "n_candidate_positions": 935037,
+      "n_gapped_sites_any_gene": 60,
+      "n_in_other_genes": 33,
+      "n_invisible_to_the_ungapped_rule": 14,
+      "distinct_other_genes_hit": [
+        "AC243919.1",
+        "RPL9P18",
+        "RPL9P21",
+        "RPL9P25",
+        "RPL9P28",
+        "RPL9P7",
+        "TIPIN"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 129790110,
+          "transcript": "ENST00000439124.1",
+          "gene": "RPL9P18",
+          "ensembl_gene": "ENSG00000213309.3",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129790112,
+          "transcript": "ENST00000439124.1",
+          "gene": "RPL9P18",
+          "ensembl_gene": "ENSG00000213309.3",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 189515251,
+          "transcript": "ENST00000392269.2",
+          "gene": "RPL9P21",
+          "ensembl_gene": "ENSG00000214089.3",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 189515253,
+          "transcript": "ENST00000392269.2",
+          "gene": "RPL9P21",
+          "ensembl_gene": "ENSG00000214089.3",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268964184,
+          "transcript": "ENST00000561773.1",
+          "gene": "TIPIN",
+          "ensembl_gene": "ENSG00000075131.10",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268964186,
+          "transcript": "ENST00000561773.1",
+          "gene": "TIPIN",
+          "ensembl_gene": "ENSG00000075131.10",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268965069,
+          "transcript": "ENST00000489563.1",
+          "gene": "RPL9P25",
+          "ensembl_gene": "ENSG00000240821.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268965071,
+          "transcript": "ENST00000489563.1",
+          "gene": "RPL9P25",
+          "ensembl_gene": "ENSG00000240821.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272199012,
+          "transcript": "ENST00000466501.1",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272199014,
+          "transcript": "ENST00000466501.1",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 303947232,
+          "transcript": "ENST00000461606.1",
+          "gene": "RPL9P28",
+          "ensembl_gene": "ENSG00000242067.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 303947234,
+          "transcript": "ENST00000461606.1",
+          "gene": "RPL9P28",
+          "ensembl_gene": "ENSG00000242067.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 362373119,
+          "transcript": "ENST00000330965.4",
+          "gene": "RPL9P7",
+          "ensembl_gene": "ENSG00000238103.4",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 362373121,
+          "transcript": "ENST00000330965.4",
+          "gene": "RPL9P7",
+          "ensembl_gene": "ENSG00000238103.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 14,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-RPL9-03": {
+      "role": "primary",
+      "role_class": "designated",
+      "gene_symbol": "RPL9",
+      "ensembl_gene": "ENSG00000163682",
+      "n_candidate_positions": 940879,
+      "n_gapped_sites_any_gene": 75,
+      "n_in_other_genes": 48,
+      "n_invisible_to_the_ungapped_rule": 30,
+      "distinct_other_genes_hit": [
+        "AC008716.1",
+        "AC010469.1",
+        "AC243919.1",
+        "AL163973.1",
+        "AL954705.1",
+        "AP000852.1",
+        "RPL9P14",
+        "RPL9P16",
+        "RPL9P18",
+        "RPL9P2",
+        "RPL9P25",
+        "RPL9P3",
+        "RPL9P32",
+        "RPL9P6",
+        "RPL9P7",
+        "SIN3B",
+        "TIPIN"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 2383011,
+          "transcript": "ENST00000435277.1",
+          "gene": "AL954705.1",
+          "ensembl_gene": "ENSG00000231181.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 2383013,
+          "transcript": "ENST00000435277.1",
+          "gene": "AL954705.1",
+          "ensembl_gene": "ENSG00000231181.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 58489645,
+          "transcript": "ENST00000423843.1",
+          "gene": "RPL9P14",
+          "ensembl_gene": "ENSG00000185078.3",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 101659591,
+          "transcript": "ENST00000491923.1",
+          "gene": "RPL9P16",
+          "ensembl_gene": "ENSG00000214676.4",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 101659593,
+          "transcript": "ENST00000491923.1",
+          "gene": "RPL9P16",
+          "ensembl_gene": "ENSG00000214676.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 104950286,
+          "transcript": "ENST00000463864.1",
+          "gene": "AC010469.1",
+          "ensembl_gene": "ENSG00000224282.3",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 104950288,
+          "transcript": "ENST00000463864.1",
+          "gene": "AC010469.1",
+          "ensembl_gene": "ENSG00000224282.3",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 116217924,
+          "transcript": "ENST00000511084.1",
+          "gene": "AC008716.1",
+          "ensembl_gene": "ENSG00000213488.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129790178,
+          "transcript": "ENST00000439124.1",
+          "gene": "RPL9P18",
+          "ensembl_gene": "ENSG00000213309.3",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129790180,
+          "transcript": "ENST00000439124.1",
+          "gene": "RPL9P18",
+          "ensembl_gene": "ENSG00000213309.3",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 214425174,
+          "transcript": "ENST00000472460.1",
+          "gene": "AP000852.1",
+          "ensembl_gene": "ENSG00000240174.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 250917589,
+          "transcript": "ENST00000484753.1",
+          "gene": "AL163973.1",
+          "ensembl_gene": "ENSG00000239323.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 251250145,
+          "transcript": "ENST00000475906.1",
+          "gene": "RPL9P3",
+          "ensembl_gene": "ENSG00000240392.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 251250147,
+          "transcript": "ENST00000475906.1",
+          "gene": "RPL9P3",
+          "ensembl_gene": "ENSG00000240392.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 256786988,
+          "transcript": "ENST00000492764.1",
+          "gene": "RPL9P6",
+          "ensembl_gene": "ENSG00000241891.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 256786990,
+          "transcript": "ENST00000492764.1",
+          "gene": "RPL9P6",
+          "ensembl_gene": "ENSG00000241891.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268964252,
+          "transcript": "ENST00000561773.1",
+          "gene": "TIPIN",
+          "ensembl_gene": "ENSG00000075131.10",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268964254,
+          "transcript": "ENST00000561773.1",
+          "gene": "TIPIN",
+          "ensembl_gene": "ENSG00000075131.10",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 18,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268965137,
+          "transcript": "ENST00000489563.1",
+          "gene": "RPL9P25",
+          "ensembl_gene": "ENSG00000240821.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268965139,
+          "transcript": "ENST00000489563.1",
+          "gene": "RPL9P25",
+          "ensembl_gene": "ENSG00000240821.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 18,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272198386,
+          "transcript": "ENST00000418824.3",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272198388,
+          "transcript": "ENST00000418824.3",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272199080,
+          "transcript": "ENST00000466501.1",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272199082,
+          "transcript": "ENST00000466501.1",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 295428342,
+          "transcript": "ENST00000424673.1",
+          "gene": "RPL9P2",
+          "ensembl_gene": "ENSG00000234324.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 325778335,
+          "transcript": "ENST00000595541.1",
+          "gene": "SIN3B",
+          "ensembl_gene": "ENSG00000127511.10",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 9,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 9,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 328109127,
+          "transcript": "ENST00000464118.2",
+          "gene": "RPL9P32",
+          "ensembl_gene": "ENSG00000242100.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 328109129,
+          "transcript": "ENST00000464118.2",
+          "gene": "RPL9P32",
+          "ensembl_gene": "ENSG00000242100.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 362373187,
+          "transcript": "ENST00000330965.4",
+          "gene": "RPL9P7",
+          "ensembl_gene": "ENSG00000238103.4",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 362373189,
+          "transcript": "ENST00000330965.4",
+          "gene": "RPL9P7",
+          "ensembl_gene": "ENSG00000238103.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 17,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 30,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-RPL9-04": {
+      "role": "reserve",
+      "role_class": "designated",
+      "gene_symbol": "RPL9",
+      "ensembl_gene": "ENSG00000163682",
+      "n_candidate_positions": 1701950,
+      "n_gapped_sites_any_gene": 95,
+      "n_in_other_genes": 68,
+      "n_invisible_to_the_ungapped_rule": 44,
+      "distinct_other_genes_hit": [
+        "AC005377.1",
+        "AC007322.2",
+        "AC008716.1",
+        "AC022034.1",
+        "AC079193.1",
+        "AC243919.1",
+        "AL163973.1",
+        "AL445205.1",
+        "EARS2",
+        "LINC02827",
+        "RPL9P14",
+        "RPL9P16",
+        "RPL9P18",
+        "RPL9P25",
+        "RPL9P28",
+        "RPL9P3",
+        "RPL9P32",
+        "RPL9P7",
+        "SFRP1",
+        "TIPIN",
+        "VASH1",
+        "ZNF326"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 12547169,
+          "transcript": "ENST00000646967.1",
+          "gene": "AL445205.1",
+          "ensembl_gene": "ENSG00000284928.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 16,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 4,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 14758854,
+          "transcript": "ENST00000340281.9",
+          "gene": "ZNF326",
+          "ensembl_gene": "ENSG00000162664.17",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 14,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 4,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 14771786,
+          "transcript": "ENST00000370447.3",
+          "gene": "ZNF326",
+          "ensembl_gene": "ENSG00000162664.17",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 14,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 4,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 58489525,
+          "transcript": "ENST00000423843.1",
+          "gene": "RPL9P14",
+          "ensembl_gene": "ENSG00000185078.3",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 58489527,
+          "transcript": "ENST00000423843.1",
+          "gene": "RPL9P14",
+          "ensembl_gene": "ENSG00000185078.3",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 101659476,
+          "transcript": "ENST00000491923.1",
+          "gene": "RPL9P16",
+          "ensembl_gene": "ENSG00000214676.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 116217804,
+          "transcript": "ENST00000511084.1",
+          "gene": "AC008716.1",
+          "ensembl_gene": "ENSG00000213488.4",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 116217806,
+          "transcript": "ENST00000511084.1",
+          "gene": "AC008716.1",
+          "ensembl_gene": "ENSG00000213488.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129790060,
+          "transcript": "ENST00000439124.1",
+          "gene": "RPL9P18",
+          "ensembl_gene": "ENSG00000213309.3",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129790062,
+          "transcript": "ENST00000439124.1",
+          "gene": "RPL9P18",
+          "ensembl_gene": "ENSG00000213309.3",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 154627181,
+          "transcript": "ENST00000605126.1",
+          "gene": "AC005377.1",
+          "ensembl_gene": "ENSG00000270512.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 154627183,
+          "transcript": "ENST00000605126.1",
+          "gene": "AC005377.1",
+          "ensembl_gene": "ENSG00000270512.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 158681306,
+          "transcript": "ENST00000460497.1",
+          "gene": "AC079193.1",
+          "ensembl_gene": "ENSG00000244113.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 158681308,
+          "transcript": "ENST00000460497.1",
+          "gene": "AC079193.1",
+          "ensembl_gene": "ENSG00000244113.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 161652213,
+          "transcript": "ENST00000220772.8",
+          "gene": "SFRP1",
+          "ensembl_gene": "ENSG00000104332.12",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 15,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 5,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 161656089,
+          "transcript": "ENST00000379845.3",
+          "gene": "SFRP1",
+          "ensembl_gene": "ENSG00000104332.12",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 15,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 5,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 162746129,
+          "transcript": "ENST00000656976.1",
+          "gene": "AC022034.1",
+          "ensembl_gene": "ENSG00000237807.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 162747865,
+          "transcript": "ENST00000670326.1",
+          "gene": "AC022034.1",
+          "ensembl_gene": "ENSG00000237807.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 162753899,
+          "transcript": "ENST00000656177.1",
+          "gene": "AC022034.1",
+          "ensembl_gene": "ENSG00000237807.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 162756300,
+          "transcript": "ENST00000426023.1",
+          "gene": "AC022034.1",
+          "ensembl_gene": "ENSG00000237807.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 162758578,
+          "transcript": "ENST00000668269.1",
+          "gene": "AC022034.1",
+          "ensembl_gene": "ENSG00000237807.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 162760184,
+          "transcript": "ENST00000665515.1",
+          "gene": "AC022034.1",
+          "ensembl_gene": "ENSG00000237807.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 162761415,
+          "transcript": "ENST00000653891.1",
+          "gene": "AC022034.1",
+          "ensembl_gene": "ENSG00000237807.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 221700454,
+          "transcript": "ENST00000432994.2",
+          "gene": "LINC02827",
+          "ensembl_gene": "ENSG00000236908.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 6,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 7,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 8,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 9,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 9,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 250917469,
+          "transcript": "ENST00000484753.1",
+          "gene": "AL163973.1",
+          "ensembl_gene": "ENSG00000239323.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 250917471,
+          "transcript": "ENST00000484753.1",
+          "gene": "AL163973.1",
+          "ensembl_gene": "ENSG00000239323.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 251250027,
+          "transcript": "ENST00000475906.1",
+          "gene": "RPL9P3",
+          "ensembl_gene": "ENSG00000240392.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 251250029,
+          "transcript": "ENST00000475906.1",
+          "gene": "RPL9P3",
+          "ensembl_gene": "ENSG00000240392.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 256315696,
+          "transcript": "ENST00000167106.9",
+          "gene": "VASH1",
+          "ensembl_gene": "ENSG00000071246.11",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 256321285,
+          "transcript": "ENST00000554237.1",
+          "gene": "VASH1",
+          "ensembl_gene": "ENSG00000071246.11",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268964134,
+          "transcript": "ENST00000561773.1",
+          "gene": "TIPIN",
+          "ensembl_gene": "ENSG00000075131.10",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268964136,
+          "transcript": "ENST00000561773.1",
+          "gene": "TIPIN",
+          "ensembl_gene": "ENSG00000075131.10",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268965019,
+          "transcript": "ENST00000489563.1",
+          "gene": "RPL9P25",
+          "ensembl_gene": "ENSG00000240821.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 268965021,
+          "transcript": "ENST00000489563.1",
+          "gene": "RPL9P25",
+          "ensembl_gene": "ENSG00000240821.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272198962,
+          "transcript": "ENST00000466501.1",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 272198964,
+          "transcript": "ENST00000466501.1",
+          "gene": "AC243919.1",
+          "ensembl_gene": "ENSG00000237550.5",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 281083951,
+          "transcript": "ENST00000561859.5",
+          "gene": "EARS2",
+          "ensembl_gene": "ENSG00000103356.18",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 303947182,
+          "transcript": "ENST00000461606.1",
+          "gene": "RPL9P28",
+          "ensembl_gene": "ENSG00000242067.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 303947184,
+          "transcript": "ENST00000461606.1",
+          "gene": "RPL9P28",
+          "ensembl_gene": "ENSG00000242067.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 328109009,
+          "transcript": "ENST00000464118.2",
+          "gene": "RPL9P32",
+          "ensembl_gene": "ENSG00000242100.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 0
+            },
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 328109011,
+          "transcript": "ENST00000464118.2",
+          "gene": "RPL9P32",
+          "ensembl_gene": "ENSG00000242100.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 362373069,
+          "transcript": "ENST00000330965.4",
+          "gene": "RPL9P7",
+          "ensembl_gene": "ENSG00000238103.4",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 14,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 362373071,
+          "transcript": "ENST00000330965.4",
+          "gene": "RPL9P7",
+          "ensembl_gene": "ENSG00000238103.4",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 13,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 374580587,
+          "transcript": "ENST00000414540.1",
+          "gene": "AC007322.2",
+          "ensembl_gene": "ENSG00000229725.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 4,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 44,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-RPS14-01": {
+      "role": "primary",
+      "role_class": "designated",
+      "gene_symbol": "RPS14",
+      "ensembl_gene": "ENSG00000164587",
+      "n_candidate_positions": 1261396,
+      "n_gapped_sites_any_gene": 39,
+      "n_in_other_genes": 21,
+      "n_invisible_to_the_ungapped_rule": 5,
+      "distinct_other_genes_hit": [
+        "AC093106.1",
+        "EEF1A1P37",
+        "EIF3KP3",
+        "LINC01226",
+        "PIH1D2"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 6529157,
+          "transcript": "ENST00000640623.1",
+          "gene": "LINC01226",
+          "ensembl_gene": "ENSG00000284543.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 8,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 97390749,
+          "transcript": "ENST00000514461.1",
+          "gene": "EIF3KP3",
+          "ensembl_gene": "ENSG00000250442.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 2,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 3,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 9,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 153901718,
+          "transcript": "ENST00000437271.1",
+          "gene": "AC093106.1",
+          "ensembl_gene": "ENSG00000236238.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 9,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 10,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 13,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 14,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 15,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 4,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 167862000,
+          "transcript": "ENST00000522748.1",
+          "gene": "EEF1A1P37",
+          "ensembl_gene": "ENSG00000254124.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 12,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 5,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 217076527,
+          "transcript": "ENST00000530641.5",
+          "gene": "PIH1D2",
+          "ensembl_gene": "ENSG00000150773.11",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 8,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 5,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 5,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-RPS14-02": {
+      "role": "primary",
+      "role_class": "designated",
+      "gene_symbol": "RPS14",
+      "ensembl_gene": "ENSG00000164587",
+      "n_candidate_positions": 849132,
+      "n_gapped_sites_any_gene": 34,
+      "n_in_other_genes": 13,
+      "n_invisible_to_the_ungapped_rule": 10,
+      "distinct_other_genes_hit": [
+        "AC084291.1",
+        "AL031727.1",
+        "AL591846.1",
+        "MRPS30",
+        "MTM1",
+        "TMEM74"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 4192023,
+          "transcript": "ENST00000457263.1",
+          "gene": "AL031727.1",
+          "ensembl_gene": "ENSG00000226396.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 4192025,
+          "transcript": "ENST00000457263.1",
+          "gene": "AL031727.1",
+          "ensembl_gene": "ENSG00000226396.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 29447018,
+          "transcript": "ENST00000451736.1",
+          "gene": "AL591846.1",
+          "ensembl_gene": "ENSG00000224114.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 29447020,
+          "transcript": "ENST00000451736.1",
+          "gene": "AL591846.1",
+          "ensembl_gene": "ENSG00000224114.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 16,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 106441490,
+          "transcript": "ENST00000230914.4",
+          "gene": "MRPS30",
+          "ensembl_gene": "ENSG00000112996.11",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 7,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 167619590,
+          "transcript": "ENST00000297459.4",
+          "gene": "TMEM74",
+          "ensembl_gene": "ENSG00000164841.5",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 16,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 4,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 237714546,
+          "transcript": "ENST00000544667.1",
+          "gene": "AC084291.1",
+          "ensembl_gene": "ENSG00000256071.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 12,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 13,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 14,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 372267698,
+          "transcript": "ENST00000370396.7",
+          "gene": "MTM1",
+          "ensembl_gene": "ENSG00000171100.15",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 9,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 7,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 372271896,
+          "transcript": "ENST00000306167.11",
+          "gene": "MTM1",
+          "ensembl_gene": "ENSG00000171100.15",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 9,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 7,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 372274924,
+          "transcript": "ENST00000490530.1",
+          "gene": "MTM1",
+          "ensembl_gene": "ENSG00000171100.15",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 9,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 7,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 10,
+      "listing_is_truncated_at_50": false
+    },
+    "ARM0-RPS14-03": {
+      "role": "primary",
+      "role_class": "designated",
+      "gene_symbol": "RPS14",
+      "ensembl_gene": "ENSG00000164587",
+      "n_candidate_positions": 1638769,
+      "n_gapped_sites_any_gene": 55,
+      "n_in_other_genes": 31,
+      "n_invisible_to_the_ungapped_rule": 24,
+      "distinct_other_genes_hit": [
+        "AC093106.1",
+        "AL031727.1",
+        "AL121835.1",
+        "AL365357.1",
+        "AP005329.2",
+        "CD274",
+        "DST",
+        "MPRIP",
+        "MPRIPP1",
+        "ULK4"
+      ],
+      "sites_invisible_to_the_ungapped_rule": [
+        {
+          "start": 4192234,
+          "transcript": "ENST00000457263.1",
+          "gene": "AL031727.1",
+          "ensembl_gene": "ENSG00000226396.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 4192236,
+          "transcript": "ENST00000457263.1",
+          "gene": "AL031727.1",
+          "ensembl_gene": "ENSG00000226396.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 25925890,
+          "transcript": "ENST00000455621.1",
+          "gene": "AL365357.1",
+          "ensembl_gene": "ENSG00000213058.3",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 25925892,
+          "transcript": "ENST00000455621.1",
+          "gene": "AL365357.1",
+          "ensembl_gene": "ENSG00000213058.3",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 68286310,
+          "transcript": "ENST00000301831.9",
+          "gene": "ULK4",
+          "ensembl_gene": "ENSG00000168038.11",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 5,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 6,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 7,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 68288950,
+          "transcript": "ENST00000460406.1",
+          "gene": "ULK4",
+          "ensembl_gene": "ENSG00000168038.11",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 5,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 6,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 7,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 68779953,
+          "transcript": "ENST00000452433.1",
+          "gene": "MPRIPP1",
+          "ensembl_gene": "ENSG00000214820.3",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129398248,
+          "transcript": "ENST00000244364.10",
+          "gene": "DST",
+          "ensembl_gene": "ENSG00000151914.20",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129416281,
+          "transcript": "ENST00000421834.6",
+          "gene": "DST",
+          "ensembl_gene": "ENSG00000151914.20",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129434038,
+          "transcript": "ENST00000312431.10",
+          "gene": "DST",
+          "ensembl_gene": "ENSG00000151914.20",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129452069,
+          "transcript": "ENST00000370788.6",
+          "gene": "DST",
+          "ensembl_gene": "ENSG00000151914.20",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 129516962,
+          "transcript": "ENST00000361203.7",
+          "gene": "DST",
+          "ensembl_gene": "ENSG00000151914.20",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 131677485,
+          "transcript": "ENST00000404250.1",
+          "gene": "AL121835.1",
+          "ensembl_gene": "ENSG00000220131.1",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 131677487,
+          "transcript": "ENST00000404250.1",
+          "gene": "AL121835.1",
+          "ensembl_gene": "ENSG00000220131.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 11,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 153901876,
+          "transcript": "ENST00000437271.1",
+          "gene": "AC093106.1",
+          "ensembl_gene": "ENSG00000236238.2",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 153901878,
+          "transcript": "ENST00000437271.1",
+          "gene": "AC093106.1",
+          "ensembl_gene": "ENSG00000236238.2",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 1,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 12,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 172371979,
+          "transcript": "ENST00000381573.8",
+          "gene": "CD274",
+          "ensembl_gene": "ENSG00000120217.14",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 14,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 4,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 172375626,
+          "transcript": "ENST00000381577.4",
+          "gene": "CD274",
+          "ensembl_gene": "ENSG00000120217.14",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 14,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 4,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 295933663,
+          "transcript": "ENST00000651222.2",
+          "gene": "MPRIP",
+          "ensembl_gene": "ENSG00000133030.22",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 295950749,
+          "transcript": "ENST00000395811.9",
+          "gene": "MPRIP",
+          "ensembl_gene": "ENSG00000133030.22",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 295961621,
+          "transcript": "ENST00000341712.8",
+          "gene": "MPRIP",
+          "ensembl_gene": "ENSG00000133030.22",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 295965049,
+          "transcript": "ENST00000584936.2",
+          "gene": "MPRIP",
+          "ensembl_gene": "ENSG00000133030.22",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 295965491,
+          "transcript": "ENST00000584067.5",
+          "gene": "MPRIP",
+          "ensembl_gene": "ENSG00000133030.22",
+          "alignments": [
+            {
+              "case": "target_insertion",
+              "guide_position_1based": 11,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 6,
+          "invisible_to_the_ungapped_rule": true
+        },
+        {
+          "start": 312258575,
+          "transcript": "ENST00000580139.1",
+          "gene": "AP005329.2",
+          "ensembl_gene": "ENSG00000265399.1",
+          "alignments": [
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 5,
+              "mismatches_beside_the_indel": 1
+            },
+            {
+              "case": "guide_deletion",
+              "guide_position_1based": 6,
+              "mismatches_beside_the_indel": 1
+            }
+          ],
+          "ungapped_hamming_at_the_same_start": 8,
+          "invisible_to_the_ungapped_rule": true
+        }
+      ],
+      "n_sites_listed": 24,
+      "listing_is_truncated_at_50": false
+    }
+  },
+  "verdict": "PASS",
+  "verdict_meaning": "PASS: the ungapped rule has a measurable blind spot, of at least the size counted here. FAIL: no site in the declared error model was found that the ungapped rule missed, on this corpus for these duplexes.",
+  "what_this_stage_does_NOT_establish": [
+    "that any duplex is specificity-screened; pre-registration refusal 64 is binding and gap G16 stays open",
+    "that these counts are the whole blind spot; the error model is bounded at one indel and one mismatch, so every count is a lower bound",
+    "that an alignment-detectable site silences anything; overall sequence identity is a poor predictor of RNA-interference off-target silencing, and a distance count is not a biological prediction",
+    "anything about the second orientation; only the guide-complement-site orientation was screened"
+  ]
+}

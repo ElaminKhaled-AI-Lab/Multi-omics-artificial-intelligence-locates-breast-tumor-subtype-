@@ -1,0 +1,10 @@
+{
+  "test": "is relative_activity independent of gamma?",
+  "comparison": "relative_activity vs gamma / gamma(perfect-match sgRNA)",
+  "n_sgRNA": 128,
+  "max_abs_deviation": 4.6748873661073276e-09,
+  "mean_abs_deviation": 5.237687840899992e-10,
+  "independent": false,
+  "verdict": "FAIL - the axes are the same quantity",
+  "consequence": "S* cannot be estimated from this file. relative_activity is the phenotype normalised to the perfect-match guide, so a half-maximal crossing is fixed at 0.500 by construction. An independent knockdown measurement is required: the Perturb-seq expression matrix, or the paper's qPCR/FACS data."
+}

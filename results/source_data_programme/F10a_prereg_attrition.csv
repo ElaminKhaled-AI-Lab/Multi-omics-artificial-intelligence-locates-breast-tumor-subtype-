@@ -1,0 +1,7 @@
+gene,isoform_tier,sites_examined,removed_by_six_compositional_rules,reached_the_specificity_stage,admissible,source_file,source
+RPL9,1,483,457,3,0,results/43_duplex_arm0/PREREG_ATTRITION.json,ours
+RPL9,2,483,457,6,0,results/43_duplex_arm0/PREREG_ATTRITION.json,ours
+RPS14,1,360,350,1,0,results/43_duplex_arm0/PREREG_ATTRITION.json,ours
+RPS14,2,360,350,1,0,results/43_duplex_arm0/PREREG_ATTRITION.json,ours
+ALDOA,1,999,989,0,0,results/43_duplex_arm0/PREREG_ATTRITION.json,ours
+ALDOA,2,999,989,1,0,results/43_duplex_arm0/PREREG_ATTRITION.json,ours

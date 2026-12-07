@@ -1,0 +1,174 @@
+{
+  "generated": "2026-11-21T21:58:06",
+  "source": "GSE132080 (Jost et al. 2020, DOI 10.1038/s41587-019-0387-5)",
+  "configuration": "x = per-cell expression of the targeted gene (10X); y = gamma from the pooled growth screen. Two different assays.",
+  "normalisation": "residual = median target CPM in sgRNA cells / median in non-targeting control cells",
+  "criteria": {
+    "min_sgRNA_per_gene": 4,
+    "min_residual_span": 0.4,
+    "min_usable_genes": 10,
+    "min_cells_per_sgRNA": 10,
+    "fixed_by": "pre-registration record 6, before this run"
+  },
+  "cells": {
+    "singlets_good_coverage": 19594,
+    "assigned_to_phenotyped_sgRNA": 17477,
+    "non_targeting_controls": 2110
+  },
+  "sgRNA_with_axis": 102,
+  "genes_with_any_sgRNA": 20,
+  "per_gene": {
+    "ALDOA": {
+      "n_sgRNA": 5,
+      "residual_min": 0.1185,
+      "residual_max": 0.9873,
+      "residual_span": 0.8688,
+      "usable": true
+    },
+    "ATP5E": {
+      "n_sgRNA": 5,
+      "residual_min": 0.1046,
+      "residual_max": 0.2877,
+      "residual_span": 0.1831,
+      "usable": false
+    },
+    "CAD": {
+      "n_sgRNA": 5,
+      "residual_min": 0.0,
+      "residual_max": 0.0,
+      "residual_span": 0.0,
+      "usable": false
+    },
+    "COX11": {
+      "n_sgRNA": 5,
+      "residual_min": 0.0,
+      "residual_max": 0.0,
+      "residual_span": 0.0,
+      "usable": false
+    },
+    "DUT": {
+      "n_sgRNA": 5,
+      "residual_min": 0.104,
+      "residual_max": 0.2101,
+      "residual_span": 0.1061,
+      "usable": false
+    },
+    "EIF2S1": {
+      "n_sgRNA": 5,
+      "residual_min": 0.0,
+      "residual_max": 0.8952,
+      "residual_span": 0.8952,
+      "usable": true
+    },
+    "GATA1": {
+      "n_sgRNA": 6,
+      "residual_min": 0.0,
+      "residual_max": 0.846,
+      "residual_span": 0.846,
+      "usable": true
+    },
+    "GNB2L1": {
+      "n_sgRNA": 5,
+      "residual_min": 0.1144,
+      "residual_max": 0.475,
+      "residual_span": 0.3606,
+      "usable": false
+    },
+    "HSPA5": {
+      "n_sgRNA": 5,
+      "residual_min": 0.0,
+      "residual_max": 0.5464,
+      "residual_span": 0.5464,
+      "usable": true
+    },
+    "HSPA9": {
+      "n_sgRNA": 5,
+      "residual_min": 0.1797,
+      "residual_max": 0.5824,
+      "residual_span": 0.4027,
+      "usable": true
+    },
+    "HSPE1": {
+      "n_sgRNA": 5,
+      "residual_min": 0.1203,
+      "residual_max": 0.3487,
+      "residual_span": 0.2284,
+      "usable": false
+    },
+    "POLR1D": {
+      "n_sgRNA": 5,
+      "residual_min": 0.1097,
+      "residual_max": 0.2097,
+      "residual_span": 0.1,
+      "usable": false
+    },
+    "POLR2H": {
+      "n_sgRNA": 5,
+      "residual_min": 0.0,
+      "residual_max": 0.3755,
+      "residual_span": 0.3755,
+      "usable": false
+    },
+    "RAN": {
+      "n_sgRNA": 5,
+      "residual_min": 0.6613,
+      "residual_max": 0.8764,
+      "residual_span": 0.2151,
+      "usable": false
+    },
+    "RPL9": {
+      "n_sgRNA": 5,
+      "residual_min": 0.1306,
+      "residual_max": 0.5081,
+      "residual_span": 0.3775,
+      "usable": false
+    },
+    "RPS14": {
+      "n_sgRNA": 6,
+      "residual_min": 0.1034,
+      "residual_max": 0.7517,
+      "residual_span": 0.6483,
+      "usable": true
+    },
+    "RPS15": {
+      "n_sgRNA": 5,
+      "residual_min": 0.1342,
+      "residual_max": 0.9475,
+      "residual_span": 0.8133,
+      "usable": true
+    },
+    "RPS18": {
+      "n_sgRNA": 5,
+      "residual_min": 0.1358,
+      "residual_max": 0.507,
+      "residual_span": 0.3712,
+      "usable": false
+    },
+    "SEC61A1": {
+      "n_sgRNA": 5,
+      "residual_min": 0.0,
+      "residual_max": 0.6333,
+      "residual_span": 0.6333,
+      "usable": true
+    },
+    "TUBB": {
+      "n_sgRNA": 5,
+      "residual_min": 0.1452,
+      "residual_max": 0.4645,
+      "residual_span": 0.3193,
+      "usable": false
+    }
+  },
+  "usable_genes": [
+    "ALDOA",
+    "EIF2S1",
+    "GATA1",
+    "HSPA5",
+    "HSPA9",
+    "RPS14",
+    "RPS15",
+    "SEC61A1"
+  ],
+  "n_usable_genes": 8,
+  "verdict": "FAIL"
+}

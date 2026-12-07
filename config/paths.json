@@ -1,0 +1,99 @@
+{
+ "_comment": "Project 2 path resolution. Every stage resolves paths through this file only. Roots contain spaces; all shell crossings must quote.",
+ "project1_root": "/path/to/project1",
+ "project2_root": "/path/to/project2",
+ "project2_marker": "PROJECT2_ROOT",
+ "tcga_source_dir": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)",
+ "layers": {
+  "expression_tpm": "TCGA-BRCA.star_tpm.tsv.gz",
+  "expression_counts": "TCGA-BRCA.star_counts.tsv.gz",
+  "methylation450": "brca_TCGA-BRCA.methylation450.tsv",
+  "methylation27": "TCGA-BRCA.methylation27.tsv.gz",
+  "cnv_gene_ascat3": "TCGA-BRCA.gene-level_ascat3.tsv.gz",
+  "cnv_gene_absolute": "TCGA-BRCA.gene-level_absolute.tsv.gz",
+  "cnv_allele_ascat3": "TCGA-BRCA.allele_cnv_ascat3.tsv.gz",
+  "mutation_wxs": "TCGA-BRCA.somaticmutation_wxs.tsv.gz",
+  "mirna": "TCGA-BRCA.mirna.tsv.gz",
+  "protein_rppa": "TCGA-BRCA.protein.tsv.gz",
+  "accessibility_atac": "brca_brca_peak_Log2Counts_dedup",
+  "clinical": "TCGA-BRCA.clinical.tsv.gz",
+  "survival": "TCGA-BRCA.survival.tsv.gz",
+  "gene_probemap": "gencode.v36.annotation.gtf.gene.probemap"
+ },
+ "external": {
+  "pam50_atac_subset": "brca_pam50",
+  "cptac_cbioportal": "/path/to/data/CBboportal/breast_cptac_gdc.tar.gz",
+  "msk_2018": "/path/to/data/CBboportal/breast_msk_2018.tar.gz",
+  "pam50_full_DEPRECATED": "/path/to/data/brca_pam50_full.tsv",
+  "pam50_pancanatlas_verified": "results/02_acquire/pancan_subtype/TCGASubtype.20170308.tsv.gz",
+  "pam50_note": "2026-11-22, G5: brca_pam50_full.tsv is DEPRECATED as a label source. Its 981 label values are verified identical to the PanCanAtlas table (0 mismatches of 981, stage 19), but it silently drops 116 of the 1,097 BRCA primary tumours in that source by a rule no file on disk reproduces. The drop is not subtype-selective (chi2 4.2325, p = 0.3755). Use pam50_pancanatlas_verified instead: TCGASubtype.20170308.tsv.gz, md5 b1d07433e6009878ef2d3a14526535cb, sha256 fa8f77e8b1075805befb6b39c0196b66c588c97fcb057d8ab1a2e321c6041975, supplied by the operator 2026-11-22; take Subtype_Selected rows beginning 'BRCA.' with sample-type code 01, mapping 'BRCA.X' to 'BRCA_X'. On the harmonised 528-patient cohort this labels all 528 (was 509) with ZERO label conflicts; basal-like goes 86 to 88."
+ },
+ "project1_reuse": {
+  "availability_matrix": "results/01_cohort/availability_matrix.tsv",
+  "cohort_definition": "results/01_cohort/cohort_definition.json",
+  "matrices_dir": "results/03_matrices",
+  "gene_probemap": "reference"
+ },
+ "not_yet_acquired": {
+  "receptor_status_ihc": "ER/PR/HER2 IHC status. ABSENT from the GDC-hub clinical file. BRCA_clinicalMatrix.gz in Breast_Cancer/ is 0 bytes (failed download). Required for any clinical-TNBC definition. See docs/DATA_GAPS.md G1.",
+  "sirna_efficacy_benchmarks": "Public siRNA efficacy datasets for predictor benchmarking. See G3.",
+  "metabric": "METABRIC for outcome replication with adequate event count. See G4.",
+  "depmap_remainder": "DepMap mutation and fusion tables for HCC1937 and the breast panel. The CRISPR, expression and model tables ARE acquired and md5-verified (see acquired.depmap_24Q4), so G2 is PARTIALLY CLOSED, not blocking in full. Corrected 2026-11-22, pre-registration record 20 ruling 7, after the record was found to list DepMap wholesale as unacquired."
+ },
+ "external_resources": {
+  "loeuf": {
+   "path": "results/02_acquire/baselines_dosage/gnomad.v2.1.1.lof_metrics.by_gene.txt.bgz",
+   "column": "oe_lof_upper",
+   "citation": "Karczewski et al. 2020, DOI 10.1038/s41586-020-2308-7",
+   "role": "mandatory S* baseline (ARCHITECTURE M3)"
+  },
+  "phaplo_ptriplo": {
+   "path": "results/02_acquire/baselines_dosage/Collins_rCNV_2022.dosage_sensitivity_scores.tsv.gz",
+   "citation": "Collins et al. 2022, DOI 10.1016/j.cell.2022.06.036",
+   "role": "mandatory S* baseline (ARCHITECTURE M3)",
+   "limitation": "autosomal only; genes without a score are uncovered, not unconstrained"
+  },
+  "hart_reference_sets": {
+   "core_essential": "results/02_acquire/reference_genesets/CEGv2.txt",
+   "non_essential": "results/02_acquire/reference_genesets/NEGv1.txt",
+   "role": "mandatory external anchors for per-line cross-screen calibration (ARCHITECTURE v0.7 calibration contract)",
+   "citations": [
+    "Hart et al. 2017 G3, DOI 10.1534/g3.117.041277",
+    "Hart et al. 2014 Mol Syst Biol, DOI 10.15252/msb.20145216"
+   ]
+  },
+  "confounder_block": {
+   "dir": "results/02_acquire/confounders",
+   "files": [
+    "OmicsAbsoluteCNGene.csv",
+    "AvanaGuideMap.csv",
+    "OmicsSomaticMutationsMatrixDamaging.csv",
+    "Collins_rCNV_2022.gene_features_matrix.tar.gz",
+    "ensembl_paralogs_pc.tsv",
+    "hgnc_complete_set.txt"
+   ],
+   "retained_failed_acquisition": "ensembl_paralogs.tsv - the first BioMart query returned only non-coding RNA families and zero paralogues for TP53/CDK4/MTOR/ALDOA; retained with its note rather than deleted. Use ensembl_paralogs_pc.tsv.",
+   "role": "Gate X confounder block (pre-registration record 9)"
+  }
+ },
+ "acquired": {
+  "depmap_24Q4": {
+   "dir": "results/02_acquire/depmap_24Q4",
+   "files_verified_by_md5": [
+    "Model.csv (675210d17675f3517b0ce39a3c274f16)",
+    "CRISPRGeneEffect.csv (6edf7ade09b9b34199210b559d4745d3)",
+    "OmicsExpressionProteinCodingGenesTPMLogp1.csv (71794802b750ce77c422dad0720a40af)"
+   ],
+   "also_present": [
+    "CRISPRInferredGuideEfficacy.csv",
+    "README.txt",
+    "RELEASE.json"
+   ],
+   "note": "acquired 2026-11-21, md5s verified against the figshare manifest; see that directory's PROVENANCE.json"
+  },
+  "demeter2_rnai": {
+   "dir": "results/02_acquire/demeter2_rnai",
+   "note": "DEMETER2 2020 (figshare 6025238 v6). Gene dep scores, their posterior SDs, shRNA mapping, sample info. CROSS-ERA against CRISPR 24Q4 - declare it in every output."
+  }
+ }
+}

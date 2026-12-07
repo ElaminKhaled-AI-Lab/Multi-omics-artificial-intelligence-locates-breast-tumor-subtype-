@@ -1,0 +1,7 @@
+layer_removed,mean_paired_difference,paired_sd,ci_lo,ci_hi,site_grouped_single_partition,exceeds_declared_bar_0_0200,exceeds_noise_floor_0_0162,sign_agrees_with_single_partition
+expression,-0.0415,0.0093,-0.0456,-0.0375,-0.0417,1,1,1
+methylation,-0.001,0.0092,-0.0047,0.0031,-0.0076,0,0,1
+cnv,0.0032,0.0094,-0.0008,0.0073,-0.0057,0,0,0
+mutation,0.018,0.009,0.0143,0.0219,0.0208,0,1,1
+mirna,0.0005,0.0083,-0.0031,0.004,-0.0038,0,0,0
+rppa,0.0068,0.0077,0.0036,0.01,0.0,0,0,1

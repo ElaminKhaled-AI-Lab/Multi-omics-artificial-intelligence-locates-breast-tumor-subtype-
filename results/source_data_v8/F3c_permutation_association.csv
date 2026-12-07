@@ -1,0 +1,3 @@
+state,mean_abs_F,null_lo,null_hi
+before permutation,10.321,0.8379,1.1314
+after permutation,0.9682,0.8379,1.1314

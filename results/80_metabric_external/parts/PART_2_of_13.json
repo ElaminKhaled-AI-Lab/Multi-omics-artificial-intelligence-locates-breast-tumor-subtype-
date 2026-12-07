@@ -1,0 +1,352 @@
+{
+  "chunk": 2,
+  "of": 13,
+  "n_jobs_in_chunk": 7,
+  "jobs": [
+    {
+      "draw": 0,
+      "budget": 1000
+    },
+    {
+      "draw": 3,
+      "budget": 2000
+    },
+    {
+      "draw": 6,
+      "budget": 3000
+    },
+    {
+      "draw": 10,
+      "budget": 500
+    },
+    {
+      "draw": 13,
+      "budget": 1000
+    },
+    {
+      "draw": 16,
+      "budget": 2000
+    },
+    {
+      "draw": 19,
+      "budget": 3000
+    }
+  ],
+  "prereg_constants": {
+    "layers": [
+      "expression",
+      "cnv",
+      "mutation"
+    ],
+    "variance_prefilter_per_modality": 5000,
+    "total_budgets": [
+      500,
+      1000,
+      2000,
+      3000
+    ],
+    "arms": {
+      "T": "transcriptome alone at total budget b",
+      "P": "pooled selection over the three-layer concatenation, total b",
+      "E": "equal allocation, floor(b/3) per layer"
+    },
+    "n_draws_protocol_A": 20,
+    "protocol_A_seed_base": 20261201,
+    "n_folds": 5,
+    "estimator": "L2 multinomial logistic, C=0.1, lbfgs, max_iter=20000, tol=1e-6 (the configuration stage 32 used on the TCGA five-class endpoint, unchanged)",
+    "max_iter": 20000,
+    "noise_floor": 0.0162,
+    "blas_threads": "1"
+  },
+  "results": {
+    "draw_00|b_1000|T": {
+      "accuracy": 0.8058,
+      "macro_f1": 0.7782,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    },
+    "draw_00|b_1000|P": {
+      "accuracy": 0.8052,
+      "macro_f1": 0.7759,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "pooled_share_last_fold": {
+        "expression": 988,
+        "cnv": 11,
+        "mutation": 1
+      }
+    },
+    "draw_00|b_1000|E": {
+      "accuracy": 0.7967,
+      "macro_f1": 0.7638,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        839,
+        839,
+        839,
+        839,
+        839
+      ]
+    },
+    "draw_03|b_2000|T": {
+      "accuracy": 0.8047,
+      "macro_f1": 0.7749,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ]
+    },
+    "draw_03|b_2000|P": {
+      "accuracy": 0.8018,
+      "macro_f1": 0.7734,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "pooled_share_last_fold": {
+        "expression": 1688,
+        "cnv": 311,
+        "mutation": 1
+      }
+    },
+    "draw_03|b_2000|E": {
+      "accuracy": 0.8007,
+      "macro_f1": 0.7747,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        1505,
+        1505,
+        1505,
+        1505,
+        1505
+      ]
+    },
+    "draw_06|b_3000|T": {
+      "accuracy": 0.8075,
+      "macro_f1": 0.7763,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ]
+    },
+    "draw_06|b_3000|P": {
+      "accuracy": 0.8064,
+      "macro_f1": 0.7704,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      "pooled_share_last_fold": {
+        "expression": 2158,
+        "cnv": 841,
+        "mutation": 1
+      }
+    },
+    "draw_06|b_3000|E": {
+      "accuracy": 0.8109,
+      "macro_f1": 0.7804,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        2173,
+        2173,
+        2173,
+        2173,
+        2173
+      ]
+    },
+    "draw_10|b_500|T": {
+      "accuracy": 0.8235,
+      "macro_f1": 0.797,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ]
+    },
+    "draw_10|b_500|P": {
+      "accuracy": 0.8195,
+      "macro_f1": 0.7926,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "pooled_share_last_fold": {
+        "expression": 499,
+        "cnv": 0,
+        "mutation": 1
+      }
+    },
+    "draw_10|b_500|E": {
+      "accuracy": 0.791,
+      "macro_f1": 0.7502,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        498,
+        498,
+        498,
+        498,
+        498
+      ]
+    },
+    "draw_13|b_1000|T": {
+      "accuracy": 0.8149,
+      "macro_f1": 0.7865,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    },
+    "draw_13|b_1000|P": {
+      "accuracy": 0.8178,
+      "macro_f1": 0.787,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "pooled_share_last_fold": {
+        "expression": 999,
+        "cnv": 0,
+        "mutation": 1
+      }
+    },
+    "draw_13|b_1000|E": {
+      "accuracy": 0.8041,
+      "macro_f1": 0.769,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        839,
+        839,
+        839,
+        839,
+        839
+      ]
+    },
+    "draw_16|b_2000|T": {
+      "accuracy": 0.8064,
+      "macro_f1": 0.7797,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ]
+    },
+    "draw_16|b_2000|P": {
+      "accuracy": 0.8069,
+      "macro_f1": 0.779,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "pooled_share_last_fold": {
+        "expression": 1694,
+        "cnv": 305,
+        "mutation": 1
+      }
+    },
+    "draw_16|b_2000|E": {
+      "accuracy": 0.8064,
+      "macro_f1": 0.7795,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        1505,
+        1505,
+        1505,
+        1505,
+        1505
+      ]
+    },
+    "draw_19|b_3000|T": {
+      "accuracy": 0.8018,
+      "macro_f1": 0.7687,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ]
+    },
+    "draw_19|b_3000|P": {
+      "accuracy": 0.8098,
+      "macro_f1": 0.7802,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      "pooled_share_last_fold": {
+        "expression": 2140,
+        "cnv": 859,
+        "mutation": 1
+      }
+    },
+    "draw_19|b_3000|E": {
+      "accuracy": 0.8075,
+      "macro_f1": 0.7778,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        2173,
+        2173,
+        2173,
+        2173,
+        2173
+      ]
+    }
+  },
+  "code_sha256_16": "fa062a661f8f07f3",
+  "generated_utc": "2026-12-01T02:32:11+00:00"
+}

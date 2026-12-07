@@ -1,0 +1,5 @@
+relaxation,artifact_key,order,admissible,separable_by_50nt,windows_examined,space_tier,isoform_tier,source_file,source
+As Published (a4),as_published_a4_gc_0.30_0.52_duplicate_counted_as_off_target,1,0,0,999,A,2,results/43_binding_constraint/BINDING_CONSTRAINT.json,ours
+GC Window Removed Entirely,gc_window_REMOVED_ENTIRELY_duplicate_still_counted_as_off_target,2,0,0,999,A,2,results/43_binding_constraint/BINDING_CONSTRAINT.json,ours
+Duplicate Annotation Merged (a5),gc_as_published_DUPLICATE_MERGED_into_the_target_a5,3,8,4,999,A,2,results/43_binding_constraint/BINDING_CONSTRAINT.json,ours
+Both Relaxed,both_relaxed,4,63,10,999,A,2,results/43_binding_constraint/BINDING_CONSTRAINT.json,ours

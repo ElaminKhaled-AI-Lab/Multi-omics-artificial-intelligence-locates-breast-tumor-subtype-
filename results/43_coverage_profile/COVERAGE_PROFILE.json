@@ -1,0 +1,111 @@
+{
+  "stage": "43_coverage_profile",
+  "what_this_measures": "for every 19-nt window of each gene's scaffold transcript, the number of that gene's protein-coding isoforms containing it. This is the quantity stage 43's isoform tiers approximate; for RPL9 the tier-2 requirement set reduces to the scaffold alone, so the tier measured nothing and this profile is what must be read instead (amendment A3.1).",
+  "input": {
+    "path": "/path/to/project1/reference/transcriptome.fa.gz"
+  },
+  "genes": [
+    {
+      "gene_symbol": "RPL9",
+      "ensembl_gene": "ENSG00000163682",
+      "scaffold_transcript": "ENST00000645496.2",
+      "scaffold_length": 2420,
+      "uniprot_accession": "P32969",
+      "orf_1based": [
+        193,
+        771
+      ],
+      "protein_coding_isoforms": 7,
+      "coverage_histogram_over_all_windows": {
+        "1": 1554,
+        "2": 168,
+        "3": 10,
+        "4": 24,
+        "5": 50,
+        "6": 385,
+        "7": 211
+      },
+      "full_coverage_blocks_1based": [
+        [
+          355,
+          444
+        ],
+        [
+          596,
+          752
+        ]
+      ],
+      "full_coverage_nt": 247,
+      "within_the_tier_A_cds_window": {
+        "windows": 483,
+        "coverage_min": 5,
+        "coverage_max": 7,
+        "windows_at_full_coverage": 211
+      }
+    },
+    {
+      "gene_symbol": "RPS14",
+      "ensembl_gene": "ENSG00000164587",
+      "scaffold_transcript": "ENST00000401695.8",
+      "scaffold_length": 2314,
+      "uniprot_accession": "P62263",
+      "orf_1based": [
+        208,
+        663
+      ],
+      "protein_coding_isoforms": 5,
+      "coverage_histogram_over_all_windows": {
+        "1": 19,
+        "2": 1784,
+        "3": 5,
+        "4": 54,
+        "5": 434
+      },
+      "full_coverage_blocks_1based": [
+        [
+          206,
+          657
+        ]
+      ],
+      "full_coverage_nt": 452,
+      "within_the_tier_A_cds_window": {
+        "windows": 360,
+        "coverage_min": 4,
+        "coverage_max": 5,
+        "windows_at_full_coverage": 357
+      }
+    },
+    {
+      "gene_symbol": "ALDOA",
+      "ensembl_gene": "ENSG00000149925",
+      "scaffold_transcript": "ENST00000412304.6",
+      "scaffold_length": 1603,
+      "uniprot_accession": "P04075",
+      "orf_1based": [
+        310,
+        1404
+      ],
+      "protein_coding_isoforms": 13,
+      "coverage_histogram_over_all_windows": {
+        "1": 257,
+        "2": 28,
+        "5": 31,
+        "6": 62,
+        "7": 130,
+        "8": 358,
+        "9": 243,
+        "10": 52,
+        "11": 153,
+        "12": 271
+      },
+      "full_coverage_blocks_1based": [],
+      "full_coverage_nt": 0,
+      "within_the_tier_A_cds_window": {
+        "windows": 999,
+        "coverage_min": 7,
+        "coverage_max": 12,
+        "windows_at_full_coverage": 0
+      }
+    }
+  ]
+}

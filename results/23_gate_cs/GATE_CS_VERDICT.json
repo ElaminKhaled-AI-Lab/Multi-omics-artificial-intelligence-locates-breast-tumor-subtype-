@@ -1,0 +1,403 @@
+{
+ "generated": "2026-11-22T11:39:13",
+ "stage": "23 - GATE C-S",
+ "criteria_fixed_by": "pre-registration record 17 section 6, before anything was fitted",
+ "bar_provenance": "CS-2's bar is read at runtime from stage 22's no-signal null p99; it is not typed into the gate script",
+ "config": {
+  "variance_prefilter_per_modality": 5000,
+  "features_per_modality_k": 10,
+  "ridge_penalty": 1.0,
+  "seed": 20261122
+ },
+ "cs_bars": {
+  "single_modality_screened": 0.6243,
+  "concatenation_k10_p60": 0.605,
+  "concatenation_k2_p12": 0.6413,
+  "two_fixed_covariates": 0.6293,
+  "one_fixed_covariate": 0.5942
+ },
+ "bar_rule": "each criterion is judged against the p99 of the no-signal null computed at ITS OWN covariate width and selection rule; a null borrowed across widths is a different criterion",
+ "sources": {
+  "survival": {
+   "path": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)/TCGA-BRCA.survival.tsv.gz",
+   "md5": "b096f1e4f952a6e4a6f1f8617b29fc30"
+  },
+  "clinical": {
+   "path": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)/TCGA-BRCA.clinical.tsv.gz",
+   "md5": "7204a20f7303fab989f7071d1f284803"
+  },
+  "note": "read-only; not acquired by this programme"
+ },
+ "cohort": {
+  "harmonised": 528,
+  "evaluable": 523,
+  "events": 66,
+  "censored": 457
+ },
+ "rppa_caveat": "487 antibodies. A panel, never 'the proteome'.",
+ "imputation": "median imputation INSIDE the training fold for every fitted model, as Gate C did. The two unsupervised diagnostics - CS-0's leading axis and the B0 k-means baseline - are whole-cohort by construction and use whole-cohort medians; this is declared, reads no label, and does not enter CS-2's comparison except through B0.",
+ "null_pipeline_note": "stage 22's no-signal null, from which CS-2's bar is read, ran on random-normal features with no missing values, so the imputation rule cannot shift the bar.",
+ "CS_0_admissibility": {
+  "established_by": "PROVENANCE. Overall survival is recorded in the clinical follow-up table and is not computed from any measured modality.",
+  "supporting_diagnostic": "leading-axis concordance per modality, label-free, orientation taken as max(c, 1-c) and declared",
+  "leading_axis_harrell_c": {
+   "expression": 0.5653,
+   "methylation": 0.5152,
+   "cnv": 0.5272,
+   "mutation": 0.5497,
+   "mirna": 0.5126,
+   "rppa": 0.5573
+  },
+  "reading": "for a censored outcome a high value would indicate strong ASSOCIATION, not derivation, and would not by itself make the endpoint inadmissible. Contrast Gate C's E1, where PC1 alone reached AUROC 0.9897 on a label that IS an expression centroid call.",
+  "verdict": "ADMISSIBLE"
+ },
+ "CS_1_resolution": {
+  "control": "pathologic stage (ordinal I-IV) and age at diagnosis, both external to every omics layer",
+  "patients_with_both": 507,
+  "harrell_c": 0.747,
+  "bar": 0.6293,
+  "bar_source": "stage 22b, no-signal null for TWO FIXED covariates with no screening - the control's own width. Judging it against the screened nulls (0.64 and 0.64) would hold it to a selection-inflated bar it has no reason to clear.",
+  "verdict": "RESOLVED",
+  "consequence": "the endpoint carries recoverable signal at this sample size, so a PASS would be a licence rather than an absence of evidence"
+ },
+ "CS_2_model_class": {
+  "criterion": "PASS only if NO simple omics baseline exceeds the p99 of the no-signal null computed at its own covariate width and selection rule",
+  "baselines": {
+   "B0_degenerate_kmeans": 0.5651,
+   "B1_metadata_only": 0.5446,
+   "B1c_clinical_stage_age": 0.747,
+   "B2_single_expression": 0.5566,
+   "B2_single_methylation": 0.6489,
+   "B2_single_cnv": 0.5355,
+   "B2_single_mutation": 0.5355,
+   "B2_single_mirna": 0.4358,
+   "B2_single_rppa": 0.6762,
+   "B3_concat_k10_p60": 0.6311,
+   "B3b_concat_k2_p12": 0.5616
+  },
+  "baselines_full_precision": {
+   "B0_degenerate_kmeans": "0.5650591142876228",
+   "B1_metadata_only": "0.5446195978892525",
+   "B1c_clinical_stage_age": "0.7470442856188632",
+   "B2_single_expression": "0.5566094449268586",
+   "B2_single_methylation": "0.6488544519404181",
+   "B2_single_cnv": "0.5355019704762541",
+   "B2_single_mutation": "0.5355353683788658",
+   "B2_single_mirna": "0.43580923118028186",
+   "B2_single_rppa": "0.6761739362768018",
+   "B3_concat_k10_p60": "0.6310867677509853",
+   "B3b_concat_k2_p12": "0.561619130318616"
+  },
+  "rounding_note": "the four-decimal values are for reading; every comparison against a bar uses the full-precision value recorded here. Harrell's C on this cohort has 14,971 comparable pairs, so its granularity is 6.68e-05 and two baselines can agree to four decimals while differing.",
+  "bar_applied_to_each": {
+   "B0_degenerate_kmeans": 0.5942,
+   "B2_single_expression": 0.6243,
+   "B2_single_methylation": 0.6243,
+   "B2_single_cnv": 0.6243,
+   "B2_single_mutation": 0.6243,
+   "B2_single_mirna": 0.6243,
+   "B2_single_rppa": 0.6243,
+   "B3_concat_k10_p60": 0.605,
+   "B3b_concat_k2_p12": 0.6413
+  },
+  "status_of_each": {
+   "B0_degenerate_kmeans": "within null",
+   "B2_single_expression": "within null",
+   "B2_single_methylation": "ABOVE",
+   "B2_single_cnv": "within null",
+   "B2_single_mutation": "within null",
+   "B2_single_mirna": "within null",
+   "B2_single_rppa": "ABOVE",
+   "B3_concat_k10_p60": "ABOVE",
+   "B3b_concat_k2_p12": "within null"
+  },
+  "fit_diagnostics": {
+   "B0_degenerate_kmeans": {
+    "folds_fitted": 0,
+    "non_converged": 0,
+    "max_abs_coef": null,
+    "max_gradient_norm": 0.0,
+    "patients_scored": 523,
+    "reasons": [
+     "no fit: a whole-cohort unsupervised cluster assignment scored directly, orientation taken as max(c, 1-c) and declared"
+    ]
+   },
+   "B1_metadata_only": {
+    "folds_fitted": 5,
+    "non_converged": 0,
+    "max_abs_coef": 0.259,
+    "max_gradient_norm": 6.397362384126999e-09,
+    "patients_scored": 523,
+    "reasons": [
+     "gradient below 1e-8"
+    ]
+   },
+   "B1c_clinical_stage_age": {
+    "folds_fitted": 5,
+    "non_converged": 0,
+    "max_abs_coef": 0.766,
+    "max_gradient_norm": 3.3775345449225e-11,
+    "patients_scored": 523,
+    "reasons": [
+     "gradient below 1e-8"
+    ]
+   },
+   "B2_single_expression": {
+    "folds_fitted": 5,
+    "non_converged": 0,
+    "max_abs_coef": 0.488,
+    "max_gradient_norm": 1.4844505282055516e-10,
+    "patients_scored": 523,
+    "reasons": [
+     "gradient below 1e-8"
+    ]
+   },
+   "B2_single_methylation": {
+    "folds_fitted": 5,
+    "non_converged": 0,
+    "max_abs_coef": 0.579,
+    "max_gradient_norm": 1.914856940450062e-13,
+    "patients_scored": 523,
+    "reasons": [
+     "gradient below 1e-8"
+    ]
+   },
+   "B2_single_cnv": {
+    "folds_fitted": 5,
+    "non_converged": 0,
+    "max_abs_coef": 0.3,
+    "max_gradient_norm": 2.4930626179832695e-08,
+    "patients_scored": 523,
+    "reasons": [
+     "gradient below 1e-8",
+     "step below tolerance"
+    ]
+   },
+   "B2_single_mutation": {
+    "folds_fitted": 5,
+    "non_converged": 0,
+    "max_abs_coef": 0.771,
+    "max_gradient_norm": 9.093859366751614e-09,
+    "patients_scored": 523,
+    "reasons": [
+     "gradient below 1e-8"
+    ]
+   },
+   "B2_single_mirna": {
+    "folds_fitted": 5,
+    "non_converged": 0,
+    "max_abs_coef": 0.596,
+    "max_gradient_norm": 3.379908787611473e-10,
+    "patients_scored": 523,
+    "reasons": [
+     "gradient below 1e-8"
+    ]
+   },
+   "B2_single_rppa": {
+    "folds_fitted": 5,
+    "non_converged": 0,
+    "max_abs_coef": 0.554,
+    "max_gradient_norm": 1.9534583736175693e-11,
+    "patients_scored": 523,
+    "reasons": [
+     "gradient below 1e-8"
+    ]
+   },
+   "B3_concat_k10_p60": {
+    "folds_fitted": 5,
+    "non_converged": 0,
+    "max_abs_coef": 0.846,
+    "max_gradient_norm": 1.1190715045698844e-12,
+    "patients_scored": 523,
+    "reasons": [
+     "gradient below 1e-8"
+    ]
+   },
+   "B3b_concat_k2_p12": {
+    "folds_fitted": 5,
+    "non_converged": 0,
+    "max_abs_coef": 0.638,
+    "max_gradient_norm": 6.785781218186432e-10,
+    "patients_scored": 523,
+    "reasons": [
+     "gradient below 1e-8"
+    ]
+   }
+  },
+  "estimability_rule": "a number is a result only if every fold converged and every patient was scored; a nan is never read as 'within null' (pre-registration record 17 ruling 6)",
+  "best_estimable_simple_omics_baseline": "B2_single_rppa",
+  "best_harrell_c": 0.6761739362768018,
+  "baselines_above_their_bar": [
+   "B2_single_methylation",
+   "B2_single_rppa",
+   "B3_concat_k10_p60"
+  ],
+  "baselines_not_estimable": [],
+  "verdict": "FAIL"
+ },
+ "CS_3_power_declaration": {
+  "no_signal_null_screened_single": {
+   "single_modality": {
+    "draws": 200,
+    "mean": 0.5006,
+    "sd": 0.0542,
+    "min": 0.3849,
+    "max": 0.6493,
+    "p05": 0.4189,
+    "p95": 0.589,
+    "p99": 0.6243
+   }
+  },
+  "no_signal_null_concatenation_fixed_optimiser": {
+   "concat_k10_p60": {
+    "k_per_modality": 10,
+    "p_total": 60,
+    "events_per_variable": 1.1,
+    "draws": 200,
+    "non_converged_fits": 0,
+    "total_fits": 1000,
+    "mean": 0.4977,
+    "sd": 0.0503,
+    "min": 0.3749,
+    "max": 0.7012,
+    "p95": 0.5809,
+    "p99": 0.605
+   },
+   "concat_k2_p12": {
+    "k_per_modality": 2,
+    "p_total": 12,
+    "events_per_variable": 5.5,
+    "draws": 200,
+    "non_converged_fits": 0,
+    "total_fits": 1000,
+    "mean": 0.5004,
+    "sd": 0.0524,
+    "min": 0.3621,
+    "max": 0.6515,
+    "p95": 0.5918,
+    "p99": 0.6413
+   }
+  },
+  "stage22c_concatenation_null_superseded": "computed with a diverging plain Newton; 12 paired draws differ by up to 0.1064 in Harrell's C. Replaced by stage 22d. The single-modality null is unaffected: 30 paired draws, max difference 0.000e+00.",
+  "no_signal_null_fixed_width": {
+   "p1_fixed_no_screening": {
+    "draws": 400,
+    "mean": 0.4914,
+    "sd": 0.0496,
+    "min": 0.3564,
+    "max": 0.6173,
+    "p95": 0.5706,
+    "p99": 0.5942
+   },
+   "p2_fixed_no_screening": {
+    "draws": 400,
+    "mean": 0.4963,
+    "sd": 0.0566,
+    "min": 0.3298,
+    "max": 0.6438,
+    "p95": 0.5825,
+    "p99": 0.6293
+   }
+  },
+  "outcome_permutation_null": {
+   "design": "(time, event) pairs permuted JOINTLY across patients on the REAL expression matrix; destroys association, preserves feature covariance and the censoring distribution",
+   "draws": 100,
+   "mean": 0.4997,
+   "sd": 0.0598,
+   "min": 0.3539,
+   "max": 0.6376,
+   "p95": 0.6105,
+   "p99": 0.6317
+  },
+  "bars": {
+   "single_modality_screened": 0.6243,
+   "concatenation_k10_p60": 0.605,
+   "concatenation_k2_p12": 0.6413,
+   "two_fixed_covariates": 0.6293,
+   "one_fixed_covariate": 0.5942
+  },
+  "bars_are_the_nulls_own_p99": true,
+  "concat_bar_at_or_above_permutation_p99": false,
+  "instrument_validation_in_this_run": {
+   "our_gradient_norm": 2.2292224496968654e-09,
+   "gradient_tolerance": 1e-08,
+   "agreement_tolerance": 1e-06,
+   "tie_handling": "Efron",
+   "reference": "lifelines CoxPHFitter, penalizer 0, precision 1e-12",
+   "max_abs_coef_difference": 2.1012774853446103e-11,
+   "reference_gradient_norm": 5.859648939398498e-13,
+   "concordance_ours": 0.63150356,
+   "concordance_lifelines": 0.63150356,
+   "max_abs_concordance_difference": 0.0,
+   "verdict": "AGREES"
+  },
+  "instrument_validation_in_the_null_run": {
+   "our_gradient_norm": 1.3425237364289423e-14,
+   "gradient_tolerance": 1e-08,
+   "agreement_tolerance": 1e-06,
+   "tie_handling": "Efron",
+   "reference": "lifelines CoxPHFitter, penalizer 0, precision 1e-12",
+   "max_abs_coef_difference": 5.495603971894525e-15,
+   "reference_gradient_norm": 5.859648939398498e-13,
+   "concordance_ours": 0.63150356,
+   "concordance_lifelines": 0.63150356,
+   "max_abs_concordance_difference": 0.0,
+   "verdict": "AGREES"
+  }
+ },
+ "CS_4_leakage": {
+  "site_grouped_c": 0.5566,
+  "random_split_c": 0.5611,
+  "gap": 0.0045,
+  "fold_membership_alone_c": 0.5299,
+  "reading": "a positive gap means the random split is optimistic and the site-grouped design was the right primary"
+ },
+ "CS_5_arithmetic": {
+  "events": 66,
+  "events_per_fold": {
+   "0": {
+    "n": 105,
+    "events": 29
+   },
+   "1": {
+    "n": 105,
+    "events": 4
+   },
+   "2": {
+    "n": 105,
+    "events": 9
+   },
+   "3": {
+    "n": 104,
+    "events": 12
+   },
+   "4": {
+    "n": 104,
+    "events": 12
+   }
+  },
+  "events_per_variable_single": 6.6,
+  "events_per_variable_concat": 1.1,
+  "k_set_from": "the event count, not from performance"
+ },
+ "gate_C_S": {
+  "verdict": "FAIL",
+  "meaning": "PASS licenses complexity on this endpoint. FAIL forbids building or claiming a novel architecture for it. NO VERDICT means the endpoint could not judge the question and neither answer may be reported.",
+  "condition_on_any_PASS": "a PASS here means the endpoint carries signal (CS-1, clinical) and that no simple OMICS model extracts anything above the no-signal null. It licenses building, not succeeding: any architecture built under it must be evaluated against the CLINICAL baseline, never against noise, and must beat it to be worth reporting. If omics carries no prognostic information at this event count, complexity will not recover it, and that too is a reportable result.",
+  "not_permitted": [
+   "S* in any form",
+   "any architecture-novelty claim on a FAILED or NO VERDICT endpoint",
+   "re-reading Gate C's subtype FAIL as evidence about integration (refusal 27, pre-registration record 17 ruling 3)"
+  ]
+ },
+ "AMENDMENT_1_bar_source_string_quoted_round_numbers": {
+  "type": "additive correction to a descriptive string; no number used in any comparison changed",
+  "the_text": "CS_1_resolution.bar_source said the screened nulls were '0.64 and 0.64'",
+  "the_actual_values": {
+   "single_modality_screened_p99": 0.6243,
+   "concatenation_k10_p60_p99": 0.605,
+   "concatenation_k2_p12_p99": 0.6413
+  },
+  "why_it_matters": "the point the sentence makes is unchanged - CS-1's two fixed covariates must not be judged against a selection-inflated bar - but a rounded pair of identical-looking numbers in an artifact is exactly the kind of thing this programme has learned to distrust. The script text is corrected for future runs."
+ }
+}

@@ -1,0 +1,9 @@
+class,n,kind
+Basal,209,included
+Her2,224,included
+LumA,700,included
+LumB,475,included
+Normal,148,included
+no call,529,excluded
+NC,6,excluded
+claudin-low,218,excluded

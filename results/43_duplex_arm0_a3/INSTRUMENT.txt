@@ -1,0 +1,20 @@
+Instrument that produced this artifact (filter stack "a3"):
+  43_duplex_design.py  IN THIS DIRECTORY
+  sha256[:16] = 1e2ee1673eafc24f, equal to the artifact's own code_sha256_16
+  field and VERIFIED against the copy beside it.
+
+Unlike the three stacks before it, this one did not need anyone to remember to
+freeze it: amendment A3.4 makes the stage copy its own source into its own output
+directory as it writes, and A3.3 takes the digest at the START of the run so a
+mid-run edit cannot record a digest the executed code never had. That is refusal
+60 enforced in code rather than in prose, and it exists because stack a1's
+instrument was lost to an in-place edit earlier the same day.
+
+This stack changes NO admission criterion relative to a2. The proof is in the
+artifacts: the admissible pool is 163 sites for RPL9 and 15 for RPS14 in BOTH
+stacks. What changed is that measured isoform coverage is reported per duplex and
+is the first ranking key, so the selection differs while the pool does not.
+
+Result: RPL9 and RPS14 designed, ALDOA failed. `ORDER_SHEET.md` in this directory
+is generated from the artifact by code/43x_duplex_order_sheet.py and carries the
+caveats that must travel with the sequences.

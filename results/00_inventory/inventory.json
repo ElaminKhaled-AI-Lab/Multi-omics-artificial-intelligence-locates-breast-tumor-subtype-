@@ -1,0 +1,369 @@
+{
+  "generated": "2026-11-26T13:44:15",
+  "config": "config/paths.json",
+  "source_dir": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)",
+  "gates_prespecified": {
+    "Q1_min_complete_case_patients": 300,
+    "Q1_min_basal_like_patients": 60,
+    "Q2_deep_model_min_matched_patients": 500,
+    "Q2_deep_model_min_patients_in_target_subtype": 500,
+    "Q3_min_deaths_in_smallest_compared_subtype": 25,
+    "Q3_min_total_deaths": 150,
+    "Q4_requires_named_agent_or_regimen": true
+  },
+  "layers": {
+    "expression": {
+      "file": "TCGA-BRCA.star_tpm.tsv.gz",
+      "status": "present",
+      "bytes": 342300776,
+      "sha256_head": "360057819bf1ae21",
+      "samples_total": 1226,
+      "samples_primary_tumour": 1106,
+      "patients_primary_tumour": 1095,
+      "orientation": "header"
+    },
+    "methylation": {
+      "file": "brca_TCGA-BRCA.methylation450.tsv",
+      "status": "present",
+      "bytes": 5433038070,
+      "sha256_head": "7968baa6c4795364",
+      "samples_total": 890,
+      "samples_primary_tumour": 789,
+      "patients_primary_tumour": 782,
+      "orientation": "header"
+    },
+    "cnv": {
+      "file": "TCGA-BRCA.gene-level_ascat3.tsv.gz",
+      "status": "present",
+      "bytes": 7195578,
+      "sha256_head": "a09fbd80b3bf8a2b",
+      "samples_total": 1060,
+      "samples_primary_tumour": 1060,
+      "patients_primary_tumour": 1060,
+      "orientation": "header"
+    },
+    "mutation": {
+      "file": "TCGA-BRCA.somaticmutation_wxs.tsv.gz",
+      "status": "present",
+      "bytes": 2454755,
+      "sha256_head": "bb4a54c215e676e3",
+      "samples_total": 89569,
+      "samples_primary_tumour": 89169,
+      "patients_primary_tumour": 969,
+      "orientation": "firstcol"
+    },
+    "mirna": {
+      "file": "TCGA-BRCA.mirna.tsv.gz",
+      "status": "present",
+      "bytes": 6223763,
+      "sha256_head": "02ecc465336502bb",
+      "samples_total": 1202,
+      "samples_primary_tumour": 1091,
+      "patients_primary_tumour": 1078,
+      "orientation": "header"
+    },
+    "protein_rppa": {
+      "file": "TCGA-BRCA.protein.tsv.gz",
+      "status": "present",
+      "bytes": 1826852,
+      "sha256_head": "4016608b9ae6f6ac",
+      "samples_total": 919,
+      "samples_primary_tumour": 881,
+      "patients_primary_tumour": 881,
+      "orientation": "header"
+    },
+    "accessibility": {
+      "file": "brca_brca_peak_Log2Counts_dedup",
+      "status": "present",
+      "bytes": 296884515,
+      "sha256_head": "a4f0ad6e5e87b7ce",
+      "samples_total": 74,
+      "samples_primary_tumour": 74,
+      "patients_primary_tumour": 74,
+      "orientation": "header"
+    },
+    "survival": {
+      "file": "TCGA-BRCA.survival.tsv.gz",
+      "status": "present",
+      "bytes": 9958,
+      "sha256_head": "63b073096c9a0a0a",
+      "samples_total": 1232,
+      "samples_primary_tumour": 1089,
+      "patients_primary_tumour": 1076,
+      "orientation": "firstcol"
+    }
+  },
+  "pam50": {
+    "file": "/path/to/project2/results/02_acquire/pancan_subtype/TCGASubtype.20170308.tsv.gz",
+    "patients": 1097,
+    "distribution": {
+      "BRCA_LumA": 566,
+      "BRCA_Her2": 82,
+      "BRCA_LumB": 217,
+      "BRCA_Basal": 192,
+      "BRCA_Normal": 40
+    },
+    "provenance": "VERIFIED. PanCanAtlas TCGASubtype.20170308, BRCA primary tumours (sample-type code 01), md5 b1d07433e6009878ef2d3a14526535cb. G5 is CLOSED: 0 missing and 0 mismatches of 981 against the derived file, which is nonetheless deprecated as a source because it silently drops 116 of the 1,097 primary tumours (refusal 26)."
+  },
+  "intersections": {
+    "L4_core (expr+meth+cnv+mut)": {
+      "patients": 656,
+      "pam50": {
+        "BRCA_LumA": 343,
+        "BRCA_LumB": 133,
+        "BRCA_Basal": 113,
+        "BRCA_Her2": 39,
+        "BRCA_Normal": 28
+      },
+      "basal_like": 113
+    },
+    "L5 (+miRNA)": {
+      "patients": 648,
+      "pam50": {
+        "BRCA_LumA": 342,
+        "BRCA_LumB": 132,
+        "BRCA_Basal": 107,
+        "BRCA_Her2": 39,
+        "BRCA_Normal": 28
+      },
+      "basal_like": 107
+    },
+    "L6 (+RPPA protein)": {
+      "patients": 528,
+      "pam50": {
+        "BRCA_LumA": 274,
+        "BRCA_LumB": 111,
+        "BRCA_Basal": 88,
+        "BRCA_Her2": 35,
+        "BRCA_Normal": 20
+      },
+      "basal_like": 88
+    },
+    "L6 + survival": {
+      "patients": 523,
+      "pam50": {
+        "BRCA_LumA": 272,
+        "BRCA_LumB": 111,
+        "BRCA_Basal": 86,
+        "BRCA_Her2": 34,
+        "BRCA_Normal": 20
+      },
+      "basal_like": 86
+    },
+    "L7 (+ATAC accessibility)": {
+      "patients": 35,
+      "pam50": {
+        "BRCA_LumA": 17,
+        "BRCA_LumB": 9,
+        "BRCA_Basal": 6,
+        "BRCA_Normal": 2,
+        "BRCA_Her2": 1
+      },
+      "basal_like": 6
+    },
+    "L4 + ATAC": {
+      "patients": 38,
+      "pam50": {
+        "BRCA_LumA": 17,
+        "BRCA_LumB": 10,
+        "BRCA_Basal": 8,
+        "BRCA_Normal": 2,
+        "BRCA_Her2": 1
+      },
+      "basal_like": 8
+    }
+  },
+  "overall_survival": {
+    "patients_with_os_primary_tumour": 1076,
+    "L4_core": {
+      "BRCA_LumA": {
+        "n": 341,
+        "deaths": 32,
+        "death_fraction": 0.0938,
+        "median_followup_days": 847.0
+      },
+      "BRCA_LumB": {
+        "n": 133,
+        "deaths": 23,
+        "death_fraction": 0.1729,
+        "median_followup_days": 785.0
+      },
+      "BRCA_Basal": {
+        "n": 111,
+        "deaths": 14,
+        "death_fraction": 0.1261,
+        "median_followup_days": 722.0
+      },
+      "BRCA_Her2": {
+        "n": 37,
+        "deaths": 6,
+        "death_fraction": 0.1622,
+        "median_followup_days": 622.0
+      },
+      "BRCA_Normal": {
+        "n": 28,
+        "deaths": 5,
+        "death_fraction": 0.1786,
+        "median_followup_days": 915.0
+      }
+    },
+    "L4_core_total_deaths": 80,
+    "whole_cohort": {
+      "BRCA_LumA": {
+        "n": 558,
+        "deaths": 66,
+        "death_fraction": 0.1183,
+        "median_followup_days": 878.0
+      },
+      "BRCA_LumB": {
+        "n": 212,
+        "deaths": 34,
+        "death_fraction": 0.1604,
+        "median_followup_days": 767.0
+      },
+      "BRCA_Basal": {
+        "n": 188,
+        "deaths": 27,
+        "death_fraction": 0.1436,
+        "median_followup_days": 858.0
+      },
+      "BRCA_Her2": {
+        "n": 77,
+        "deaths": 16,
+        "death_fraction": 0.2078,
+        "median_followup_days": 789.0
+      },
+      "BRCA_Normal": {
+        "n": 39,
+        "deaths": 7,
+        "death_fraction": 0.1795,
+        "median_followup_days": 1104.0
+      },
+      "NO_PAM50_CALL": {
+        "n": 2,
+        "deaths": 0,
+        "death_fraction": 0.0,
+        "median_followup_days": 592.0
+      }
+    },
+    "whole_cohort_total_deaths": 150
+  },
+  "clinical": {
+    "n_columns": 85,
+    "receptor_status_columns_found": [],
+    "treatment_columns_found": [
+      "prior_treatment.diagnoses",
+      "treatment_id.treatments.diagnoses",
+      "submitter_id.treatments.diagnoses",
+      "treatment_type.treatments.diagnoses",
+      "treatment_or_therapy.treatments.diagnoses",
+      "created_datetime.treatments.diagnoses",
+      "updated_datetime.treatments.diagnoses",
+      "state.treatments.diagnoses"
+    ],
+    "treatment_type_values": {
+      "['Pharmaceutical Therapy, NOS', 'Radiation Therapy, NOS']": 620,
+      "['Radiation Therapy, NOS', 'Pharmaceutical Therapy, NOS']": 634,
+      "": 1
+    },
+    "treatment_or_therapy_values": {
+      "['no', 'yes']": 212,
+      "['yes', 'yes']": 593,
+      "['not reported', 'not reported']": 133,
+      "['no', 'no']": 119,
+      "['yes', 'no']": 187,
+      "['not reported', 'no']": 2,
+      "['not reported', 'yes']": 2,
+      "['no', 'not reported']": 3,
+      "['yes', 'not reported']": 3,
+      "": 1
+    },
+    "named_agent_or_regimen_available": false
+  },
+  "gate0": {
+    "Q1_complete_case_size": {
+      "question": "Do enough patients carry every required layer?",
+      "observed": {
+        "L6_patients": 528,
+        "L6_basal_like": 88
+      },
+      "criterion": ">= 300 patients and >= 60 basal-like",
+      "verdict": "PASS"
+    },
+    "Q2_model_class": {
+      "question": "Does matched n support a deep architecture AS THE CONTRIBUTION?",
+      "observed": {
+        "L6_patients": 528,
+        "L6_basal_like": 88
+      },
+      "criterion": "deep model defensible only at >= 500 matched patients for pan-subtype training, and the same within the target subtype for a subtype-specific model",
+      "verdict_pan_subtype": "PASS",
+      "verdict_tnbc_specific": "FAIL",
+      "consequence_if_fail": "Deep architecture may not be named as the contribution. Novelty must move to the estimand, the estimator or the evaluation quantity. Depth is an optional extension, reported only after the model-class gate."
+    },
+    "Q3_aggressiveness_answerable": {
+      "question": "Can THIS cohort establish which subtype is most aggressive by outcome?",
+      "observed": {
+        "total_deaths_in_L4_core": 80,
+        "deaths_in_smallest_compared_subtype": 6,
+        "by_subtype": {
+          "BRCA_LumA": {
+            "n": 341,
+            "deaths": 32,
+            "death_fraction": 0.0938,
+            "median_followup_days": 847.0
+          },
+          "BRCA_LumB": {
+            "n": 133,
+            "deaths": 23,
+            "death_fraction": 0.1729,
+            "median_followup_days": 785.0
+          },
+          "BRCA_Basal": {
+            "n": 111,
+            "deaths": 14,
+            "death_fraction": 0.1261,
+            "median_followup_days": 722.0
+          },
+          "BRCA_Her2": {
+            "n": 37,
+            "deaths": 6,
+            "death_fraction": 0.1622,
+            "median_followup_days": 622.0
+          },
+          "BRCA_Normal": {
+            "n": 28,
+            "deaths": 5,
+            "death_fraction": 0.1786,
+            "median_followup_days": 915.0
+          }
+        }
+      },
+      "criterion": ">= 150 total deaths and >= 25 deaths in each compared subtype",
+      "verdict": "FAIL",
+      "consequence_if_fail": "No subtype may be called 'the most aggressive in this cohort' on outcome evidence from these data. Aggressiveness must be defined by a prespecified composite of grade, stage, nodal status and proliferation, declared as a surrogate, with outcome replication deferred to an external cohort."
+    },
+    "Q4_treatment_resistance_analysable": {
+      "question": "Is treatment resistance an analysable endpoint here?",
+      "observed": {
+        "treatment_type_values": {
+          "['Pharmaceutical Therapy, NOS', 'Radiation Therapy, NOS']": 620,
+          "['Radiation Therapy, NOS', 'Pharmaceutical Therapy, NOS']": 634,
+          "": 1
+        }
+      },
+      "criterion": "requires named agent or regimen per patient",
+      "verdict": "FAIL",
+      "consequence_if_fail": "Drop treatment-resistance mechanism claims from the TCGA-BRCA arm. Resistance may only be addressed through an external resource that records the agent."
+    },
+    "Q5_receptor_status_present": {
+      "question": "Can clinical TNBC (ER-/PR-/HER2-) be defined from the local clinical file?",
+      "observed": {
+        "receptor_status_columns_found": []
+      },
+      "criterion": "ER, PR and HER2 status columns present",
+      "verdict": "FAIL",
+      "consequence_if_fail": "Clinical TNBC is undefined locally. Until G1 is closed, every statement is about PAM50 basal-like, which is not the same population, and must be written as basal-like."
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "stage": "55b",
+ "title": "permutation efficacy and the shared-row control: a declared amendment to stage 55",
+ "generated_utc": "2026-11-27T02:59:59+00:00",
+ "code_file": "code/55b_permutation_efficacy.py",
+ "code_sha256_16": "f7cdcd74e3ffaf99",
+ "code_copy_beside_this_artifact": "55b_permutation_efficacy.py",
+ "amends": "results/55_layer_ablation_fiveclass/, control C55-1",
+ "stage_55_verdict_is_not_reopened": true,
+ "prereg": {
+  "declared_in": "the module docstring of the code copy beside this artifact, written before any number was computed",
+  "spec_lineage": "docs/STAGES_53_54_55_SPEC.md + its addendum + amendments 1 and 2"
+ },
+ "the_peer_premise_that_was_corrected": "this control was requested on the premise that stage 55 used a ROW-WISE permutation, which preserves a block's covariance matrix. Stage 55 in fact draws a fresh independent permutation per column, which does not. The pre-stated expectation was corrected accordingly before computation, because adopting the premise unchanged would have manufactured a failure out of a misreading of the construction. The control that the premise describes was genuinely missing and is run here as C55-3.",
+ "what_this_stage_cannot_establish": [
+  "that the added columns carry no information of any kind; only that the statistic the estimator consumes finds none",
+  "that a different estimator or statistic could not extract something",
+  "anything about the quantity this programme bars; it is absent here under every wording",
+  "that any experiment on cells was performed"
+ ],
+ "prereg_constants": {
+  "variance_prefilter_per_modality": 5000,
+  "univariate_top_per_modality": 500,
+  "permuted_columns_total": 2500,
+  "n_label_permutation_draws": 200,
+  "n_draws_protocol_A": 20,
+  "protocol_A_seed_base": 20261124,
+  "stage55_seed_for_the_reported_permuted_arm": 20261127,
+  "max_iter": 20000,
+  "anchors": {
+   "six_layer_concatenation_site_grouped": 0.8428,
+   "per_column_permuted_arm_site_grouped": 0.8295,
+   "transcriptome_alone_site_grouped": 0.8958,
+   "twice_spread_yardstick": 0.02
+  },
+  "blas_threads": "1"
+ },
+ "C55_2_permutation_efficacy": {
+  "measured_on": "the 2,500 added columns only, never the transcriptome's 500",
+  "statistic": "f_classif against the five-class label, the statistic stage 32's selection step consumes",
+  "label_association_mean_abs_F": {
+   "before_permutation": 10.321,
+   "after_permutation": 0.9682,
+   "label_permuted_null": {
+    "mean": 0.9682,
+    "p2_5": 0.8379,
+    "p97_5": 1.1314
+   },
+   "after_lies_inside_the_null_interval": true
+  },
+  "label_association_max_abs_F": {
+   "before_permutation": 271.0943,
+   "after_permutation": 7.9726,
+   "label_permuted_null": {
+    "mean": 8.5584,
+    "p2_5": 5.7509,
+    "p97_5": 15.6083
+   },
+   "after_at_or_below_the_null_upper_bound": true
+  },
+  "internal_mean_abs_offdiagonal_correlation": {
+   "before_permutation": 0.0634,
+   "after_permutation": 0.0302,
+   "note": "reported for reference, on a declared 600-column subsample for tractability. This collapses BECAUSE the permutation is independent per column; a shared row permutation would leave it exactly unchanged, and that is C55-3 below"
+  },
+  "pre_stated_expectation": "after permutation the label association falls to the label-permuted null level, and the internal correlation also collapses, because the permutation is independent per column",
+  "the_declared_bar": "if the label association does NOT collapse to its null level, the 0.8295 arm is not a noise arm, stage 55's dimensionality reading is UNSUPPORTED, and this stage says so",
+  "C55_2": "PASS",
+  "reading": "the permutation does what stage 55 asserted: the added columns' association with the label is indistinguishable from the label-permuted null in both the mean and the maximum, so no single informative column survives. The 0.8295 arm is a noise arm and stage 55's dimensionality reading is supported by measurement rather than by assertion."
+ },
+ "C55_3_shared_row_permutation": {
+  "design": "one shared row permutation applied to the whole added block, preserving its internal column-by-column covariance exactly while destroying the patient correspondence to the transcriptome and to the label",
+  "why_it_was_missing": "stage 55 permuted each column independently, which destroys internal covariance as well, so the question of whether internal structure alone can cost accuracy was never asked",
+  "internal_mean_abs_offdiagonal_correlation": {
+   "shared_permutation_block": 0.0634,
+   "raw_block": 0.0634,
+   "per_column_permuted_block": 0.0302
+  },
+  "site_grouped": {
+   "accuracy": 0.8352,
+   "macro_f1": 0.6779
+  },
+  "anchors": {
+   "six_layer_concatenation_site_grouped": 0.8428,
+   "per_column_permuted_arm_site_grouped": 0.8295,
+   "transcriptome_alone_site_grouped": 0.8958,
+   "twice_spread_yardstick": 0.02
+  },
+  "within_twice_the_spread_of_the_concatenation": true,
+  "within_twice_the_spread_of_the_per_column_permuted_arm": true,
+  "pre_stated_expectation": "if an added block's internal structure alone can cost accuracy, this arm sits near 0.8428; if it cannot, near 0.8295",
+  "C55_3": "indistinguishable_both_anchors_within_the_yardstick",
+  "changes_no_verdict": "stage 55's verdict stands whatever this returns"
+ }
+}

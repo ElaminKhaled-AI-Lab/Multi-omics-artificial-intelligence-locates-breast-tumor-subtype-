@@ -1,0 +1,296 @@
+{
+  "stage": "43_duplex_arm0",
+  "tag": "arm0",
+  "generated_utc": "2026-11-25T04:45:48.575936+00:00",
+  "arm": "G8 Arm 0, calibration",
+  "licence_to_run_before_gate_m": "docs/G8_TITRATION_DESIGN.md section 9: siRNA sequences for RPL9, RPS14 and ALDOA 'can run now - these are calibration genes, not candidates, so they do not wait on Gate M'.",
+  "what_this_is": "designed candidate duplexes with every sequence-level quantity the design rules require, and with the quantities that have not been measured carried as named empty fields.",
+  "what_this_is_not": [
+    "not a potency prediction: the rule sets are filters and no aggregate activity value is emitted (refusals 55, 56)",
+    "not a novelty claim: no sequence or patent search has been run (gap G13, refusal 54)",
+    "not a therapeutic: no validated systemic route to a basal-like breast tumour exists in this programme (refusal 7)",
+    "not a reagent: nothing here has been synthesised or assayed"
+  ],
+  "inputs": {
+    "transcriptome_fa_gz": {
+      "path": "/path/to/project1/reference/transcriptome.fa.gz",
+      "sha256_16": "d466d80c567789d4",
+      "n_transcripts": 232117
+    },
+    "human_proteome_fasta_gz": {
+      "path": "/path/to/project1/reference/human_proteome.fasta.gz",
+      "sha256_16": "dc8ef8cbf0fc1b85"
+    },
+    "tx2gene_tsv": {
+      "path": "/path/to/project1/reference/tx2gene.tsv",
+      "sha256_16": "47e29c6dadb91ae2"
+    },
+    "note": "all three inputs live in Project 1's reference directory and were read only; nothing there was written."
+  },
+  "design_constants": {
+    "duplex_bp": 19,
+    "overhang_3p": "dTdT",
+    "cds_offset_nt": 75,
+    "gc_window": [
+      0.3,
+      0.52
+    ],
+    "homopolymer_max_run": 3,
+    "inverted_repeat_len": 5,
+    "min_site_separation_nt": 50,
+    "n_primary_per_gene": 3,
+    "n_reserve_per_gene": 2,
+    "seed_positions_guide": [
+      2,
+      7
+    ],
+    "tier2_length_fraction": 0.5
+  },
+  "rules": [
+    {
+      "name": "isoform_complete",
+      "statement": "the 19-nt site occurs in every protein-coding isoform admitted by the isoform tier in force",
+      "provenance": "programme-defined"
+    },
+    {
+      "name": "in_cds_window",
+      "statement": "the site lies inside the longest open reading frame of the scaffold transcript, beginning at least 75 nt after the start codon and ending before the stop codon",
+      "provenance": "convention, following the sequence-space restrictions of Birmingham 2007 (PMID 17853862, DOI 10.1038/nprot.2007.278). The CDS is derived here as the longest ORF, because no CDS annotation is on disk."
+    },
+    {
+      "name": "gc_window",
+      "statement": "GC fraction of the 19-mer lies in [0.30, 0.52]",
+      "provenance": "CONVENTION, NOT A VERIFIED CITATION. Reynolds 2004 (PMID 14758366, DOI 10.1038/nbt936) reports the direction only - low G/C content - in the text that was read. The numeric window was not read from the paper body and must not be attributed to it (refusal 57)."
+    },
+    {
+      "name": "no_homopolymer_run",
+      "statement": "no run of more than 3 identical nucleotides",
+      "provenance": "convention"
+    },
+    {
+      "name": "no_inverted_repeat",
+      "statement": "no 5-mer whose reverse complement also occurs in the 19-mer",
+      "provenance": "Reynolds 2004 (PMID 14758366) lists lack of inverted repeats among the eight associated features; the length 5 is a convention."
+    },
+    {
+      "name": "asym_guide_5p_weak",
+      "statement": "target position 19 is A or U, so the base pair at the guide 5' end is the weak one",
+      "provenance": "Schwarz 2003 (PMID 14567917, DOI 10.1016/s0092-8674(03)00759-1) and Khvorova 2003 (PMID 14567918, DOI 10.1016/s0092-8674(03)00801-8)."
+    },
+    {
+      "name": "asym_sense_5p_strong",
+      "statement": "target position 1 is G or C, so the base pair at the sense 5' end is the strong one",
+      "provenance": "Schwarz 2003 (PMID 14567917)."
+    },
+    {
+      "name": "asym_differential_au",
+      "statement": "the AU count in target positions 15-19 exceeds the AU count in positions 1-5 by at least 1",
+      "provenance": "COMPOSITIONAL PROXY for the internal-stability difference at the 5'-antisense end reported by Khvorova 2003 (PMID 14567918). No nearest-neighbour free energy was computed, because no nearest-neighbour parameter table is on disk (gap G14). The proxy is not a free energy and must not be reported as one."
+    },
+    {
+      "name": "unique_19mer",
+      "statement": "the 19-mer occurs in transcripts of exactly one gene, the target",
+      "provenance": "programme-defined"
+    },
+    {
+      "name": "no_16mer_other_gene",
+      "statement": "no 16-nt window of the 19-mer occurs in a transcript of any other gene",
+      "provenance": "programme-defined. This is WEAKER than an alignment-based off-target screen allowing mismatches and gaps, which is module M10's job and has not been run."
+    },
+    {
+      "name": "scf_below_median",
+      "statement": "the seed-complement hexamer count is below the median count over all 4096 hexamers in this background",
+      "provenance": "Anderson 2008 (PMID 18367722, DOI 10.1261/rna.704708) showed that a low seed complement frequency yields fewer off-targets. DEVIATION: the published statistic counts complements in 3' untranslated regions. No UTR annotation is on disk (gap G15), so the count here is over whole transcripts. It is therefore NOT the published seed complement frequency, is not comparable to the published distribution, and is used only to rank candidates within this run (refusal 58)."
+    }
+  ],
+  "background": {
+    "concatenated_bases": 374895279,
+    "median_hexamer_count": 83480.0,
+    "hexamer_count_definition": "occurrences of a hexamer across all transcripts in the GENCODE FASTA above, NOT the 3'UTR-restricted seed complement frequency of Anderson 2008 (refusal 58)."
+  },
+  "genes": [
+    {
+      "gene_symbol": "RPL9",
+      "ensembl_gene": "ENSG00000163682",
+      "status": "design_failed_insufficient_admissible_sites",
+      "scaffold_transcript": "ENST00000645496.2",
+      "scaffold_transcript_length": 2420,
+      "scaffold_choice_reason": "the longest protein_coding transcript of this gene whose longest open reading frame translates exactly to reviewed UniProt entry P32969 (192 aa). Isoforms that do not reproduce the reviewed sequence were not used as the scaffold.",
+      "uniprot_accession": "P32969",
+      "uniprot_protein_length": 192,
+      "orf_1based": [
+        193,
+        771
+      ],
+      "isoform_census": {
+        "transcripts_total": 15,
+        "protein_coding": 7,
+        "protein_coding_isoform_ids": [
+          "ENST00000645496.2",
+          "ENST00000295955.14",
+          "ENST00000503277.6",
+          "ENST00000449470.6",
+          "ENST00000508595.6",
+          "ENST00000506581.6",
+          "ENST00000503040.5"
+        ],
+        "biotypes": [
+          "protein_coding",
+          "retained_intron"
+        ]
+      },
+      "isoform_tier_applied": 2,
+      "isoform_tier_relaxation": {
+        "from_tier": 1,
+        "to_tier": 2,
+        "reason": "tier 1 yielded 0 admissible candidates, fewer than the pre-registered 3",
+        "isoforms_dropped_from_the_requirement": [
+          "ENST00000295955.14",
+          "ENST00000449470.6",
+          "ENST00000503040.5",
+          "ENST00000503277.6",
+          "ENST00000506581.6",
+          "ENST00000508595.6"
+        ]
+      },
+      "candidate_sites_examined": 483,
+      "admissible_candidates": 0,
+      "duplexes": []
+    },
+    {
+      "gene_symbol": "RPS14",
+      "ensembl_gene": "ENSG00000164587",
+      "status": "design_failed_insufficient_admissible_sites",
+      "scaffold_transcript": "ENST00000401695.8",
+      "scaffold_transcript_length": 2314,
+      "scaffold_choice_reason": "the longest protein_coding transcript of this gene whose longest open reading frame translates exactly to reviewed UniProt entry P62263 (151 aa). Isoforms that do not reproduce the reviewed sequence were not used as the scaffold.",
+      "uniprot_accession": "P62263",
+      "uniprot_protein_length": 151,
+      "orf_1based": [
+        208,
+        663
+      ],
+      "isoform_census": {
+        "transcripts_total": 8,
+        "protein_coding": 5,
+        "protein_coding_isoform_ids": [
+          "ENST00000401695.8",
+          "ENST00000407193.7",
+          "ENST00000521466.5",
+          "ENST00000312037.6",
+          "ENST00000642507.1"
+        ],
+        "biotypes": [
+          "nonsense_mediated_decay",
+          "protein_coding",
+          "retained_intron"
+        ]
+      },
+      "isoform_tier_applied": 2,
+      "isoform_tier_relaxation": {
+        "from_tier": 1,
+        "to_tier": 2,
+        "reason": "tier 1 yielded 0 admissible candidates, fewer than the pre-registered 3",
+        "isoforms_dropped_from_the_requirement": [
+          "ENST00000312037.6",
+          "ENST00000521466.5",
+          "ENST00000642507.1"
+        ]
+      },
+      "candidate_sites_examined": 360,
+      "admissible_candidates": 0,
+      "duplexes": []
+    },
+    {
+      "gene_symbol": "ALDOA",
+      "ensembl_gene": "ENSG00000149925",
+      "status": "design_failed_insufficient_admissible_sites",
+      "scaffold_transcript": "ENST00000412304.6",
+      "scaffold_transcript_length": 1603,
+      "scaffold_choice_reason": "the longest protein_coding transcript of this gene whose longest open reading frame translates exactly to reviewed UniProt entry P04075 (364 aa). Isoforms that do not reproduce the reviewed sequence were not used as the scaffold.",
+      "uniprot_accession": "P04075",
+      "uniprot_protein_length": 364,
+      "orf_1based": [
+        310,
+        1404
+      ],
+      "isoform_census": {
+        "transcripts_total": 19,
+        "protein_coding": 13,
+        "protein_coding_isoform_ids": [
+          "ENST00000562168.5",
+          "ENST00000569545.5",
+          "ENST00000563060.6",
+          "ENST00000412304.6",
+          "ENST00000563987.5",
+          "ENST00000642816.3",
+          "ENST00000643777.4",
+          "ENST00000569798.5",
+          "ENST00000395240.7",
+          "ENST00000566846.5",
+          "ENST00000562679.5",
+          "ENST00000564688.1",
+          "ENST00000565355.1"
+        ],
+        "biotypes": [
+          "processed_transcript",
+          "protein_coding",
+          "retained_intron"
+        ]
+      },
+      "isoform_tier_applied": 2,
+      "isoform_tier_relaxation": {
+        "from_tier": 1,
+        "to_tier": 2,
+        "reason": "tier 1 yielded 0 admissible candidates, fewer than the pre-registered 3",
+        "isoforms_dropped_from_the_requirement": [
+          "ENST00000562168.5",
+          "ENST00000563987.5",
+          "ENST00000564688.1",
+          "ENST00000565355.1",
+          "ENST00000566846.5"
+        ]
+      },
+      "candidate_sites_examined": 999,
+      "admissible_candidates": 0,
+      "duplexes": []
+    }
+  ],
+  "non_targeting_control": {
+    "duplex_id": "ARM0-NTC-01",
+    "role": "non_targeting_control",
+    "sense_rna_19_5to3": "GAUACGUUGGAUGCGUUAA",
+    "sense_overhang_3p": "dTdT",
+    "guide_rna_19_5to3": "UUAACGCAUCCAACGUAUC",
+    "guide_overhang_3p": "dTdT",
+    "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. The reason is that Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the same defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+    "gc_fraction": 0.4211,
+    "seed_complement_count_whole_transcriptome": 10158,
+    "generation": "pseudo-random 19-mers from Python random.Random(43), first candidate at attempt 28 satisfying every compositional rule, a seed-complement count below the 10th percentile of all 4096 hexamers, and zero 19-nt and zero 16-nt matches to any transcript in the background.",
+    "verified_zero_19mer_matches": true,
+    "verified_zero_16mer_matches": true,
+    "caveat": "Zero exact matches is not zero off-target activity, and a designed control is not a validated one. A commercially validated non-targeting control must be run alongside this sequence, not instead of the verification above.",
+    "expected_activity": null,
+    "expected_activity_source": "no prediction is made (refusal 56).",
+    "novelty_status": "not searched"
+  },
+  "controls_still_required": [
+    "carrier only, at every carrier dose used",
+    "untreated",
+    "a positive control able to show the assay detects a lethal phenotype",
+    "a target not expressed in HCC1937, to separate siRNA-load toxicity from target silencing",
+    "a commercially validated non-targeting control alongside the designed one above"
+  ],
+  "open_gaps_named_by_this_stage": {
+    "G13": "no sequence or patent census has ever been run",
+    "G14": "no nearest-neighbour thermodynamic parameter table on disk, so no duplex free energy was computed; the asymmetry rules are compositional proxies",
+    "G15": "no UTR annotation on disk, so the seed-complement count is over whole transcripts and is not the published statistic",
+    "G16": "no alignment-based off-target screen (module M10) has been run; the 16-nt exact check is weaker"
+  },
+  "before_any_bench_work": [
+    "short-tandem-repeat authentication of the working HCC1937 vial",
+    "RT-qPCR reference genes validated in HCC1937",
+    "a validated immunoblot antibody for each calibration target",
+    "the Arm 0 pre-registration of G8 section 7, written and timestamped before the first plate"
+  ]
+}

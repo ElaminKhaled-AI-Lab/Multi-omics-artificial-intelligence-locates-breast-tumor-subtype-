@@ -1,0 +1,1409 @@
+{
+  "stage": "62b",
+  "gate": "G6_amended",
+  "run": 2,
+  "run_utc": "2026-11-30T11:05:48Z",
+  "supersedes": "results/62_g6_census_amended/G6_AMENDED_CENSUS.json (run 1, FAILED G6b-0 at 1 of 3)",
+  "prereg": "docs/G6_AMENDED_PREREG_2026-11-30.md",
+  "amendment_recorded": {
+    "part_1_taxonomy": "ladders built only from the programme's claim vocabulary retrieved 0 of 2 omics controls; adding the field's own standard taxonomy terms (early/intermediate/late fusion; filter/embedded/wrapper) retrieves both, and neither phrase breaks the blinding rule",
+    "part_2_arxiv_syntax": "arXiv all:<multi-word> is OR-combined, so run 1's arXiv counts of 0.7-1.6 million are the size of the OR and not of a literature; every arXiv count in run 1 is void",
+    "part_3_epmc_syntax": "3 of 7 Europe PMC queries in run 1 returned an error, recorded as gaps; run 2 quotes each phrase and ANDs SRC:PPR",
+    "consequence": "no negative finding from run 1 may be cited, per the pre-registration section 1 and pre-registration record 21 ruling 2"
+  },
+  "controls": {
+    "Q1": {
+      "pmid": "34285775",
+      "what": "Picard 2021 Comput Struct Biotechnol J 19:3735",
+      "doi": "10.1016/j.csbj.2021.06.030",
+      "blinded_phrases": [
+        "integration strategies"
+      ]
+    },
+    "Q2": {
+      "pmid": "36199022",
+      "what": "Li 2022 BMC Bioinformatics 23:412",
+      "doi": "10.1186/s12859-022-04962-x",
+      "blinded_phrases": [
+        "benchmark study"
+      ]
+    },
+    "Q3": {
+      "pmid": "31992203",
+      "what": "Jagdhuber 2020 BMC Bioinformatics 21:26",
+      "doi": "10.1186/s12859-020-3361-9",
+      "blinded_phrases": [
+        "cost-constrained",
+        "greedy forward selection",
+        "genetic algorithms"
+      ]
+    }
+  },
+  "power_G6b_0": {
+    "Q1": {
+      "target": "Picard 2021 Comput Struct Biotechnol J 19:3735",
+      "pmid": "34285775",
+      "retrieved": true,
+      "hits": [
+        {
+          "rung": 2,
+          "rung_label": "plus fusion-stage taxonomy",
+          "term": "multi-omics integration machine learning early intermediate late",
+          "rank": 9,
+          "records": 9
+        },
+        {
+          "rung": 3,
+          "rung_label": "plus article form",
+          "term": "multi-omics integration mini-review machine learning",
+          "rank": 18,
+          "records": 19
+        }
+      ],
+      "rungs_run": 3
+    },
+    "Q2": {
+      "target": "Li 2022 BMC Bioinformatics 23:412",
+      "pmid": "36199022",
+      "retrieved": true,
+      "hits": [
+        {
+          "rung": 2,
+          "rung_label": "plus selection-method taxonomy",
+          "term": "multi-omics feature selection filter embedded wrapper comparison",
+          "rank": 1,
+          "records": 1
+        },
+        {
+          "rung": 3,
+          "rung_label": "plus named estimators",
+          "term": "feature selection multi-omics mRMR permutation importance lasso",
+          "rank": 1,
+          "records": 1
+        }
+      ],
+      "rungs_run": 3
+    },
+    "Q3": {
+      "target": "Jagdhuber 2020 BMC Bioinformatics 21:26",
+      "pmid": "31992203",
+      "retrieved": true,
+      "hits": [
+        {
+          "rung": 1,
+          "rung_label": "claim vocabulary only",
+          "term": "feature selection total budget constraint classification biomarker",
+          "rank": 1,
+          "records": 1
+        },
+        {
+          "rung": 2,
+          "rung_label": "plus cost vocabulary",
+          "term": "biomarker feature selection cost limit budget binary classification simulation",
+          "rank": 1,
+          "records": 1
+        },
+        {
+          "rung": 3,
+          "rung_label": "plus feature-cost phrase",
+          "term": "feature costs budget constraint feature selection biomarker",
+          "rank": 1,
+          "records": 1
+        }
+      ],
+      "rungs_run": 3
+    }
+  },
+  "decoy_claim_N2": "the per-layer feature budget of an early-fusion multi-omics classifier determines the number of processed pseudogenes among the genes it selects",
+  "sources_answered": {
+    "pubmed": true,
+    "arxiv": true,
+    "epmc": true
+  },
+  "sources_NOT_REACHED": [
+    "Scopus",
+    "Web of Science",
+    "IEEE Xplore",
+    "ACM Digital Library",
+    "DBLP"
+  ],
+  "queries_total": 51,
+  "queries_answered": 50,
+  "queries_gap": 1,
+  "query_log": [
+    {
+      "query_id": "Q1-r1",
+      "family": "G6b-0_power_run2",
+      "source": "pubmed",
+      "query_verbatim": "multi-omics integration machine learning concatenation number of features",
+      "query_translation": "(\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields]) AND (\"integrability\"[All Fields] OR \"integrable\"[All Fields] OR \"integral\"[All Fields] OR \"integrally\"[All Fields] OR \"integrals\"[All Fields] OR \"integrant\"[All Fields] OR \"integrants\"[All Fields] OR \"integrate\"[All Fields] OR \"integrated\"[All Fields] OR \"integrates\"[All Fields] OR \"integrating\"[All Fields] OR \"integration\"[All Fields] OR \"integrational\"[All Fields] OR \"integrations\"[All Fields] OR \"integrative\"[All Fields] OR \"integratively\"[All Fields] OR \"integrator\"[All Fields] OR \"integrators\"[All Fields]) AND (\"machine learning\"[MeSH Terms] OR (\"machine\"[All Fields] AND \"learning\"[All Fields]) OR \"machine learning\"[All Fields]) AND (\"concatenate\"[All Fields] OR \"concatenated\"[All Fields] OR \"concatenates\"[All Fields] OR \"concatenating\"[All Fields] OR \"concatenation\"[All Fields] OR \"concatenations\"[All Fields] OR \"concatenative\"[All Fields]) AND (\"number\"[All Fields] OR \"numbers\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 2,
+      "ids": [
+        "32933515",
+        "32763377"
+      ],
+      "titles": {
+        "32933515": {
+          "title": "Deep learning based feature-level integration of multi-omics data for breast cancer patients survival analysis.",
+          "journal": "BMC medical informatics and decision making",
+          "year": "2020"
+        },
+        "32763377": {
+          "title": "Integrating multi-omics data by learning modality invariant representations for improved prediction of overall survival of cancer.",
+          "journal": "Methods (San Diego, Calif.)",
+          "year": "2021"
+        }
+      },
+      "note": "claim vocabulary only"
+    },
+    {
+      "query_id": "Q1-r2",
+      "family": "G6b-0_power_run2",
+      "source": "pubmed",
+      "query_verbatim": "multi-omics integration machine learning early intermediate late",
+      "query_translation": "(\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields]) AND (\"integrability\"[All Fields] OR \"integrable\"[All Fields] OR \"integral\"[All Fields] OR \"integrally\"[All Fields] OR \"integrals\"[All Fields] OR \"integrant\"[All Fields] OR \"integrants\"[All Fields] OR \"integrate\"[All Fields] OR \"integrated\"[All Fields] OR \"integrates\"[All Fields] OR \"integrating\"[All Fields] OR \"integration\"[All Fields] OR \"integrational\"[All Fields] OR \"integrations\"[All Fields] OR \"integrative\"[All Fields] OR \"integratively\"[All Fields] OR \"integrator\"[All Fields] OR \"integrators\"[All Fields]) AND (\"machine learning\"[MeSH Terms] OR (\"machine\"[All Fields] AND \"learning\"[All Fields]) OR \"machine learning\"[All Fields]) AND \"early\"[All Fields] AND (\"intermediate\"[All Fields] OR \"intermediated\"[All Fields] OR \"intermediately\"[All Fields] OR \"intermediates\"[All Fields]) AND \"late\"[All Fields]",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 9,
+      "ids": [
+        "43025061",
+        "42995320",
+        "42953568",
+        "42173633",
+        "42083645",
+        "40859122",
+        "38540105",
+        "36788531",
+        "34285775"
+      ],
+      "titles": {
+        "43025061": {
+          "title": "Digital twin oncology and multi-omics-driven artificial intelligence models for personalized drug response prediction: A systematic survey of emerging computational paradigms and clinical implementation challenges.",
+          "journal": "Computational biology and chemistry",
+          "year": "2026"
+        },
+        "42995320": {
+          "title": "Multi-omics data integration in bioinformatics: methods, applications, and the path toward biological reasoning.",
+          "journal": "Functional & integrative genomics",
+          "year": "2026"
+        },
+        "42953568": {
+          "title": "Integrating multi-omics with machine learning: from genomic variant functional annotation to pharmacogenomics and biomarker discovery.",
+          "journal": "Frontiers in pharmacology",
+          "year": "2026"
+        },
+        "42173633": {
+          "title": "AI in multi-omics analysis of COVID-19 patient data.",
+          "journal": "Progress in molecular biology and translational science",
+          "year": "2026"
+        },
+        "42083645": {
+          "title": "A review of multi-omics integration techniques across five machine learning method families.",
+          "journal": "Bioinformatics advances",
+          "year": "2026"
+        },
+        "40859122": {
+          "title": "fuseMLR: an R package for integrative prediction modeling of multi-omics data.",
+          "journal": "BMC bioinformatics",
+          "year": "2025"
+        },
+        "38540105": {
+          "title": "Supervised Parametric Learning in the Identification of Composite Biomarker Signatures of Type 1 Diabetes in Integrated Parallel Multi-Omics Datasets.",
+          "journal": "Biomedicines",
+          "year": "2024"
+        },
+        "36788531": {
+          "title": "A fair experimental comparison of neural network architectures for latent representations of multi-omics for drug response prediction.",
+          "journal": "BMC bioinformatics",
+          "year": "2023"
+        },
+        "34285775": {
+          "title": "Integration strategies of multi-omics data for machine learning analysis.",
+          "journal": "Computational and structural biotechnology journal",
+          "year": "2021"
+        }
+      },
+      "note": "plus fusion-stage taxonomy"
+    },
+    {
+      "query_id": "Q1-r3",
+      "family": "G6b-0_power_run2",
+      "source": "pubmed",
+      "query_verbatim": "multi-omics integration mini-review machine learning",
+      "query_translation": "(\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields]) AND (\"integrability\"[All Fields] OR \"integrable\"[All Fields] OR \"integral\"[All Fields] OR \"integrally\"[All Fields] OR \"integrals\"[All Fields] OR \"integrant\"[All Fields] OR \"integrants\"[All Fields] OR \"integrate\"[All Fields] OR \"integrated\"[All Fields] OR \"integrates\"[All Fields] OR \"integrating\"[All Fields] OR \"integration\"[All Fields] OR \"integrational\"[All Fields] OR \"integrations\"[All Fields] OR \"integrative\"[All Fields] OR \"integratively\"[All Fields] OR \"integrator\"[All Fields] OR \"integrators\"[All Fields]) AND \"mini-review\"[All Fields] AND (\"machine learning\"[MeSH Terms] OR (\"machine\"[All Fields] AND \"learning\"[All Fields]) OR \"machine learning\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 19,
+      "ids": [
+        "42889514",
+        "42694482",
+        "42597745",
+        "42587714",
+        "42529139",
+        "42471468",
+        "42388033",
+        "42256259",
+        "41878334",
+        "41607813",
+        "41479749",
+        "41400896",
+        "40352425",
+        "40313869",
+        "40216368",
+        "39613220",
+        "34881778",
+        "34285775",
+        "31024467"
+      ],
+      "titles": {
+        "42889514": {
+          "title": "From inherited susceptibility to tumor state: toward a stage-aware architecture for genomic risk stratification in prostate cancer.",
+          "journal": "Frontiers in genetics",
+          "year": "2026"
+        },
+        "42694482": {
+          "title": "Design, processing, and modeling for longitudinal multiomics microbiome data.",
+          "journal": "Frontiers in cellular and infection microbiology",
+          "year": "2026"
+        },
+        "42597745": {
+          "title": "Toward precision neuroscience in Alzheimer's disease: the role of multimodal AI.",
+          "journal": "Frontiers in aging neuroscience",
+          "year": "2026"
+        },
+        "42587714": {
+          "title": "Artificial Intelligence for Integrated Analysis of Non-Blood Biological Fluids: From Biomarker Discovery to Clinical Decision-Support Systems.",
+          "journal": "Diagnostics (Basel, Switzerland)",
+          "year": "2026"
+        },
+        "42529139": {
+          "title": "Artificial intelligence and big data for precision regenerative medicine in knee osteoarthritis: endotyping, responder prediction, and clinical translation.",
+          "journal": "Frontiers in bioengineering and biotechnology",
+          "year": "2026"
+        },
+        "42471468": {
+          "title": "Integrating omics and artificial intelligence in pediatric environmental health: tools, challenges, and cohort-based insights.",
+          "journal": "Pediatric research",
+          "year": "2026"
+        },
+        "42388033": {
+          "title": "AI in Genomics: From Variant Calling to Multi-Omics Integration.",
+          "journal": "BioEssays : news and reviews in molecular, cellular and developmental biology",
+          "year": "2026"
+        },
+        "42256259": {
+          "title": "Computational and multi-omics systems biology for precision microbiome therapeutics.",
+          "journal": "Frontiers in microbiomes",
+          "year": "2026"
+        },
+        "41878334": {
+          "title": "AI-driven identification of nutrition-modulated biomarkers and drug targets for cardiovascular therapeutic mechanisms.",
+          "journal": "Frontiers in pharmacology",
+          "year": "2026"
+        },
+        "41607813": {
+          "title": "Application of machine learning in the research progress of post-kidney transplant rejection.",
+          "journal": "World journal of transplantation",
+          "year": "2026"
+        },
+        "41479749": {
+          "title": "Artificial intelligence applications for managing metabolic dysfunction-associated steatotic liver disease: Current status and future prospects.",
+          "journal": "World journal of gastroenterology",
+          "year": "2025"
+        },
+        "41400896": {
+          "title": "Multi-omics approaches to major psychiatric disorders.",
+          "journal": "Neuropsychiatrie : Klinik, Diagnostik, Therapie und Rehabilitation : Organ der Gesellschaft Osterreichischer Nervenarzte und Psychiater",
+          "year": "2026"
+        },
+        "40352425": {
+          "title": "Mini Review: Highlight of Recent Advances and Applications of MALDI Mass Spectrometry Imaging in 2024.",
+          "journal": "Analytical science advances",
+          "year": "2025"
+        },
+        "40313869": {
+          "title": "Primer on machine learning applications in brain immunology.",
+          "journal": "Frontiers in bioinformatics",
+          "year": "2025"
+        },
+        "40216368": {
+          "title": "Artificial intelligence-driven integration of multi-omics and radiomics: A new hope for precision cancer diagnosis and prognosis.",
+          "journal": "Biochimica et biophysica acta. Molecular basis of disease",
+          "year": "2025"
+        },
+        "39613220": {
+          "title": "Advances in machine learning for tumour classification in cancer of unknown primary: A mini-review.",
+          "journal": "Cancer letters",
+          "year": "2025"
+        },
+        "34881778": {
+          "title": "Applied machine learning in Alzheimer's disease research: omics, imaging, and clinical data.",
+          "journal": "Emerging topics in life sciences",
+          "year": "2021"
+        },
+        "34285775": {
+          "title": "Integration strategies of multi-omics data for machine learning analysis.",
+          "journal": "Computational and structural biotechnology journal",
+          "year": "2021"
+        },
+        "31024467": {
+          "title": "Approaches to Computational Strain Design in the Multiomics Era.",
+          "journal": "Frontiers in microbiology",
+          "year": "2019"
+        }
+      },
+      "note": "plus article form"
+    },
+    {
+      "query_id": "Q2-r1",
+      "family": "G6b-0_power_run2",
+      "source": "pubmed",
+      "query_verbatim": "multi-omics feature selection per data type versus all data types",
+      "query_translation": "(\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"potchefstroom electron law j\"[Journal] OR \"pediatr endocrinol rev\"[Journal] OR \"per\"[All Fields]) AND (\"data basel\"[Journal] OR \"brown univ dig addict theory appl\"[Journal] OR \"data\"[All Fields]) AND \"type\"[All Fields] AND (\"versu\"[All Fields] OR \"versus\"[All Fields]) AND (\"data basel\"[Journal] OR \"brown univ dig addict theory appl\"[Journal] OR \"data\"[All Fields]) AND \"types\"[All Fields]",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": "claim vocabulary only"
+    },
+    {
+      "query_id": "Q2-r2",
+      "family": "G6b-0_power_run2",
+      "source": "pubmed",
+      "query_verbatim": "multi-omics feature selection filter embedded wrapper comparison",
+      "query_translation": "(\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"filter\"[All Fields] OR \"filter s\"[All Fields] OR \"filtered\"[All Fields] OR \"filtering\"[All Fields] OR \"filterings\"[All Fields] OR \"filters\"[All Fields]) AND (\"embedded\"[All Fields] OR \"embedding\"[All Fields] OR \"embeddings\"[All Fields] OR \"embeded\"[All Fields] OR \"embedment\"[All Fields] OR \"embedments\"[All Fields]) AND (\"wrapper\"[All Fields] OR \"wrappers\"[All Fields]) AND (\"comparison\"[All Fields] OR \"comparisons\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "36199022"
+      ],
+      "titles": {
+        "36199022": {
+          "title": "Benchmark study of feature selection strategies for multi-omics data.",
+          "journal": "BMC bioinformatics",
+          "year": "2022"
+        }
+      },
+      "note": "plus selection-method taxonomy"
+    },
+    {
+      "query_id": "Q2-r3",
+      "family": "G6b-0_power_run2",
+      "source": "pubmed",
+      "query_verbatim": "feature selection multi-omics mRMR permutation importance lasso",
+      "query_translation": "(\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields]) AND \"mRMR\"[All Fields] AND (\"permutable\"[All Fields] OR \"permutated\"[All Fields] OR \"permutation\"[All Fields] OR \"permutational\"[All Fields] OR \"permutations\"[All Fields] OR \"permute\"[All Fields] OR \"permuted\"[All Fields] OR \"permutes\"[All Fields] OR \"permuting\"[All Fields]) AND (\"importance\"[All Fields] OR \"importances\"[All Fields] OR \"important\"[All Fields]) AND (\"lasso\"[All Fields] OR \"lassos\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "36199022"
+      ],
+      "titles": {
+        "36199022": {
+          "title": "Benchmark study of feature selection strategies for multi-omics data.",
+          "journal": "BMC bioinformatics",
+          "year": "2022"
+        }
+      },
+      "note": "plus named estimators"
+    },
+    {
+      "query_id": "Q3-r1",
+      "family": "G6b-0_power_run2",
+      "source": "pubmed",
+      "query_verbatim": "feature selection total budget constraint classification biomarker",
+      "query_translation": "(\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"total\"[All Fields] OR \"totaled\"[All Fields] OR \"totaling\"[All Fields] OR \"totalled\"[All Fields] OR \"totalling\"[All Fields] OR \"totals\"[All Fields]) AND (\"budget s\"[All Fields] OR \"budgeted\"[All Fields] OR \"budgets\"[MeSH Terms] OR \"budgets\"[All Fields] OR \"budget\"[All Fields] OR \"budgeting\"[All Fields]) AND (\"constraint\"[All Fields] OR \"constraints\"[All Fields]) AND (\"classification\"[MeSH Terms] OR \"classification\"[All Fields] OR \"classifications\"[All Fields] OR \"classification\"[MeSH Subheading] OR \"classification s\"[All Fields] OR \"classificator\"[All Fields] OR \"classificators\"[All Fields]) AND (\"biomarker s\"[All Fields] OR \"biomarkers\"[Supplementary Concept] OR \"biomarkers\"[All Fields] OR \"biomarker\"[All Fields] OR \"biomarkers\"[MeSH Terms])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "31992203"
+      ],
+      "titles": {
+        "31992203": {
+          "title": "Cost-Constrained feature selection in binary classification: adaptations for greedy forward selection and genetic algorithms.",
+          "journal": "BMC bioinformatics",
+          "year": "2020"
+        }
+      },
+      "note": "claim vocabulary only"
+    },
+    {
+      "query_id": "Q3-r2",
+      "family": "G6b-0_power_run2",
+      "source": "pubmed",
+      "query_verbatim": "biomarker feature selection cost limit budget binary classification simulation",
+      "query_translation": "(\"biomarker s\"[All Fields] OR \"biomarkers\"[Supplementary Concept] OR \"biomarkers\"[All Fields] OR \"biomarker\"[All Fields] OR \"biomarkers\"[MeSH Terms]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"economics\"[MeSH Subheading] OR \"economics\"[All Fields] OR \"cost\"[All Fields] OR \"costs and cost analysis\"[MeSH Terms] OR (\"costs\"[All Fields] AND \"cost\"[All Fields] AND \"analysis\"[All Fields]) OR \"costs and cost analysis\"[All Fields]) AND (\"limit\"[All Fields] OR \"limitation\"[All Fields] OR \"limitations\"[All Fields] OR \"limited\"[All Fields] OR \"limiting\"[All Fields] OR \"limits\"[All Fields]) AND (\"budget s\"[All Fields] OR \"budgeted\"[All Fields] OR \"budgets\"[MeSH Terms] OR \"budgets\"[All Fields] OR \"budget\"[All Fields] OR \"budgeting\"[All Fields]) AND (\"binaries\"[All Fields] OR \"binary\"[All Fields]) AND (\"classification\"[MeSH Terms] OR \"classification\"[All Fields] OR \"classifications\"[All Fields] OR \"classification\"[MeSH Subheading] OR \"classification s\"[All Fields] OR \"classificator\"[All Fields] OR \"classificators\"[All Fields]) AND (\"computer simulation\"[MeSH Terms] OR (\"computer\"[All Fields] AND \"simulation\"[All Fields]) OR \"computer simulation\"[All Fields] OR \"simulation\"[All Fields] OR \"simul\"[All Fields] OR \"simulate composite resin\"[Supplementary Concept] OR \"simulate composite resin\"[All Fields] OR \"simulate\"[All Fields] OR \"simulated\"[All Fields] OR \"simulating\"[All Fields] OR \"simulates\"[All Fields] OR \"simulation s\"[All Fields] OR \"simulational\"[All Fields] OR \"simulations\"[All Fields] OR \"simulative\"[All Fields] OR \"simulator\"[All Fields] OR \"simulator s\"[All Fields] OR \"simulators\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "31992203"
+      ],
+      "titles": {
+        "31992203": {
+          "title": "Cost-Constrained feature selection in binary classification: adaptations for greedy forward selection and genetic algorithms.",
+          "journal": "BMC bioinformatics",
+          "year": "2020"
+        }
+      },
+      "note": "plus cost vocabulary"
+    },
+    {
+      "query_id": "Q3-r3",
+      "family": "G6b-0_power_run2",
+      "source": "pubmed",
+      "query_verbatim": "feature costs budget constraint feature selection biomarker",
+      "query_translation": "(\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"costed\"[All Fields] OR \"costing\"[All Fields] OR \"costings\"[All Fields] OR \"costs and cost analysis\"[MeSH Terms] OR (\"costs\"[All Fields] AND \"cost\"[All Fields] AND \"analysis\"[All Fields]) OR \"costs and cost analysis\"[All Fields] OR \"costs\"[All Fields]) AND (\"budget s\"[All Fields] OR \"budgeted\"[All Fields] OR \"budgets\"[MeSH Terms] OR \"budgets\"[All Fields] OR \"budget\"[All Fields] OR \"budgeting\"[All Fields]) AND (\"constraint\"[All Fields] OR \"constraints\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"biomarker s\"[All Fields] OR \"biomarkers\"[Supplementary Concept] OR \"biomarkers\"[All Fields] OR \"biomarker\"[All Fields] OR \"biomarkers\"[MeSH Terms])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "31992203"
+      ],
+      "titles": {
+        "31992203": {
+          "title": "Cost-Constrained feature selection in binary classification: adaptations for greedy forward selection and genetic algorithms.",
+          "journal": "BMC bioinformatics",
+          "year": "2020"
+        }
+      },
+      "note": "plus feature-cost phrase"
+    },
+    {
+      "query_id": "N2-p1",
+      "family": "G6b-N_decoy_run2",
+      "source": "pubmed",
+      "query_verbatim": "feature budget multi-omics",
+      "query_translation": "(\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"budget s\"[All Fields] OR \"budgeted\"[All Fields] OR \"budgets\"[MeSH Terms] OR \"budgets\"[All Fields] OR \"budget\"[All Fields] OR \"budgeting\"[All Fields]) AND (\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "30184058"
+      ],
+      "titles": {
+        "30184058": {
+          "title": "Bayesian integrative model for multi-omics data with missingness.",
+          "journal": "Bioinformatics (Oxford, England)",
+          "year": "2018"
+        }
+      },
+      "note": "decoy: FALSE claim, must not collide"
+    },
+    {
+      "query_id": "N2-p2",
+      "family": "G6b-N_decoy_run2",
+      "source": "pubmed",
+      "query_verbatim": "feature selection processed pseudogenes multi-omics",
+      "query_translation": "(\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"process\"[All Fields] OR \"processe\"[All Fields] OR \"processed\"[All Fields] OR \"processes\"[All Fields] OR \"processing\"[All Fields] OR \"processings\"[All Fields]) AND (\"pseudogenes\"[MeSH Terms] OR \"pseudogenes\"[All Fields] OR \"pseudogene\"[All Fields] OR \"pseudogenic\"[All Fields] OR \"pseudogenization\"[All Fields] OR \"pseudogenizations\"[All Fields] OR \"pseudogenized\"[All Fields] OR \"pseudogenizing\"[All Fields]) AND (\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": "decoy: FALSE claim, must not collide"
+    },
+    {
+      "query_id": "N2-p3",
+      "family": "G6b-N_decoy_run2",
+      "source": "pubmed",
+      "query_verbatim": "number of pseudogenes selected features omics classifier",
+      "query_translation": "(\"number\"[All Fields] OR \"numbers\"[All Fields]) AND (\"pseudogenes\"[MeSH Terms] OR \"pseudogenes\"[All Fields] OR \"pseudogene\"[All Fields] OR \"pseudogenic\"[All Fields] OR \"pseudogenization\"[All Fields] OR \"pseudogenizations\"[All Fields] OR \"pseudogenized\"[All Fields] OR \"pseudogenizing\"[All Fields]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"omics\"[Journal] OR \"omics\"[All Fields]) AND (\"classifiable\"[All Fields] OR \"classification\"[MeSH Terms] OR \"classification\"[All Fields] OR \"classified\"[All Fields] OR \"classify\"[All Fields] OR \"classifying\"[All Fields] OR \"classifier\"[All Fields] OR \"classifier s\"[All Fields] OR \"classifiers\"[All Fields] OR \"classifies\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": "decoy: FALSE claim, must not collide"
+    },
+    {
+      "query_id": "N2-x1",
+      "family": "G6b-N_decoy_run2",
+      "source": "arxiv",
+      "query_verbatim": "all:\"feature budget\" AND all:\"pseudogene\"",
+      "query_translation": "all:\"feature budget\" AND all:\"pseudogene\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": "decoy: FALSE claim, must not collide"
+    },
+    {
+      "query_id": "N2-x2",
+      "family": "G6b-N_decoy_run2",
+      "source": "arxiv",
+      "query_verbatim": "all:\"multi-omics\" AND all:\"pseudogene\"",
+      "query_translation": "all:\"multi-omics\" AND all:\"pseudogene\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": "decoy: FALSE claim, must not collide"
+    },
+    {
+      "query_id": "N2-e1",
+      "family": "G6b-N_decoy_run2",
+      "source": "epmc",
+      "query_verbatim": "\"feature budget\" AND \"pseudogene\" AND SRC:PPR",
+      "query_translation": "\"feature budget\" AND \"pseudogene\" AND SRC:PPR",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": "decoy: FALSE claim, must not collide"
+    },
+    {
+      "query_id": "N2-e2",
+      "family": "G6b-N_decoy_run2",
+      "source": "epmc",
+      "query_verbatim": "\"multi-omics\" AND \"processed pseudogenes\" AND SRC:PPR",
+      "query_translation": "\"multi-omics\" AND \"processed pseudogenes\" AND SRC:PPR",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "PPR1068051"
+      ],
+      "titles": {
+        "PPR1068051": {
+          "title": "Tumour genotype shapes blood biomarker expression for use in pancreatic cancer detection and diagnosis",
+          "journal": "PPR",
+          "year": "2025"
+        }
+      },
+      "note": "decoy: FALSE claim, must not collide"
+    },
+    {
+      "query_id": "A1-p1",
+      "family": "G6b-1_A1",
+      "source": "pubmed",
+      "query_verbatim": "multi-omics integration gene expression alone outperforms subtype",
+      "query_translation": "(\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields]) AND (\"integrability\"[All Fields] OR \"integrable\"[All Fields] OR \"integral\"[All Fields] OR \"integrally\"[All Fields] OR \"integrals\"[All Fields] OR \"integrant\"[All Fields] OR \"integrants\"[All Fields] OR \"integrate\"[All Fields] OR \"integrated\"[All Fields] OR \"integrates\"[All Fields] OR \"integrating\"[All Fields] OR \"integration\"[All Fields] OR \"integrational\"[All Fields] OR \"integrations\"[All Fields] OR \"integrative\"[All Fields] OR \"integratively\"[All Fields] OR \"integrator\"[All Fields] OR \"integrators\"[All Fields]) AND (\"gene expression\"[MeSH Terms] OR (\"gene\"[All Fields] AND \"expression\"[All Fields]) OR \"gene expression\"[All Fields]) AND (\"home environment\"[MeSH Terms] OR (\"home\"[All Fields] AND \"environment\"[All Fields]) OR \"home environment\"[All Fields] OR \"alone\"[All Fields]) AND (\"outperform\"[All Fields] OR \"outperformance\"[All Fields] OR \"outperformed\"[All Fields] OR \"outperforming\"[All Fields] OR \"outperforms\"[All Fields]) AND (\"subtype\"[All Fields] OR \"subtyped\"[All Fields] OR \"subtypes\"[All Fields] OR \"subtyping\"[All Fields] OR \"subtypings\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "42691621"
+      ],
+      "titles": {
+        "42691621": {
+          "title": "Leakage-controlled benchmarking of multi-omics patient-graph construction for pan-cancer tumor-type classification and prognosis analysis.",
+          "journal": "Computational biology and chemistry",
+          "year": "2027"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A1-p2",
+      "family": "G6b-1_A1",
+      "source": "pubmed",
+      "query_verbatim": "single omics layer outperforms multi-omics concatenation cancer",
+      "query_translation": "(\"single person\"[MeSH Terms] OR (\"single\"[All Fields] AND \"person\"[All Fields]) OR \"single person\"[All Fields] OR \"single\"[All Fields] OR \"singles\"[All Fields]) AND (\"omics\"[Journal] OR \"omics\"[All Fields]) AND (\"layer\"[All Fields] OR \"layer s\"[All Fields] OR \"layered\"[All Fields] OR \"layering\"[All Fields] OR \"layerings\"[All Fields] OR \"layers\"[All Fields]) AND (\"outperform\"[All Fields] OR \"outperformance\"[All Fields] OR \"outperformed\"[All Fields] OR \"outperforming\"[All Fields] OR \"outperforms\"[All Fields]) AND (\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields]) AND (\"concatenate\"[All Fields] OR \"concatenated\"[All Fields] OR \"concatenates\"[All Fields] OR \"concatenating\"[All Fields] OR \"concatenation\"[All Fields] OR \"concatenations\"[All Fields] OR \"concatenative\"[All Fields]) AND (\"cancer s\"[All Fields] OR \"cancerated\"[All Fields] OR \"canceration\"[All Fields] OR \"cancerization\"[All Fields] OR \"cancerized\"[All Fields] OR \"cancerous\"[All Fields] OR \"neoplasms\"[MeSH Terms] OR \"neoplasms\"[All Fields] OR \"cancer\"[All Fields] OR \"cancers\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 2,
+      "ids": [
+        "40692180",
+        "39077754"
+      ],
+      "titles": {
+        "40692180": {
+          "title": "MO-GCAN: multi-omics integration based on graph convolutional and attention networks.",
+          "journal": "Bioinformatics (Oxford, England)",
+          "year": "2025"
+        },
+        "39077754": {
+          "title": "CAEM-GBDT: a cancer subtype identifying method using multi-omics data and convolutional autoencoder network.",
+          "journal": "Frontiers in bioinformatics",
+          "year": "2024"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A1-a1",
+      "family": "G6b-1_A1",
+      "source": "arxiv",
+      "query_verbatim": "all:\"multi-omics\" AND all:\"single modality\" AND all:\"outperform\"",
+      "query_translation": "all:\"multi-omics\" AND all:\"single modality\" AND all:\"outperform\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 5,
+      "ids": [
+        "2605.15291v1",
+        "2410.11046v1",
+        "2609.32190v1",
+        "2412.07136v1",
+        "2210.13462v1"
+      ],
+      "titles": {
+        "2605.15291v1": {
+          "title": "BaySC: Uncovering Tissue Architecture in Spatial Multi-Omics via Probabilistic Spatial Clustering",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2410.11046v1": {
+          "title": "SGUQ: Staged Graph Convolution Neural Network for Alzheimer's Disease Diagnosis using Multi-Omics Data",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2609.32190v1": {
+          "title": "Evaluating Single and Multi-Omics Based Explainable Artificial Intelligence (MOXAI) for Molecular Subclass Classification of Adult-Type Diffuse Gliomas",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2412.07136v1": {
+          "title": "A multimodal ensemble approach for clear cell renal cell carcinoma treatment outcome prediction",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2210.13462v1": {
+          "title": "Artificial Intelligence-Based Methods for Fusion of Electronic Health Records and Imaging Data",
+          "journal": "arXiv",
+          "year": ""
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A1-a2",
+      "family": "G6b-1_A1",
+      "source": "arxiv",
+      "query_verbatim": "all:\"multi-omics\" AND all:\"concatenation\" AND all:\"baseline\"",
+      "query_translation": "all:\"multi-omics\" AND all:\"concatenation\" AND all:\"baseline\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 4,
+      "ids": [
+        "2409.13791v1",
+        "2603.00212v1",
+        "2302.12838v2",
+        "2506.08936v1"
+      ],
+      "titles": {
+        "2409.13791v1": {
+          "title": "Multi-omics data integration for early diagnosis of hepatocellular carcinoma (HCC) using machine learning",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2603.00212v1": {
+          "title": "Graph-Based Multi-Omics Integration Improves Subtype Recovery and Survival Prediction Over Classical Integration Strategies in TCGA-BRCA",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2302.12838v2": {
+          "title": "A Multimodal Graph Neural Network Framework of Cancer Molecular Subtype Classification",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2506.08936v1": {
+          "title": "BioLangFusion: Multimodal Fusion of DNA, mRNA, and Protein Language Models",
+          "journal": "arXiv",
+          "year": ""
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A1-e1",
+      "family": "G6b-1_A1",
+      "source": "epmc",
+      "query_verbatim": "\"multi-omics\" AND \"single omics\" AND \"outperform\" AND SRC:PPR",
+      "query_translation": "\"multi-omics\" AND \"single omics\" AND \"outperform\" AND SRC:PPR",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 3,
+      "ids": [
+        "PPR1088344",
+        "PPR1116315",
+        "PPR374908"
+      ],
+      "titles": {
+        "PPR1088344": {
+          "title": "ProtFI, an efficient frailty-trained proteomics-based biomarker of aging, robustly predicts age-related decline",
+          "journal": "PPR",
+          "year": "2025"
+        },
+        "PPR1116315": {
+          "title": "Language may be all omics needs: Harmonizing multimodal data for omics understanding with CellHermes",
+          "journal": "PPR",
+          "year": "2025"
+        },
+        "PPR374908": {
+          "title": "Self-supervised contrastive learning for integrative single cell RNA-seq data analysis",
+          "journal": "PPR",
+          "year": "2021"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A2-p1",
+      "family": "G6b-1_A2",
+      "source": "pubmed",
+      "query_verbatim": "multi-omics integration matched feature budget single layer",
+      "query_translation": "(\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields]) AND (\"integrability\"[All Fields] OR \"integrable\"[All Fields] OR \"integral\"[All Fields] OR \"integrally\"[All Fields] OR \"integrals\"[All Fields] OR \"integrant\"[All Fields] OR \"integrants\"[All Fields] OR \"integrate\"[All Fields] OR \"integrated\"[All Fields] OR \"integrates\"[All Fields] OR \"integrating\"[All Fields] OR \"integration\"[All Fields] OR \"integrational\"[All Fields] OR \"integrations\"[All Fields] OR \"integrative\"[All Fields] OR \"integratively\"[All Fields] OR \"integrator\"[All Fields] OR \"integrators\"[All Fields]) AND (\"match\"[All Fields] OR \"matched\"[All Fields] OR \"matches\"[All Fields] OR \"matching\"[All Fields] OR \"matchings\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"budget s\"[All Fields] OR \"budgeted\"[All Fields] OR \"budgets\"[MeSH Terms] OR \"budgets\"[All Fields] OR \"budget\"[All Fields] OR \"budgeting\"[All Fields]) AND (\"single person\"[MeSH Terms] OR (\"single\"[All Fields] AND \"person\"[All Fields]) OR \"single person\"[All Fields] OR \"single\"[All Fields] OR \"singles\"[All Fields]) AND (\"layer\"[All Fields] OR \"layer s\"[All Fields] OR \"layered\"[All Fields] OR \"layering\"[All Fields] OR \"layerings\"[All Fields] OR \"layers\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A2-p2",
+      "family": "G6b-1_A2",
+      "source": "pubmed",
+      "query_verbatim": "same total number of features comparison omics integration",
+      "query_translation": "(\"s adenosylmethionine\"[Supplementary Concept] OR \"s adenosylmethionine\"[All Fields] OR \"same\"[All Fields] OR \"s adenosylmethionine\"[MeSH Terms]) AND (\"total\"[All Fields] OR \"totaled\"[All Fields] OR \"totaling\"[All Fields] OR \"totalled\"[All Fields] OR \"totalling\"[All Fields] OR \"totals\"[All Fields]) AND (\"number\"[All Fields] OR \"numbers\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"comparison\"[All Fields] OR \"comparisons\"[All Fields]) AND (\"omics\"[Journal] OR \"omics\"[All Fields]) AND (\"integrability\"[All Fields] OR \"integrable\"[All Fields] OR \"integral\"[All Fields] OR \"integrally\"[All Fields] OR \"integrals\"[All Fields] OR \"integrant\"[All Fields] OR \"integrants\"[All Fields] OR \"integrate\"[All Fields] OR \"integrated\"[All Fields] OR \"integrates\"[All Fields] OR \"integrating\"[All Fields] OR \"integration\"[All Fields] OR \"integrational\"[All Fields] OR \"integrations\"[All Fields] OR \"integrative\"[All Fields] OR \"integratively\"[All Fields] OR \"integrator\"[All Fields] OR \"integrators\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A2-a1",
+      "family": "G6b-1_A2",
+      "source": "arxiv",
+      "query_verbatim": "all:\"feature budget\" AND all:\"omics\"",
+      "query_translation": "all:\"feature budget\" AND all:\"omics\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "2601.00050v4"
+      ],
+      "titles": {
+        "2601.00050v4": {
+          "title": "What makes vertical federated learning work with thirteen samples? A controlled benchmark on coral thermal-stress multi-omics",
+          "journal": "arXiv",
+          "year": ""
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A2-a2",
+      "family": "G6b-1_A2",
+      "source": "arxiv",
+      "query_verbatim": "all:\"matched budget\" AND all:\"multimodal\"",
+      "query_translation": "all:\"matched budget\" AND all:\"multimodal\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 9,
+      "ids": [
+        "2611.14256v1",
+        "2606.30296v3",
+        "2608.25433v1",
+        "2610.21318v1",
+        "2606.15796v2",
+        "2607.27566v1",
+        "2505.18129v3",
+        "2602.08005v2",
+        "2608.07088v1"
+      ],
+      "titles": {
+        "2611.14256v1": {
+          "title": "A Cross-Scenario Survey and Analysis of Self-Evolving Multimodal Agents",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2606.30296v3": {
+          "title": "ManimAgent: Self-Evolving Multimodal Agents for Visual Education",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2608.25433v1": {
+          "title": "BeamGuard: Risk-Aware Multimodal Beam Forecasting and Adaptive Virtual Beamwidth Control for 6G mmWave V2I Links",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2610.21318v1": {
+          "title": "Loud and Clear: Making Visual Evidence Count in Multimodal Document RAG",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2606.15796v2": {
+          "title": "DifFRACT: Diffusion Feature Reconstruction and Attribution for Circuit Tracing",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2607.27566v1": {
+          "title": "Objective-Aligned Direct Answer SFT for Robust Multi-Frame Medical VQA",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2505.18129v3": {
+          "title": "One RL to See Them All: Visual Triple Unified Reinforcement Learning",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2602.08005v2": {
+          "title": "ResidualKV: Residual-Based KV Cache Compression for Efficient Long-Context Inference",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2608.07088v1": {
+          "title": "RoRA: Role-Oriented Regional Allocation for Visual Token Pruning in MLLMs",
+          "journal": "arXiv",
+          "year": ""
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A2-e1",
+      "family": "G6b-1_A2",
+      "source": "epmc",
+      "query_verbatim": "\"feature budget\" AND \"omics\" AND SRC:PPR",
+      "query_translation": "\"feature budget\" AND \"omics\" AND SRC:PPR",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A3-p1",
+      "family": "G6b-1_A3",
+      "source": "pubmed",
+      "query_verbatim": "feature allocation across omics layers accuracy budget",
+      "query_translation": "(\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"allocate\"[All Fields] OR \"allocated\"[All Fields] OR \"allocates\"[All Fields] OR \"allocating\"[All Fields] OR \"allocation\"[All Fields] OR \"allocational\"[All Fields] OR \"allocations\"[All Fields] OR \"allocative\"[All Fields] OR \"allocator\"[All Fields] OR \"allocators\"[All Fields]) AND \"across\"[All Fields] AND (\"omics\"[Journal] OR \"omics\"[All Fields]) AND (\"layer\"[All Fields] OR \"layer s\"[All Fields] OR \"layered\"[All Fields] OR \"layering\"[All Fields] OR \"layerings\"[All Fields] OR \"layers\"[All Fields]) AND (\"accuracies\"[All Fields] OR \"accuracy\"[All Fields]) AND (\"budget s\"[All Fields] OR \"budgeted\"[All Fields] OR \"budgets\"[MeSH Terms] OR \"budgets\"[All Fields] OR \"budget\"[All Fields] OR \"budgeting\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A3-p2",
+      "family": "G6b-1_A3",
+      "source": "pubmed",
+      "query_verbatim": "per-layer feature quota omics selection equal share",
+      "query_translation": "\"per-layer\"[All Fields] AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"quota\"[All Fields] OR \"quotas\"[All Fields]) AND (\"omics\"[Journal] OR \"omics\"[All Fields]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"equal\"[All Fields] OR \"equaled\"[All Fields] OR \"equaling\"[All Fields] OR \"equalisation\"[All Fields] OR \"equalise\"[All Fields] OR \"equalised\"[All Fields] OR \"equalises\"[All Fields] OR \"equalising\"[All Fields] OR \"equalities\"[All Fields] OR \"equality\"[All Fields] OR \"equalization\"[All Fields] OR \"equalizations\"[All Fields] OR \"equalize\"[All Fields] OR \"equalized\"[All Fields] OR \"equalizer\"[All Fields] OR \"equalizers\"[All Fields] OR \"equalizes\"[All Fields] OR \"equalizing\"[All Fields] OR \"equalled\"[All Fields] OR \"equalling\"[All Fields] OR \"equally\"[All Fields] OR \"equals\"[All Fields]) AND (\"share\"[All Fields] OR \"shared\"[All Fields] OR \"shares\"[All Fields] OR \"sharing\"[All Fields] OR \"sharings\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A3-a1",
+      "family": "G6b-1_A3",
+      "source": "arxiv",
+      "query_verbatim": "abs:\"budget allocation\" AND abs:\"modality\"",
+      "query_translation": "abs:\"budget allocation\" AND abs:\"modality\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 10,
+      "ids": [
+        "2607.25669v1",
+        "2506.03467v4",
+        "2605.04267v2",
+        "2603.28696v1",
+        "2410.23317v1",
+        "2605.20035v2",
+        "2602.04356v2",
+        "2503.23956v3",
+        "2312.05807v1",
+        "2412.19442v3"
+      ],
+      "titles": {
+        "2607.25669v1": {
+          "title": "OmniDelta: Skill-Driven Budget Allocation for Token Compression in OmniLLMs",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2506.03467v4": {
+          "title": "Differentially Private Distribution Release of Gaussian Mixture Models via KL-Divergence Minimization",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2605.04267v2": {
+          "title": "QUIVER: Cost-Aware Adaptive Preference Querying in Surrogate-Assisted Evolutionary Multi-Objective Optimization",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2603.28696v1": {
+          "title": "AdaptToken: Entropy-based Adaptive Token Selection for MLLM Long Video Understanding",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2410.23317v1": {
+          "title": "VL-Cache: Sparsity and Modality-Aware KV Cache Compression for Vision-Language Model Inference Acceleration",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2605.20035v2": {
+          "title": "Stage-adaptive Token Selection for Efficient Omni-modal LLMs",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2602.04356v2": {
+          "title": "Stage-wise Attention-Guided Region Sequencing for Adversarial Attacks on Large Vision-Language Models",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2503.23956v3": {
+          "title": "AirCache: Activating Inter-modal Relevancy KV Cache Compression for Efficient Large Vision-Language Model Inference",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2312.05807v1": {
+          "title": "Federated Learning Empowered by Generative Content",
+          "journal": "arXiv",
+          "year": ""
+        },
+        "2412.19442v3": {
+          "title": "A Survey on Large Language Model Acceleration based on KV Cache Management",
+          "journal": "arXiv",
+          "year": ""
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A3-a2",
+      "family": "G6b-1_A3",
+      "source": "arxiv",
+      "query_verbatim": "all:\"feature allocation\" AND all:\"modalities\" AND all:\"equal\"",
+      "query_translation": "all:\"feature allocation\" AND all:\"modalities\" AND all:\"equal\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A3-e1",
+      "family": "G6b-1_A3",
+      "source": "epmc",
+      "query_verbatim": "\"feature allocation\" AND SRC:PPR",
+      "query_translation": "\"feature allocation\" AND SRC:PPR",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 2,
+      "ids": [
+        "PPR1320341",
+        "PPR1298812"
+      ],
+      "titles": {
+        "PPR1320341": {
+          "title": "WMS-Net:Wavelet-Mamba Synergistic Network for Joint Semantic Segmentation and Height Estimation of Remote Sensing Images",
+          "journal": "PPR",
+          "year": "2026"
+        },
+        "PPR1298812": {
+          "title": "scFair: Geometry-Aware Gene Budgets and Same-Rank Extension for Highly Variable Gene Selection",
+          "journal": "PPR",
+          "year": "2026"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A4-p1",
+      "family": "G6b-1_A4",
+      "source": "pubmed",
+      "query_verbatim": "permutation control preserving dimensionality omics integration",
+      "query_translation": "(\"permutable\"[All Fields] OR \"permutated\"[All Fields] OR \"permutation\"[All Fields] OR \"permutational\"[All Fields] OR \"permutations\"[All Fields] OR \"permute\"[All Fields] OR \"permuted\"[All Fields] OR \"permutes\"[All Fields] OR \"permuting\"[All Fields]) AND (\"controling\"[All Fields] OR \"controllability\"[All Fields] OR \"controllable\"[All Fields] OR \"controllably\"[All Fields] OR \"controller\"[All Fields] OR \"controller s\"[All Fields] OR \"controllers\"[All Fields] OR \"controlling\"[All Fields] OR \"controls\"[All Fields] OR \"prevention and control\"[MeSH Subheading] OR (\"prevention\"[All Fields] AND \"control\"[All Fields]) OR \"prevention and control\"[All Fields] OR \"control\"[All Fields] OR \"control groups\"[MeSH Terms] OR (\"control\"[All Fields] AND \"groups\"[All Fields]) OR \"control groups\"[All Fields]) AND (\"preservation, biological\"[MeSH Terms] OR (\"preservation\"[All Fields] AND \"biological\"[All Fields]) OR \"biological preservation\"[All Fields] OR \"preservation\"[All Fields] OR \"preserved\"[All Fields] OR \"preservations\"[All Fields] OR \"preserve\"[All Fields] OR \"preserves\"[All Fields] OR \"preserving\"[All Fields]) AND (\"dimensional\"[All Fields] OR \"dimensionalities\"[All Fields] OR \"dimensionality\"[All Fields] OR \"dimensionalized\"[All Fields] OR \"dimensionally\"[All Fields]) AND (\"omics\"[Journal] OR \"omics\"[All Fields]) AND (\"integrability\"[All Fields] OR \"integrable\"[All Fields] OR \"integral\"[All Fields] OR \"integrally\"[All Fields] OR \"integrals\"[All Fields] OR \"integrant\"[All Fields] OR \"integrants\"[All Fields] OR \"integrate\"[All Fields] OR \"integrated\"[All Fields] OR \"integrates\"[All Fields] OR \"integrating\"[All Fields] OR \"integration\"[All Fields] OR \"integrational\"[All Fields] OR \"integrations\"[All Fields] OR \"integrative\"[All Fields] OR \"integratively\"[All Fields] OR \"integrator\"[All Fields] OR \"integrators\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A4-p2",
+      "family": "G6b-1_A4",
+      "source": "pubmed",
+      "query_verbatim": "permuted features same dimension control multi-omics classification",
+      "query_translation": "(\"permutable\"[All Fields] OR \"permutated\"[All Fields] OR \"permutation\"[All Fields] OR \"permutational\"[All Fields] OR \"permutations\"[All Fields] OR \"permute\"[All Fields] OR \"permuted\"[All Fields] OR \"permutes\"[All Fields] OR \"permuting\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"s adenosylmethionine\"[Supplementary Concept] OR \"s adenosylmethionine\"[All Fields] OR \"same\"[All Fields] OR \"s adenosylmethionine\"[MeSH Terms]) AND (\"dimension\"[All Fields] OR \"dimensions\"[All Fields]) AND (\"controling\"[All Fields] OR \"controllability\"[All Fields] OR \"controllable\"[All Fields] OR \"controllably\"[All Fields] OR \"controller\"[All Fields] OR \"controller s\"[All Fields] OR \"controllers\"[All Fields] OR \"controlling\"[All Fields] OR \"controls\"[All Fields] OR \"prevention and control\"[MeSH Subheading] OR (\"prevention\"[All Fields] AND \"control\"[All Fields]) OR \"prevention and control\"[All Fields] OR \"control\"[All Fields] OR \"control groups\"[MeSH Terms] OR (\"control\"[All Fields] AND \"groups\"[All Fields]) OR \"control groups\"[All Fields]) AND (\"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields] OR (\"multi\"[All Fields] AND \"omics\"[All Fields]) OR \"multi omics\"[All Fields]) AND (\"classification\"[MeSH Terms] OR \"classification\"[All Fields] OR \"classifications\"[All Fields] OR \"classification\"[MeSH Subheading] OR \"classification s\"[All Fields] OR \"classificator\"[All Fields] OR \"classificators\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A4-a1",
+      "family": "G6b-1_A4",
+      "source": "arxiv",
+      "query_verbatim": "all:\"permuted features\" AND all:\"multimodal\" AND all:\"control\"",
+      "query_translation": "all:\"permuted features\" AND all:\"multimodal\" AND all:\"control\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A4-a2",
+      "family": "G6b-1_A4",
+      "source": "arxiv",
+      "query_verbatim": "all:\"dimensionality-matched\" AND all:\"permutation\"",
+      "query_translation": "all:\"dimensionality-matched\" AND all:\"permutation\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "1910.12504v1"
+      ],
+      "titles": {
+        "1910.12504v1": {
+          "title": "The Multi-level Bottleneck Assignment Problem: Complexity and Solution Methods",
+          "journal": "arXiv",
+          "year": ""
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A4-e1",
+      "family": "G6b-1_A4",
+      "source": "epmc",
+      "query_verbatim": "\"permuted\" AND \"dimensionality\" AND \"multi-omics\" AND SRC:PPR",
+      "query_translation": "\"permuted\" AND \"dimensionality\" AND \"multi-omics\" AND SRC:PPR",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 11,
+      "ids": [
+        "PPR1089034",
+        "PPR1144650",
+        "PPR785046",
+        "PPR726321",
+        "PPR950054",
+        "PPR610760",
+        "PPR504124",
+        "PPR713686",
+        "PPR569964",
+        "PPR731046",
+        "PPR215716"
+      ],
+      "titles": {
+        "PPR1089034": {
+          "title": "Immune and inflammatory resolution pathways through multi-omics using the AI-based Network Integration",
+          "journal": "PPR",
+          "year": "2025"
+        },
+        "PPR1144650": {
+          "title": "Metabolomics and metagenomics integration deciphers gut ecosystem changes following prophylactic interventions in commercial broilers",
+          "journal": "PPR",
+          "year": "2026"
+        },
+        "PPR785046": {
+          "title": "PathIntegrate: Multivariate modelling approaches for pathway-based multi-omics data integration",
+          "journal": "PPR",
+          "year": "2024"
+        },
+        "PPR726321": {
+          "title": "Reliability-based cleaning of noisy training labels with inductive conformal prediction in multi-modal biomedical data mining",
+          "journal": "PPR",
+          "year": "2023"
+        },
+        "PPR950054": {
+          "title": "Immunotherapy drug target identification using machine learning and patient-derived tumour explant validation",
+          "journal": "PPR",
+          "year": "2024"
+        },
+        "PPR610760": {
+          "title": "Single cell DNA methylation ageing in mouse blood",
+          "journal": "PPR",
+          "year": "2023"
+        },
+        "PPR504124": {
+          "title": "Single-cell multi-omics defines the cell-type specific impact of splicing aberrations in human hematopoietic clonal outgrowths",
+          "journal": "PPR",
+          "year": "2022"
+        },
+        "PPR713686": {
+          "title": "Data-driven identification of predictive risk biomarkers for subgroups of osteoarthritis using an interpretable machine learning framework: a UK biobank study",
+          "journal": "PPR",
+          "year": "2023"
+        },
+        "PPR569964": {
+          "title": "Cellular population dynamics shape the route to human pluripotency",
+          "journal": "PPR",
+          "year": "2022"
+        },
+        "PPR731046": {
+          "title": "Multi-modal profiling of biostabilized human skin modules reveals a coordinated ecosystem response to injected mRNA-1273 COVID-19 vaccine",
+          "journal": "PPR",
+          "year": "2023"
+        },
+        "PPR215716": {
+          "title": "Longitudinal multi-omics analysis identifies responses of megakaryocytes, erythroid cells and plasmablasts as hallmarks of severe COVID-19 trajectories",
+          "journal": "PPR",
+          "year": "2020"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A5-p1",
+      "family": "G6b-1_A5",
+      "source": "pubmed",
+      "query_verbatim": "equivalence pooled ranking per block quota feature filter",
+      "query_translation": "(\"equivalence\"[All Fields] OR \"equivalences\"[All Fields] OR \"equivalencies\"[All Fields] OR \"equivalency\"[All Fields] OR \"equivalent\"[All Fields] OR \"equivalently\"[All Fields] OR \"equivalents\"[All Fields]) AND (\"pooled testing\"[MeSH Terms] OR (\"pooled\"[All Fields] AND \"testing\"[All Fields]) OR \"pooled testing\"[All Fields] OR \"pooled\"[All Fields] OR \"pooling\"[All Fields] OR \"poolings\"[All Fields]) AND (\"ranked\"[All Fields] OR \"ranking\"[All Fields] OR \"rankings\"[All Fields] OR \"ranks\"[All Fields]) AND block, per[Author] AND (\"quota\"[All Fields] OR \"quotas\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"filter\"[All Fields] OR \"filter s\"[All Fields] OR \"filtered\"[All Fields] OR \"filtering\"[All Fields] OR \"filterings\"[All Fields] OR \"filters\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A5-p2",
+      "family": "G6b-1_A5",
+      "source": "pubmed",
+      "query_verbatim": "global filter ranking identical block-wise top k selection",
+      "query_translation": "(\"global\"[All Fields] OR \"globalism\"[All Fields] OR \"globalize\"[All Fields] OR \"globalized\"[All Fields] OR \"globalizes\"[All Fields] OR \"globalizing\"[All Fields] OR \"globally\"[All Fields] OR \"globals\"[All Fields] OR \"internationality\"[MeSH Terms] OR \"internationality\"[All Fields] OR \"globalization\"[All Fields]) AND (\"filter\"[All Fields] OR \"filter s\"[All Fields] OR \"filtered\"[All Fields] OR \"filtering\"[All Fields] OR \"filterings\"[All Fields] OR \"filters\"[All Fields]) AND (\"ranked\"[All Fields] OR \"ranking\"[All Fields] OR \"rankings\"[All Fields] OR \"ranks\"[All Fields]) AND (\"identical\"[All Fields] OR \"identically\"[All Fields]) AND \"block-wise\"[All Fields] AND (top k[Author] OR top k[Investigator]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A5-a1",
+      "family": "G6b-1_A5",
+      "source": "arxiv",
+      "query_verbatim": "all:\"per-block\" AND all:\"top-k\" AND all:\"equivalent\"",
+      "query_translation": "all:\"per-block\" AND all:\"top-k\" AND all:\"equivalent\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A5-a2",
+      "family": "G6b-1_A5",
+      "source": "arxiv",
+      "query_verbatim": "all:\"global ranking\" AND all:\"per-modality\" AND all:\"selection\"",
+      "query_translation": "all:\"global ranking\" AND all:\"per-modality\" AND all:\"selection\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A5-e1",
+      "family": "G6b-1_A5",
+      "source": "epmc",
+      "query_verbatim": "\"pooled ranking\" AND \"feature selection\" AND SRC:PPR",
+      "query_translation": "\"pooled ranking\" AND \"feature selection\" AND SRC:PPR",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A6-p1",
+      "family": "G6b-1_A6",
+      "source": "pubmed",
+      "query_verbatim": "oracle upper bound improvement benchmark noise floor",
+      "query_translation": "(\"oracle\"[All Fields] OR \"oracles\"[All Fields]) AND (\"upper\"[All Fields] OR \"uppers\"[All Fields]) AND (\"bound\"[All Fields] OR \"bounded\"[All Fields] OR \"bounding\"[All Fields] OR \"bounds\"[All Fields]) AND (\"improve\"[All Fields] OR \"improved\"[All Fields] OR \"improvement\"[All Fields] OR \"improvements\"[All Fields] OR \"improves\"[All Fields] OR \"improving\"[All Fields] OR \"improvment\"[All Fields]) AND (\"benchmarked\"[All Fields] OR \"benchmarking\"[MeSH Terms] OR \"benchmarking\"[All Fields] OR \"benchmark\"[All Fields] OR \"benchmarks\"[All Fields]) AND (\"noise\"[MeSH Terms] OR \"noise\"[All Fields] OR \"noises\"[All Fields] OR \"noise s\"[All Fields] OR \"noised\"[All Fields] OR \"noising\"[All Fields]) AND (\"floor s\"[All Fields] OR \"floored\"[All Fields] OR \"floorings\"[All Fields] OR \"floors and floorcoverings\"[MeSH Terms] OR (\"floors\"[All Fields] AND \"floorcoverings\"[All Fields]) OR \"floors and floorcoverings\"[All Fields] OR \"floor\"[All Fields] OR \"flooring\"[All Fields] OR \"floors\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "42122304"
+      ],
+      "titles": {
+        "42122304": {
+          "title": "Oracle Upper Bounds on Clean-EEG Recoverability from Single-Channel Decompositions Under EOG/EMG Contamination.",
+          "journal": "Sensors (Basel, Switzerland)",
+          "year": "2026"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A6-p2",
+      "family": "G6b-1_A6",
+      "source": "pubmed",
+      "query_verbatim": "oracle allocation upper bound achievable improvement",
+      "query_translation": "(\"oracle\"[All Fields] OR \"oracles\"[All Fields]) AND (\"allocate\"[All Fields] OR \"allocated\"[All Fields] OR \"allocates\"[All Fields] OR \"allocating\"[All Fields] OR \"allocation\"[All Fields] OR \"allocational\"[All Fields] OR \"allocations\"[All Fields] OR \"allocative\"[All Fields] OR \"allocator\"[All Fields] OR \"allocators\"[All Fields]) AND (\"upper\"[All Fields] OR \"uppers\"[All Fields]) AND (\"bound\"[All Fields] OR \"bounded\"[All Fields] OR \"bounding\"[All Fields] OR \"bounds\"[All Fields]) AND (\"achievability\"[All Fields] OR \"achievable\"[All Fields] OR \"achieve\"[All Fields] OR \"achieved\"[All Fields] OR \"achievement\"[MeSH Terms] OR \"achievement\"[All Fields] OR \"achievements\"[All Fields] OR \"achiever\"[All Fields] OR \"achievers\"[All Fields] OR \"achieves\"[All Fields] OR \"achieving\"[All Fields]) AND (\"improve\"[All Fields] OR \"improved\"[All Fields] OR \"improvement\"[All Fields] OR \"improvements\"[All Fields] OR \"improves\"[All Fields] OR \"improving\"[All Fields] OR \"improvment\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 1,
+      "ids": [
+        "42764515"
+      ],
+      "titles": {
+        "42764515": {
+          "title": "Optimizing Care Management Targeting: A Machine Learning Comparison of Regression, Classification, and Ranking Approaches for Identifying Future High-Cost Patients.",
+          "journal": "Population health management",
+          "year": "2026"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "A6-a1",
+      "family": "G6b-1_A6",
+      "source": "arxiv",
+      "query_verbatim": "all:\"oracle\" AND all:\"upper bound\" AND all:\"modality selection\"",
+      "query_translation": "all:\"oracle\" AND all:\"upper bound\" AND all:\"modality selection\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A6-a2",
+      "family": "G6b-1_A6",
+      "source": "arxiv",
+      "query_verbatim": "all:\"oracle allocation\" AND all:\"upper bound\"",
+      "query_translation": "all:\"oracle allocation\" AND all:\"upper bound\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A6-e1",
+      "family": "G6b-1_A6",
+      "source": "epmc",
+      "query_verbatim": "\"oracle\" AND \"upper bound\" AND \"multi-omics\" AND SRC:PPR",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": false,
+      "error": "TimeoutError('The read operation timed out')",
+      "records_returned": null,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A7-p1",
+      "family": "G6b-1_A7",
+      "source": "pubmed",
+      "query_verbatim": "composition of selected features by omics layer copy number",
+      "query_translation": "(\"composite\"[All Fields] OR \"composite s\"[All Fields] OR \"composited\"[All Fields] OR \"composites\"[All Fields] OR \"compositing\"[All Fields] OR \"composition\"[All Fields] OR \"compositional\"[All Fields] OR \"compositions\"[All Fields]) AND (\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"omics\"[Journal] OR \"omics\"[All Fields]) AND (\"layer\"[All Fields] OR \"layer s\"[All Fields] OR \"layered\"[All Fields] OR \"layering\"[All Fields] OR \"layerings\"[All Fields] OR \"layers\"[All Fields]) AND \"copy\"[All Fields] AND (\"number\"[All Fields] OR \"numbers\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A7-p2",
+      "family": "G6b-1_A7",
+      "source": "pubmed",
+      "query_verbatim": "selected features per omics type expression methylation copy number counts",
+      "query_translation": "(\"select\"[All Fields] OR \"selectability\"[All Fields] OR \"selectable\"[All Fields] OR \"selected\"[All Fields] OR \"selecting\"[All Fields] OR \"selection s\"[All Fields] OR \"selection, genetic\"[MeSH Terms] OR (\"selection\"[All Fields] AND \"genetic\"[All Fields]) OR \"genetic selection\"[All Fields] OR \"selection\"[All Fields] OR \"selectional\"[All Fields] OR \"selections\"[All Fields] OR \"selective\"[All Fields] OR \"selectively\"[All Fields] OR \"selectives\"[All Fields] OR \"selectivities\"[All Fields] OR \"selectivity\"[All Fields] OR \"selects\"[All Fields]) AND (\"feature s\"[All Fields] OR \"featured\"[All Fields] OR \"features\"[All Fields] OR \"featuring\"[All Fields] OR \"protein domains\"[MeSH Terms] OR (\"protein\"[All Fields] AND \"domains\"[All Fields]) OR \"protein domains\"[All Fields] OR \"feature\"[All Fields]) AND (\"potchefstroom electron law j\"[Journal] OR \"pediatr endocrinol rev\"[Journal] OR \"per\"[All Fields]) AND (\"omics\"[Journal] OR \"omics\"[All Fields]) AND \"type\"[All Fields] AND (\"express\"[All Fields] OR \"expresse\"[All Fields] OR \"expresses\"[All Fields] OR \"expressing\"[All Fields] OR \"expressions\"[All Fields] OR \"gene expression\"[MeSH Terms] OR (\"gene\"[All Fields] AND \"expression\"[All Fields]) OR \"gene expression\"[All Fields] OR \"expressed\"[All Fields] OR \"expression\"[All Fields]) AND (\"methyl\"[All Fields] OR \"methylate\"[All Fields] OR \"methylated\"[All Fields] OR \"methylates\"[All Fields] OR \"methylating\"[All Fields] OR \"methylation\"[MeSH Terms] OR \"methylation\"[All Fields] OR \"methylations\"[All Fields] OR \"methylational\"[All Fields] OR \"methylator\"[All Fields] OR \"methylators\"[All Fields] OR \"methyls\"[All Fields]) AND \"copy\"[All Fields] AND (\"number\"[All Fields] OR \"numbers\"[All Fields]) AND (\"count\"[All Fields] OR \"counted\"[All Fields] OR \"counting\"[All Fields] OR \"countings\"[All Fields] OR \"counts\"[All Fields])",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A7-a1",
+      "family": "G6b-1_A7",
+      "source": "arxiv",
+      "query_verbatim": "all:\"selected features\" AND all:\"per modality\" AND all:\"composition\"",
+      "query_translation": "all:\"selected features\" AND all:\"per modality\" AND all:\"composition\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A7-a2",
+      "family": "G6b-1_A7",
+      "source": "arxiv",
+      "query_verbatim": "all:\"modality\" AND all:\"feature counts\" AND all:\"selection bias\"",
+      "query_translation": "all:\"modality\" AND all:\"feature counts\" AND all:\"selection bias\"",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 0,
+      "ids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "A7-e1",
+      "family": "G6b-1_A7",
+      "source": "epmc",
+      "query_verbatim": "\"selected features\" AND \"copy number\" AND \"methylation\" AND SRC:PPR",
+      "query_translation": "\"selected features\" AND \"copy number\" AND \"methylation\" AND SRC:PPR",
+      "date": "2026-11-30T11:05:48Z",
+      "answered": true,
+      "records_returned": 5,
+      "ids": [
+        "PPR806069",
+        "PPR787197",
+        "PPR1020214",
+        "PPR700443",
+        "PPR949131"
+      ],
+      "titles": {
+        "PPR806069": {
+          "title": "Disease aetiology and progression shape the inter-patient multi-omics profile of clear cell renal carcinoma",
+          "journal": "PPR",
+          "year": "2024"
+        },
+        "PPR787197": {
+          "title": "Divergent trajectories to structural diversity impact patient survival in high grade serous ovarian cancer",
+          "journal": "PPR",
+          "year": "2024"
+        },
+        "PPR1020214": {
+          "title": "DCHS1 Modulates Forebrain Proportions in Modern Humans via a Glycosylation Change",
+          "journal": "PPR",
+          "year": "2025"
+        },
+        "PPR700443": {
+          "title": "ISMI-VAE: A Deep Learning Model for Classifying Disease Cells Using Gene Expression and SNV Data",
+          "journal": "PPR",
+          "year": "2023"
+        },
+        "PPR949131": {
+          "title": "Single-cell spatial atlas of high-grade serous ovarian cancer unveils MHC class II as a key driver of spatial tumor ecosystems and clinical outcomes",
+          "journal": "PPR",
+          "year": "2024"
+        }
+      },
+      "note": ""
+    }
+  ],
+  "what_this_does_not_do": [
+    "It does not adjudicate. Adjudication is by READING the retrieved records.",
+    "It cannot establish novelty. A null is the null of a stated instrument.",
+    "Scopus, Web of Science, IEEE Xplore, ACM DL and DBLP were NOT REACHED."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "gate": "L (leakage)",
+  "criterion": "splits are written to disk before any matrix is read, and this module computes no scaling, centring, imputation or feature-selection statistic",
+  "splits_written_at": "2026-11-21T21:23:45",
+  "matrices_built_after_splits": true,
+  "preprocessing_statistics_computed_here": [],
+  "aggregation_performed": "median across a patient's own aliquots within one layer - a within-patient operation, not a cross-patient statistic",
+  "verdict": "PASS",
+  "what_this_does_not_guarantee": [
+    "Downstream stages must still fit every scaler, imputer and feature filter inside the training fold. This gate only certifies that stage 01 did not.",
+    "The batch proxy is tissue source site, not plate; residual plate effects cannot be held out with these inputs.",
+    "The primary split holds out whole tissue source sites, so a site-correlated subtype imbalance across folds is possible and must be reported by the stage that uses the splits."
+  ]
+}

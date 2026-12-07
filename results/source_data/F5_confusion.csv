@@ -1,0 +1,76 @@
+arm,arm_label,true_class,predicted_class,n,row_total,row_fraction
+T,Transcriptome only,BRCA_Basal,BRCA_Basal,84,88,0.954545
+T,Transcriptome only,BRCA_Basal,BRCA_Her2,2,88,0.022727
+T,Transcriptome only,BRCA_Basal,BRCA_LumA,0,88,0.0
+T,Transcriptome only,BRCA_Basal,BRCA_LumB,1,88,0.011364
+T,Transcriptome only,BRCA_Basal,BRCA_Normal,1,88,0.011364
+T,Transcriptome only,BRCA_Her2,BRCA_Basal,0,35,0.0
+T,Transcriptome only,BRCA_Her2,BRCA_Her2,30,35,0.857143
+T,Transcriptome only,BRCA_Her2,BRCA_LumA,0,35,0.0
+T,Transcriptome only,BRCA_Her2,BRCA_LumB,5,35,0.142857
+T,Transcriptome only,BRCA_Her2,BRCA_Normal,0,35,0.0
+T,Transcriptome only,BRCA_LumA,BRCA_Basal,0,274,0.0
+T,Transcriptome only,BRCA_LumA,BRCA_Her2,1,274,0.00365
+T,Transcriptome only,BRCA_LumA,BRCA_LumA,263,274,0.959854
+T,Transcriptome only,BRCA_LumA,BRCA_LumB,8,274,0.029197
+T,Transcriptome only,BRCA_LumA,BRCA_Normal,2,274,0.007299
+T,Transcriptome only,BRCA_LumB,BRCA_Basal,0,111,0.0
+T,Transcriptome only,BRCA_LumB,BRCA_Her2,1,111,0.009009
+T,Transcriptome only,BRCA_LumB,BRCA_LumA,21,111,0.189189
+T,Transcriptome only,BRCA_LumB,BRCA_LumB,89,111,0.801802
+T,Transcriptome only,BRCA_LumB,BRCA_Normal,0,111,0.0
+T,Transcriptome only,BRCA_Normal,BRCA_Basal,2,20,0.1
+T,Transcriptome only,BRCA_Normal,BRCA_Her2,1,20,0.05
+T,Transcriptome only,BRCA_Normal,BRCA_LumA,10,20,0.5
+T,Transcriptome only,BRCA_Normal,BRCA_LumB,0,20,0.0
+T,Transcriptome only,BRCA_Normal,BRCA_Normal,7,20,0.35
+P,Layer-informed pooled,BRCA_Basal,BRCA_Basal,85,88,0.965909
+P,Layer-informed pooled,BRCA_Basal,BRCA_Her2,3,88,0.034091
+P,Layer-informed pooled,BRCA_Basal,BRCA_LumA,0,88,0.0
+P,Layer-informed pooled,BRCA_Basal,BRCA_LumB,0,88,0.0
+P,Layer-informed pooled,BRCA_Basal,BRCA_Normal,0,88,0.0
+P,Layer-informed pooled,BRCA_Her2,BRCA_Basal,1,35,0.028571
+P,Layer-informed pooled,BRCA_Her2,BRCA_Her2,30,35,0.857143
+P,Layer-informed pooled,BRCA_Her2,BRCA_LumA,1,35,0.028571
+P,Layer-informed pooled,BRCA_Her2,BRCA_LumB,3,35,0.085714
+P,Layer-informed pooled,BRCA_Her2,BRCA_Normal,0,35,0.0
+P,Layer-informed pooled,BRCA_LumA,BRCA_Basal,0,274,0.0
+P,Layer-informed pooled,BRCA_LumA,BRCA_Her2,0,274,0.0
+P,Layer-informed pooled,BRCA_LumA,BRCA_LumA,263,274,0.959854
+P,Layer-informed pooled,BRCA_LumA,BRCA_LumB,10,274,0.036496
+P,Layer-informed pooled,BRCA_LumA,BRCA_Normal,1,274,0.00365
+P,Layer-informed pooled,BRCA_LumB,BRCA_Basal,0,111,0.0
+P,Layer-informed pooled,BRCA_LumB,BRCA_Her2,0,111,0.0
+P,Layer-informed pooled,BRCA_LumB,BRCA_LumA,21,111,0.189189
+P,Layer-informed pooled,BRCA_LumB,BRCA_LumB,90,111,0.810811
+P,Layer-informed pooled,BRCA_LumB,BRCA_Normal,0,111,0.0
+P,Layer-informed pooled,BRCA_Normal,BRCA_Basal,1,20,0.05
+P,Layer-informed pooled,BRCA_Normal,BRCA_Her2,2,20,0.1
+P,Layer-informed pooled,BRCA_Normal,BRCA_LumA,7,20,0.35
+P,Layer-informed pooled,BRCA_Normal,BRCA_LumB,0,20,0.0
+P,Layer-informed pooled,BRCA_Normal,BRCA_Normal,10,20,0.5
+E,Equal six-layer split,BRCA_Basal,BRCA_Basal,85,88,0.965909
+E,Equal six-layer split,BRCA_Basal,BRCA_Her2,1,88,0.011364
+E,Equal six-layer split,BRCA_Basal,BRCA_LumA,0,88,0.0
+E,Equal six-layer split,BRCA_Basal,BRCA_LumB,1,88,0.011364
+E,Equal six-layer split,BRCA_Basal,BRCA_Normal,1,88,0.011364
+E,Equal six-layer split,BRCA_Her2,BRCA_Basal,1,35,0.028571
+E,Equal six-layer split,BRCA_Her2,BRCA_Her2,27,35,0.771429
+E,Equal six-layer split,BRCA_Her2,BRCA_LumA,1,35,0.028571
+E,Equal six-layer split,BRCA_Her2,BRCA_LumB,6,35,0.171429
+E,Equal six-layer split,BRCA_Her2,BRCA_Normal,0,35,0.0
+E,Equal six-layer split,BRCA_LumA,BRCA_Basal,0,274,0.0
+E,Equal six-layer split,BRCA_LumA,BRCA_Her2,0,274,0.0
+E,Equal six-layer split,BRCA_LumA,BRCA_LumA,249,274,0.908759
+E,Equal six-layer split,BRCA_LumA,BRCA_LumB,22,274,0.080292
+E,Equal six-layer split,BRCA_LumA,BRCA_Normal,3,274,0.010949
+E,Equal six-layer split,BRCA_LumB,BRCA_Basal,0,111,0.0
+E,Equal six-layer split,BRCA_LumB,BRCA_Her2,2,111,0.018018
+E,Equal six-layer split,BRCA_LumB,BRCA_LumA,29,111,0.261261
+E,Equal six-layer split,BRCA_LumB,BRCA_LumB,80,111,0.720721
+E,Equal six-layer split,BRCA_LumB,BRCA_Normal,0,111,0.0
+E,Equal six-layer split,BRCA_Normal,BRCA_Basal,2,20,0.1
+E,Equal six-layer split,BRCA_Normal,BRCA_Her2,0,20,0.0
+E,Equal six-layer split,BRCA_Normal,BRCA_LumA,13,20,0.65
+E,Equal six-layer split,BRCA_Normal,BRCA_LumB,0,20,0.0
+E,Equal six-layer split,BRCA_Normal,BRCA_Normal,5,20,0.25

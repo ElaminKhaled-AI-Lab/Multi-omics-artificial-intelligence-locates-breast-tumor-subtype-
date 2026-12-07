@@ -1,0 +1,8 @@
+quantity,value
+lower_bound,77
+upper_bound,123
+naive_upper_bound,123
+blocked_by_a_resolved_positive,0
+indeterminate,46
+non_TNBC,405
+cohort_n,528

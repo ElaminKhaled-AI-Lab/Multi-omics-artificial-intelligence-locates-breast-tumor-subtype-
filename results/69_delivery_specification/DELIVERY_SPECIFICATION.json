@@ -1,0 +1,1639 @@
+{
+  "stage": 69,
+  "title": "the in vitro delivery specification: propagate the grid, not the requirement",
+  "generated_utc": "2026-11-30T13:56:06+00:00",
+  "code_file": "code/69_delivery_specification.py",
+  "code_sha256_16": "856027a1f8e11418",
+  "authority": "preregistration/record-32.md section 3.4; PROGRAMME/SIX_OBJECTIVES_POSITION_2026-11-30.md Objective 4",
+  "inputs": {
+    "docs/G8_TITRATION_DESIGN.md": "b30371af9d15e402",
+    "code/37_prereg_turnover.py": "9f020a05d43cb7d6"
+  },
+  "prereg_constants": {
+    "levels": [
+      0.95,
+      0.8,
+      0.65,
+      0.5,
+      0.35,
+      0.2,
+      0.1,
+      0.05
+    ],
+    "levels_source": "docs/G8_TITRATION_DESIGN.md section 3, design constants fixed by pre-registration record 10",
+    "cleavage_range_per_h": [
+      0.36,
+      0.5,
+      0.7,
+      0.9,
+      1.1,
+      1.44
+    ],
+    "cleavage_range_source": "code/37_prereg_turnover.py:67, published range",
+    "doubling_time_h": 40.0,
+    "doubling_time_source": "code/37_prereg_turnover.py:68",
+    "half_life_grid_h": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      24.0,
+      40.0
+    ],
+    "half_life_grid_status": "DECLARED, not measured. No hours-scale half-life exists on this machine; stage 40b reads a dimensionless median-of-z. The grid spans the range the ceiling's source applies to and the specification is PARAMETERISED in it.",
+    "settle_fraction": 0.95,
+    "washout_recovery": 0.9,
+    "phenotype_doublings": [
+      5,
+      10
+    ],
+    "ceiling_form": "(k_growth + k_deg) / (k_growth + k_deg + k_cleavage)",
+    "ceiling_source": "code/37_prereg_turnover.py:72, applied not derived",
+    "stability_cut": 0.1,
+    "stability_rule_source": "results/37_prereg_turnover/PREREG_TURNOVER.json reachability_use"
+  },
+  "fixtures": [
+    {
+      "name": "every one of the eight levels appears verbatim in G8_TITRATION_DESIGN.md",
+      "missing": [],
+      "holds": true
+    },
+    {
+      "name": "the eight levels are strictly decreasing and lie inside (0, 1)",
+      "holds": true
+    },
+    {
+      "name": "the cleavage range and doubling time match code/37_prereg_turnover.py",
+      "holds": true
+    },
+    {
+      "name": "the ceiling is strictly DECREASING in half-life at every cleavage rate, re-derived here rather than taken from the pre-registration",
+      "direction": "decreasing, not increasing: the ceiling is x/(x + k_cleavage) with x = k_growth + k_deg, which rises with x, while k_deg = ln2/half-life FALLS as the half-life lengthens. So a longer-lived transcript has a LOWER achievable residual floor, because cleavage is then the dominant removal route. Stage 37 verified the same direction at code/37_prereg_turnover.py:90-91.",
+      "holds": true
+    }
+  ],
+  "objective_4_as_written_is_unreachable": {
+    "no_trained_delivery_model": "a model fitted to formulation libraries measured in different laboratories fits inter-laboratory variance",
+    "no_systemic_route": "every approved RNA-interference medicine reaches its tissue by hepatocyte GalNAc-ASGPR conjugation or a liver-tropic lipid particle; no validated systemic route to a basal-like breast tumour exists (refusal 7)",
+    "no_per_gene_depth": "the reachable-depth table does not survive its own pre-registered stability rule, measured below"
+  },
+  "hold_duration_requirement": {
+    "measured_fact": "the corpus gamma is a day-5 and day-10 growth phenotype measured under CONSTITUTIVE CRISPRi, so the residual is held for five to ten doublings",
+    "doubling_time_h": 40.0,
+    "required_hold_h": [
+      200.0,
+      400.0
+    ],
+    "required_hold_days": [
+      8.33,
+      16.67
+    ],
+    "requirement": "the specification must state a HOLD DURATION. Any endpoint meant to be comparable to the published corpus requires repeat dosing or stable knockdown; a single transient transfection cannot hold a residual for 200 to 400 hours.",
+    "every_step_is_measured": true,
+    "what_it_does_not_say": "nothing about how to achieve the hold, which reagent, which concentration, or whether it is achievable in HCC1937. Those are bench questions."
+  },
+  "settling_and_washout": {
+    "t_half_0.5h": {
+      "half_life_h": 0.5,
+      "k_deg_per_h": 1.38629,
+      "by_cleavage": {
+        "kc_0.36": {
+          "steady_state_residual_ceiling": 0.7959,
+          "levels_reachable": [
+            0.95,
+            0.8
+          ],
+          "n_levels_reachable": 2,
+          "levels_unreachable": [
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.699,
+          "settling_time_h_per_level": {
+            "0.95": 0.159,
+            "0.80": 2.212,
+            "0.65": null,
+            "0.50": null,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.5": {
+          "steady_state_residual_ceiling": 0.7373,
+          "levels_reachable": [
+            0.95,
+            0.8
+          ],
+          "n_levels_reachable": 2,
+          "levels_unreachable": [
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.574,
+          "settling_time_h_per_level": {
+            "0.95": 0.111,
+            "0.80": 0.753,
+            "0.65": null,
+            "0.50": null,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.7": {
+          "steady_state_residual_ceiling": 0.6672,
+          "levels_reachable": [
+            0.95,
+            0.8
+          ],
+          "n_levels_reachable": 2,
+          "levels_unreachable": [
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.424,
+          "settling_time_h_per_level": {
+            "0.95": 0.077,
+            "0.80": 0.437,
+            "0.65": null,
+            "0.50": null,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.9": {
+          "steady_state_residual_ceiling": 0.6093,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65
+          ],
+          "n_levels_reachable": 3,
+          "levels_unreachable": [
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.3,
+          "settling_time_h_per_level": {
+            "0.95": 0.059,
+            "0.80": 0.311,
+            "0.65": 0.982,
+            "0.50": null,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_1.1": {
+          "steady_state_residual_ceiling": 0.5606,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65
+          ],
+          "n_levels_reachable": 3,
+          "levels_unreachable": [
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.197,
+          "settling_time_h_per_level": {
+            "0.95": 0.048,
+            "0.80": 0.243,
+            "0.65": 0.636,
+            "0.50": null,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_1.44": {
+          "steady_state_residual_ceiling": 0.4936,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5
+          ],
+          "n_levels_reachable": 4,
+          "levels_unreachable": [
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.053,
+          "settling_time_h_per_level": {
+            "0.95": 0.037,
+            "0.80": 0.177,
+            "0.65": 0.413,
+            "0.50": 1.537,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        }
+      },
+      "washout_to_90pc_of_control_h": 1.64,
+      "washout_note": "recovery runs at (k_growth + k_deg) and does not involve the cleavage rate, so the washout interval is a property of the transcript and the cell, not of the reagent"
+    },
+    "t_half_1.0h": {
+      "half_life_h": 1.0,
+      "k_deg_per_h": 0.69315,
+      "by_cleavage": {
+        "kc_0.36": {
+          "steady_state_residual_ceiling": 0.6637,
+          "levels_reachable": [
+            0.95,
+            0.8
+          ],
+          "n_levels_reachable": 2,
+          "levels_unreachable": [
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.799,
+          "settling_time_h_per_level": {
+            "0.95": 0.15,
+            "0.80": 0.844,
+            "0.65": null,
+            "0.50": null,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.5": {
+          "steady_state_residual_ceiling": 0.5869,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65
+          ],
+          "n_levels_reachable": 3,
+          "levels_unreachable": [
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.475,
+          "settling_time_h_per_level": {
+            "0.95": 0.107,
+            "0.80": 0.547,
+            "0.65": 1.553,
+            "0.50": null,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.7": {
+          "steady_state_residual_ceiling": 0.5037,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65
+          ],
+          "n_levels_reachable": 3,
+          "levels_unreachable": [
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.124,
+          "settling_time_h_per_level": {
+            "0.95": 0.075,
+            "0.80": 0.366,
+            "0.65": 0.866,
+            "0.50": null,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.9": {
+          "steady_state_residual_ceiling": 0.4412,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5
+          ],
+          "n_levels_reachable": 4,
+          "levels_unreachable": [
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.86,
+          "settling_time_h_per_level": {
+            "0.95": 0.058,
+            "0.80": 0.275,
+            "0.65": 0.611,
+            "0.50": 1.398,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_1.1": {
+          "steady_state_residual_ceiling": 0.3924,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5
+          ],
+          "n_levels_reachable": 4,
+          "levels_unreachable": [
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.655,
+          "settling_time_h_per_level": {
+            "0.95": 0.047,
+            "0.80": 0.221,
+            "0.65": 0.474,
+            "0.50": 0.956,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_1.44": {
+          "steady_state_residual_ceiling": 0.3304,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35
+          ],
+          "n_levels_reachable": 5,
+          "levels_unreachable": [
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.393,
+          "settling_time_h_per_level": {
+            "0.95": 0.036,
+            "0.80": 0.165,
+            "0.65": 0.344,
+            "0.50": 0.639,
+            "0.35": 1.642,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        }
+      },
+      "washout_to_90pc_of_control_h": 3.241,
+      "washout_note": "recovery runs at (k_growth + k_deg) and does not involve the cleavage rate, so the washout interval is a property of the transcript and the cell, not of the reagent"
+    },
+    "t_half_2.0h": {
+      "half_life_h": 2.0,
+      "k_deg_per_h": 0.34657,
+      "by_cleavage": {
+        "kc_0.36": {
+          "steady_state_residual_ceiling": 0.5027,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65
+          ],
+          "n_levels_reachable": 3,
+          "levels_unreachable": [
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 4.138,
+          "settling_time_h_per_level": {
+            "0.95": 0.146,
+            "0.80": 0.711,
+            "0.65": 1.681,
+            "0.50": null,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.5": {
+          "steady_state_residual_ceiling": 0.4212,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5
+          ],
+          "n_levels_reachable": 4,
+          "levels_unreachable": [
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 3.468,
+          "settling_time_h_per_level": {
+            "0.95": 0.105,
+            "0.80": 0.491,
+            "0.65": 1.074,
+            "0.50": 2.309,
+            "0.35": null,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.7": {
+          "steady_state_residual_ceiling": 0.342,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35
+          ],
+          "n_levels_reachable": 5,
+          "levels_unreachable": [
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.816,
+          "settling_time_h_per_level": {
+            "0.95": 0.074,
+            "0.80": 0.341,
+            "0.65": 0.714,
+            "0.50": 1.341,
+            "0.35": 4.15,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.9": {
+          "steady_state_residual_ceiling": 0.2879,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35
+          ],
+          "n_levels_reachable": 5,
+          "levels_unreachable": [
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.37,
+          "settling_time_h_per_level": {
+            "0.95": 0.058,
+            "0.80": 0.261,
+            "0.65": 0.535,
+            "0.50": 0.958,
+            "0.35": 1.93,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_1.1": {
+          "steady_state_residual_ceiling": 0.2486,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35
+          ],
+          "n_levels_reachable": 5,
+          "levels_unreachable": [
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.046,
+          "settling_time_h_per_level": {
+            "0.95": 0.047,
+            "0.80": 0.211,
+            "0.65": 0.428,
+            "0.50": 0.748,
+            "0.35": 1.368,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_1.44": {
+          "steady_state_residual_ceiling": 0.2017,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35
+          ],
+          "n_levels_reachable": 5,
+          "levels_unreachable": [
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.661,
+          "settling_time_h_per_level": {
+            "0.95": 0.036,
+            "0.80": 0.16,
+            "0.65": 0.32,
+            "0.50": 0.546,
+            "0.35": 0.933,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        }
+      },
+      "washout_to_90pc_of_control_h": 6.327,
+      "washout_note": "recovery runs at (k_growth + k_deg) and does not involve the cleavage rate, so the washout interval is a property of the transcript and the cell, not of the reagent"
+    },
+    "t_half_4.0h": {
+      "half_life_h": 4.0,
+      "k_deg_per_h": 0.17329,
+      "by_cleavage": {
+        "kc_0.36": {
+          "steady_state_residual_ceiling": 0.3462,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35
+          ],
+          "n_levels_reachable": 5,
+          "levels_unreachable": [
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 5.441,
+          "settling_time_h_per_level": {
+            "0.95": 0.144,
+            "0.80": 0.663,
+            "0.65": 1.392,
+            "0.50": 2.628,
+            "0.35": 9.343,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.5": {
+          "steady_state_residual_ceiling": 0.276,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35
+          ],
+          "n_levels_reachable": 5,
+          "levels_unreachable": [
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 4.338,
+          "settling_time_h_per_level": {
+            "0.95": 0.104,
+            "0.80": 0.468,
+            "0.65": 0.956,
+            "0.50": 1.699,
+            "0.35": 3.303,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.7": {
+          "steady_state_residual_ceiling": 0.214,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35
+          ],
+          "n_levels_reachable": 5,
+          "levels_unreachable": [
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 3.364,
+          "settling_time_h_per_level": {
+            "0.95": 0.074,
+            "0.80": 0.33,
+            "0.65": 0.662,
+            "0.50": 1.135,
+            "0.35": 1.97,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.9": {
+          "steady_state_residual_ceiling": 0.1748,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ],
+          "n_levels_reachable": 6,
+          "levels_unreachable": [
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.747,
+          "settling_time_h_per_level": {
+            "0.95": 0.057,
+            "0.80": 0.254,
+            "0.65": 0.506,
+            "0.50": 0.854,
+            "0.35": 1.421,
+            "0.20": 3.198,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_1.1": {
+          "steady_state_residual_ceiling": 0.1477,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ],
+          "n_levels_reachable": 6,
+          "levels_unreachable": [
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.321,
+          "settling_time_h_per_level": {
+            "0.95": 0.047,
+            "0.80": 0.207,
+            "0.65": 0.41,
+            "0.50": 0.685,
+            "0.35": 1.114,
+            "0.20": 2.162,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_1.44": {
+          "steady_state_residual_ceiling": 0.1169,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ],
+          "n_levels_reachable": 6,
+          "levels_unreachable": [
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.837,
+          "settling_time_h_per_level": {
+            "0.95": 0.036,
+            "0.80": 0.157,
+            "0.65": 0.31,
+            "0.50": 0.512,
+            "0.35": 0.817,
+            "0.20": 1.449,
+            "0.10": null,
+            "0.05": null
+          }
+        }
+      },
+      "washout_to_90pc_of_control_h": 12.08,
+      "washout_note": "recovery runs at (k_growth + k_deg) and does not involve the cleavage rate, so the washout interval is a property of the transcript and the cell, not of the reagent"
+    },
+    "t_half_8.0h": {
+      "half_life_h": 8.0,
+      "k_deg_per_h": 0.08664,
+      "by_cleavage": {
+        "kc_0.36": {
+          "steady_state_residual_ceiling": 0.2241,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35
+          ],
+          "n_levels_reachable": 5,
+          "levels_unreachable": [
+            0.2,
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 6.457,
+          "settling_time_h_per_level": {
+            "0.95": 0.144,
+            "0.80": 0.642,
+            "0.65": 1.293,
+            "0.50": 2.229,
+            "0.35": 3.919,
+            "0.20": null,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.5": {
+          "steady_state_residual_ceiling": 0.1721,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ],
+          "n_levels_reachable": 6,
+          "levels_unreachable": [
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 4.96,
+          "settling_time_h_per_level": {
+            "0.95": 0.103,
+            "0.80": 0.458,
+            "0.65": 0.91,
+            "0.50": 1.534,
+            "0.35": 2.546,
+            "0.20": 5.616,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.7": {
+          "steady_state_residual_ceiling": 0.1293,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ],
+          "n_levels_reachable": 6,
+          "levels_unreachable": [
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 3.726,
+          "settling_time_h_per_level": {
+            "0.95": 0.074,
+            "0.80": 0.325,
+            "0.65": 0.64,
+            "0.50": 1.062,
+            "0.35": 1.707,
+            "0.20": 3.123,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.9": {
+          "steady_state_residual_ceiling": 0.1036,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ],
+          "n_levels_reachable": 6,
+          "levels_unreachable": [
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.984,
+          "settling_time_h_per_level": {
+            "0.95": 0.057,
+            "0.80": 0.251,
+            "0.65": 0.493,
+            "0.50": 0.813,
+            "0.35": 1.286,
+            "0.20": 2.221,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_1.1": {
+          "steady_state_residual_ceiling": 0.0864,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1
+          ],
+          "n_levels_reachable": 7,
+          "levels_unreachable": [
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.488,
+          "settling_time_h_per_level": {
+            "0.95": 0.047,
+            "0.80": 0.205,
+            "0.65": 0.401,
+            "0.50": 0.658,
+            "0.35": 1.032,
+            "0.20": 1.731,
+            "0.10": 3.492,
+            "0.05": null
+          }
+        },
+        "kc_1.44": {
+          "steady_state_residual_ceiling": 0.0673,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1
+          ],
+          "n_levels_reachable": 7,
+          "levels_unreachable": [
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 1.94,
+          "settling_time_h_per_level": {
+            "0.95": 0.036,
+            "0.80": 0.156,
+            "0.65": 0.305,
+            "0.50": 0.497,
+            "0.35": 0.773,
+            "0.20": 1.263,
+            "0.10": 2.171,
+            "0.05": null
+          }
+        }
+      },
+      "washout_to_90pc_of_control_h": 22.146,
+      "washout_note": "recovery runs at (k_growth + k_deg) and does not involve the cleavage rate, so the washout interval is a property of the transcript and the cell, not of the reagent"
+    },
+    "t_half_16.0h": {
+      "half_life_h": 16.0,
+      "k_deg_per_h": 0.04332,
+      "by_cleavage": {
+        "kc_0.36": {
+          "steady_state_residual_ceiling": 0.1442,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ],
+          "n_levels_reachable": 6,
+          "levels_unreachable": [
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 7.122,
+          "settling_time_h_per_level": {
+            "0.95": 0.143,
+            "0.80": 0.633,
+            "0.65": 1.25,
+            "0.50": 2.086,
+            "0.35": 3.388,
+            "0.20": 6.49,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.5": {
+          "steady_state_residual_ceiling": 0.1082,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ],
+          "n_levels_reachable": 6,
+          "levels_unreachable": [
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 5.343,
+          "settling_time_h_per_level": {
+            "0.95": 0.103,
+            "0.80": 0.453,
+            "0.65": 0.889,
+            "0.50": 1.467,
+            "0.35": 2.328,
+            "0.20": 4.055,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.7": {
+          "steady_state_residual_ceiling": 0.0797,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1
+          ],
+          "n_levels_reachable": 7,
+          "levels_unreachable": [
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 3.938,
+          "settling_time_h_per_level": {
+            "0.95": 0.073,
+            "0.80": 0.322,
+            "0.65": 0.629,
+            "0.50": 1.03,
+            "0.35": 1.611,
+            "0.20": 2.675,
+            "0.10": 5.016,
+            "0.05": null
+          }
+        },
+        "kc_0.9": {
+          "steady_state_residual_ceiling": 0.0631,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1
+          ],
+          "n_levels_reachable": 7,
+          "levels_unreachable": [
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 3.118,
+          "settling_time_h_per_level": {
+            "0.95": 0.057,
+            "0.80": 0.25,
+            "0.65": 0.487,
+            "0.50": 0.794,
+            "0.35": 1.232,
+            "0.20": 2.002,
+            "0.10": 3.368,
+            "0.05": null
+          }
+        },
+        "kc_1.1": {
+          "steady_state_residual_ceiling": 0.0523,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1
+          ],
+          "n_levels_reachable": 7,
+          "levels_unreachable": [
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 2.581,
+          "settling_time_h_per_level": {
+            "0.95": 0.047,
+            "0.80": 0.204,
+            "0.65": 0.397,
+            "0.50": 0.646,
+            "0.35": 0.998,
+            "0.20": 1.601,
+            "0.10": 2.575,
+            "0.05": null
+          }
+        },
+        "kc_1.44": {
+          "steady_state_residual_ceiling": 0.0404,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "n_levels_reachable": 8,
+          "levels_unreachable": [],
+          "time_to_95pc_of_steady_state_h": 1.996,
+          "settling_time_h_per_level": {
+            "0.95": 0.036,
+            "0.80": 0.156,
+            "0.65": 0.302,
+            "0.50": 0.491,
+            "0.35": 0.754,
+            "0.20": 1.195,
+            "0.10": 1.852,
+            "0.05": 3.07
+          }
+        }
+      },
+      "washout_to_90pc_of_control_h": 37.965,
+      "washout_note": "recovery runs at (k_growth + k_deg) and does not involve the cleavage rate, so the washout interval is a property of the transcript and the cell, not of the reagent"
+    },
+    "t_half_24.0h": {
+      "half_life_h": 24.0,
+      "k_deg_per_h": 0.02888,
+      "by_cleavage": {
+        "kc_0.36": {
+          "steady_state_residual_ceiling": 0.1138,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ],
+          "n_levels_reachable": 6,
+          "levels_unreachable": [
+            0.1,
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 7.375,
+          "settling_time_h_per_level": {
+            "0.95": 0.143,
+            "0.80": 0.63,
+            "0.65": 1.237,
+            "0.50": 2.045,
+            "0.35": 3.255,
+            "0.20": 5.736,
+            "0.10": null,
+            "0.05": null
+          }
+        },
+        "kc_0.5": {
+          "steady_state_residual_ceiling": 0.0846,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1
+          ],
+          "n_levels_reachable": 7,
+          "levels_unreachable": [
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 5.485,
+          "settling_time_h_per_level": {
+            "0.95": 0.103,
+            "0.80": 0.451,
+            "0.65": 0.882,
+            "0.50": 1.447,
+            "0.35": 2.267,
+            "0.20": 3.792,
+            "0.10": 7.479,
+            "0.05": null
+          }
+        },
+        "kc_0.7": {
+          "steady_state_residual_ceiling": 0.0619,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1
+          ],
+          "n_levels_reachable": 7,
+          "levels_unreachable": [
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 4.015,
+          "settling_time_h_per_level": {
+            "0.95": 0.073,
+            "0.80": 0.321,
+            "0.65": 0.626,
+            "0.50": 1.02,
+            "0.35": 1.582,
+            "0.20": 2.568,
+            "0.10": 4.294,
+            "0.05": null
+          }
+        },
+        "kc_0.9": {
+          "steady_state_residual_ceiling": 0.0488,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "n_levels_reachable": 8,
+          "levels_unreachable": [],
+          "time_to_95pc_of_steady_state_h": 3.166,
+          "settling_time_h_per_level": {
+            "0.95": 0.057,
+            "0.80": 0.249,
+            "0.65": 0.485,
+            "0.50": 0.788,
+            "0.35": 1.215,
+            "0.20": 1.944,
+            "0.10": 3.089,
+            "0.05": 7.088
+          }
+        },
+        "kc_1.1": {
+          "steady_state_residual_ceiling": 0.0403,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "n_levels_reachable": 8,
+          "levels_unreachable": [],
+          "time_to_95pc_of_steady_state_h": 2.614,
+          "settling_time_h_per_level": {
+            "0.95": 0.047,
+            "0.80": 0.204,
+            "0.65": 0.396,
+            "0.50": 0.642,
+            "0.35": 0.987,
+            "0.20": 1.565,
+            "0.10": 2.423,
+            "0.05": 4.01
+          }
+        },
+        "kc_1.44": {
+          "steady_state_residual_ceiling": 0.0311,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "n_levels_reachable": 8,
+          "levels_unreachable": [],
+          "time_to_95pc_of_steady_state_h": 2.016,
+          "settling_time_h_per_level": {
+            "0.95": 0.036,
+            "0.80": 0.156,
+            "0.65": 0.302,
+            "0.50": 0.488,
+            "0.35": 0.748,
+            "0.20": 1.175,
+            "0.10": 1.779,
+            "0.05": 2.649
+          }
+        }
+      },
+      "washout_to_90pc_of_control_h": 49.829,
+      "washout_note": "recovery runs at (k_growth + k_deg) and does not involve the cleavage rate, so the washout interval is a property of the transcript and the cell, not of the reagent"
+    },
+    "t_half_40.0h": {
+      "half_life_h": 40.0,
+      "k_deg_per_h": 0.01733,
+      "by_cleavage": {
+        "kc_0.36": {
+          "steady_state_residual_ceiling": 0.0878,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1
+          ],
+          "n_levels_reachable": 7,
+          "levels_unreachable": [
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 7.591,
+          "settling_time_h_per_level": {
+            "0.95": 0.143,
+            "0.80": 0.627,
+            "0.65": 1.226,
+            "0.50": 2.013,
+            "0.35": 3.159,
+            "0.20": 5.31,
+            "0.10": 10.935,
+            "0.05": null
+          }
+        },
+        "kc_0.5": {
+          "steady_state_residual_ceiling": 0.0648,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1
+          ],
+          "n_levels_reachable": 7,
+          "levels_unreachable": [
+            0.05
+          ],
+          "time_to_95pc_of_steady_state_h": 5.603,
+          "settling_time_h_per_level": {
+            "0.95": 0.103,
+            "0.80": 0.45,
+            "0.65": 0.877,
+            "0.50": 1.431,
+            "0.35": 2.221,
+            "0.20": 3.618,
+            "0.10": 6.135,
+            "0.05": null
+          }
+        },
+        "kc_0.7": {
+          "steady_state_residual_ceiling": 0.0472,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "n_levels_reachable": 8,
+          "levels_unreachable": [],
+          "time_to_95pc_of_steady_state_h": 4.078,
+          "settling_time_h_per_level": {
+            "0.95": 0.073,
+            "0.80": 0.321,
+            "0.65": 0.623,
+            "0.50": 1.013,
+            "0.35": 1.56,
+            "0.20": 2.491,
+            "0.10": 3.937,
+            "0.05": 7.923
+          }
+        },
+        "kc_0.9": {
+          "steady_state_residual_ceiling": 0.0371,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "n_levels_reachable": 8,
+          "levels_unreachable": [],
+          "time_to_95pc_of_steady_state_h": 3.205,
+          "settling_time_h_per_level": {
+            "0.95": 0.057,
+            "0.80": 0.249,
+            "0.65": 0.483,
+            "0.50": 0.784,
+            "0.35": 1.203,
+            "0.20": 1.901,
+            "0.10": 2.919,
+            "0.05": 4.613
+          }
+        },
+        "kc_1.1": {
+          "steady_state_residual_ceiling": 0.0305,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "n_levels_reachable": 8,
+          "levels_unreachable": [],
+          "time_to_95pc_of_steady_state_h": 2.64,
+          "settling_time_h_per_level": {
+            "0.95": 0.047,
+            "0.80": 0.204,
+            "0.65": 0.395,
+            "0.50": 0.639,
+            "0.35": 0.978,
+            "0.20": 1.537,
+            "0.10": 2.323,
+            "0.05": 3.445
+          }
+        },
+        "kc_1.44": {
+          "steady_state_residual_ceiling": 0.0235,
+          "levels_reachable": [
+            0.95,
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2,
+            0.1,
+            0.05
+          ],
+          "n_levels_reachable": 8,
+          "levels_unreachable": [],
+          "time_to_95pc_of_steady_state_h": 2.031,
+          "settling_time_h_per_level": {
+            "0.95": 0.036,
+            "0.80": 0.155,
+            "0.65": 0.301,
+            "0.50": 0.487,
+            "0.35": 0.743,
+            "0.20": 1.16,
+            "0.10": 1.727,
+            "0.05": 2.446
+          }
+        }
+      },
+      "washout_to_90pc_of_control_h": 66.439,
+      "washout_note": "recovery runs at (k_growth + k_deg) and does not involve the cleavage rate, so the washout interval is a property of the transcript and the cell, not of the reagent"
+    }
+  },
+  "grid_stability": {
+    "question_asked_of_the_GRID_not_of_any_gene": true,
+    "half_life_grid_points": 8,
+    "points_whose_reachable_level_count_changes_across_cleavage": 8,
+    "fraction": 1.0,
+    "stability_cut": 0.1,
+    "FIRES": true,
+    "per_point": {
+      "t_half_0.5h": {
+        "n_reachable_by_cleavage": {
+          "kc_0.36": 2,
+          "kc_0.5": 2,
+          "kc_0.7": 2,
+          "kc_0.9": 3,
+          "kc_1.1": 3,
+          "kc_1.44": 4
+        },
+        "count_changes_across_the_cleavage_range": true,
+        "span": [
+          2,
+          4
+        ],
+        "fewer_than_6_of_8_anywhere": true
+      },
+      "t_half_1.0h": {
+        "n_reachable_by_cleavage": {
+          "kc_0.36": 2,
+          "kc_0.5": 3,
+          "kc_0.7": 3,
+          "kc_0.9": 4,
+          "kc_1.1": 4,
+          "kc_1.44": 5
+        },
+        "count_changes_across_the_cleavage_range": true,
+        "span": [
+          2,
+          5
+        ],
+        "fewer_than_6_of_8_anywhere": true
+      },
+      "t_half_2.0h": {
+        "n_reachable_by_cleavage": {
+          "kc_0.36": 3,
+          "kc_0.5": 4,
+          "kc_0.7": 5,
+          "kc_0.9": 5,
+          "kc_1.1": 5,
+          "kc_1.44": 5
+        },
+        "count_changes_across_the_cleavage_range": true,
+        "span": [
+          3,
+          5
+        ],
+        "fewer_than_6_of_8_anywhere": true
+      },
+      "t_half_4.0h": {
+        "n_reachable_by_cleavage": {
+          "kc_0.36": 5,
+          "kc_0.5": 5,
+          "kc_0.7": 5,
+          "kc_0.9": 6,
+          "kc_1.1": 6,
+          "kc_1.44": 6
+        },
+        "count_changes_across_the_cleavage_range": true,
+        "span": [
+          5,
+          6
+        ],
+        "fewer_than_6_of_8_anywhere": true
+      },
+      "t_half_8.0h": {
+        "n_reachable_by_cleavage": {
+          "kc_0.36": 5,
+          "kc_0.5": 6,
+          "kc_0.7": 6,
+          "kc_0.9": 6,
+          "kc_1.1": 7,
+          "kc_1.44": 7
+        },
+        "count_changes_across_the_cleavage_range": true,
+        "span": [
+          5,
+          7
+        ],
+        "fewer_than_6_of_8_anywhere": true
+      },
+      "t_half_16.0h": {
+        "n_reachable_by_cleavage": {
+          "kc_0.36": 6,
+          "kc_0.5": 6,
+          "kc_0.7": 7,
+          "kc_0.9": 7,
+          "kc_1.1": 7,
+          "kc_1.44": 8
+        },
+        "count_changes_across_the_cleavage_range": true,
+        "span": [
+          6,
+          8
+        ],
+        "fewer_than_6_of_8_anywhere": false
+      },
+      "t_half_24.0h": {
+        "n_reachable_by_cleavage": {
+          "kc_0.36": 6,
+          "kc_0.5": 7,
+          "kc_0.7": 7,
+          "kc_0.9": 8,
+          "kc_1.1": 8,
+          "kc_1.44": 8
+        },
+        "count_changes_across_the_cleavage_range": true,
+        "span": [
+          6,
+          8
+        ],
+        "fewer_than_6_of_8_anywhere": false
+      },
+      "t_half_40.0h": {
+        "n_reachable_by_cleavage": {
+          "kc_0.36": 7,
+          "kc_0.5": 7,
+          "kc_0.7": 8,
+          "kc_0.9": 8,
+          "kc_1.1": 8,
+          "kc_1.44": 8
+        },
+        "count_changes_across_the_cleavage_range": true,
+        "span": [
+          7,
+          8
+        ],
+        "fewer_than_6_of_8_anywhere": false
+      }
+    },
+    "resiting_flag_rule": "fewer than 6 of 8 levels reachable across the whole range flags the grid for RE-SITING, because section 3 requires more than five points to fit a four-parameter logistic",
+    "points_flagged_for_resiting": [
+      "t_half_0.5h",
+      "t_half_1.0h",
+      "t_half_2.0h",
+      "t_half_4.0h",
+      "t_half_8.0h"
+    ],
+    "consequence": "the reachable-level count is NOT stable across the published cleavage range at more than the pre-registered 10 % of grid points, so a per-gene reachable-depth table would return NO VERDICT under its own rule. The specification therefore propagates THE GRID - the eight levels as design constants - and not a per-gene requirement. That is the deliverable."
+  },
+  "applicability_domain_falsifier": {
+    "rule": "per candidate formulation model, on sight: whether HCC1937 and an unmodified dTdT-overhang duplex fall inside the model's APPLICABILITY DOMAIN, stated as which cell lines, chemistries and endpoints it was fitted on. A model whose domain excludes them may not be applied.",
+    "models_evaluated_here": [],
+    "why_none": "no delivery model is applied by this stage and none is fitted. Applying one would require its domain to be read off its own publication first, and the rule above is the gate it would have to pass."
+  },
+  "the_one_sentence_this_licenses": "The titration's dose ladder must bracket the residual levels the turnover algebra admits, must be read inside the window that algebra defines, and must hold the residual for a duration matched to the published phenotype's five-to-ten-doubling exposure - a specification, with no potency, dose or half-maximal figure, because the range-finding pilot is the first experiment and any power figure written before it would be invented.",
+  "what_this_stage_does_NOT_establish": [
+    "cellular uptake, transcript knockdown, or cell death; nothing was assayed and no reagent exists",
+    "any phenotype, any therapeutic effect, and anything about systemic or tumour delivery",
+    "that an in vitro transfection reagent predicts an in vivo formulation",
+    "a trained delivery model; none is fitted and none is applied",
+    "any potency, dose or half-maximal concentration; the pilot comes first",
+    "a per-gene required depth; the half-life grid is DECLARED and no gene is sited on it"
+  ],
+  "forbidden_word_scan": {
+    "searched": [
+      "uptake",
+      "silencing",
+      "cell death",
+      "ec50",
+      "ic50",
+      "potency",
+      "optimised",
+      "optimized",
+      "precision-targeted",
+      "validated duplex",
+      "therapeutic effect",
+      "novel",
+      "first",
+      "outperform",
+      "superior"
+    ],
+    "found_in_a_prohibition_context_only": [
+      "uptake",
+      "cell death",
+      "potency",
+      "therapeutic effect",
+      "first"
+    ],
+    "note": "the forbidden terms appear only inside the sentences that forbid them; no claim in this artifact asserts any of them"
+  }
+}

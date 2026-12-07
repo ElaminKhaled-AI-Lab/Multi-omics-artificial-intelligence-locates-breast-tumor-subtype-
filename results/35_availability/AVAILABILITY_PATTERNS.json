@@ -1,0 +1,811 @@
+{
+ "stage": 35,
+ "generated": "2026-11-25T01:08:25",
+ "what": "modality availability patterns over the six assay layers",
+ "why": "the manuscript cohort is an intersection, an intersection is a selection, and the figure specification asked for the patterns; the panel was carried as not-buildable when in fact only this export was missing",
+ "BASE_SET": {
+  "definition": "primary-tumour patients present in at least one of the six layers",
+  "n": 1098,
+  "digest": "24d7bf8f9bfedaaa",
+  "why_this_base": "availability patterns are defined only on patients who appear in some layer; the PanCanAtlas BRCA primary-tumour count and the subtype-labelled count are DIFFERENT sets of different size, so every marginal below is explicitly against this base and no other",
+  "other_counts_that_are_not_this_base": {
+   "pancanatlas_brca_primary_tumour_rows": 1097,
+   "subtype_labelled_within_base": 1096,
+   "frozen_six_layer_cohort": 528
+  }
+ },
+ "layer_marginals_over_the_base": {
+  "Transcriptome": 1095,
+  "DNA Methylation": 782,
+  "Copy Number": 1060,
+  "Somatic Mutation": 969,
+  "MicroRNA": 1078,
+  "Protein Array": 881
+ },
+ "layer_totals_over_all_primary_tumours": {
+  "Transcriptome": 1095,
+  "DNA Methylation": 782,
+  "Copy Number": 1060,
+  "Somatic Mutation": 969,
+  "MicroRNA": 1078,
+  "Protein Array": 881
+ },
+ "marginal_caveat": "a layer's marginal over the base can differ from its own total only if a patient in that layer is absent from the base, which cannot happen; the two therefore agree here, and any disagreement in an earlier draft came from quoting a marginal against a base that excluded some patients",
+ "frozen_cohort_reproduced_byte_identically": true,
+ "frozen_cohort_digest": "ffd84946402c80ad",
+ "n_patterns_observed": 23,
+ "patterns_sum_to_base": true,
+ "patterns": [
+  {
+   "pattern": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "Copy Number",
+    "Somatic Mutation",
+    "MicroRNA",
+    "Protein Array"
+   ],
+   "n_layers": 6,
+   "observed": 528,
+   "expected_if_layers_independent": 523.4,
+   "deviation_observed_minus_expected": 4.6,
+   "n_subtype_labelled": 528,
+   "subtype_counts": {
+    "BRCA_Basal": 88,
+    "BRCA_Her2": 35,
+    "BRCA_LumA": 274,
+    "BRCA_LumB": 111,
+    "BRCA_Normal": 20
+   },
+   "basal_fraction_of_labelled": 0.1667,
+   "n_with_followup": 523,
+   "n_deaths": 66,
+   "is_the_frozen_cohort": true
+  },
+  {
+   "pattern": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "Copy Number",
+    "Somatic Mutation",
+    "MicroRNA",
+    "Protein Array"
+   ],
+   "n_layers": 5,
+   "observed": 217,
+   "expected_if_layers_independent": 211.5,
+   "deviation_observed_minus_expected": 5.5,
+   "n_subtype_labelled": 217,
+   "subtype_counts": {
+    "BRCA_Basal": 45,
+    "BRCA_Her2": 31,
+    "BRCA_LumA": 91,
+    "BRCA_LumB": 47,
+    "BRCA_Normal": 3
+   },
+   "basal_fraction_of_labelled": 0.2074,
+   "n_with_followup": 208,
+   "n_deaths": 36,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "Copy Number",
+    "Somatic Mutation",
+    "MicroRNA"
+   ],
+   "n_layers": 5,
+   "observed": 120,
+   "expected_if_layers_independent": 128.92,
+   "deviation_observed_minus_expected": -8.92,
+   "n_subtype_labelled": 120,
+   "subtype_counts": {
+    "BRCA_Basal": 19,
+    "BRCA_Her2": 4,
+    "BRCA_LumA": 68,
+    "BRCA_LumB": 21,
+    "BRCA_Normal": 8
+   },
+   "basal_fraction_of_labelled": 0.1583,
+   "n_with_followup": 119,
+   "n_deaths": 13,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "Copy Number",
+    "MicroRNA",
+    "Protein Array"
+   ],
+   "n_layers": 5,
+   "observed": 70,
+   "expected_if_layers_independent": 69.68,
+   "deviation_observed_minus_expected": 0.32,
+   "n_subtype_labelled": 70,
+   "subtype_counts": {
+    "BRCA_Basal": 10,
+    "BRCA_Her2": 6,
+    "BRCA_LumA": 41,
+    "BRCA_LumB": 9,
+    "BRCA_Normal": 4
+   },
+   "basal_fraction_of_labelled": 0.1429,
+   "n_with_followup": 70,
+   "n_deaths": 9,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "Copy Number",
+    "Somatic Mutation",
+    "MicroRNA"
+   ],
+   "n_layers": 4,
+   "observed": 58,
+   "expected_if_layers_independent": 52.1,
+   "deviation_observed_minus_expected": 5.9,
+   "n_subtype_labelled": 58,
+   "subtype_counts": {
+    "BRCA_Basal": 6,
+    "BRCA_Her2": 3,
+    "BRCA_LumA": 37,
+    "BRCA_LumB": 10,
+    "BRCA_Normal": 2
+   },
+   "basal_fraction_of_labelled": 0.1034,
+   "n_with_followup": 55,
+   "n_deaths": 6,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "Copy Number",
+    "MicroRNA"
+   ],
+   "n_layers": 4,
+   "observed": 27,
+   "expected_if_layers_independent": 17.16,
+   "deviation_observed_minus_expected": 9.84,
+   "n_subtype_labelled": 27,
+   "subtype_counts": {
+    "BRCA_Basal": 7,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 19,
+    "BRCA_LumB": 0,
+    "BRCA_Normal": 1
+   },
+   "basal_fraction_of_labelled": 0.2593,
+   "n_with_followup": 27,
+   "n_deaths": 7,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "Copy Number",
+    "MicroRNA",
+    "Protein Array"
+   ],
+   "n_layers": 4,
+   "observed": 16,
+   "expected_if_layers_independent": 28.16,
+   "deviation_observed_minus_expected": -12.16,
+   "n_subtype_labelled": 16,
+   "subtype_counts": {
+    "BRCA_Basal": 2,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 9,
+    "BRCA_LumB": 4,
+    "BRCA_Normal": 1
+   },
+   "basal_fraction_of_labelled": 0.125,
+   "n_with_followup": 14,
+   "n_deaths": 1,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "Somatic Mutation",
+    "MicroRNA",
+    "Protein Array"
+   ],
+   "n_layers": 5,
+   "observed": 13,
+   "expected_if_layers_independent": 18.76,
+   "deviation_observed_minus_expected": -5.76,
+   "n_subtype_labelled": 13,
+   "subtype_counts": {
+    "BRCA_Basal": 2,
+    "BRCA_Her2": 1,
+    "BRCA_LumA": 6,
+    "BRCA_LumB": 3,
+    "BRCA_Normal": 1
+   },
+   "basal_fraction_of_labelled": 0.1538,
+   "n_with_followup": 12,
+   "n_deaths": 4,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "MicroRNA",
+    "Protein Array"
+   ],
+   "n_layers": 4,
+   "observed": 9,
+   "expected_if_layers_independent": 2.5,
+   "deviation_observed_minus_expected": 6.5,
+   "n_subtype_labelled": 9,
+   "subtype_counts": {
+    "BRCA_Basal": 2,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 6,
+    "BRCA_LumB": 1,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.2222,
+   "n_with_followup": 8,
+   "n_deaths": 1,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "Somatic Mutation",
+    "MicroRNA",
+    "Protein Array"
+   ],
+   "n_layers": 4,
+   "observed": 8,
+   "expected_if_layers_independent": 7.58,
+   "deviation_observed_minus_expected": 0.42,
+   "n_subtype_labelled": 8,
+   "subtype_counts": {
+    "BRCA_Basal": 0,
+    "BRCA_Her2": 1,
+    "BRCA_LumA": 7,
+    "BRCA_LumB": 0,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.0,
+   "n_with_followup": 8,
+   "n_deaths": 2,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "Copy Number",
+    "Somatic Mutation",
+    "Protein Array"
+   ],
+   "n_layers": 5,
+   "observed": 7,
+   "expected_if_layers_independent": 9.71,
+   "deviation_observed_minus_expected": -2.71,
+   "n_subtype_labelled": 7,
+   "subtype_counts": {
+    "BRCA_Basal": 5,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 1,
+    "BRCA_LumB": 1,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.7143,
+   "n_with_followup": 7,
+   "n_deaths": 1,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "Copy Number",
+    "Somatic Mutation",
+    "Protein Array"
+   ],
+   "n_layers": 4,
+   "observed": 5,
+   "expected_if_layers_independent": 3.92,
+   "deviation_observed_minus_expected": 1.08,
+   "n_subtype_labelled": 5,
+   "subtype_counts": {
+    "BRCA_Basal": 0,
+    "BRCA_Her2": 1,
+    "BRCA_LumA": 1,
+    "BRCA_LumB": 3,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.0,
+   "n_with_followup": 5,
+   "n_deaths": 2,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "Copy Number",
+    "MicroRNA"
+   ],
+   "n_layers": 3,
+   "observed": 4,
+   "expected_if_layers_independent": 6.94,
+   "deviation_observed_minus_expected": -2.94,
+   "n_subtype_labelled": 4,
+   "subtype_counts": {
+    "BRCA_Basal": 2,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 1,
+    "BRCA_LumB": 1,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.5,
+   "n_with_followup": 4,
+   "n_deaths": 1,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "Copy Number",
+    "Somatic Mutation"
+   ],
+   "n_layers": 3,
+   "observed": 3,
+   "expected_if_layers_independent": 0.97,
+   "deviation_observed_minus_expected": 2.03,
+   "n_subtype_labelled": 3,
+   "subtype_counts": {
+    "BRCA_Basal": 0,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 2,
+    "BRCA_LumB": 1,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.0,
+   "n_with_followup": 3,
+   "n_deaths": 0,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "Somatic Mutation",
+    "MicroRNA"
+   ],
+   "n_layers": 4,
+   "observed": 3,
+   "expected_if_layers_independent": 4.62,
+   "deviation_observed_minus_expected": -1.62,
+   "n_subtype_labelled": 3,
+   "subtype_counts": {
+    "BRCA_Basal": 0,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 3,
+    "BRCA_LumB": 0,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.0,
+   "n_with_followup": 3,
+   "n_deaths": 0,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "layers_present": [
+    "DNA Methylation",
+    "Copy Number",
+    "Somatic Mutation",
+    "MicroRNA",
+    "Protein Array"
+   ],
+   "n_layers": 5,
+   "observed": 2,
+   "expected_if_layers_independent": 1.43,
+   "deviation_observed_minus_expected": 0.57,
+   "n_subtype_labelled": 0,
+   "subtype_counts": {
+    "BRCA_Basal": 0,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 0,
+    "BRCA_LumB": 0,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": null,
+   "n_with_followup": 2,
+   "n_deaths": 0,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "MicroRNA",
+    "Protein Array"
+   ],
+   "n_layers": 3,
+   "observed": 2,
+   "expected_if_layers_independent": 1.01,
+   "deviation_observed_minus_expected": 0.99,
+   "n_subtype_labelled": 2,
+   "subtype_counts": {
+    "BRCA_Basal": 0,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 0,
+    "BRCA_LumB": 2,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.0,
+   "n_with_followup": 2,
+   "n_deaths": 0,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "layers_present": [
+    "Copy Number",
+    "Somatic Mutation",
+    "Protein Array"
+   ],
+   "n_layers": 3,
+   "observed": 1,
+   "expected_if_layers_independent": 0.01,
+   "deviation_observed_minus_expected": 0.99,
+   "n_subtype_labelled": 1,
+   "subtype_counts": {
+    "BRCA_Basal": 1,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 0,
+    "BRCA_LumB": 0,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 1.0,
+   "n_with_followup": 1,
+   "n_deaths": 0,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "Somatic Mutation",
+    "Protein Array"
+   ],
+   "n_layers": 3,
+   "observed": 1,
+   "expected_if_layers_independent": 0.14,
+   "deviation_observed_minus_expected": 0.86,
+   "n_subtype_labelled": 1,
+   "subtype_counts": {
+    "BRCA_Basal": 0,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 0,
+    "BRCA_LumB": 1,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.0,
+   "n_with_followup": 1,
+   "n_deaths": 0,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "Somatic Mutation",
+    "MicroRNA"
+   ],
+   "n_layers": 3,
+   "observed": 1,
+   "expected_if_layers_independent": 1.87,
+   "deviation_observed_minus_expected": -0.87,
+   "n_subtype_labelled": 1,
+   "subtype_counts": {
+    "BRCA_Basal": 0,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 0,
+    "BRCA_LumB": 1,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.0,
+   "n_with_followup": 1,
+   "n_deaths": 0,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "Somatic Mutation",
+    "Protein Array"
+   ],
+   "n_layers": 4,
+   "observed": 1,
+   "expected_if_layers_independent": 0.35,
+   "deviation_observed_minus_expected": 0.65,
+   "n_subtype_labelled": 1,
+   "subtype_counts": {
+    "BRCA_Basal": 1,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 0,
+    "BRCA_LumB": 0,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 1.0,
+   "n_with_followup": 1,
+   "n_deaths": 1,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    1
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "Copy Number",
+    "Protein Array"
+   ],
+   "n_layers": 4,
+   "observed": 1,
+   "expected_if_layers_independent": 1.29,
+   "deviation_observed_minus_expected": -0.29,
+   "n_subtype_labelled": 1,
+   "subtype_counts": {
+    "BRCA_Basal": 0,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 0,
+    "BRCA_LumB": 1,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 0.0,
+   "n_with_followup": 1,
+   "n_deaths": 0,
+   "is_the_frozen_cohort": false
+  },
+  {
+   "pattern": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "layers_present": [
+    "Transcriptome",
+    "DNA Methylation",
+    "Copy Number",
+    "Somatic Mutation"
+   ],
+   "n_layers": 4,
+   "observed": 1,
+   "expected_if_layers_independent": 2.39,
+   "deviation_observed_minus_expected": -1.39,
+   "n_subtype_labelled": 1,
+   "subtype_counts": {
+    "BRCA_Basal": 1,
+    "BRCA_Her2": 0,
+    "BRCA_LumA": 0,
+    "BRCA_LumB": 0,
+    "BRCA_Normal": 0
+   },
+   "basal_fraction_of_labelled": 1.0,
+   "n_with_followup": 1,
+   "n_deaths": 0,
+   "is_the_frozen_cohort": false
+  }
+ ],
+ "independence_is_not_a_hypothesis": "expected counts assume the six layers are assigned independently. They are not: assays were run in batches, so the deviation column DESCRIBES the distance from that fiction and is not a test of anything",
+ "selection_tests": {
+  "subtype_composition_complete_vs_incomplete": {
+   "inside_counts": {
+    "BRCA_Basal": 88,
+    "BRCA_Her2": 35,
+    "BRCA_LumA": 274,
+    "BRCA_LumB": 111,
+    "BRCA_Normal": 20
+   },
+   "outside_counts": {
+    "BRCA_Basal": 103,
+    "BRCA_Her2": 47,
+    "BRCA_LumA": 292,
+    "BRCA_LumB": 106,
+    "BRCA_Normal": 20
+   },
+   "chi2": 2.1648,
+   "df": 4,
+   "p": 0.7055,
+   "reading": "a large p is consistent with the intersection not shifting subtype composition; it is not evidence that it did not, because this test is powered only against composition shifts"
+  },
+  "death_rate_complete_vs_incomplete": {
+   "inside_deaths": 66,
+   "inside_n": 523,
+   "outside_deaths": 84,
+   "outside_n": 553,
+   "chi2": 1.4802,
+   "df": 1,
+   "p": 0.2237
+  }
+ },
+ "what_this_is_not": "not a claim that the cohort is representative of breast cancer, and not a missingness model; it is the design census of one intersection"
+}

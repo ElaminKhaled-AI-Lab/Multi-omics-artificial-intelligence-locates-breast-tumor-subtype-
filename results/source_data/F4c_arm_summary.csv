@@ -1,0 +1,4 @@
+arm,arm_label,accuracy,accuracy_lo,accuracy_hi,auroc_macro,auroc_weighted,ece,brier,no_information_rate
+T,Transcriptome only,0.8958,0.8693,0.9223,0.9818,0.9813,0.025,0.1557,0.5189
+P,Layer-informed pooled,0.9053,0.8807,0.9299,0.9766,0.9749,0.0397,0.1607,0.5189
+E,Equal six-layer split,0.8447,0.8125,0.875,0.9579,0.9511,0.0759,0.2442,0.5189

@@ -1,0 +1,6 @@
+test,auroc,label_used,description,source_file,source
+Leading Principal Component Alone,0.9897,none,No label read and no model fitted; this component explains 0.1276 of prefiltered variance,results/21_cc1_admissibility/CC1_ADMISSIBILITY_A2B.json,ours
+50-Gene Leading-Axis Score,0.991,none,"No label read and no model fitted; the shape of a PAM50 call, scored directly",results/21_cc1_admissibility/CC1_ADMISSIBILITY_A2B.json,ours
+"Transcriptome Alone, Supervised",0.9971,yes,"The full supervised model, for reference",results/20_gate_c_amended/GATE_C_VERDICT.json,ours
+"Supervised, Top 1,000 Label-Associated Features Removed",0.9927,yes,"Supervised expression model with the 1,000 most label-associated features dropped in-fold",results/21_cc1_admissibility/CC1_ADMISSIBILITY.json,ours
+50-Gene In-Fold Centroid Score,0.9624,yes,Centroid genes selected inside the training fold using the label,results/21_cc1_admissibility/CC1_ADMISSIBILITY.json,ours

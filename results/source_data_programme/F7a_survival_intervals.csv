@@ -1,0 +1,14 @@
+arm,family,point_c,null_bar,patient_lo,patient_hi,site_lo,site_hi,patient_interval_contains_bar,site_interval_contains_bar,patient_width,site_width,width_cost_of_site_resampling,estimable,site_undefined_draws,site_events_per_draw_min,draws,events,tissue_source_sites,interval_percent,source_file,source
+Clinical Stage And Age,clinical,0.747,0.6293,0.6665,0.8183,0.6572,0.8601,False,False,0.1518,0.2029,0.0511,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Protein Array Alone,single,0.6762,0.6243,0.5973,0.7547,0.5897,0.7291,True,True,0.1574,0.1394,-0.018,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Age Alone,clinical,0.6739,0.5942,0.5886,0.7528,0.576,0.7584,True,True,0.1642,0.1824,0.0182,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Stage Alone,clinical,0.6621,0.5942,0.566,0.7507,0.5782,0.8248,True,True,0.1847,0.2466,0.0619,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Methylation Alone,single,0.6489,0.6243,0.5689,0.7281,0.5726,0.7782,True,True,0.1592,0.2056,0.0464,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+"All Six, 60 Variables",integrated,0.6311,0.605,0.5619,0.6994,0.5621,0.716,True,True,0.1375,0.1539,0.0164,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Label-Free 2-Means,label_free,0.5651,0.5942,0.4908,0.6383,0.4864,0.7085,True,True,0.1475,0.2221,0.0746,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+"All Six, 12 Variables",integrated,0.5616,0.6413,0.4891,0.6367,0.4941,0.6485,False,True,0.1476,0.1544,0.0068,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Transcriptome Alone,single,0.5566,0.6243,0.4787,0.6363,0.4907,0.6391,True,True,0.1576,0.1484,-0.0092,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Clinical Metadata Model,clinical,0.5446,0.6293,0.4464,0.6475,0.4419,0.6481,True,True,0.2011,0.2062,0.0051,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Copy Number Alone,single,0.5355,0.6243,0.4388,0.6324,0.4469,0.6929,True,True,0.1936,0.246,0.0524,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Mutation Alone,single,0.5355,0.6243,0.4439,0.628,0.4138,0.6236,True,False,0.1841,0.2098,0.0257,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+miRNA Alone,single,0.4358,0.6243,0.3573,0.519,0.3686,0.5197,False,False,0.1617,0.1511,-0.0106,True,0,9,4000,66,35,95.0,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours

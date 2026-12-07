@@ -1,0 +1,919 @@
+{
+  "stage": 29,
+  "gate": "G6",
+  "run_utc": "2026-11-22T07:40:52Z",
+  "criteria_fixed_at": "preregistration/record-21.md",
+  "G6_0_protocol_power": {
+    "pass": true,
+    "controls": {
+      "P1": {
+        "retrieved": true,
+        "target_pmid": "37612728",
+        "target": "Krill-Burger 2023 Genome Biol 24:192",
+        "doi": "10.1186/s13059-023-03020-w",
+        "query_verbatim": "CRISPR RNAi screens identify cancer vulnerabilities knockout lethal all cell lines",
+        "records_returned": 1,
+        "rank_of_target": 1
+      },
+      "P2": {
+        "retrieved": true,
+        "target_pmid": "27083490",
+        "target": "Hart & Moffat 2016 BAGEL, BMC Bioinformatics 17:164",
+        "doi": "10.1186/s12859-016-1015-8",
+        "query_verbatim": "gold standard reference essential genes nonessential CRISPR screen performance",
+        "records_returned": 1,
+        "rank_of_target": 1
+      },
+      "P3": {
+        "retrieved": true,
+        "target_pmid": "30389920",
+        "target": "McFarland 2018 DEMETER2, Nat Commun 9:4610",
+        "doi": "10.1038/s41467-018-06916-5",
+        "query_verbatim": "DEMETER2 RNAi dependency estimates",
+        "records_returned": 1,
+        "rank_of_target": 1
+      }
+    },
+    "amendment_recorded": "The first protocol retrieved 0 of 3 controls. Amended to (a) describe the mechanism in plain words rather than the programme's jargon and (b) keep the term count low enough that PubMed's implicit AND does not annihilate the query. No negative finding from the pre-amendment protocol is cited."
+  },
+  "G6_N_specificity": {
+    "pass": true,
+    "decoy_total_hits": 0,
+    "decoy_claim": "the two-point screen contrast predicts the number of a gene's processed pseudogenes"
+  },
+  "query_length_diagnostic": [
+    {
+      "n_terms": 3,
+      "query_verbatim": "CRISPR RNAi screens",
+      "records_returned": 336,
+      "target_in_top5": false
+    },
+    {
+      "n_terms": 4,
+      "query_verbatim": "CRISPR RNAi screens identify",
+      "records_returned": 189,
+      "target_in_top5": false
+    },
+    {
+      "n_terms": 5,
+      "query_verbatim": "CRISPR RNAi screens identify cancer",
+      "records_returned": 94,
+      "target_in_top5": false
+    },
+    {
+      "n_terms": 6,
+      "query_verbatim": "CRISPR RNAi screens identify cancer vulnerabilities",
+      "records_returned": 19,
+      "target_in_top5": false
+    },
+    {
+      "n_terms": 7,
+      "query_verbatim": "CRISPR RNAi screens identify cancer vulnerabilities knockout",
+      "records_returned": 3,
+      "target_in_top5": true
+    },
+    {
+      "n_terms": 8,
+      "query_verbatim": "CRISPR RNAi screens identify cancer vulnerabilities knockout lethal",
+      "records_returned": 2,
+      "target_in_top5": true
+    },
+    {
+      "n_terms": 9,
+      "query_verbatim": "CRISPR RNAi screens identify cancer vulnerabilities knockout lethal all",
+      "records_returned": 2,
+      "target_in_top5": true
+    },
+    {
+      "n_terms": 10,
+      "query_verbatim": "CRISPR RNAi screens identify cancer vulnerabilities knockout lethal all cell",
+      "records_returned": 2,
+      "target_in_top5": true
+    },
+    {
+      "n_terms": 11,
+      "query_verbatim": "CRISPR RNAi screens identify cancer vulnerabilities knockout lethal all cell lines",
+      "records_returned": 1,
+      "target_in_top5": true
+    }
+  ],
+  "G6_1_coverage": {
+    "names_queried": [
+      "Achilles",
+      "Avana",
+      "CERES",
+      "Chronos",
+      "DEMETER",
+      "DEMETER2",
+      "DRIVE",
+      "GeCKO",
+      "Score"
+    ],
+    "pass": true
+  },
+  "G6_3_sources": [
+    {
+      "source": "PubMed / NCBI E-utilities",
+      "answered": true,
+      "queries_executed": 38,
+      "queries_failed": 0,
+      "note": ""
+    },
+    {
+      "source": "Consensus (Semantic Scholar, OpenAlex, PubMed)",
+      "answered": false,
+      "queries_executed": 0,
+      "queries_failed": 1,
+      "note": "NOT REACHED 2026-11-22: free monthly quota exhausted, resets 1 December. This is the SAME source that was out of quota on 2026-11-21 when the original census was written and reported as a census. Recorded as a gap."
+    },
+    {
+      "source": "bioRxiv / medRxiv API",
+      "answered": true,
+      "queries_executed": 0,
+      "queries_failed": 0,
+      "note": "REACHABLE BUT NOT KEYWORD-SEARCHABLE: the API filters by date range and subject category only. A keyword census of preprints is NOT possible by this route. Recorded as a capability gap, not a null result."
+    },
+    {
+      "source": "Scopus",
+      "answered": false,
+      "queries_executed": 0,
+      "queries_failed": 0,
+      "note": "NOT REACHED: no institutional access route from this session."
+    },
+    {
+      "source": "Web of Science",
+      "answered": false,
+      "queries_executed": 0,
+      "queries_failed": 0,
+      "note": "NOT REACHED: no institutional access route from this session."
+    },
+    {
+      "source": "Google Scholar",
+      "answered": false,
+      "queries_executed": 0,
+      "queries_failed": 0,
+      "note": "NOT REACHED: no programmatic route; blocks automated querying."
+    }
+  ],
+  "G6_3_pass": true,
+  "G6_2_claims": "ADJUDICATED BY READING, recorded in G6_CENSUS.md - a script cannot decide whether a retrieved paper makes a claim",
+  "query_log": [
+    {
+      "query_id": "P1-a",
+      "family": "G6-0_preamendment",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "CRISPR-Cas9 knockout versus RNAi knockdown comparison cancer cell line dependency DepMap",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": "first attempt, superseded by the amendment"
+    },
+    {
+      "query_id": "P2-a",
+      "family": "G6-0_preamendment",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "genome-wide screen normalization essential nonessential gene reference sets scaling",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": "first attempt, superseded by the amendment"
+    },
+    {
+      "query_id": "P3-a",
+      "family": "G6-0_preamendment",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "RNAi screen seed effect off-target deconvolution gene dependency estimate shRNA",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": "first attempt, superseded by the amendment"
+    },
+    {
+      "query_id": "P1-b",
+      "family": "G6-0_preamendment",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "CRISPR RNAi concordance gene dependency cancer cell lines",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 1,
+      "pmids": [
+        "36100115"
+      ],
+      "titles": {
+        "36100115": {
+          "title": "Molecular alterations in anti-apoptotic BCL2 family proteins in breast cancer cell line models, drug sensitivities and dependencies to guide the development of BCL2 inhibitors.",
+          "journal": "Gene",
+          "year": "2022"
+        }
+      },
+      "note": "first attempt, superseded by the amendment"
+    },
+    {
+      "query_id": "P2-b",
+      "family": "G6-0_preamendment",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "core essential genes reference set quality control CRISPR screens Hart",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": "first attempt, superseded by the amendment"
+    },
+    {
+      "query_id": "P1",
+      "family": "G6-0_amended",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "CRISPR RNAi screens identify cancer vulnerabilities knockout lethal all cell lines",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 1,
+      "pmids": [
+        "37612728"
+      ],
+      "titles": {
+        "37612728": {
+          "title": "Partial gene suppression improves identification of cancer vulnerabilities when CRISPR-Cas9 knockout is pan-lethal.",
+          "journal": "Genome biology",
+          "year": "2023"
+        }
+      },
+      "note": "must retrieve Krill-Burger 2023 Genome Biol 24:192"
+    },
+    {
+      "query_id": "P2",
+      "family": "G6-0_amended",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "gold standard reference essential genes nonessential CRISPR screen performance",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 1,
+      "pmids": [
+        "27083490"
+      ],
+      "titles": {
+        "27083490": {
+          "title": "BAGEL: a computational framework for identifying essential genes from pooled library screens.",
+          "journal": "BMC bioinformatics",
+          "year": "2016"
+        }
+      },
+      "note": "must retrieve Hart & Moffat 2016 BAGEL, BMC Bioinformatics 17:164"
+    },
+    {
+      "query_id": "P3",
+      "family": "G6-0_amended",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "DEMETER2 RNAi dependency estimates",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 1,
+      "pmids": [
+        "30389920"
+      ],
+      "titles": {
+        "30389920": {
+          "title": "Improved estimation of cancer dependencies from large-scale RNAi screens using model-based normalization and data integration.",
+          "journal": "Nature communications",
+          "year": "2018"
+        }
+      },
+      "note": "must retrieve McFarland 2018 DEMETER2, Nat Commun 9:4610"
+    },
+    {
+      "query_id": "N1",
+      "family": "G6-N_decoy",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "CRISPR RNAi screen difference predicts processed pseudogene number",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": "a false claim in the same vocabulary; a hit here voids the census"
+    },
+    {
+      "query_id": "N1b",
+      "family": "G6-N_decoy",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "two-point screen contrast processed pseudogene count cancer dependency",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": "a false claim in the same vocabulary; a hit here voids the census"
+    },
+    {
+      "query_id": "N1c",
+      "family": "G6-N_decoy",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "gene dependency difference CRISPR RNAi retrotransposed pseudogene burden",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": "a false claim in the same vocabulary; a hit here voids the census"
+    },
+    {
+      "query_id": "COV-DEMETER2",
+      "family": "G6-1_coverage",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "DEMETER2 cancer dependency RNAi",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 2,
+      "pmids": [
+        "43029204",
+        "30389920"
+      ],
+      "titles": {
+        "43029204": {
+          "title": "Integrated Pan-Cancer Analysis and Functional Characterization of ATPSCKMT in Hepatocellular Carcinoma.",
+          "journal": "Molecules (Basel, Switzerland)",
+          "year": "2026"
+        },
+        "30389920": {
+          "title": "Improved estimation of cancer dependencies from large-scale RNAi screens using model-based normalization and data integration.",
+          "journal": "Nature communications",
+          "year": "2018"
+        }
+      },
+      "note": "refusal 24 mandates naming DEMETER2"
+    },
+    {
+      "query_id": "COV-DEMETER",
+      "family": "G6-1_coverage",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "DEMETER shRNA screen gene dependency ATARiS",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": "refusal 24 mandates naming DEMETER"
+    },
+    {
+      "query_id": "COV-CERES",
+      "family": "G6-1_coverage",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "CERES copy number correction CRISPR screen gene effect",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 1,
+      "pmids": [
+        "29083409"
+      ],
+      "titles": {
+        "29083409": {
+          "title": "Computational correction of copy number effect improves specificity of CRISPR-Cas9 essentiality screens in cancer cells.",
+          "journal": "Nature genetics",
+          "year": "2017"
+        }
+      },
+      "note": "refusal 24 mandates naming CERES"
+    },
+    {
+      "query_id": "COV-Chronos",
+      "family": "G6-1_coverage",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "Chronos CRISPR gene effect dynamic model screen",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 1,
+      "pmids": [
+        "34930405"
+      ],
+      "titles": {
+        "34930405": {
+          "title": "Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects.",
+          "journal": "Genome biology",
+          "year": "2021"
+        }
+      },
+      "note": "refusal 24 mandates naming Chronos"
+    },
+    {
+      "query_id": "COV-Avana",
+      "family": "G6-1_coverage",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "Avana sgRNA library genome-scale CRISPR screen cancer",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": "refusal 24 mandates naming Avana"
+    },
+    {
+      "query_id": "COV-DRIVE",
+      "family": "G6-1_coverage",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "DRIVE deep RNAi screen project cancer dependencies",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 1,
+      "pmids": [
+        "28753431"
+      ],
+      "titles": {
+        "28753431": {
+          "title": "Project DRIVE: A Compendium of Cancer Dependencies and Synthetic Lethal Relationships Uncovered by Large-Scale, Deep RNAi Screening.",
+          "journal": "Cell",
+          "year": "2017"
+        }
+      },
+      "note": "refusal 24 mandates naming DRIVE"
+    },
+    {
+      "query_id": "COV-Achilles",
+      "family": "G6-1_coverage",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "Project Achilles cancer cell line dependency screen",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 4,
+      "pmids": [
+        "35857928",
+        "33021790",
+        "32105068",
+        "28655788"
+      ],
+      "titles": {
+        "35857928": {
+          "title": "Integrative analysis of genomic and transcriptomic alterations of AGR2 and AGR3 in cancer.",
+          "journal": "Open biology",
+          "year": "2022"
+        },
+        "33021790": {
+          "title": "CRISPR-Cas9 Genome-Wide Knockout Screen Identifies Mechanism of Selective Activity of Dehydrofalcarinol in Mesenchymal Stem-like Triple-Negative Breast Cancer Cells.",
+          "journal": "Journal of natural products",
+          "year": "2020"
+        },
+        "32105068": {
+          "title": "Using the Cancer Dependency Map to Identify the Mechanism of Action of a Cytotoxic Alkenyl Derivative from the Fruit of Choerospondias axillaris.",
+          "journal": "Journal of natural products",
+          "year": "2020"
+        },
+        "28655788": {
+          "title": "PRMT1-Mediated Translation Regulation Is a Crucial Vulnerability of Cancer.",
+          "journal": "Cancer research",
+          "year": "2017"
+        }
+      },
+      "note": "refusal 24 mandates naming Achilles"
+    },
+    {
+      "query_id": "COV-GeCKO",
+      "family": "G6-1_coverage",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "GeCKO library CRISPR knockout screen",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 16,
+      "pmids": [
+        "43023035",
+        "41902231",
+        "41726982",
+        "40985049",
+        "40968720",
+        "40034336",
+        "38167296",
+        "36917606",
+        "36230806",
+        "36187925",
+        "32266537",
+        "31218106",
+        "30575746",
+        "29642015",
+        "29467456",
+        "24336571"
+      ],
+      "titles": {
+        "43023035": {
+          "title": "Suspension-Based Intracellular Immunofluorescence Staining Coupled With Genome-Wide CRISPR-Cas9 Screening to Identify Regulators of O-GlcNAcylation.",
+          "journal": "Bio-protocol",
+          "year": "2026"
+        },
+        "41902231": {
+          "title": "Tree Shrew Genome-Wide CRISPR Screen Identifies RNF6 as a Proviral Host Factor for Zika Virus Replication in Brain Microvascular Endothelial Cells.",
+          "journal": "Viruses",
+          "year": "2026"
+        },
+        "41726982": {
+          "title": "High-throughput Genome Wide CRISPR Knock Out mechanical sort identifies genes driving metastatic cancer cell softening.",
+          "journal": "bioRxiv : the preprint server for biology",
+          "year": "2026"
+        },
+        "40985049": {
+          "title": "CRISPR Screens Identify PIK3C2A as a Novel Mediator of EGFR Inhibitor Resistance in Head and Neck Squamous Cell Carcinoma.",
+          "journal": "Head & neck",
+          "year": "2026"
+        },
+        "40968720": {
+          "title": "MIF Facilitates Resistance to Androgen Deprivation Therapy by Regulating AMPD2 Expression in Prostate Cancer Cells.",
+          "journal": "The Prostate",
+          "year": "2026"
+        },
+        "40034336": {
+          "title": "Genome-wide CRISPR/Cas9 screening identifies key profibrotic regulators of TGF-\u03b21-induced epithelial-mesenchymal transformation and pulmonary fibrosis.",
+          "journal": "Frontiers in molecular biosciences",
+          "year": "2025"
+        },
+        "38167296": {
+          "title": "Mcam inhibits macrophage-mediated development of mammary gland through non-canonical Wnt signaling.",
+          "journal": "Nature communications",
+          "year": "2024"
+        },
+        "36917606": {
+          "title": "Protocol for genome-scale in\u00a0vivo CRISPR screening to study protection of beta cells under autoimmunity in a type 1 diabetes mouse model.",
+          "journal": "STAR protocols",
+          "year": "2023"
+        },
+        "36230806": {
+          "title": "Utilizing an Endogenous Progesterone Receptor Reporter Gene for Drug Screening and Mechanistic Study in Endometrial Cancer.",
+          "journal": "Cancers",
+          "year": "2022"
+        },
+        "36187925": {
+          "title": "The application of genome-wide CRISPR-Cas9 screens to dissect the molecular mechanisms of toxins.",
+          "journal": "Computational and structural biotechnology journal",
+          "year": "2022"
+        },
+        "32266537": {
+          "title": "Genome-wide CRISPR knockout screens identify ADAMTSL3 and PTEN genes as suppressors of HCC proliferation and metastasis, respectively.",
+          "journal": "Journal of cancer research and clinical oncology",
+          "year": "2020"
+        },
+        "31218106": {
+          "title": "Loss of ZNF587B and SULF1 contributed to cisplatin resistance in ovarian cancer cell lines based on Genome-scale CRISPR/Cas9 screening.",
+          "journal": "American journal of cancer research",
+          "year": "2019"
+        }
+      },
+      "note": "refusal 24 mandates naming GeCKO"
+    },
+    {
+      "query_id": "COV-Score",
+      "family": "G6-1_coverage",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "Sanger Project Score CRISPR screen cancer dependencies",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 1,
+      "pmids": [
+        "33068406"
+      ],
+      "titles": {
+        "33068406": {
+          "title": "Project Score database: a resource for investigating cancer cell dependencies and prioritizing therapeutic targets.",
+          "journal": "Nucleic acids research",
+          "year": "2021"
+        }
+      },
+      "note": "refusal 24 mandates naming Score"
+    },
+    {
+      "query_id": "C1-1",
+      "family": "G6-2_C1",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "selection bias gene set union two screens comparison effect size",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C1-2",
+      "family": "G6-2_C1",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "conditioning on outcome gene selection functional genomic screen comparison bias",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C1-3",
+      "family": "G6-2_C1",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "CRISPR RNAi comparison restricted dependency genes selection effect",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C1-4",
+      "family": "G6-2_C1",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "collider bias omics feature selection comparison two assays",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C2-1",
+      "family": "G6-2_C2",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "dynamic range difference CRISPR RNAi gene effect scale sign change",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C2-2",
+      "family": "G6-2_C2",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "scaling screens before subtraction gene effect comparison artifact",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C2-3",
+      "family": "G6-2_C2",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "normalization choice changes sign of gene dependency difference",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C3-1",
+      "family": "G6-2_C3",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "graded knockdown titration sgRNA activity series gene dosage response screen",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C3-2",
+      "family": "G6-2_C3",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "CRISPRi mismatch sgRNA titration essential gene threshold",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C3-3",
+      "family": "G6-2_C3",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "screen contrast validated against measured dose response knockdown",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C4-1",
+      "family": "G6-2_C4",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "researcher degrees of freedom garden of forking paths analysis",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 2,
+      "pmids": [
+        "40107168",
+        "31841112"
+      ],
+      "titles": {
+        "40107168": {
+          "title": "A registered report of preregistration practices in studies of electroencephalogram (EEG) and event-related potentials (ERPs): A first look at accessibility, adherence, transparency, and selection bias.",
+          "journal": "Cortex; a journal devoted to the study of the nervous system and behavior",
+          "year": "2025"
+        },
+        "31841112": {
+          "title": "Navigating the garden of forking paths for data exclusions in fear conditioning research.",
+          "journal": "eLife",
+          "year": "2019"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "C4-2",
+      "family": "G6-2_C4",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "specification curve analysis multiverse robustness",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 20,
+      "pmids": [
+        "42930957",
+        "42630847",
+        "42445273",
+        "42419163",
+        "41642923",
+        "40594128",
+        "39030767",
+        "38780401",
+        "38485883",
+        "37983197",
+        "37336935",
+        "37120919",
+        "36176188",
+        "35780077",
+        "35393752",
+        "35148316",
+        "34508970",
+        "34272641",
+        "34052897",
+        "33677330"
+      ],
+      "titles": {
+        "42930957": {
+          "title": "Sex Differences in Piaget's Water Level Tasks: A Systematic Review and Multiverse Meta-Analysis.",
+          "journal": "Journal of Intelligence",
+          "year": "2026"
+        },
+        "42630847": {
+          "title": "RobustiPy: An efficient next-generation multiversal library with model selection, averaging, resampling, and explainable AI.",
+          "journal": "Patterns (New York, N.Y.)",
+          "year": "2026"
+        },
+        "42445273": {
+          "title": "Multiverse analysis of machine learning: classification between groups defined by suicidal ideation screening status using acoustic features in college students.",
+          "journal": "Frontiers in psychology",
+          "year": "2026"
+        },
+        "42419163": {
+          "title": "Beyond a simple marker of stress: A multiverse analysis of biopsychosocial associations with hair cortisol and cortisone.",
+          "journal": "Psychoneuroendocrinology",
+          "year": "2026"
+        },
+        "41642923": {
+          "title": "Visualizing vastness: Graphical methods for multiverse analysis.",
+          "journal": "PloS one",
+          "year": "2026"
+        },
+        "40594128": {
+          "title": "Management and prediction of river flood utilizing optimization approach of artificial intelligence evolutionary algorithms.",
+          "journal": "Scientific reports",
+          "year": "2025"
+        },
+        "39030767": {
+          "title": "The multiverse of universes: A tutorial to plan, execute and interpret multiverses analyses using the R package multiverse.",
+          "journal": "International journal of psychology : Journal international de psychologie",
+          "year": "2024"
+        },
+        "38780401": {
+          "title": "Convergence of Age Differences in Risk Preference, Impulsivity, and Self-Control: A Multiverse Analysis.",
+          "journal": "The journals of gerontology. Series B, Psychological sciences and social sciences",
+          "year": "2024"
+        },
+        "38485883": {
+          "title": "Exploring the multiverse of analysis options for the alcohol Stroop.",
+          "journal": "Behavior research methods",
+          "year": "2024"
+        },
+        "37983197": {
+          "title": "Birth-order effects on risk taking are limited to the family environment.",
+          "journal": "Annals of the New York Academy of Sciences",
+          "year": "2024"
+        },
+        "37336935": {
+          "title": "Exploring the multiverse: the impact of researchers' analytic decisions on relationships between depression and inflammatory markers.",
+          "journal": "Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology",
+          "year": "2023"
+        },
+        "37120919": {
+          "title": "A comprehensive evaluation of the longitudinal association between alcohol consumption and a measure of inflammation: Multiverse and vibration of effects analyses.",
+          "journal": "Drug and alcohol dependence",
+          "year": "2023"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "C4-3",
+      "family": "G6-2_C4",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "vibration of effects analytic flexibility bioinformatics",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 1,
+      "pmids": [
+        "42844394"
+      ],
+      "titles": {
+        "42844394": {
+          "title": "Lifting the radiomics performance ceiling: how preprocessing leakage amplifies model multiplicity.",
+          "journal": "European radiology",
+          "year": "2026"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "C4-4",
+      "family": "G6-2_C4",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "positive control validation of a statistical criterion power to fail",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C4-5",
+      "family": "G6-2_C4",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "circular analysis double dipping neuroimaging selection",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 1,
+      "pmids": [
+        "35970472"
+      ],
+      "titles": {
+        "35970472": {
+          "title": "Pitfalls in post hoc analyses of population receptive field data.",
+          "journal": "NeuroImage",
+          "year": "2022"
+        }
+      },
+      "note": ""
+    },
+    {
+      "query_id": "C5-1",
+      "family": "G6-2_C5",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "equivalence testing TOST gene level comparison two screening platforms",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C5-2",
+      "family": "G6-2_C5",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "three state classification equivalent different indeterminate genes screens",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    },
+    {
+      "query_id": "C5-3",
+      "family": "G6-2_C5",
+      "source": "PubMed/E-utilities",
+      "query_verbatim": "cross platform gene dependency agreement inventory equivalence",
+      "date": "2026-11-22T07:40:52Z",
+      "answered": true,
+      "records_returned": 0,
+      "pmids": [],
+      "titles": {},
+      "note": ""
+    }
+  ],
+  "AMENDMENT_record22_ruling3": {
+    "what_this_run_reported": "G6-N specificity PASS, on a decoy that returned 0 records.",
+    "status": "SUPERSEDED IN PART by stage 29b (results/29_g6_census/G6_YIELD_MATCHED.json). The G6-N verdict in this file is VOID; G6-0's protocol-power result (3 of 3 controls retrieved) and the query-length diagnostic STAND.",
+    "why": "The decoy's zero was vacuous: the same run returned 0 records for 14 of 18 claim queries, so the decoy and the claims were indistinguishable. A specificity control that returns nothing because the engine returns nothing for everything has no power - refusal 23 applied to the census, and refusal 32's arithmetic.",
+    "corrected_status": "Re-run as yield-matched ladders at stage 29b, the decoy reaches 11 records, inside the claims' range; all 11 were READ and none concerns a screen contrast, so G6-N passes ON THE READ. See refusal 35: a hit count is never an adjudication.",
+    "ruling": "preregistration/record-22.md ruling 3"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "generated": "2026-11-22T07:06:41",
+  "status": "POST-FAILURE DIAGNOSTIC. Stage 17's composite FAIL stands. This is not a gate.",
+  "statistic": "5-fold cross-validated balanced accuracy of a multinomial logistic model predicting the PAM50 label from 8 marker genes",
+  "n_patients": 991,
+  "n_classes": 5,
+  "chance_balanced_accuracy": 0.2,
+  "observed": 0.7796,
+  "label_permutation_null": {
+    "n_permutations": 500,
+    "mean": 0.2,
+    "sd": 0.0009,
+    "p95": 0.2016,
+    "max": 0.2048
+  },
+  "p_value": 0.0,
+  "null_destroys_what_it_should": "the permutation breaks the patient-to-label correspondence, which is exactly the corruption a wrong or row-shuffled label file would introduce. A shuffled file scores at the null by construction.",
+  "reading": "the label carries marker information far beyond what a shuffled file could, so the catastrophic failure mode is excluded",
+  "what_it_still_does_not_establish": "which PAM50 implementation produced these calls, and whether this file is identical to the source it is attributed to. G5 REMAINS OPEN AND BLOCKING for any published subtype number."
+}

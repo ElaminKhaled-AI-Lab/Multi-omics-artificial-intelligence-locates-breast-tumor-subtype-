@@ -1,0 +1,317 @@
+{
+  "stage": 32,
+  "what": "what the validation protocol is worth on this task",
+  "why": "the head-to-head census found that all five published frameworks and both same-metric comparators resample by patient and name no grouping variable; this measures the difference between two of our own numbers under the two protocols, which needs no cross-study comparability caveat",
+  "run_tag": "lbfgs5_s5",
+  "estimator_mode": "split",
+  "max_iter": 20000,
+  "cohort_n": 528,
+  "classes": [
+    "BRCA_Basal",
+    "BRCA_Her2",
+    "BRCA_LumA",
+    "BRCA_LumB",
+    "BRCA_Normal"
+  ],
+  "n_seeds_random_protocol": 5,
+  "features_per_modality": 500,
+  "variance_prefilter": 5000,
+  "feature_selection": "ANOVA F, refit inside every training fold",
+  "results": {
+    "pam50_5class": {
+      "expression_alone": {
+        "protocol_A_random_ungrouped": {
+          "per_seed": [
+            {
+              "accuracy": 0.9136,
+              "macro_f1": 0.8556,
+              "weighted_f1": 0.9114,
+              "n_scored": 509
+            },
+            {
+              "accuracy": 0.9037,
+              "macro_f1": 0.8378,
+              "weighted_f1": 0.9009,
+              "n_scored": 509
+            },
+            {
+              "accuracy": 0.9136,
+              "macro_f1": 0.8547,
+              "weighted_f1": 0.9114,
+              "n_scored": 509
+            },
+            {
+              "accuracy": 0.8978,
+              "macro_f1": 0.8365,
+              "weighted_f1": 0.8957,
+              "n_scored": 509
+            },
+            {
+              "accuracy": 0.8959,
+              "macro_f1": 0.8319,
+              "weighted_f1": 0.8932,
+              "n_scored": 509
+            }
+          ],
+          "aggregate": {
+            "accuracy": {
+              "mean": 0.9049,
+              "sd": 0.0084,
+              "min": 0.8959,
+              "max": 0.9136
+            },
+            "macro_f1": {
+              "mean": 0.8433,
+              "sd": 0.011,
+              "min": 0.8319,
+              "max": 0.8556
+            },
+            "weighted_f1": {
+              "mean": 0.9025,
+              "sd": 0.0086,
+              "min": 0.8932,
+              "max": 0.9114
+            }
+          },
+          "n_seeds": 5,
+          "note": "the protocol used by all five published frameworks and by both same-metric comparators; none of them names a grouping variable"
+        },
+        "protocol_B_site_grouped": {
+          "accuracy": 0.8939,
+          "macro_f1": 0.8357,
+          "weighted_f1": 0.8909,
+          "n_scored": 509
+        },
+        "protocol_cost_A_minus_B": {
+          "accuracy": 0.011,
+          "macro_f1": 0.0076,
+          "weighted_f1": 0.0116
+        }
+      },
+      "six_modality_concat": {
+        "protocol_A_random_ungrouped": {
+          "per_seed": [
+            {
+              "accuracy": 0.8585,
+              "macro_f1": 0.8011,
+              "weighted_f1": 0.8539,
+              "n_scored": 509
+            },
+            {
+              "accuracy": 0.8546,
+              "macro_f1": 0.7694,
+              "weighted_f1": 0.8473,
+              "n_scored": 509
+            },
+            {
+              "accuracy": 0.8605,
+              "macro_f1": 0.7676,
+              "weighted_f1": 0.8527,
+              "n_scored": 509
+            },
+            {
+              "accuracy": 0.8585,
+              "macro_f1": 0.801,
+              "weighted_f1": 0.8535,
+              "n_scored": 509
+            },
+            {
+              "accuracy": 0.8605,
+              "macro_f1": 0.7902,
+              "weighted_f1": 0.8543,
+              "n_scored": 509
+            }
+          ],
+          "aggregate": {
+            "accuracy": {
+              "mean": 0.8585,
+              "sd": 0.0024,
+              "min": 0.8546,
+              "max": 0.8605
+            },
+            "macro_f1": {
+              "mean": 0.7859,
+              "sd": 0.0165,
+              "min": 0.7676,
+              "max": 0.8011
+            },
+            "weighted_f1": {
+              "mean": 0.8523,
+              "sd": 0.0029,
+              "min": 0.8473,
+              "max": 0.8543
+            }
+          },
+          "n_seeds": 5,
+          "note": "the protocol used by all five published frameworks and by both same-metric comparators; none of them names a grouping variable"
+        },
+        "protocol_B_site_grouped": {
+          "accuracy": 0.8409,
+          "macro_f1": 0.743,
+          "weighted_f1": 0.8321,
+          "n_scored": 509
+        },
+        "protocol_cost_A_minus_B": {
+          "accuracy": 0.0176,
+          "macro_f1": 0.0429,
+          "weighted_f1": 0.0202
+        }
+      }
+    },
+    "basal_vs_rest": {
+      "expression_alone": {
+        "protocol_A_random_ungrouped": {
+          "per_seed": [
+            {
+              "auroc": 0.9966,
+              "accuracy": 0.9862,
+              "n_scored": 509
+            },
+            {
+              "auroc": 0.9968,
+              "accuracy": 0.9882,
+              "n_scored": 509
+            },
+            {
+              "auroc": 0.9963,
+              "accuracy": 0.9862,
+              "n_scored": 509
+            },
+            {
+              "auroc": 0.9969,
+              "accuracy": 0.9862,
+              "n_scored": 509
+            },
+            {
+              "auroc": 0.9963,
+              "accuracy": 0.9843,
+              "n_scored": 509
+            }
+          ],
+          "aggregate": {
+            "auroc": {
+              "mean": 0.9966,
+              "sd": 0.0003,
+              "min": 0.9963,
+              "max": 0.9969
+            },
+            "accuracy": {
+              "mean": 0.9862,
+              "sd": 0.0014,
+              "min": 0.9843,
+              "max": 0.9882
+            }
+          },
+          "n_seeds": 5,
+          "note": "the protocol used by all five published frameworks and by both same-metric comparators; none of them names a grouping variable"
+        },
+        "protocol_B_site_grouped": {
+          "auroc": 0.9964,
+          "accuracy": 0.9843,
+          "n_scored": 509
+        },
+        "protocol_cost_A_minus_B": {
+          "auroc": 0.0002,
+          "accuracy": 0.0019
+        }
+      },
+      "six_modality_concat": {
+        "protocol_A_random_ungrouped": {
+          "per_seed": [
+            {
+              "auroc": 0.9966,
+              "accuracy": 0.9902,
+              "n_scored": 509
+            },
+            {
+              "auroc": 0.9968,
+              "accuracy": 0.9902,
+              "n_scored": 509
+            },
+            {
+              "auroc": 0.9967,
+              "accuracy": 0.9862,
+              "n_scored": 509
+            },
+            {
+              "auroc": 0.9967,
+              "accuracy": 0.9862,
+              "n_scored": 509
+            },
+            {
+              "auroc": 0.9964,
+              "accuracy": 0.9882,
+              "n_scored": 509
+            }
+          ],
+          "aggregate": {
+            "auroc": {
+              "mean": 0.9966,
+              "sd": 0.0002,
+              "min": 0.9964,
+              "max": 0.9968
+            },
+            "accuracy": {
+              "mean": 0.9882,
+              "sd": 0.002,
+              "min": 0.9862,
+              "max": 0.9902
+            }
+          },
+          "n_seeds": 5,
+          "note": "the protocol used by all five published frameworks and by both same-metric comparators; none of them names a grouping variable"
+        },
+        "protocol_B_site_grouped": {
+          "auroc": 0.9965,
+          "accuracy": 0.9882,
+          "n_scored": 509
+        },
+        "protocol_cost_A_minus_B": {
+          "auroc": 0.0001,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  "integration_gain": {
+    "pam50_5class": {
+      "under_random_ungrouped": {
+        "accuracy": -0.0464,
+        "macro_f1": -0.0574,
+        "weighted_f1": -0.0502
+      },
+      "under_site_grouped": {
+        "accuracy": -0.053,
+        "macro_f1": -0.0927,
+        "weighted_f1": -0.0588
+      },
+      "gain_change_when_grouping": {
+        "accuracy": -0.0066,
+        "macro_f1": -0.0353,
+        "weighted_f1": -0.0086
+      }
+    },
+    "basal_vs_rest": {
+      "under_random_ungrouped": {
+        "auroc": 0.0,
+        "accuracy": 0.002
+      },
+      "under_site_grouped": {
+        "auroc": 0.0001,
+        "accuracy": 0.0039
+      },
+      "gain_change_when_grouping": {
+        "auroc": 0.0001,
+        "accuracy": 0.0019
+      }
+    }
+  },
+  "label_source_note": "PAM50 labels are taken from results/01_harmonise/sample_annotation.tsv, which labels 509 of 528 patients (basal-like 86). This is deliberately the SAME label source Gate C used for the published 0.9972, so the binary arm here is continuous with it. The authoritative PanCanAtlas table labels all 528 (basal-like 88) and is used in Gate C amended, where expression alone gives 0.9971 rather than 0.9972. Either source would serve, because the quantity of interest is the DIFFERENCE between two protocols scored on identical labels.",
+  "estimators": {
+    "binary": "elastic-net logistic, l1_ratio 0.5, C 0.1, saga - Gate C's hyperparameters exactly, so the site-grouped binary value is continuous with the 0.9972 reported there",
+    "five_class": "L2 multinomial logistic, C 0.1, lbfgs. Differs from Gate C because saga is far slower at 3,000 features; the quantity of interest is a difference between protocols under one fixed estimator, and the estimator is identical in both arms"
+  },
+  "convergence_warnings": 0,
+  "convergence_note": "Number of scikit-learn ConvergenceWarnings raised across all fits at max_iter=20000. Recorded rather than suppressed: a non-converged fit would make a protocol difference uninterpretable, so if this count is non-zero the comparison is re-run at a higher iteration cap before any value is reported.",
+  "what_this_is_not": "not a comparison against any published method's performance. No published number appears in this artifact."
+}

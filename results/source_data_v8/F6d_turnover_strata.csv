@@ -1,0 +1,6 @@
+hairpin_stratum,n,spearman_rho,partial_rho,largest_state_share,declared_underpowered,declared_degenerate,contributes_to_the_combination
+1-4,346,-0.2075,-0.1308,0.8931,1,0,0
+10-20,2446,-0.1092,-0.0086,0.9092,0,1,0
+21-max,3932,-0.1139,-0.0081,0.8693,0,0,1
+5-5,2343,-0.1221,-0.0028,0.8835,0,0,1
+6-9,1278,-0.1129,-0.0259,0.8873,0,0,1

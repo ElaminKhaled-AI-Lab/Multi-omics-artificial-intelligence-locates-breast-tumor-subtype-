@@ -1,0 +1,5 @@
+criterion,n_genes,n_admitted_total
+carry an expression value,1287,1345
+carry a CRISPR gene effect,1250,1345
+clear the pre-fixed expression floor,1170,1345
+pass the conventional essentiality cut,582,1345

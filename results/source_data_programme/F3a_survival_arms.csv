@@ -1,0 +1,14 @@
+arm,family,c_index,null_p99,margin_over_null,clears_null,n_covariates,events_per_variable,note,bar_source,source_file,source
+Clinical Stage And Age,clinical,0.747,0.6293,0.1177,True,2,33.0,external to every omics layer,Gate C-S,results/23_gate_cs/GATE_CS.md,ours
+Age Alone,clinical,0.6739,0.5942,0.0797,True,1,66.0,,derived by this export under Gate C-S's stated rule,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Stage Alone,clinical,0.6621,0.5942,0.0679,True,1,66.0,,derived by this export under Gate C-S's stated rule,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,ours
+Protein Array Alone,single,0.6762,0.6243,0.0519,True,10,6.6,clears its null,Gate C-S,results/23_gate_cs/GATE_CS.md,ours
+Methylation Alone,single,0.6489,0.6243,0.0246,True,10,6.6,clears its null,Gate C-S,results/23_gate_cs/GATE_CS.md,ours
+"All Six, 60 Variables",integrated,0.6311,0.605,0.0261,True,60,1.1,1.1 events per variable,Gate C-S,results/23_gate_cs/GATE_CS.md,ours
+Transcriptome Alone,single,0.5566,0.6243,-0.0677,False,10,6.6,,Gate C-S,results/23_gate_cs/GATE_CS.md,ours
+"All Six, 12 Variables",integrated,0.5616,0.6413,-0.0797,False,12,5.5,width the event count supports,Gate C-S,results/23_gate_cs/GATE_CS.md,ours
+Label-Free 2-Means,label_free,0.5651,0.5942,-0.0291,False,1,66.0,"one cluster label, scored directly; no fit",derived by this export under Gate C-S's stated rule,results/23_gate_cs/GATE_CS.md,ours
+Copy Number Alone,single,0.5355,0.6243,-0.0888,False,10,6.6,,Gate C-S,results/23_gate_cs/GATE_CS.md,ours
+Mutation Alone,single,0.5355,0.6243,-0.0888,False,10,6.6,,Gate C-S,results/23_gate_cs/GATE_CS.md,ours
+Clinical Metadata Model,clinical,0.5446,0.6293,-0.0847,False,2,33.0,"purity and ploidy, unscreened",derived by this export under Gate C-S's stated rule,results/23_gate_cs/GATE_CS.md,ours
+miRNA Alone,single,0.4358,0.6243,-0.1885,False,10,6.6,,Gate C-S,results/23_gate_cs/GATE_CS.md,ours

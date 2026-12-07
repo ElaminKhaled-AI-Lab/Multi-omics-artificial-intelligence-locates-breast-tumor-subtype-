@@ -1,0 +1,8 @@
+variable,rank_biserial_r,p_two_sided,bh_q,median_basal_like,median_other,survives_bonferroni,survives_bh,bonferroni_threshold
+percent_tumor_cells,0.1386,0.03935,0.03935,80.0,76.5,0,1,0.007143
+percent_stromal_cells,-0.1401,0.03726,0.03935,15.0,20.0,0,1,0.007143
+percent_normal_cells,-0.1308,0.02061,0.02886,0.0,0.0,0,1,0.007143
+percent_lymphocyte_infiltration,0.1513,0.01916,0.02886,2.0,1.0,0,1,0.007143
+percent_monocyte_infiltration,0.1483,0.003792,0.008848,0.0,0.0,1,1,0.007143
+percent_neutrophil_infiltration,0.1733,0.0004423,0.003096,0.0,0.0,1,1,0.007143
+percent_necrosis,0.1862,0.00102,0.003571,0.0,0.0,1,1,0.007143

@@ -1,0 +1,4 @@
+class,n_genes,percent_of_total,total_genes,source_file,source
+Differs,1552,63.1,2460,results/25_gate_xe/GATE_XE_VERDICT.json,ours
+Equivalent,531,21.6,2460,results/25_gate_xe/GATE_XE_VERDICT.json,ours
+Information-Insufficient,377,15.3,2460,results/25_gate_xe/GATE_XE_VERDICT.json,ours

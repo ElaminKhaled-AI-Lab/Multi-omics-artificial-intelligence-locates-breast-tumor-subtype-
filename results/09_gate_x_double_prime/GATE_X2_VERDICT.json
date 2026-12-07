@@ -1,0 +1,199 @@
+{
+  "generated": "2026-11-21T23:53:36",
+  "criteria_fixed_by": "pre-registration record 8 section 3, before any matrix was read",
+  "gates": {
+    "x1_fail_r2": 0.2,
+    "x2_fail_partial_spearman_at_or_below": -0.3,
+    "x3_min_share_real_dependencies_in_equivalent_class": 0.5,
+    "x4_entry_min_share_dep_lines": 0.3,
+    "entry_dep_threshold": -0.5,
+    "delta_equivalence": 0.25,
+    "alpha_one_sided": 0.05,
+    "cv_folds": 5,
+    "cv_grouping": "chromosome (gnomAD constraint table)",
+    "calibration": "per cell line, affine: median(Hart non-essentials) -> 0, median(Hart core essentials) -> -1, applied identically to both screens",
+    "min_calibration_separation": 0.2
+  },
+  "rnai_precision_features": [
+    "d2_posterior_sd_mean",
+    "n_shrna",
+    "shrna_multitarget_mean",
+    "d2_screen_signal_mean",
+    "n_lines_used"
+  ],
+  "excluded_feature": "DEMETER2 Geff hairpin knockdown efficacy - inferred from the phenotype being predicted, so circular; excluded on the same ground that disqualified DepMap inferred guide efficacy at Gate D2",
+  "era_gap": "DEMETER2 RNAi (2020) against DepMap CRISPR 24Q4 (2024); cross-era.",
+  "reference_sets": {
+    "hart_core_essential": 684,
+    "hart_non_essential": 926,
+    "source": "results/02_acquire/reference_genesets/PROVENANCE.json",
+    "why": "external to both screens, which is what makes the calibration non-circular"
+  },
+  "calibration": {
+    "lines_before": 546,
+    "lines_kept": 546,
+    "lines_dropped": 0,
+    "crispr_anchor_separation": {
+      "median": 1.3799,
+      "min": 1.1096
+    },
+    "demeter2_anchor_separation": {
+      "median": 0.5146,
+      "min": 0.4019
+    },
+    "note": "a line whose two anchors are closer than 0.2 cannot be calibrated and is dropped"
+  },
+  "strict_entry": {
+    "criterion": "dependency <= -0.5 in >= 30% of usable lines, and the contrast computed only over lines where a screen calls the dependency",
+    "genes_entering": 2460,
+    "genes_under_lenient_rule_at_X_prime": 3869,
+    "median_contrast_calibrated": 0.4646,
+    "mean_cr_cal": -0.5721,
+    "mean_d2_cal": -0.87,
+    "verdict": "APPLIED"
+  },
+  "conditioning": {
+    "target": "residual of the calibrated RNAi score after a flexible fit on the calibrated CRISPR score; negative means RNAi weaker than CRISPR predicts",
+    "r2_of_crispr_on_rnai": 0.3905,
+    "residual_sd": 0.434
+  },
+  "X2_1": {
+    "criterion": "out-of-sample R^2 < 0.2 from RNAi-side precision features on the conditioned residual",
+    "n_genes": 2394,
+    "groups": 24,
+    "r2_ridge": 0.0608,
+    "r2_gradient_boosting": 0.0834,
+    "r2_best": 0.0834,
+    "per_feature_oos_r2": {
+      "d2_posterior_sd_mean": -0.0357,
+      "n_shrna": -0.0209,
+      "shrna_multitarget_mean": -0.0377,
+      "d2_screen_signal_mean": 0.0307,
+      "n_lines_used": 0.0806
+    },
+    "verdict": "PASS"
+  },
+  "X2_2": {
+    "criterion": "the hierarchical-shrinkage prediction: posterior SD should correlate NEGATIVELY with the conditioned residual if shrinkage drives the discordance. FAIL at rho <= -0.3",
+    "partial_spearman": -0.0182,
+    "verdict": "PASS",
+    "reading": "the signed shrinkage prediction is not met at the pre-set size"
+  },
+  "X2_3": {
+    "criterion": "at least 50% of the equivalent class must be a dependency in BOTH calibrated screens",
+    "equivalent_class_n": 393,
+    "of_which_dependency_in_both": 316,
+    "share": 0.8041,
+    "comparison_at_X_prime": {
+      "share": 0.063,
+      "n": 1456
+    },
+    "verdict": "PASS"
+  },
+  "baselines": {
+    "loeuf": {
+      "name": "LOEUF",
+      "n_covered": 2383,
+      "r2": 0.0459
+    },
+    "phaplo_ptriplo": {
+      "name": "pHaplo / pTriplo",
+      "n_covered": 2294,
+      "r2": 0.0316
+    },
+    "note": "pHaplo/pTriplo are autosomal only; uncovered is not unconstrained"
+  },
+  "continuous_truth_check": {
+    "n_pairs": 14,
+    "quantity": "measured half-maximal residual (NOT called S*; Gate X has not passed)",
+    "pairs": [
+      {
+        "gene": "ALDOA",
+        "hmr": 0.2909,
+        "contrast_cal": 0.1533
+      },
+      {
+        "gene": "DUT",
+        "hmr": 0.2087,
+        "contrast_cal": -0.7173
+      },
+      {
+        "gene": "EIF2S1",
+        "hmr": 0.5057,
+        "contrast_cal": 0.2002
+      },
+      {
+        "gene": "HSPA5",
+        "hmr": 0.5189,
+        "contrast_cal": -0.7891
+      },
+      {
+        "gene": "HSPA9",
+        "hmr": 0.4378,
+        "contrast_cal": 0.0784
+      },
+      {
+        "gene": "HSPE1",
+        "hmr": 0.2603,
+        "contrast_cal": 0.034
+      },
+      {
+        "gene": "POLR2H",
+        "hmr": 0.2269,
+        "contrast_cal": -0.1243
+      },
+      {
+        "gene": "RAN",
+        "hmr": 0.7146,
+        "contrast_cal": -0.0229
+      },
+      {
+        "gene": "RPL9",
+        "hmr": 0.2671,
+        "contrast_cal": 0.237
+      },
+      {
+        "gene": "RPS14",
+        "hmr": 0.4157,
+        "contrast_cal": 0.4633
+      },
+      {
+        "gene": "RPS15",
+        "hmr": 0.5707,
+        "contrast_cal": 0.2097
+      },
+      {
+        "gene": "RPS18",
+        "hmr": 0.3095,
+        "contrast_cal": 0.2547
+      },
+      {
+        "gene": "SEC61A1",
+        "hmr": 0.169,
+        "contrast_cal": 0.4076
+      },
+      {
+        "gene": "TUBB",
+        "hmr": 0.371,
+        "contrast_cal": 0.3655
+      }
+    ],
+    "spearman": -0.0769,
+    "p_value": 0.7938058883554534,
+    "ci95": [
+      -0.5837,
+      0.473
+    ],
+    "binding_caveat": "descriptive only. No threshold is set on this correlation and no claim rests on it. Gate D3 FAILED; these genes are pan-essential and measured in one leukaemia line, K562."
+  },
+  "gate_X_double_prime": {
+    "sub_verdicts": {
+      "X2_1": "PASS",
+      "X2_2": "PASS",
+      "X2_3": "PASS"
+    },
+    "strict_entry": "APPLIED",
+    "verdict": "PASS",
+    "no_S_star": "S* may not be named on this output whatever the verdict; Gate X has not run."
+  }
+}

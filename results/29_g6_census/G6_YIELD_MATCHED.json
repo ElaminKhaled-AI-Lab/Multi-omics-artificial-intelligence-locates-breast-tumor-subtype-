@@ -1,0 +1,772 @@
+{
+  "stage": "29b",
+  "gate": "G6",
+  "run_utc": "2026-11-22T07:42:58Z",
+  "supersedes": "stage 29's G6-N verdict, which passed on a vacuous zero",
+  "stands_from_stage_29": "G6-0 protocol power, 3/3 controls retrieved - a retrieval result does not depend on yield",
+  "workable_yield_ceiling": 300,
+  "ladders": {
+    "C1": {
+      "claim_id": "C1",
+      "rungs": [
+        {
+          "n_terms": 3,
+          "query_verbatim": "selection bias screen",
+          "records_returned": 13845,
+          "pmids": [
+            "43067519",
+            "43067398",
+            "43066181",
+            "43065990",
+            "43065038",
+            "43063934",
+            "43062831",
+            "43062158",
+            "43059617",
+            "43058379",
+            "43056332",
+            "43055758",
+            "43054605",
+            "43054317",
+            "43053996",
+            "43052960",
+            "43052822",
+            "43052499",
+            "43052063",
+            "43051336",
+            "43050920",
+            "43050835",
+            "43050386",
+            "43049942",
+            "43048779"
+          ]
+        },
+        {
+          "n_terms": 4,
+          "query_verbatim": "selection bias screen comparison",
+          "records_returned": 2129,
+          "pmids": [
+            "43067398",
+            "43062158",
+            "43052822",
+            "43052063",
+            "43051336",
+            "43048779",
+            "43046145",
+            "43042068",
+            "43035634",
+            "43027894",
+            "43014466",
+            "43009612",
+            "43009143",
+            "43002587",
+            "42978153",
+            "42968966",
+            "42966598",
+            "42960901",
+            "42959638",
+            "42945375",
+            "42942505",
+            "42942498",
+            "42941361",
+            "42939274",
+            "42938987"
+          ]
+        },
+        {
+          "n_terms": 5,
+          "query_verbatim": "selection bias screen comparison dependency",
+          "records_returned": 145,
+          "pmids": [
+            "43067398",
+            "42941361",
+            "42921021",
+            "42857021",
+            "42855136",
+            "42824949",
+            "42739532",
+            "42735010",
+            "42722001",
+            "42715733",
+            "42707612",
+            "42560330",
+            "42557576",
+            "42447728",
+            "42360069",
+            "42314162",
+            "42292319",
+            "42163541",
+            "42102008",
+            "42061702",
+            "42056808",
+            "42010539",
+            "41831632",
+            "41776380",
+            "41506342"
+          ]
+        },
+        {
+          "n_terms": 6,
+          "query_verbatim": "selection bias screen comparison dependency gene",
+          "records_returned": 6,
+          "pmids": [
+            "42824949",
+            "40110250",
+            "31678167",
+            "31425612",
+            "28008242",
+            "22959562"
+          ]
+        },
+        {
+          "n_terms": 7,
+          "query_verbatim": "selection bias screen comparison dependency gene set",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 8,
+          "query_verbatim": "selection bias screen comparison dependency gene set union",
+          "records_returned": 0,
+          "pmids": []
+        }
+      ],
+      "adjudication_rung": {
+        "n_terms": 6,
+        "query_verbatim": "selection bias screen comparison dependency gene",
+        "records_returned": 6,
+        "pmids": [
+          "42824949",
+          "40110250",
+          "31678167",
+          "31425612",
+          "28008242",
+          "22959562"
+        ],
+        "titles": {
+          "42824949": {
+            "title": "Idiopathic short stature in the genomic era: a focused narrative review of genotype-phenotype correlation, selective neuroimaging, IGF-1 biology, and growth hormone responsiveness.",
+            "journal": "Clinical pediatric endocrinology : case reports and clinical investigations : official journal of the Japanese Society for Pediatric Endocrinology",
+            "year": "2026"
+          },
+          "40110250": {
+            "title": "Genetic factors and management strategies in aortic health: a literature review of inherited aortopathy.",
+            "journal": "Annals of medicine and surgery (2012)",
+            "year": "2025"
+          },
+          "31678167": {
+            "title": "Technical differences between sequencing and microarray platforms impact transcriptomic subtyping of colorectal cancer.",
+            "journal": "Cancer letters",
+            "year": "2020"
+          },
+          "31425612": {
+            "title": "Nucleic acid and antigen detection tests for leptospirosis.",
+            "journal": "The Cochrane database of systematic reviews",
+            "year": "2019"
+          },
+          "28008242": {
+            "title": "A genetic screen of the mutations in the Korean patients with early-onset Alzheimer's disease.",
+            "journal": "Clinical interventions in aging",
+            "year": "2016"
+          },
+          "22959562": {
+            "title": "A single-sample microarray normalization method to facilitate personalized-medicine workflows.",
+            "journal": "Genomics",
+            "year": "2012"
+          }
+        }
+      },
+      "max_yield": 13845
+    },
+    "C2": {
+      "claim_id": "C2",
+      "rungs": [
+        {
+          "n_terms": 3,
+          "query_verbatim": "normalization CRISPR RNAi",
+          "records_returned": 106,
+          "pmids": [
+            "42977532",
+            "42939453",
+            "42760354",
+            "42707636",
+            "42652500",
+            "42401413",
+            "42188163",
+            "42148710",
+            "42018717",
+            "41902282",
+            "41896943",
+            "41842694",
+            "41620642",
+            "41384733",
+            "41367295",
+            "41009599",
+            "40950003",
+            "40836384",
+            "40756633",
+            "40513328",
+            "40066724",
+            "39963864",
+            "39321913",
+            "39209994",
+            "38387349"
+          ]
+        },
+        {
+          "n_terms": 4,
+          "query_verbatim": "normalization CRISPR RNAi scale",
+          "records_returned": 6,
+          "pmids": [
+            "42707636",
+            "37874855",
+            "34750098",
+            "33850477",
+            "30389920",
+            "29778836"
+          ]
+        },
+        {
+          "n_terms": 5,
+          "query_verbatim": "normalization CRISPR RNAi scale difference",
+          "records_returned": 1,
+          "pmids": [
+            "33850477"
+          ]
+        },
+        {
+          "n_terms": 6,
+          "query_verbatim": "normalization CRISPR RNAi scale difference sign",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 7,
+          "query_verbatim": "normalization CRISPR RNAi scale difference sign gene",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 8,
+          "query_verbatim": "normalization CRISPR RNAi scale difference sign gene effect",
+          "records_returned": 0,
+          "pmids": []
+        }
+      ],
+      "adjudication_rung": {
+        "n_terms": 5,
+        "query_verbatim": "normalization CRISPR RNAi scale difference",
+        "records_returned": 1,
+        "pmids": [
+          "33850477"
+        ],
+        "titles": {
+          "33850477": {
+            "title": "Characteristics and prognostic value of potential dependency genes in clear cell renal cell carcinoma based on a large-scale CRISPR-Cas9 and RNAi screening database DepMap.",
+            "journal": "International journal of medical sciences",
+            "year": "2021"
+          }
+        }
+      },
+      "max_yield": 106
+    },
+    "C3": {
+      "claim_id": "C3",
+      "rungs": [
+        {
+          "n_terms": 3,
+          "query_verbatim": "titration knockdown threshold",
+          "records_returned": 3,
+          "pmids": [
+            "22622570",
+            "20736915",
+            "20170710"
+          ]
+        },
+        {
+          "n_terms": 4,
+          "query_verbatim": "titration knockdown threshold sgRNA",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 5,
+          "query_verbatim": "titration knockdown threshold sgRNA activity",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 6,
+          "query_verbatim": "titration knockdown threshold sgRNA activity essential",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 7,
+          "query_verbatim": "titration knockdown threshold sgRNA activity essential gene",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 8,
+          "query_verbatim": "titration knockdown threshold sgRNA activity essential gene dose",
+          "records_returned": 0,
+          "pmids": []
+        }
+      ],
+      "adjudication_rung": {
+        "n_terms": 3,
+        "query_verbatim": "titration knockdown threshold",
+        "records_returned": 3,
+        "pmids": [
+          "22622570",
+          "20736915",
+          "20170710"
+        ],
+        "titles": {
+          "22622570": {
+            "title": "Rab5 is necessary for the biogenesis of the endolysosomal system in vivo.",
+            "journal": "Nature",
+            "year": "2012"
+          },
+          "20736915": {
+            "title": "A reverse genetic approach to test functional redundancy during embryogenesis.",
+            "journal": "Journal of visualized experiments : JoVE",
+            "year": "2010"
+          },
+          "20170710": {
+            "title": "Glucocorticoid receptor knock down reveals a similar apoptotic threshold but differing gene regulation patterns in T-cell and pre-B-cell acute lymphoblastic leukemia.",
+            "journal": "Molecular and cellular endocrinology",
+            "year": "2010"
+          }
+        }
+      },
+      "max_yield": 3
+    },
+    "C4": {
+      "claim_id": "C4",
+      "rungs": [
+        {
+          "n_terms": 3,
+          "query_verbatim": "analytic flexibility bias",
+          "records_returned": 275,
+          "pmids": [
+            "43061326",
+            "43037382",
+            "43025635",
+            "42993888",
+            "42976106",
+            "42960911",
+            "42908786",
+            "42892681",
+            "42887009",
+            "42870549",
+            "42847721",
+            "42817912",
+            "42772850",
+            "42755343",
+            "42735360",
+            "42729450",
+            "42693077",
+            "42677091",
+            "42670243",
+            "42660573",
+            "42619582",
+            "42619170",
+            "42596529",
+            "42591536",
+            "42590720"
+          ]
+        },
+        {
+          "n_terms": 4,
+          "query_verbatim": "analytic flexibility bias specification",
+          "records_returned": 92,
+          "pmids": [
+            "43061326",
+            "43025635",
+            "42976106",
+            "42960911",
+            "42735360",
+            "42619170",
+            "42596529",
+            "42591536",
+            "42443777",
+            "42246395",
+            "42223739",
+            "42059005",
+            "42045627",
+            "41823151",
+            "41787745",
+            "41736712",
+            "41690260",
+            "41577935",
+            "41555749",
+            "41474880",
+            "41339043",
+            "41331418",
+            "41313565",
+            "40211050",
+            "40130509"
+          ]
+        },
+        {
+          "n_terms": 5,
+          "query_verbatim": "analytic flexibility bias specification multiverse",
+          "records_returned": 1,
+          "pmids": [
+            "35024541"
+          ]
+        },
+        {
+          "n_terms": 6,
+          "query_verbatim": "analytic flexibility bias specification multiverse robustness",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 7,
+          "query_verbatim": "analytic flexibility bias specification multiverse robustness genomics",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 8,
+          "query_verbatim": "analytic flexibility bias specification multiverse robustness genomics criterion",
+          "records_returned": 0,
+          "pmids": []
+        }
+      ],
+      "adjudication_rung": {
+        "n_terms": 5,
+        "query_verbatim": "analytic flexibility bias specification multiverse",
+        "records_returned": 1,
+        "pmids": [
+          "35024541"
+        ],
+        "titles": {
+          "35024541": {
+            "title": "Time Stand Still: Effects of Temporal Window Selection on Eye Tracking Analysis.",
+            "journal": "Collabra. Psychology",
+            "year": "2021"
+          }
+        }
+      },
+      "max_yield": 275
+    },
+    "C5": {
+      "claim_id": "C5",
+      "rungs": [
+        {
+          "n_terms": 3,
+          "query_verbatim": "equivalence testing genes",
+          "records_returned": 1892,
+          "pmids": [
+            "43057178",
+            "43016963",
+            "43016360",
+            "43013487",
+            "43009712",
+            "42998985",
+            "42992847",
+            "42985326",
+            "42978846",
+            "42975637",
+            "42971206",
+            "42957080",
+            "42948733",
+            "42946637",
+            "42938395",
+            "42935919",
+            "42933878",
+            "42931680",
+            "42919155",
+            "42908769",
+            "42906682",
+            "42905207",
+            "42890117",
+            "42884744",
+            "42883464"
+          ]
+        },
+        {
+          "n_terms": 4,
+          "query_verbatim": "equivalence testing genes platform",
+          "records_returned": 54,
+          "pmids": [
+            "42978846",
+            "42890117",
+            "42847690",
+            "42762608",
+            "42650144",
+            "42148574",
+            "42033889",
+            "41479528",
+            "41385349",
+            "41251780",
+            "39349619",
+            "39202459",
+            "39182565",
+            "38549046",
+            "38534402",
+            "38528457",
+            "40809126",
+            "35313427",
+            "35056807",
+            "34820180",
+            "34177904",
+            "33822958",
+            "33036787",
+            "32475797",
+            "32365229"
+          ]
+        },
+        {
+          "n_terms": 5,
+          "query_verbatim": "equivalence testing genes platform comparison",
+          "records_returned": 6,
+          "pmids": [
+            "42890117",
+            "42148574",
+            "35313427",
+            "23810758",
+            "23508046",
+            "20676065"
+          ]
+        },
+        {
+          "n_terms": 6,
+          "query_verbatim": "equivalence testing genes platform comparison screen",
+          "records_returned": 2,
+          "pmids": [
+            "42148574",
+            "35313427"
+          ]
+        },
+        {
+          "n_terms": 7,
+          "query_verbatim": "equivalence testing genes platform comparison screen dependency",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 8,
+          "query_verbatim": "equivalence testing genes platform comparison screen dependency concordance",
+          "records_returned": 0,
+          "pmids": []
+        }
+      ],
+      "adjudication_rung": {
+        "n_terms": 6,
+        "query_verbatim": "equivalence testing genes platform comparison screen",
+        "records_returned": 2,
+        "pmids": [
+          "42148574",
+          "35313427"
+        ],
+        "titles": {
+          "42148574": {
+            "title": "Comparative performance of L1- and E6/E7-targeted HPV genotyping assays based on a unified MeltArray platform.",
+            "journal": "Microbiology spectrum",
+            "year": "2026"
+          },
+          "35313427": {
+            "title": "Development of a RT-LAMP assay for detection of SARS-CoV-2.",
+            "journal": "The Indian journal of medical research",
+            "year": "2022"
+          }
+        }
+      },
+      "max_yield": 1892
+    },
+    "N1": {
+      "claim_id": "N1",
+      "rungs": [
+        {
+          "n_terms": 3,
+          "query_verbatim": "pseudogene CRISPR dependency",
+          "records_returned": 11,
+          "pmids": [
+            "42867360",
+            "42438130",
+            "42140456",
+            "37616189",
+            "35398595",
+            "34558988",
+            "31799604",
+            "31410212",
+            "29225034",
+            "27860235",
+            "26283688"
+          ]
+        },
+        {
+          "n_terms": 4,
+          "query_verbatim": "pseudogene CRISPR dependency RNAi",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 5,
+          "query_verbatim": "pseudogene CRISPR dependency RNAi difference",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 6,
+          "query_verbatim": "pseudogene CRISPR dependency RNAi difference screen",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 7,
+          "query_verbatim": "pseudogene CRISPR dependency RNAi difference screen contrast",
+          "records_returned": 0,
+          "pmids": []
+        },
+        {
+          "n_terms": 8,
+          "query_verbatim": "pseudogene CRISPR dependency RNAi difference screen contrast number",
+          "records_returned": 0,
+          "pmids": []
+        }
+      ],
+      "adjudication_rung": {
+        "n_terms": 3,
+        "query_verbatim": "pseudogene CRISPR dependency",
+        "records_returned": 11,
+        "pmids": [
+          "42867360",
+          "42438130",
+          "42140456",
+          "37616189",
+          "35398595",
+          "34558988",
+          "31799604",
+          "31410212",
+          "29225034",
+          "27860235",
+          "26283688"
+        ],
+        "titles": {
+          "42867360": {
+            "title": "Molecular mechanisms and regulatory networks governing Yersinia biofilm formation and host adaptation.",
+            "journal": "Journal of bacteriology",
+            "year": "2026"
+          },
+          "42438130": {
+            "title": "Remodeling of the tuberization-controlling FLOWERING LOCUS T genes from non-tuberizing ancestor to potato.",
+            "journal": "The Plant journal : for cell and molecular biology",
+            "year": "2026"
+          },
+          "42140456": {
+            "title": "Micropeptides in Cancer and Immunity: Diagnostic, Therapeutic, and Synthetic Biology Frontiers.",
+            "journal": "Gene",
+            "year": "2026"
+          },
+          "37616189": {
+            "title": "The long non-coding RNA LINDA restrains cellular collapse following DNA damage in Arabidopsis thaliana.",
+            "journal": "The Plant journal : for cell and molecular biology",
+            "year": "2023"
+          },
+          "35398595": {
+            "title": "The CEL-HYB1 Hybrid Allele Promotes Digestive Enzyme Misfolding and Pancreatitis in Mice.",
+            "journal": "Cellular and molecular gastroenterology and hepatology",
+            "year": "2022"
+          },
+          "34558988": {
+            "title": "Pseudogene-Mediated Gene Conversion After CRISPR-Cas9 Editing Demonstrated by Partial CD33 Conversion with SIGLEC22P.",
+            "journal": "The CRISPR journal",
+            "year": "2021"
+          },
+          "31799604": {
+            "title": "Expanding the editable genome and CRISPR-Cas9 versatility using DNA cutting-free gene targeting based on in trans paired nicking.",
+            "journal": "Nucleic acids research",
+            "year": "2020"
+          },
+          "31410212": {
+            "title": "LncRNA PCNAP1 modulates hepatitis B virus replication and enhances tumor growth of liver cancer.",
+            "journal": "Theranostics",
+            "year": "2019"
+          },
+          "29225034": {
+            "title": "Cytosolic Iron-Sulfur Assembly Is Evolutionarily Tuned by a Cancer-Amplified Ubiquitin Ligase.",
+            "journal": "Molecular cell",
+            "year": "2018"
+          },
+          "27860235": {
+            "title": "A functional pseudogene, NMRAL2P, is regulated by Nrf2 and serves as a coactivator of NQO1 in sulforaphane-treated colon cancer cells.",
+            "journal": "Molecular nutrition & food research",
+            "year": "2017"
+          },
+          "26283688": {
+            "title": "piRNAs derived from ancient viral processed pseudogenes as transgenerational sequence-specific immune memory in mammals.",
+            "journal": "RNA (New York, N.Y.)",
+            "year": "2015"
+          }
+        }
+      },
+      "max_yield": 11
+    }
+  },
+  "yields_at_matched_term_count": {
+    "3": {
+      "C1": 13845,
+      "C2": 106,
+      "C3": 3,
+      "C4": 275,
+      "C5": 1892,
+      "N1": 11
+    },
+    "4": {
+      "C1": 2129,
+      "C2": 6,
+      "C3": 0,
+      "C4": 92,
+      "C5": 54,
+      "N1": 0
+    },
+    "5": {
+      "C1": 145,
+      "C2": 1,
+      "C3": 0,
+      "C4": 1,
+      "C5": 6,
+      "N1": 0
+    },
+    "6": {
+      "C1": 6,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0,
+      "C5": 2,
+      "N1": 0
+    },
+    "7": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0,
+      "C5": 0,
+      "N1": 0
+    },
+    "8": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0,
+      "C5": 0,
+      "N1": 0
+    }
+  },
+  "decoy_max_yield": 11,
+  "claim_max_yields": {
+    "C1": 13845,
+    "C2": 106,
+    "C3": 3,
+    "C4": 275,
+    "C5": 1892
+  },
+  "claims_whose_max_yield_does_not_exceed_the_decoy": 1,
+  "specificity_finding": "The decoy reaches a maximum yield of 11 records, in the same range as the claims. A nonzero record count is therefore NOT evidence of a collision, and G6-2 must be adjudicated by READING the retrieved titles - pre-registration record 21 ruling 4. Stage 29's zero-hit decoy told us nothing."
+}

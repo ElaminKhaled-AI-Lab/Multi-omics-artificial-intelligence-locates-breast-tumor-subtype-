@@ -1,0 +1,41 @@
+Instrument that produced this artifact (filter stack "a5"):
+  43_duplex_design.py  IN THIS DIRECTORY, digest recorded in the artifact's own
+  code_sha256_16 field and equal to the copy beside it.
+
+THIS IS THE DESIGNATED ARM 0 DUPLEX SET. It supersedes a1, a2, a3 and a4.
+
+What a5 adds over a4 is one repair, amendment A5.1, and it REVERSES a conclusion
+this stage had published twice. A locus is treated as the TARGET ITSELF when it
+both contains the target's whole coding sequence AND carries a protein-coding
+transcript whose longest ORF reproduces the target's reviewed UniProt protein.
+ALDOA's surviving sites had been excluded on AC093512.2 (ENSG00000285043), whose
+transcripts ENST00000338110.10 and ENST00000566897.6 translate EXACTLY to ALDOA's
+own reviewed P04075, 364 aa. The specificity rule was excluding the target on
+itself, and for ALDOA's conserved coding sequence it could only ever reject -
+refusal 23's pattern a fifth time in this stage. See refusal 62.
+
+RESULT: ALL THREE Arm 0 genes design, every one in space tier A, the coding
+window, under the UNCHANGED pre-registered GC convention. RPL9 16 admissible,
+RPS14 15, ALDOA 8. Arm 0 therefore recovers ALDOA, the deliberately weak case
+G8 kept precisely because it could fail, which earlier stacks had recorded as
+lost.
+
+Both of this session's earlier ALDOA statements are withdrawn: that it failed on
+two unrelated grounds, and that the GC convention was the single binding
+constraint. They shared one method - inferring a binding constraint from the
+largest attrition cell - which cannot identify one when a later rule in the
+conjunction is broken.
+
+The trade-off recorded for a4 still applies and is printed per duplex in
+ORDER_SHEET.md: coverage-first ranking buys full isoform coverage inside the
+conserved coding sequence, where processed pseudogenes are identical to the
+target, so the non-coding match lists are long and every locus on them carries
+gap G17's obligation - which cannot be discharged with the expression table
+currently in hand.
+
+INDEPENDENT VERIFICATION: 159 of 159 checks pass across all 11 duplexes and the
+non-targeting control, by code/43v_verify_duplexes.py, which does not import the
+designer and which RE-DERIVES the duplicate-annotation identity itself rather than
+taking this artifact's word for the one fact that reversed the stage's conclusion.
+Three duplexes satisfy the ORIGINAL pre-registered specificity rule, with zero
+other-locus matches of any kind: ARM0-RPS14-01, ARM0-ALDOA-03, ARM0-ALDOA-04.

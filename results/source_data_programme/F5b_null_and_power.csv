@@ -1,0 +1,11 @@
+arm,arm_key,arm_is_the_deposits_primary,quantity,value,description,source_file,source
+"Median, Primary (14 genes)",median_primary,True,Null p95,0.5341,"200,000 permutation draws, endpoint fixed",results/30_baseline_falsifier3/FALSIFIER3.json,ours
+"Median, Primary (14 genes)",median_primary,True,Null p99,0.6747,as above,results/30_baseline_falsifier3/FALSIFIER3.json,ours
+"Median, Primary (14 genes)",median_primary,True,Null Maximum,0.9341,"upper extent of the same null, so the band has a top",results/30_baseline_falsifier3/FALSIFIER3.json,ours
+"Median, Primary (14 genes)",median_primary,True,Bonferroni Quantile,0.6747,1 - 0.05/5 across five real predictors,results/30_baseline_falsifier3/FALSIFIER3.json,ours
+"Median, Primary (14 genes)",median_primary,True,Detectable At 80% Power,0.7012,Fisher z approximation at n = 14,results/30_baseline_falsifier3/FALSIFIER3.json,ours
+Pseudobulk (20 genes),pseudobulk,False,Null p95,0.4451,"200,000 permutation draws, endpoint fixed",results/30_baseline_falsifier3/FALSIFIER3.json,ours
+Pseudobulk (20 genes),pseudobulk,False,Null p99,0.5669,as above,results/30_baseline_falsifier3/FALSIFIER3.json,ours
+Pseudobulk (20 genes),pseudobulk,False,Null Maximum,0.8286,"upper extent of the same null, so the band has a top",results/30_baseline_falsifier3/FALSIFIER3.json,ours
+Pseudobulk (20 genes),pseudobulk,False,Bonferroni Quantile,0.5669,1 - 0.05/5 across five real predictors,results/30_baseline_falsifier3/FALSIFIER3.json,ours
+Pseudobulk (20 genes),pseudobulk,False,Detectable At 80% Power,0.6041,Fisher z approximation at n = 20,results/30_baseline_falsifier3/FALSIFIER3.json,ours

@@ -1,0 +1,551 @@
+{
+  "generated": "2026-11-21T23:51:39",
+  "authority": "pre-registration record 8 rulings 4 and 5; pre-registration record 7 ruling 2",
+  "part_a_pseudobulk_sensitivity": {
+    "status": "DECLARED SENSITIVITY ANALYSIS - NOT A GATE",
+    "criteria_identical_to_D3": {
+      "min_sgRNA_per_gene": 4,
+      "min_residual_span": 0.4,
+      "min_cells_per_sgRNA": 10
+    },
+    "estimator": "pooled: summed target UMI / summed total UMI within each sgRNA's cells, over the same quantity in non-targeting control cells",
+    "n_usable_genes": 8,
+    "usable_genes": [
+      "ALDOA",
+      "DBR1",
+      "EIF2S1",
+      "GATA1",
+      "HSPA5",
+      "MTOR",
+      "RPS14",
+      "RPS15"
+    ],
+    "per_gene": {
+      "ALDOA": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2301,
+        "residual_max": 1.0104,
+        "residual_span": 0.7803,
+        "usable": true
+      },
+      "ATP5E": {
+        "n_sgRNA": 5,
+        "residual_min": 0.1771,
+        "residual_max": 0.3886,
+        "residual_span": 0.2115,
+        "usable": false
+      },
+      "BCR": {
+        "n_sgRNA": 6,
+        "residual_min": 0.2615,
+        "residual_max": 0.6437,
+        "residual_span": 0.3822,
+        "usable": false
+      },
+      "CAD": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2261,
+        "residual_max": 0.5037,
+        "residual_span": 0.2776,
+        "usable": false
+      },
+      "CDC23": {
+        "n_sgRNA": 5,
+        "residual_min": 0.133,
+        "residual_max": 0.2967,
+        "residual_span": 0.1637,
+        "usable": false
+      },
+      "COX11": {
+        "n_sgRNA": 5,
+        "residual_min": 0.1845,
+        "residual_max": 0.3387,
+        "residual_span": 0.1542,
+        "usable": false
+      },
+      "DBR1": {
+        "n_sgRNA": 5,
+        "residual_min": 0.1186,
+        "residual_max": 0.6475,
+        "residual_span": 0.5289,
+        "usable": true
+      },
+      "DUT": {
+        "n_sgRNA": 5,
+        "residual_min": 0.1834,
+        "residual_max": 0.2509,
+        "residual_span": 0.0675,
+        "usable": false
+      },
+      "EIF2S1": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2422,
+        "residual_max": 0.9472,
+        "residual_span": 0.705,
+        "usable": true
+      },
+      "GATA1": {
+        "n_sgRNA": 6,
+        "residual_min": 0.2418,
+        "residual_max": 0.9,
+        "residual_span": 0.6582,
+        "usable": true
+      },
+      "GINS1": {
+        "n_sgRNA": 5,
+        "residual_min": 0.1439,
+        "residual_max": 0.2359,
+        "residual_span": 0.092,
+        "usable": false
+      },
+      "GNB2L1": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2012,
+        "residual_max": 0.4893,
+        "residual_span": 0.2881,
+        "usable": false
+      },
+      "HSPA5": {
+        "n_sgRNA": 5,
+        "residual_min": 0.3602,
+        "residual_max": 0.7605,
+        "residual_span": 0.4003,
+        "usable": true
+      },
+      "HSPA9": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2471,
+        "residual_max": 0.6351,
+        "residual_span": 0.388,
+        "usable": false
+      },
+      "HSPE1": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2206,
+        "residual_max": 0.4306,
+        "residual_span": 0.21,
+        "usable": false
+      },
+      "MTOR": {
+        "n_sgRNA": 5,
+        "residual_min": 0.1279,
+        "residual_max": 1.1703,
+        "residual_span": 1.0424,
+        "usable": true
+      },
+      "POLR1D": {
+        "n_sgRNA": 5,
+        "residual_min": 0.185,
+        "residual_max": 0.289,
+        "residual_span": 0.104,
+        "usable": false
+      },
+      "POLR2H": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2621,
+        "residual_max": 0.5071,
+        "residual_span": 0.245,
+        "usable": false
+      },
+      "RAN": {
+        "n_sgRNA": 5,
+        "residual_min": 0.6449,
+        "residual_max": 0.8734,
+        "residual_span": 0.2285,
+        "usable": false
+      },
+      "RPL9": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2488,
+        "residual_max": 0.4884,
+        "residual_span": 0.2396,
+        "usable": false
+      },
+      "RPS14": {
+        "n_sgRNA": 6,
+        "residual_min": 0.234,
+        "residual_max": 0.7429,
+        "residual_span": 0.5089,
+        "usable": true
+      },
+      "RPS15": {
+        "n_sgRNA": 5,
+        "residual_min": 0.3148,
+        "residual_max": 0.9591,
+        "residual_span": 0.6443,
+        "usable": true
+      },
+      "RPS18": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2908,
+        "residual_max": 0.5273,
+        "residual_span": 0.2365,
+        "usable": false
+      },
+      "SEC61A1": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2103,
+        "residual_max": 0.5475,
+        "residual_span": 0.3372,
+        "usable": false
+      },
+      "TUBB": {
+        "n_sgRNA": 5,
+        "residual_min": 0.2578,
+        "residual_max": 0.5306,
+        "residual_span": 0.2728,
+        "usable": false
+      }
+    },
+    "d3_bar_for_reference": 10,
+    "effect_on_gate_D3": "NONE. Gate D3 is FAIL at 8 of 25 on the median estimator and stays FAIL. See results/04_gate_d/D3_OVERRIDE.json."
+  },
+  "part_b_measured_half_maximal_residual": {
+    "definition": "residual target expression at which |gamma| reaches half its maximum within the gene's own sgRNA series, by linear interpolation; no extrapolation, and a series that does not bracket the level is refused",
+    "NOT_called": "S*. Gate X has not passed; the standing constraint forbids the term.",
+    "n_derivable_primary_axis": 18,
+    "per_gene": {
+      "ALDOA": {
+        "median_primary": {
+          "hmr": 0.2909,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.8688
+        },
+        "pseudobulk": {
+          "hmr": 0.3485,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.7803
+        }
+      },
+      "ATP5E": {
+        "median_primary": {
+          "hmr": 0.2028,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.1831
+        },
+        "pseudobulk": {
+          "hmr": 0.2962,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.2115
+        }
+      },
+      "BCR": {
+        "median_primary": {
+          "hmr": null,
+          "note": "fewer than 4 sgRNAs on this axis"
+        },
+        "pseudobulk": {
+          "hmr": 0.5817,
+          "note": "interpolated",
+          "n_sgRNA": 6,
+          "residual_span": 0.3822
+        }
+      },
+      "CAD": {
+        "median_primary": {
+          "hmr": null,
+          "note": "degenerate axis: the residual series has zero width",
+          "n_sgRNA": 5,
+          "residual_span": 0.0
+        },
+        "pseudobulk": {
+          "hmr": 0.4208,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.2776
+        }
+      },
+      "CDC23": {
+        "median_primary": {
+          "hmr": null,
+          "note": "fewer than 4 sgRNAs on this axis"
+        },
+        "pseudobulk": {
+          "hmr": 0.2699,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.1637
+        }
+      },
+      "COX11": {
+        "median_primary": {
+          "hmr": null,
+          "note": "degenerate axis: the residual series has zero width",
+          "n_sgRNA": 5,
+          "residual_span": 0.0
+        },
+        "pseudobulk": {
+          "hmr": 0.1848,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.1542
+        }
+      },
+      "DBR1": {
+        "median_primary": {
+          "hmr": null,
+          "note": "fewer than 4 sgRNAs on this axis"
+        },
+        "pseudobulk": {
+          "hmr": 0.3235,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.5289
+        }
+      },
+      "DUT": {
+        "median_primary": {
+          "hmr": 0.2087,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.1061
+        },
+        "pseudobulk": {
+          "hmr": 0.2501,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.0675
+        }
+      },
+      "EIF2S1": {
+        "median_primary": {
+          "hmr": 0.5057,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.8952
+        },
+        "pseudobulk": {
+          "hmr": 0.5264,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.705
+        }
+      },
+      "GATA1": {
+        "median_primary": {
+          "hmr": 0.5188,
+          "note": "interpolated",
+          "n_sgRNA": 6,
+          "residual_span": 0.846
+        },
+        "pseudobulk": {
+          "hmr": 0.6556,
+          "note": "interpolated",
+          "n_sgRNA": 6,
+          "residual_span": 0.6582
+        }
+      },
+      "GINS1": {
+        "median_primary": {
+          "hmr": null,
+          "note": "fewer than 4 sgRNAs on this axis"
+        },
+        "pseudobulk": {
+          "hmr": 0.1956,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.092
+        }
+      },
+      "GNB2L1": {
+        "median_primary": {
+          "hmr": 0.4421,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.3606
+        },
+        "pseudobulk": {
+          "hmr": 0.4482,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.2881
+        }
+      },
+      "HSPA5": {
+        "median_primary": {
+          "hmr": 0.5189,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.5464
+        },
+        "pseudobulk": {
+          "hmr": 0.7184,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.4003
+        }
+      },
+      "HSPA9": {
+        "median_primary": {
+          "hmr": 0.4378,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.4027
+        },
+        "pseudobulk": {
+          "hmr": 0.4649,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.388
+        }
+      },
+      "HSPE1": {
+        "median_primary": {
+          "hmr": 0.2603,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.2284
+        },
+        "pseudobulk": {
+          "hmr": 0.3389,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.21
+        }
+      },
+      "MTOR": {
+        "median_primary": {
+          "hmr": null,
+          "note": "fewer than 4 sgRNAs on this axis"
+        },
+        "pseudobulk": {
+          "hmr": 0.995,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 1.0424,
+          "flag": "a residual of 1.170 exceeds the control level; the knockdown axis is noisy for this gene"
+        }
+      },
+      "POLR1D": {
+        "median_primary": {
+          "hmr": 0.1939,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.1
+        },
+        "pseudobulk": {
+          "hmr": 0.2707,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.104
+        }
+      },
+      "POLR2H": {
+        "median_primary": {
+          "hmr": 0.2269,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.3755
+        },
+        "pseudobulk": {
+          "hmr": 0.3875,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.245
+        }
+      },
+      "RAN": {
+        "median_primary": {
+          "hmr": 0.7146,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.2151
+        },
+        "pseudobulk": {
+          "hmr": 0.7356,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.2285
+        }
+      },
+      "RPL9": {
+        "median_primary": {
+          "hmr": 0.2671,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.3775
+        },
+        "pseudobulk": {
+          "hmr": 0.4088,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.2396
+        }
+      },
+      "RPS14": {
+        "median_primary": {
+          "hmr": 0.4157,
+          "note": "interpolated",
+          "n_sgRNA": 6,
+          "residual_span": 0.6483
+        },
+        "pseudobulk": {
+          "hmr": 0.4161,
+          "note": "interpolated",
+          "n_sgRNA": 6,
+          "residual_span": 0.5089
+        }
+      },
+      "RPS15": {
+        "median_primary": {
+          "hmr": 0.5707,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.8133
+        },
+        "pseudobulk": {
+          "hmr": 0.5759,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.6443
+        }
+      },
+      "RPS18": {
+        "median_primary": {
+          "hmr": 0.3095,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.3712
+        },
+        "pseudobulk": {
+          "hmr": 0.3838,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.2365
+        }
+      },
+      "SEC61A1": {
+        "median_primary": {
+          "hmr": 0.169,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.6333
+        },
+        "pseudobulk": {
+          "hmr": 0.363,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.3372
+        }
+      },
+      "TUBB": {
+        "median_primary": {
+          "hmr": 0.371,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.3193
+        },
+        "pseudobulk": {
+          "hmr": 0.4023,
+          "note": "interpolated",
+          "n_sgRNA": 5,
+          "residual_span": 0.2728
+        }
+      }
+    }
+  }
+}

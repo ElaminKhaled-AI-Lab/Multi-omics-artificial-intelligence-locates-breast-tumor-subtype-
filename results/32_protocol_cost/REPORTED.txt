@@ -1,0 +1,589 @@
+# Which stage-32 run is the reported one.
+#
+# Stage 33 reads the first non-comment line of this file and exports only that
+# run. Promoting a run means editing this file BY HAND after reading that run's
+# own convergence count, thread setting and seed count. A process cannot promote
+# itself, which is the point: on 2026-11-24 a background shell running an older
+# version of stage 32 overwrote the reported artifact at a fixed path, and for
+# forty minutes the repository held, at the path the manuscript cited, numbers
+# that contradicted the manuscript.
+#
+# ============================================================================
+# READ AMENDMENT A AT THE FOOT OF THIS FILE FIRST. Added 2026-11-25 22:18 after
+# PROTOCOL_COST_saga_pancan_s20_t1.json landed at 16:09, five hours and
+# thirty-five minutes after the last line above was written. Nothing below is
+# edited in place; the amendment says which statements it supersedes, and these
+# are the ones that are now WRONG rather than merely incomplete:
+#
+#   the inventory heading "Runs on disk, none of them reportable"   -> A-1
+#   point 8's "STILL OPEN ... until it lands"                       -> A-2
+#   point 8's prohibition read as expiring when the run landed      -> A-2
+#   point 7's "holding for the derived label only", and its list    -> A-3
+#   point 2's caveat numbers, computed at 509 and 86                -> A-4
+#   points 4-7 naming "the estimator" as the factor                 -> A-5
+#   the inventory's "differs ... in the estimator alone" (twice)    -> A-5
+#   point 1's "+0.0003 AUROC, 0.68 sd" and "+0.0024, 1.14 sd"       -> A-6
+#   point 9's deferral of the fold-digest patch                     -> A-8
+# ============================================================================
+
+# FIVE CONDITIONS, ALL FIVE ENFORCED IN code/33_export_source_data.py, not
+# merely listed here. Until 2026-11-24 22:58 this file named three and the
+# consumer checked one, which left two of them as prose that depended on the
+# operator remembering them at promotion time. Each check treats a MISSING field
+# as a failing value (refusal 38's corollary), so no artifact predating a
+# diagnostic can be promoted by omitting it:
+#
+#   convergence_warnings == 0   a non-converged fit makes a protocol difference
+#                               uninterpretable
+#   blas_threads == 1           thread count changes the reduction order of
+#                               matrix products; it moved one of 509 predicted
+#                               labels and with it the fourth decimal of the
+#                               cost. Established by single-factor control, not
+#                               assumed: with threads unset the run reproduces
+#                               the destroyed 18:24 artifact bit for bit
+#   n_seeds >= 20               five seeds understated the draw-to-draw spread on
+#                               this task by a factor of 2.7 and moved the
+#                               five-class concatenation cost from +0.0176 to
+#                               +0.0125 (refusal 39)
+#   label_source == 'pancan'    the derived annotation labels 509 of the 528 and
+#   n_labelled == 528           drops the rest by a rule no file on disk
+#                               reproduces (refusal 26). Added 2026-11-25, after a
+#                               run that satisfied all three conditions above was
+#                               still unreportable because nothing in it recorded
+#                               which label it had been scored on (refusal 42). A
+#                               MISSING field fails, so every run before
+#                               2026-11-25 is excluded by its own silence.
+#
+# A SIXTH check, not a promotion condition but a writer check: max_iter must
+# appear inside convergence_note, so the cap the zero-warning count was earned at
+# cannot be a typed literal that contradicts the run's own parameter.
+#
+# The gates themselves were controlled before being trusted: each was pointed at
+# an artifact that violates it and each refused with exit code 1 for its own
+# reason (2026-11-24 22:58). Gate 3 had no real violator at one thread, so it was
+# fired against a hand-built fixture, labelled SYNTHETIC, which was deleted
+# immediately afterwards. results/source_data_programme was byte-identical before and after
+# the whole exercise.
+#
+# DESIGNATED 2026-11-25 04:40 by hand, after reading this run's own fields:
+# convergence_warnings 0, blas_threads '1', n_seeds_random_protocol 20,
+# label_source 'pancan', n_labelled 528, n_basal_like 88, max_iter 20000 and a
+# convergence_note that says max_iter=20000. The line below is the only line in
+# this file stage 33 reads.
+
+PROTOCOL_COST_pancan_s20_t1.json
+
+# What this run licenses, and what it does not. Read before quoting any number
+# from it, because two of the four quantities it produces are not resolvable at
+# twenty draws and the artifact does not say so for you.
+#
+#   RESOLVED, and the paper's protocol-cost claim: on the five-class task with
+#   expression alone, random ungrouped resampling is optimistic relative to
+#   whole-site-held-out by +0.0402 macro F1, which is 3.67 times the draw-to-draw
+#   standard deviation of the quantity (0.0110). Accuracy +0.0134 and weighted F1
+#   +0.0161 run the same way at 1.33 and 1.58 sd. The cost is largest on the
+#   metric that weights the rare classes equally, which is where site structure
+#   would be expected to bite.
+#
+#   NOT RESOLVED: the protocol cost on basal-versus-rest (+0.0003 AUROC, 0.68 sd;
+#   +0.0024 accuracy, 1.14 sd). A task at 0.9968 has no headroom for a protocol
+#   to cost anything measurable. Report as not resolvable, never as zero.
+#
+#   NOT RESOLVED, and this withdraws a claim the manuscript carried: the protocol
+#   cost OF THE INTEGRATION GAIN. The three five-class values are +0.0081,
+#   +0.0242 and +0.0100 against draw-to-draw spreads of 0.0119, 0.0232 and
+#   0.0127, so each is at or below one standard deviation of the quantity it is a
+#   difference of. Worse, the same three on the derived label were +0.0001,
+#   -0.0131 and -0.0012: two of the three CHANGE SIGN when 19 of 528 labels are
+#   added. No direction may be asserted for whether honest resampling widens or
+#   narrows the integration penalty. The penalty itself is robust (see below).
+#
+#   RESOLVED: the integration gain is NEGATIVE under both protocols. Adding five
+#   modalities to expression costs -0.0611 accuracy under random ungrouped and
+#   -0.0530 under site-grouped, against a spread of 0.0119. Concatenation hurts;
+#   that is the finding, and it does not depend on the protocol.
+#
+# ASYMMETRY OF THE TWO SIDES, which bounds every interval above. Protocol A is a
+# mean over twenty random splits and has a standard error (sd / sqrt(20)).
+# Protocol B is ONE deterministic number: there is exactly one partition of this
+# cohort into sites, and resampling it would be a different question. So B
+# contributes no estimable uncertainty, and the spread of A is a LOWER BOUND on
+# the width of the difference, never the width itself. Quoting a cost against
+# A's standard error alone (6.0, 16.4 and 7.1 sem for the three resolved values)
+# overstates what the design can support; the sd comparison is the honest one and
+# is the one used above.
+#
+# Runs on disk, none of them reportable, every one of them kept:
+#   PROTOCOL_COST_lbfgs5_s5.json               0 warn, 4 threads,  5 seeds, split
+#                                              EXPLORATORY: too few seeds. Its
+#                                              first five seeds are reproduced
+#                                              exactly by the s10 run, which is
+#                                              how determinism at a fixed thread
+#                                              count was established.
+#   PROTOCOL_COST_lbfgs5_s10.json              0 warn, 4 threads, 10 seeds, split
+#                                              EXPLORATORY: the run that measured
+#                                              refusal 39. Still 4 threads.
+#   PROTOCOL_COST_lbfgs5_s5_threadsdefault     thread-count control, 5 seeds.
+#                                              Exists to test one hypothesis, not
+#                                              to be reported.
+#   PROTOCOL_COST_saga_s5.json                 estimator sensitivity, 5 seeds,
+#                                              threads NOT pinned (the field is
+#                                              absent, so the run predates the
+#                                              pinning). EXPLORATORY and, worse,
+#                                              it differs from lbfgs5_s10 in TWO
+#                                              factors, so the sign reversal it
+#                                              shows on the single-modality
+#                                              five-class arm (accuracy +0.0132
+#                                              under split, -0.0047 under saga)
+#                                              cannot be attributed to the
+#                                              estimator from this pair. It is
+#                                              superseded by saga_s20_t1, which
+#                                              differs from lbfgs_s20_t1 in the
+#                                              estimator alone.
+#   PROTOCOL_COST_maxiter1500_NONCONVERGED     30 warnings. Never reportable.
+#   PROTOCOL_COST_saga10seed_LATE_OVERWRITE    the 19:14 incident. No convergence
+#                                              accounting, so never reportable.
+#
+#   PROTOCOL_COST_lbfgs_s20_t1.json            0 warn, 1 thread, 20 seeds, split,
+#                                              cap 20000. It was the candidate and
+#                                              it is REJECTED: it satisfies all
+#                                              three original conditions and was
+#                                              scored on the DERIVED annotation,
+#                                              509 of 528, which is the omission
+#                                              that produced refusal 42 and the
+#                                              two conditions added above. The
+#                                              exporter refuses it on a MISSING
+#                                              label_source rather than on a wrong
+#                                              one, which is the corollary working.
+#                                              Kept, because it is the matched pair
+#                                              to saga_s20_t1 and the pair is what
+#                                              measures estimator sensitivity.
+#
+# ============================================================================
+# KNOWN GAP - NARROWED AND PARTLY CLOSED, 2026-11-25 10:09
+# ============================================================================
+# saga_s20_t1 has LANDED (sha256[:16] 5fdbd05d9e129ca8; 20 draws, 1 thread, cap
+# 20000, 0 convergence warnings). The estimator pair is complete and has been
+# read. Nine points, in the order a reader needs them.
+#
+# 1. NEITHER SIDE OF THE PAIR MAY BE REPORTED. Both are scored on the
+#    deprecated derived annotation: n_scored is 509 in every protocol-A draw
+#    and in protocol B of both files, against cohort_n 528. Neither file
+#    records a label_source field AT ALL, so each fails the conditions above
+#    by its own silence - which is the case refusal 42 was built on. Nothing
+#    in points 2-7 is evidence about the designated +0.0402.
+#
+# 2. THE CONTRAST HAS SIX CELLS, NOT TEN. --estimator is guarded by `multi`
+#    and reaches no binary fit, so basal-versus-rest is elastic-net saga in
+#    BOTH runs. Read from the artifacts rather than inferred from the code,
+#    the two files agree on all 84 basal-versus-rest scalars - 80 protocol-A
+#    draws plus the 4 deterministic protocol-B values - at a maximum absolute
+#    elementwise difference of 0.000000. Those four cells are one computation
+#    recorded twice: the quantity said to vary was held fixed by construction,
+#    which is refusal 23's pattern, so they count toward nothing. Do not call
+#    that agreement bit-level: nothing bitwise was compared, accuracy
+#    granularity 1/509 pins only the per-draw error count, and 4-dp rounding
+#    of AUROC absorbs about 1.8 swapped pairs of 36,378.
+#
+# 3. NO PROTOCOL COST IS RESOLVABLE IN EITHER RUN. The six five-class costs
+#    are +0.0117 +0.0123 +0.0125 +0.0116 +0.0254 +0.0137 under lbfgs and
+#    -0.0071 +0.0100 -0.0048 +0.0007 +0.0047 +0.0019 under saga. The largest
+#    ratio to its own draw-to-draw sd is 1.69 under lbfgs and 1.11 under
+#    saga. None of the twelve reaches the 2 sd bar.
+#
+# 4. WHAT THE ESTIMATOR DOES IS DESTROY DIRECTION. This is the finding, and
+#    it needs no denominator. Draws above/below/tied against each run's single
+#    grouped value:
+#      lbfgs   18/1/1  17/3/0  19/1/0  19/1/0  18/2/0  20/0/0  -> 6 of 6
+#      saga     2/16/2 14/6/0   5/15/0  7/10/3 12/8/0  11/9/0  -> 2 of 6
+#      pancan  18/2/0  20/0/0  18/2/0  14/4/2  17/3/0  14/6/0  -> 5 of 6
+#    Under lbfgs every one of the six costs has a direction the draws
+#    determine (two-sided sign-test p from 1.9e-6 to 0.0026); under saga only
+#    two do, and those two are exactly the two that oppose lbfgs. That is why
+#    expression-alone accuracy reads +0.0117 against -0.0071 and weighted F1
+#    +0.0125 against -0.0048.
+#    DO NOT REPORT "two of six costs change sign". Resampling the draws
+#    returns a count of two in only 0.375 of replicates, mean 2.82, and three
+#    of the six saga costs sit within 0.18 sd of zero with individual flip
+#    probabilities 0.386, 0.226 and 0.208. Name the two cells; never the count.
+#
+# 5. THE MOVEMENT IS ON THE RANDOM-SPLIT SIDE, not the grouped side. Protocol
+#    A's twenty-draw mean falls by 0.0149 on accuracy and 0.0176 on weighted
+#    F1 while the single grouped value moves +0.0039 and -0.0003. Across the
+#    six cells the grouped-side shift is as large as or larger than the
+#    random-split-side shift in three of them, and in concatenation accuracy
+#    it reverses the sign of the difference. So the honest sentence is that
+#    the five-class estimator moves the ungrouped score by more than the
+#    protocol does - not that the grouped protocol becomes a benefit.
+#
+# 6. THE COUNT THE DESIGN SUPPORTS IS ZERO OF SIX. There are now TWO
+#    deterministic grouped values, B_lbfgs and B_saga, and their difference
+#    carries estimator-to-estimator width on the one site partition that
+#    nothing on disk can estimate. The asymmetry recorded above is therefore
+#    two-sided here: every denominator is a lower bound, every ratio an upper
+#    bound, and every count of resolvable cells a MAXIMUM. Against
+#    max(unpaired, paired) - the correlation-agnostic denominator - no
+#    estimator effect on a cost clears 2 sd: 1.84 0.14 1.62 0.92 0.59 0.87.
+#    Pairing the draws by list position would put two of six above the bar, at
+#    2.33 and 2.08, the second only 4 percent clear; see point 9 for why that
+#    pairing is not readable from the artifacts.
+#
+# 7. THE ONE INVARIANCE IN THE PAIR, established by listing the artifacts
+#    (refusal 45) and holding for the derived label only: the six-modality
+#    integration gain under random ungrouped resampling is NEGATIVE and
+#    resolvable in both runs AND in the designated run - nine cells of nine,
+#    at 3.04 to 5.16 times the paired draw-to-draw spread (lbfgs -0.0530
+#    -0.0796 -0.0576; saga -0.0334 -0.0919 -0.0410; pancan -0.0611 -0.0877
+#    -0.0654). Concatenation loses to the transcriptome whichever estimator is
+#    used. By contrast the grouped-minus-ungrouped CHANGE in that gain
+#    reverses sign under the estimator in two of three metrics and under the
+#    label in two of three, so every one of the three has reversed under one
+#    of the only two factors anyone has varied. That strengthens the
+#    withdrawal recorded above. It supplies no direction.
+#
+# 8. STILL OPEN, AND NOW A DIFFERENT QUESTION. saga_pancan_s20_t1 remains the
+#    only test of whether the designated +0.0402 survives a change of
+#    estimator, and until it lands NO estimator robustness and no estimator
+#    fragility is claimed for that number. But it is NOT a single-factor run,
+#    and neither is this pair - see refusal 46. The --estimator branch changes
+#    penalty (l2 -> elasticnet), l1_ratio (none -> 0.5), solver (lbfgs ->
+#    saga) and tol (1e-6 -> 1e-5) together, so no saga run can attribute a
+#    shift to any one of the four. What it tests is whether the number
+#    survives THAT BUNDLE, which is a weaker question than whether the cost
+#    depends on the estimator, and it is the only question the run can answer.
+#    Three earlier PROVENANCE rows call these runs single-factor; a CORRECTION
+#    row records that they are wrong at the level of the model.
+#
+# 9. ARTIFACT-FORMAT DEFECT, recorded and deliberately NOT yet fixed, because
+#    a run is in flight from this script and refusal 38 forbids editing a
+#    writer mid-run. per_seed records carry no seed and no partition
+#    identifier, and n_scored is constant, so the correspondence between two
+#    runs' draws cannot be read off the artifacts. A joint permutation of all
+#    six five-class cells rejects random alignment (mean cross-run r =
+#    +0.4277, p = 0.00174, 348 of 200,000 random alignments scoring at least
+#    as high) but does not single out the identity alignment, so the paired
+#    denominator rests on a tested but unproven correspondence and
+#    max(unpaired, paired) stays the denominator for anything reported. The
+#    fix is a per-draw FOLD DIGEST, not a seed integer: a recorded seed still
+#    requires trusting that equal seeds build equal partitions on both code
+#    paths, whereas two runs' draws pair if and only if their digests match.
+#    The same patch must exclude the new string fields from the aggregate key
+#    list, or the cost comprehension writes nonsense. Also absent from all
+#    three artifacts: commit, package versions, host. The script read today
+#    provably did not write the two derived-label files - its --label-source
+#    is required=True while those files lack all five label fields - so every
+#    mechanism claim about the flag is corroboration only, and the artifact
+#    fields carry the argument.
+#
+# RETAINED, NOT CANDIDATES - the completed single-bundle estimator pair:
+#   PROTOCOL_COST_lbfgs_s20_t1.json   derived label, L2/lbfgs five-class
+#   PROTOCOL_COST_saga_s20_t1.json    derived label, elastic-net/saga five-class
+# Both are refused by the exporter on a MISSING label_source, which is the
+# corollary working. A value that does not survive the bundle change is not
+# reported from either run's numbers, and no value from either is reported at
+# all.
+
+# ============================================================================
+# AMENDMENT A, 2026-11-25 22:18 - the landed run, and the nine things it changes
+# ============================================================================
+# PROTOCOL_COST_saga_pancan_s20_t1.json has LANDED. sha256[:16] 319fa2943ee7b98c,
+# written 2026-11-25 16:09:36, 19,760 bytes. Every claim below was recomputed
+# from the two artifacts' stored per-draw values rather than from their aggregate
+# fields, and then put to independent adversarial verification before being
+# written here; 53 findings were raised against the first draft of this
+# amendment and 21 of them were refuted. Where a verifier reversed a claim this
+# session had already drafted, the amendment records the reversal rather than the
+# draft.
+#
+# A-0. THE DESIGNATED LINE IS UNCHANGED. PROTOCOL_COST_pancan_s20_t1.json remains
+#      the reported run. results/source_data_programme was digest 4ef200c879a96273 before
+#      this amendment and nothing in it moves because of it.
+#
+# A-1. TWO RUNS NOW PASS EVERY CHECK, AND THE INVENTORY HEADING IS WRONG.
+#      Fired against all ten artifacts in this directory, the six gates in
+#      code/33_export_source_data.py return an empty failure list for exactly
+#      two files: the designated run and saga_pancan_s20_t1. The latter records
+#      convergence_warnings 0, blas_threads '1', n_seeds_random_protocol 20,
+#      label_source 'pancan', n_labelled 528, n_basal_like 88, max_iter 20000 and
+#      a convergence_note containing max_iter=20000, with the same
+#      label_source_md5 b1d07433e6009878ef2d3a14526535cb as the designated run.
+#      The other eight still fail on two to five checks each, so the conditions
+#      retain demonstrated power and this is NOT refusal 23's pattern: the gates
+#      test REPORTABILITY, never which of two reportable runs is the default.
+#      The heading "Runs on disk, none of them reportable, every one of them
+#      kept" is nonetheless now false of the disk and is superseded. Add:
+#
+#        PROTOCOL_COST_saga_pancan_s20_t1.json   0 warn, 1 thread, 20 seeds,
+#                                                saga bundle, cap 20000, pancan
+#                                                label, 528 labelled, 88 basal.
+#                                                PROMOTABLE AND NOT DESIGNATED.
+#
+#      WHAT NOW SEPARATES THE TWO RUNS, AND WHAT DOES NOT. Nothing mechanical
+#      does. The exporter reads estimator_mode at one line and only PRINTS it;
+#      there is no gate on it. Writing this run's filename into the designated
+#      line would pass every check and would silently move the paper's reported
+#      protocol cost from +0.0402 to +0.0144. What separates them is role and
+#      default, recorded in prose and in the artifacts' own description fields:
+#      estimator_mode is 'split' in the designated run, which is stage 32's
+#      declared default, and 'saga' in the other, whose own estimators.five_class
+#      field says it was run as a sensitivity check. ARCHITECTURE.md, README.md
+#      and REPOSITORY_MAP.md name this file zero times. The designation block at
+#      04:40 cannot supply the reason either way, having been written eleven and
+#      a half hours before a second passing run existed.
+#
+# A-2. POINT 8 IS CLOSED, AND ITS PROHIBITION IS NOW UNCONDITIONAL - NOT LIFTED.
+#      Point 8 reads "until it lands NO estimator robustness and no estimator
+#      fragility is claimed", which invites the reading that the landing lifts
+#      it. The arithmetic requires the opposite. NO robustness and NO fragility
+#      may be claimed for the designated +0.0402 from this pair, ever.
+#
+#      TWO DISTINCT QUESTIONS, and both must be stated because neither answers
+#      the other:
+#        (i)  Did the cost change when the specification changed? CANNOT TELL.
+#             +0.0402 under the designated specification, +0.0144 under the
+#             alternative, a shift of -0.0258 at 1.35 times max(unpaired
+#             0.019141, paired 0.017738). Unlike the derived pair in point 6 the
+#             verdict here does not depend on the denominator: the paired spread
+#             is the SMALLER one, so pairing gives a LARGER ratio, 1.45, and that
+#             is still below the 2 sd bar. Zero of the six informative cells
+#             shows a resolvable specification effect under either denominator -
+#             unpaired 0.87 1.35 0.89 0.23 0.43 0.32, paired 1.32 1.45 1.28 0.32
+#             0.64 0.46 - and that zero is a MAXIMUM, because both grouped values
+#             are deterministic and the estimator-to-estimator width on the one
+#             site partition is not estimable from anything on disk.
+#        (ii) Is the cost distinguishable from zero under each specification?
+#             YES under the designated one, +0.040175 at 3.67 times its own draw
+#             spread 0.010951; NO under the alternative, +0.014410 at 0.92 times
+#             0.015699.
+#
+#      PAIRING CANNOT RESCUE THE CELL THAT MATTERS, and the reason is specific to
+#      it: in expression-alone macro F1 the cross-run draw correlation is
+#      r = 0.1505, against 0.507 to 0.579 in the other five cells, so pairing
+#      shrinks that denominator by only 7 per cent. The zero-of-six verdict is
+#      therefore not an artifact of refusing to pair; it survives the most
+#      favourable correlation-aware denominator available. (The pairing evidence
+#      for this pair is itself stronger than for the derived pair: mean cross-run
+#      r +0.4749 over the six cells, 145 of 200,000 joint random alignments
+#      scoring at least as high, p = 0.00073, against +0.4277 and p = 0.00174.)
+#
+#      THE VERIFIED PAIR IS THE WEAKER INSTRUMENT, which makes its silence less
+#      informative than the derived pair's, not more. Point 6 records the derived
+#      pair's six ratios as 1.84 0.14 1.62 0.92 0.59 0.87; this pair's largest is
+#      1.35 against that pair's 1.84.
+#
+#      REFUSAL 46 STILL BINDS. --estimator moves penalty (l2 -> elasticnet),
+#      l1_ratio (none -> 0.5), solver (lbfgs -> saga) and tol (1e-6 -> 1e-5)
+#      together, so nothing above is attributable to the estimator, the penalty,
+#      the solver or the tolerance separately. What was tested is whether the
+#      number survives THAT BUNDLE.
+#
+#      POINT 4 DOES NOT REPRODUCE HERE, and must not be imported. "What the
+#      estimator does is destroy direction" is a DERIVED-LABEL result. The two
+#      cells that reversed in that pair, expression-alone accuracy and weighted
+#      F1, do not reverse on the verified label: all three expression-alone
+#      saga_pancan costs stay positive (+0.0022, +0.0144, +0.0043). Draws
+#      above/below/tied against each run's single grouped value, six five-class
+#      cells in artifact order:
+#        designated   18/2/0  20/0/0  18/2/0  14/4/2  17/3/0  14/6/0
+#        saga_pancan  12/6/2  16/4/0  15/5/0  11/8/1   8/12/0 11/9/0
+#      The only below-majority cell is concatenation macro F1 at 8/12/0, whose
+#      sign-test p = 0.503 means no direction at all rather than an opposite one.
+#
+# A-3. POINT 7's INVARIANCE: THE LIST IS WHAT CHANGED, AND THE MAGNITUDE RANGE
+#      MUST SHRINK RATHER THAN GROW. This session first drafted the opposite and
+#      a verifier reversed it; the reversal is the finding.
+#
+#      Printed from ALL TEN artifacts in this directory, as refusal 45 requires
+#      rather than from a selected three: the five-class integration gain under
+#      random ungrouped resampling is NEGATIVE in THIRTY of thirty cells. That
+#      is the invariance, it is a class statement, and it is the strongest form
+#      available. The 2 sd status is 30 of 30 against the paired spread (minimum
+#      2.73) but 29 of 30 against max(unpaired, paired), the single exception
+#      being PROTOCOL_COST_saga_s5.json accuracy, gain -0.0255 at 1.83. State the
+#      resolvability as 29 of 30, or restrict it to the twenty-draw runs.
+#
+#      Point 7's clause "holding for the derived label only" is struck: it
+#      contradicted the same sentence, which already included the pancan run.
+#
+#      WHAT MAY BE PUBLISHED IS SIX CELLS OF SIX, NOT TWELVE. lbfgs_s20_t1 and
+#      saga_s20_t1 score 509 patients on the deprecated derived annotation and
+#      are refused by the exporter on a MISSING label_source; this file's own
+#      closing sentence says no value from either is reported at all. They stay
+#      in the list because refusal 45 requires the whole list. They do not enter
+#      the paper. On the two verified-label runs the gain is
+#        pancan_s20_t1       -0.0611  -0.0877  -0.0654   (4.21 3.54 4.28)
+#        saga_pancan_s20_t1  -0.0416  -0.1020  -0.0492   (3.60 3.19 3.74)
+#      six of six negative and above 2 sd, |gain| 4.2 to 10.2 points, 3.19 to
+#      4.28 times max(unpaired, paired). The paired-only range on the same two
+#      files is 3.23 to 5.66 and MAY NOT BE QUOTED ALONE while point 9's
+#      correspondence defect stands. saga_pancan's accuracy gain reads -0.0416
+#      here against the -0.0415 its own integration_gain field carries: that
+#      field differences two means already rounded to four decimals. Read the
+#      per-draw value.
+#
+#      "INDEPENDENT" IS FALSE OF THESE RUNS and is struck wherever it appears
+#      with this claim. The fold vector is default_rng(20261124 + s).permutation
+#      (n) % 5 with no dependence on estimator, label source or tag, and cohort_n
+#      is 528 in all four twenty-draw runs, so draw s is the SAME partition of
+#      the same patients in every run. The four runs are four re-scorings of one
+#      set of twenty draws, and the twelve ratios share their partition noise.
+#
+#      THE GAIN_CHANGE CELL THAT REVERSES SIGN, named rather than counted: five-
+#      class ACCURACY, +0.0081 under the designated run and -0.0001 under
+#      saga_pancan. Macro F1 (+0.0242 -> +0.0137) and weighted F1 (+0.0100 ->
+#      +0.0030) keep their sign. Refusal 47 disqualifies the accuracy cell in
+#      either direction: the two quantities it is a difference of are both large
+#      (-0.0416 ungrouped and -0.0416 grouped), so the near-null is cancellation,
+#      and its magnitude is BELOW what the artifact can resolve. Protocol B
+#      accuracy takes only multiples of 1/528; the grouped gain is exactly
+#      -22/528 = -0.0416667 from counts 471/528 and 449/528, giving an exact
+#      change of -0.000107 against the -0.000040 the stored 4-dp values give, and
+#      0.009 of the spread. No sign may be asserted for that cell at all - not a
+#      reversal, not a null.
+#
+# A-4. POINT 2's TWO CAVEAT NUMBERS WERE COMPUTED AT 509 AND 86 AND ARE WRONG FOR
+#      THIS PAIR. Recomputed at n_scored 528 with 88 basal-like: one accuracy
+#      step is 1/528 = 0.0018939, which is LARGER than the 0.0001 storage tick,
+#      so accuracy rounding is injective and 4-dp agreement pins the per-draw
+#      correct-count exactly - verified empirically, every stored accuracy in
+#      both files is one and only one multiple of 1/528, maximum deviation
+#      0.00004848. One AUROC step is 1/(88 x 440) = 1/38,720 = 0.0000258, which
+#      is SMALLER than the tick, so AUROC rounding is NOT injective and a half
+#      tick absorbs 1.936 swapped pairs, a full tick 3.872. The two metrics
+#      behave oppositely under 4-dp storage and neither point was recorded.
+#
+#      THE AGREEMENT IS 84 INDEPENDENT SCALARS, AND 148 IS THE SUBTREE COUNT.
+#      Both numbers are right and they count different things, which no document
+#      said. results.basal_vs_rest holds 148 numeric leaves, identical between
+#      the two files at a maximum absolute elementwise difference of
+#      0.0000000000. Of those, 44 are constant by construction - 42 n_scored
+#      values of 528 and 2 n_seeds of 20, none of which depends on the binary
+#      model - and a further 20 are deterministic functions of the other 84: 16
+#      aggregate mean/sd/min/max and 4 protocol_cost values. Only 84 are
+#      independently measured, which is the convention point 2 already uses for
+#      the other pair. Adding integration_gain.basal_vs_rest's 6 leaves, also
+#      identical, makes 154 for the arm as a reader would delimit it. Cite 84 as
+#      the evidence and 148 or 154 only with the subtree named.
+#
+#      NOT BIT-LEVEL, and one stronger fact that is not bit identity either: a
+#      canonical re-serialisation of results.basal_vs_rest is byte-identical
+#      between the two files, 3,296 bytes. That is byte identity of the stored
+#      decimal text, not of the computed doubles, which were never written. The
+#      two files' whole-file hashes differ.
+#
+# A-5. THIS FILE CONTRADICTS ITSELF ON REFUSAL 46, AND THE WORDING IS STRUCK.
+#      It was written at 10:34, after refusal 46 was recorded at 10:09, and
+#      carries refusal 46 in its own point 8 - yet points 4 to 7 name "the
+#      estimator" as the factor ("WHAT THE ESTIMATOR DOES IS DESTROY DIRECTION",
+#      "the five-class estimator moves the ungrouped score", "no estimator effect
+#      on a cost clears 2 sd", "reverses sign under the estimator"), and the
+#      inventory says saga_s20_t1 "differs from lbfgs_s20_t1 in the estimator
+#      alone" and that the pair "is what measures estimator sensitivity". Read
+#      every one of those as "the --estimator BUNDLE" or "the specification".
+#      The ledger retracted this wording for its own rows; this file had not.
+#      The same attribution survives inside the landed artifact itself, whose
+#      estimators.five_class field ends "run as the sensitivity check on whether
+#      the protocol cost depends on the estimator" - a free-text field with no
+#      consumer check, which is why nothing caught it.
+#
+# A-6. TWO OF THIS FILE'S OWN RATIOS WERE COMPUTED FROM A ROUNDED NUMERATOR,
+#      against the rule it states. Point 1 gives the basal-versus-rest costs as
+#      "+0.0003 AUROC, 0.68 sd" and "+0.0024 accuracy, 1.14 sd". Recomputed from
+#      the per-draw values the ratios are 0.60 and 1.13: the 0.68 is reproduced
+#      exactly by dividing the ROUNDED 0.0003 by the unrounded sd 0.000438, while
+#      the cost is 0.000265. Neither verdict changes - both cells remain
+#      unresolvable, and "report as not resolvable, never as zero" stands.
+#
+#      A QUALIFIER ON "FULL PRECISION" ANYWHERE IN THIS FILE: per_seed is itself
+#      stored at 4 dp. No float in any stage-32 artifact is finer than 1e-4. What
+#      is recomputed at full precision is the spread OF the stored draws, which
+#      differs from the stored aggregate sd by up to 4.887e-05 across the forty
+#      aggregate cells of the four twenty-draw runs. There is no finer record.
+#
+# A-7. THE REFUSAL-47 CELL IN THIS PAIR IS CONCATENATION MACRO F1, and nobody
+#      had looked at it. Its cost moves -0.0153, which is 0.43 of its spread, and
+#      that residue is the difference of the two LARGEST side movements anywhere
+#      in the pair: the random-split side -0.0513 against the grouped side
+#      -0.0360. If any factor breaks that near-cancellation an effect of order
+#      0.04 returns. This is the same arithmetic that produced refusal 47 from
+#      0.0023 = 0.0331 - 0.0308. By contrast concatenation weighted F1 has sides
+#      of OPPOSITE sign (-0.0016 and +0.0032), so its cost movement is larger
+#      than either side - reinforcement, and both sides small, which is the one
+#      case refusal 47 permits calling stable.
+#
+#      THAT SAME CELL CARRIES NO SIGN AT ALL under the alternative specification.
+#      Its cost is +0.0007 by the mean and -0.0035 by the median of the same
+#      twenty draws, 8 draws above the grouped value and 12 below, and
+#      bootstrapping the twenty draws reverses the mean's sign in 0.4531 of
+#      200,000 replicates. It is the only cell in either run where the mean and
+#      the median disagree in sign. No sentence of the form "under the
+#      alternative specification the concatenation macro-F1 cost is zero, or is
+#      unchanged, or shows no protocol cost" may be written.
+#
+#      AND "ZERO OF SIX COSTS CHANGE SIGN" IS FORBIDDEN, for the same reason
+#      refusal 47 retired "two of six". All twelve stored costs are positive, so
+#      the count is literally zero - but four of the six saga costs have no
+#      determined sign to change: bootstrap sign-flip probabilities 0.1020,
+#      0.0000, 0.0104, 0.1084, 0.4531 and 0.2828 against the designated run's
+#      0.0000, 0.0000, 0.0000, 0.0107, 0.0009 and 0.0089. Name the cells and the
+#      draw counts; never a count of cells.
+#
+#      THE TWO SIDES OF THE PUBLISHED -0.0258, which refusal 47 requires beside
+#      it and which appear in no file in this repository: the random-split side
+#      moves -0.0370 and the grouped side -0.0112, same sign, no cancellation.
+#      That is what distinguishes this case from the one refusal 47 was written
+#      about. The A-side movement is itself NOT resolvable: -0.036965 is 1.93
+#      times max(unpaired, paired) though 2.08 against the paired spread alone,
+#      so it straddles the bar and which verdict it gets is decided entirely by
+#      point 9's unproven correspondence. Do not call the movement "real".
+#
+# A-8. POINT 9's DEFERRAL IS NO LONGER IN FORCE. It withheld the per-draw fold
+#      digest because "a run is in flight from this script and refusal 38 forbids
+#      editing a writer mid-run". That run was saga_pancan_s20_t1 and it has
+#      landed; code/32_protocol_cost.py is unchanged since 2026-11-25 01:41:22,
+#      earlier than both launches, so nothing was edited mid-run and the writer
+#      may now be edited. The patch is still a per-draw FOLD DIGEST rather than a
+#      seed integer, and must also exclude the new string fields from the
+#      aggregate key list. Still absent from all four twenty-draw artifacts:
+#      commit, package versions, host, and any self-digest.
+#
+# A-9. FOUR DEFECTS OUTSIDE THIS FILE THAT THIS AMENDMENT OBLIGES, recorded here
+#      because they bear on what the pointer protects:
+#      (a) code/33_export_source_data.py hardcodes
+#          "results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json" into
+#          F1e's source_file string, OUTSIDE the gate block, so none of the six
+#          checks applies to it. If the designation ever moves, F1e cites a run
+#          that is no longer reported. That is a second path to the artifact,
+#          which is the defect the pointer was created to remove.
+#      (b) No script computes the specification comparison. Nothing under code/
+#          reads two PROTOCOL_COST artifacts together, and no exported
+#          CSV carries +0.0144, -0.0258, 1.35 or the zero-of-six. The paper's
+#          fragility paragraph is its one quantitative passage with no code path,
+#          against the house rule that every figure number comes from a CSV
+#          written by analysis code. The values reproduce from the artifacts;
+#          they are not reproducible by running anything in the repository.
+#      (c) results/32_run_saga_pancan_s20_t1.log closes with "convergence
+#          warnings: 0 (reportable)". Convergence is one of six checks. The
+#          parenthesis asserts a status the writer cannot determine, and here it
+#          happens to be true for a reason the writer never tested, which is the
+#          more dangerous case. Every stage-32 run emits that string.
+#      (d) logs/PROVENANCE.tsv's row for this run carries output_digest
+#          "n/a_see_artifact" and the artifact carries no self-digest, so the
+#          only twenty-draw run the manuscript quotes three numbers from is the
+#          one whose integrity the ledger cannot check. Its digest is
+#          sha256[:16] 319fa2943ee7b98c. And every stage-32 row names
+#          code_commit 723bebe, which contains no Project_2 file at all - the
+#          project is untracked - while later rows in the same ledger correctly
+#          carry "723bebe_WORKING_TREE_code_sha256_16_<digest>". The writer's
+#          digest is 881531bc5fb334d3. CORRECTION rows are appended for both.
+#
+# WHAT THE MANUSCRIPT MUST SAY, and it is LESS than what it says now. The
+# fragility assertions at five sites - the abstract, the Results heading, the
+# Results body, the Discussion twice and the Conclusion - assert a direction this
+# amendment forbids. "Did not survive a change of specification" and "that one is
+# fragile" imply a measured change; the change is -0.0258 at 1.35 and these data
+# cannot tell. The licensed sentence is that the cost is resolvable under the
+# specification it is reported from, not resolvable under the alternative, and
+# that the difference between the two is itself not resolvable. The manuscript's
+# own body already says exactly that, which is why the other five sites are
+# corrections and not a withdrawal.

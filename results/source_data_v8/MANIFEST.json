@@ -1,0 +1,483 @@
+{
+  "stage": 88,
+  "title": "v8.0 source data: the v7.0 set carried forward plus the limitation-closing quantities",
+  "generated_utc": "2026-12-01T03:02:01+00:00",
+  "code_file": "code/88_export_source_data_v8.py",
+  "code_sha256_16": "ccd99f1b478697a2",
+  "artifacts_read": {
+    "census": {
+      "path": "results/86_census_route_extension/CENSUS_ROUTE_EXTENSION.json",
+      "sha256_16": "cd9c0b288f110f73"
+    },
+    "ext": {
+      "path": "results/80_metabric_external/METABRIC_ALLOCATION.json",
+      "sha256_16": "368728204e31963c"
+    },
+    "fold": {
+      "path": "results/81_fold_internal_filter/FOLD_INTERNAL_FILTER.json",
+      "sha256_16": "0fd9742ccb07a5d1"
+    },
+    "gap": {
+      "path": "results/84_gapped_blind_spot/GAPPED_BLIND_SPOT.json",
+      "sha256_16": "e0420379fddc234c"
+    },
+    "guard": {
+      "path": "results/85_guard_certification/GUARD_CERTIFICATION.json",
+      "sha256_16": "f3a3697d97d6a1a6"
+    },
+    "noexp": {
+      "path": "results/82_allocation_no_expression/ALLOCATION_NO_EXPRESSION.json",
+      "sha256_16": "b05c2b5717992be6"
+    },
+    "prep": {
+      "path": "results/80_metabric_external/METABRIC_PREPARE.json",
+      "sha256_16": "f81ebcda61a561b3"
+    },
+    "recep": {
+      "path": "results/83_receptor_interval/RECEPTOR_INTERVAL.json",
+      "sha256_16": "1c16966f10294d68"
+    },
+    "refs": {
+      "path": "results/87_reference_library/REFERENCES.json",
+      "sha256_16": "cb8d622a71dabbcb"
+    }
+  },
+  "rule": "every value resolves an explicit field path into the named artifact; a path that cannot be resolved raises, and a numeric column that is zero in every row is refused unless the column is named in that file's may_be_zero list",
+  "carried_from_v7": [
+    {
+      "file": "F0_constants.csv",
+      "sha256_16": "8f220fef77f16b43",
+      "source": "results/source_data_v7/F0_constants.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F1b_controls_power.csv",
+      "sha256_16": "c36fa2a39a28a55f",
+      "source": "results/source_data_v7/F1b_controls_power.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F1c_withdrawn_claims.csv",
+      "sha256_16": "11a36cf95f819dc8",
+      "source": "results/source_data_v7/F1c_withdrawn_claims.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F2a_availability_patterns.csv",
+      "sha256_16": "eb5fbb44c5a384f5",
+      "source": "results/source_data_v7/F2a_availability_patterns.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F2b_layer_marginals.csv",
+      "sha256_16": "9ee08105e3c9ae65",
+      "source": "results/source_data_v7/F2b_layer_marginals.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F2c_binary_endpoint_baselines.csv",
+      "sha256_16": "f81cb83c8cc0c70b",
+      "source": "results/source_data_v7/F2c_binary_endpoint_baselines.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F2d_survival_arms.csv",
+      "sha256_16": "b054c3f06ddc7be2",
+      "source": "results/source_data_v7/F2d_survival_arms.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F3a_deficit_per_partition.csv",
+      "sha256_16": "38e544e5beeda46f",
+      "source": "results/source_data_v7/F3a_deficit_per_partition.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F3a_deficit_summary.csv",
+      "sha256_16": "81f90007ccf35b87",
+      "source": "results/source_data_v7/F3a_deficit_summary.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F3b_ablation_paired.csv",
+      "sha256_16": "df469d288b7d04be",
+      "source": "results/source_data_v7/F3b_ablation_paired.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F3c_permutation_association.csv",
+      "sha256_16": "71310feeb9ab4cb7",
+      "source": "results/source_data_v7/F3c_permutation_association.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F3d_budget_curve.csv",
+      "sha256_16": "f8f19ad7f05d43bc",
+      "source": "results/source_data_v7/F3d_budget_curve.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F4a_arms_by_budget.csv",
+      "sha256_16": "c13ac5b301afa791",
+      "source": "results/source_data_v7/F4a_arms_by_budget.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F4b_per_draw_accuracy.csv",
+      "sha256_16": "f0f118695f7d5471",
+      "source": "results/source_data_v7/F4b_per_draw_accuracy.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F4c_pooled_composition.csv",
+      "sha256_16": "34a26439edd87cf3",
+      "source": "results/source_data_v7/F4c_pooled_composition.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F4d_paired_contrasts.csv",
+      "sha256_16": "49d6b170c907dc4f",
+      "source": "results/source_data_v7/F4d_paired_contrasts.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F4e_oracle_bound.csv",
+      "sha256_16": "f183417b858bbac2",
+      "source": "results/source_data_v7/F4e_oracle_bound.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F4e_oracle_winner.csv",
+      "sha256_16": "0643a4be72f352fc",
+      "source": "results/source_data_v7/F4e_oracle_winner.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F5a_receptor_crosstab.csv",
+      "sha256_16": "5c3723bd24f51fd9",
+      "source": "results/source_data_v7/F5a_receptor_crosstab.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F5b_her2_routes.csv",
+      "sha256_16": "31d5552f7c2538fb",
+      "source": "results/source_data_v7/F5b_her2_routes.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F5c_composition_effects.csv",
+      "sha256_16": "229340240395b458",
+      "source": "results/source_data_v7/F5c_composition_effects.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F5d_proxy_error_counts.csv",
+      "sha256_16": "204ab9a54abcdd8e",
+      "source": "results/source_data_v7/F5d_proxy_error_counts.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F6a_admission_census.csv",
+      "sha256_16": "6677a0f620c44c21",
+      "source": "results/source_data_v7/F6a_admission_census.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F6b_admission_operating.csv",
+      "sha256_16": "dbf07fc7bcccf01c",
+      "source": "results/source_data_v7/F6b_admission_operating.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F6c_admission_bands.csv",
+      "sha256_16": "70c545fb586675d7",
+      "source": "results/source_data_v7/F6c_admission_bands.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F6d_turnover_combined.csv",
+      "sha256_16": "c649a07e0876df2e",
+      "source": "results/source_data_v7/F6d_turnover_combined.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F6d_turnover_strata.csv",
+      "sha256_16": "d71ab7ac48712a43",
+      "source": "results/source_data_v7/F6d_turnover_strata.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F6e_cellline_feasibility.csv",
+      "sha256_16": "7021ca61603bd816",
+      "source": "results/source_data_v7/F6e_cellline_feasibility.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F7a_window_blindness.csv",
+      "sha256_16": "75ef4dbb5fcf212b",
+      "source": "results/source_data_v7/F7a_window_blindness.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F7b_isoform_coverage.csv",
+      "sha256_16": "8faf96371cf509dc",
+      "source": "results/source_data_v7/F7b_isoform_coverage.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F7b_prereg_conjunction.csv",
+      "sha256_16": "5bb130ab302611cc",
+      "source": "results/source_data_v7/F7b_prereg_conjunction.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F7c_burden_rank.csv",
+      "sha256_16": "3e6bfc8dc7711b22",
+      "source": "results/source_data_v7/F7c_burden_rank.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F8a_emission_and_guard.csv",
+      "sha256_16": "21e2e9b8675b979c",
+      "source": "results/source_data_v7/F8a_emission_and_guard.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F8b_emission_by_series_length.csv",
+      "sha256_16": "2a0648ef4a55559b",
+      "source": "results/source_data_v7/F8b_emission_by_series_length.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "F8c_grid_reachability.csv",
+      "sha256_16": "daf250c1e517b1e6",
+      "source": "results/source_data_v7/F8c_grid_reachability.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "FS1_c56_3_concordance.csv",
+      "sha256_16": "8fb44a34b6e533d3",
+      "source": "results/source_data_v7/FS1_c56_3_concordance.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "FS1_c56_3_distributions.csv",
+      "sha256_16": "8cf6a4c06f510e77",
+      "source": "results/source_data_v7/FS1_c56_3_distributions.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    },
+    {
+      "file": "FS1_c56_3_reference_points.csv",
+      "sha256_16": "78c01c0eae608b5e",
+      "source": "results/source_data_v7/FS1_c56_3_reference_points.csv",
+      "written_by": "code/74_export_source_data_v7.py"
+    }
+  ],
+  "n_carried": 38,
+  "csvs_written_here": {
+    "F9a_external_attrition.csv": {
+      "source_artifact": "results/80_metabric_external/METABRIC_PREPARE.json",
+      "artifact_sha256_16": "f81ebcda61a561b3",
+      "field_paths": "attrition[i].{step,n}",
+      "columns": [
+        "order",
+        "step",
+        "n"
+      ],
+      "n_rows": 5,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F9b_external_arms_by_budget.csv": {
+      "source_artifact": "results/80_metabric_external/METABRIC_ALLOCATION.json",
+      "artifact_sha256_16": "368728204e31963c",
+      "field_paths": "per_budget.b_<b>.{median_accuracy_per_arm,sd_accuracy_per_arm}.<arm>",
+      "columns": [
+        "budget",
+        "arm",
+        "median_accuracy",
+        "sd_accuracy"
+      ],
+      "n_rows": 12,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F9c_external_span_by_budget.csv": {
+      "source_artifact": "results/80_metabric_external/METABRIC_ALLOCATION.json",
+      "artifact_sha256_16": "368728204e31963c",
+      "field_paths": "per_budget.b_<b>.per_draw_span_* and noise_floor",
+      "columns": [
+        "budget",
+        "span_median",
+        "span_sd",
+        "span_min",
+        "span_max",
+        "n_draws_above_floor",
+        "noise_floor"
+      ],
+      "n_rows": 4,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F9d_external_deficit_b3000.csv": {
+      "source_artifact": "results/80_metabric_external/METABRIC_ALLOCATION.json",
+      "artifact_sha256_16": "368728204e31963c",
+      "field_paths": "bar_two_concatenation_deficit.paired_differences.T_minus_<arm>_at_b3000.{median,sd,n_draws_positive}",
+      "columns": [
+        "arm_subtracted",
+        "median_T_minus_arm",
+        "paired_sd",
+        "n_draws_positive",
+        "noise_floor"
+      ],
+      "n_rows": 2,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F9e_filter_position.csv": {
+      "source_artifact": "results/81_fold_internal_filter/FOLD_INTERNAL_FILTER.json",
+      "artifact_sha256_16": "0fd9742ccb07a5d1",
+      "field_paths": "movement_per_arm.<arm>.{whole_cohort,fold_internal,delta_fold_internal_minus_whole} and noise_floor",
+      "columns": [
+        "arm",
+        "whole_cohort",
+        "fold_internal",
+        "delta",
+        "noise_floor"
+      ],
+      "n_rows": 3,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F9f_no_expression_span.csv": {
+      "source_artifact": "results/82_allocation_no_expression/ALLOCATION_NO_EXPRESSION.json",
+      "artifact_sha256_16": "b05c2b5717992be6",
+      "field_paths": "spans.b_<b>|<cond>.{E5,P5,span} and noise_floor",
+      "columns": [
+        "budget",
+        "filter_position",
+        "E5",
+        "P5",
+        "span",
+        "noise_floor"
+      ],
+      "n_rows": 4,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F9g_external_class_counts.csv": {
+      "source_artifact": "results/80_metabric_external/METABRIC_PREPARE.json",
+      "artifact_sha256_16": "f81ebcda61a561b3",
+      "field_paths": "endpoint.{class_counts_in_the_analysis_set,classes_excluded_and_counted}.<class>",
+      "columns": [
+        "class",
+        "n",
+        "kind"
+      ],
+      "n_rows": 8,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F5e_receptor_interval.csv": {
+      "source_artifact": "results/83_receptor_interval/RECEPTOR_INTERVAL.json",
+      "artifact_sha256_16": "1c16966f10294d68",
+      "field_paths": "interval.*, the_naive_upper_bound_and_why_it_is_wrong.*, label_counts.*, n_patients",
+      "columns": [
+        "quantity",
+        "value"
+      ],
+      "n_rows": 7,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [
+        "value"
+      ],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F5e_unresolved_pattern.csv": {
+      "source_artifact": "results/83_receptor_interval/RECEPTOR_INTERVAL.json",
+      "artifact_sha256_16": "1c16966f10294d68",
+      "field_paths": "indeterminate_patients.which_receptor_is_unresolved_among_the_reachable.<pattern>",
+      "columns": [
+        "unresolved_receptors",
+        "n"
+      ],
+      "n_rows": 3,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F7d_gapped_blind_spot.csv": {
+      "source_artifact": "results/84_gapped_blind_spot/GAPPED_BLIND_SPOT.json",
+      "artifact_sha256_16": "e0420379fddc234c",
+      "field_paths": "per_duplex.<id>.{gene_symbol,role,n_candidate_positions,n_gapped_sites_any_gene,n_in_other_genes,n_invisible_to_the_ungapped_rule}",
+      "columns": [
+        "duplex",
+        "gene",
+        "role",
+        "n_candidate_positions",
+        "n_gapped_sites_any_gene",
+        "n_in_other_genes",
+        "n_invisible_to_the_ungapped_rule"
+      ],
+      "n_rows": 17,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F8d_guard_rate_vs_noise.csv": {
+      "source_artifact": "results/85_guard_certification/GUARD_CERTIFICATION.json",
+      "artifact_sha256_16": "f3a3697d97d6a1a6",
+      "field_paths": "sigma_star.probes.sigma_<value>.{point,wilson_upper_95,n}",
+      "columns": [
+        "sigma",
+        "false_emission_rate",
+        "wilson_upper_95",
+        "draws"
+      ],
+      "n_rows": 11,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F8d_guard_certification.csv": {
+      "source_artifact": "results/85_guard_certification/GUARD_CERTIFICATION.json",
+      "artifact_sha256_16": "f3a3697d97d6a1a6",
+      "field_paths": "sigma_star.value, prereg_constants.target_false_emission_rate, upper_bound_on_the_true_gamma_noise.{value,guard_rate_at_this_noise.point}, guard_floor_used",
+      "columns": [
+        "quantity",
+        "value"
+      ],
+      "n_rows": 5,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    },
+    "F1d_limitations_closed.csv": {
+      "source_artifact": "results/80_metabric_external/METABRIC_ALLOCATION.json",
+      "artifact_sha256_16": "368728204e31963c",
+      "field_paths": "one row per limitation; the key_number column names its own field path in this file's row, and every value is read from the stage artifact listed in the stage column",
+      "columns": [
+        "id",
+        "limitation",
+        "stage",
+        "state",
+        "outcome",
+        "key_number"
+      ],
+      "n_rows": 7,
+      "note": "",
+      "columns_allowed_to_be_all_zero": [],
+      "written_by": "code/88_export_source_data_v8.py"
+    }
+  },
+  "n_written_here": 13,
+  "n_total_in_directory": 51,
+  "unresolved_field_paths": []
+}

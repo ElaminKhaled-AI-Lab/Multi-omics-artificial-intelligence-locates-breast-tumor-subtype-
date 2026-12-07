@@ -1,0 +1,195 @@
+{
+ "generated": "2026-11-22T00:29:55",
+ "status": "SCOPE RESTRICTION, NOT A REPAIR",
+ "gate_X_remains": "FAIL on X-5, paralogue buffering - results/10_gate_x/GATE_X.md. That verdict is not resolved, superseded or repaired by anything here.",
+ "criteria_fixed_by": "pre-registration record 10 ruling 1, before any contrast value was examined",
+ "gates": {
+  "x2_fail_spearman_below": 0.8,
+  "x2_fail_signflip_above": 0.2,
+  "x3_fail_neighbour_rho_at_or_above": 0.3,
+  "x3_caution_band": [
+   0.2,
+   0.3
+  ],
+  "x3_n_neighbours": 10,
+  "x4_fail_abs_rho_at_or_above": 0.3,
+  "x6_fail_spearman_below": 0.7,
+  "xr5_min_equivalence_class": 50,
+  "delta_equivalence": 0.25,
+  "alpha_one_sided": 0.05,
+  "xr_calibration_stability_min": 0.8,
+  "subset_rule": "Ensembl protein-coding paralogue count == 0 (906 genes). The original rule also required HGNC gene-family size <= 1; that left 7 genes because HGNC gene groups are FUNCTIONAL families, not paralogues - median family size 35 among paralogue-free genes against 37 across the whole set. Superseded by pre-registration record 10 ruling 1b, which dropped it and added the harder calibration-stability criterion in its place."
+ },
+ "source_table": "results/10_gate_x/gene_confounders.tsv",
+ "subset": {
+  "rule": "Ensembl protein-coding paralogue count == 0 (906 genes). The original rule also required HGNC gene-family size <= 1; that left 7 genes because HGNC gene groups are FUNCTIONAL families, not paralogues - median family size 35 among paralogue-free genes against 37 across the whole set. Superseded by pre-registration record 10 ruling 1b, which dropped it and added the harder calibration-stability criterion in its place.",
+  "n_in_scope": 906,
+  "n_excluded": 1554,
+  "n_total": 2460,
+  "share_in_scope": 0.3683,
+  "excluded_because": {
+   "has_ensembl_paralogue": 1554
+  },
+  "single_source_limitation": "no second operationalisation of human paralogy independent of Ensembl Compara was available to this project, so the scope rests on one source. Written as a limitation rather than left as an implied double check that does not exist (session 10 ruling 1b).",
+  "hgnc_measure_rejected": {
+   "median_family_size_paralogue_free": 35.0,
+   "median_family_size_all": 37.0,
+   "genes_with_family_size_1": 11,
+   "per_feature_oos_r2_in_gate_X": 0.011,
+   "why": "HGNC gene_group is a functional family annotation, not paralogy"
+  }
+ },
+ "XR_2": {
+  "criterion": "same bars as X-2",
+  "n": 884,
+  "spearman": 0.9996,
+  "sign_flip_share": 0.0057,
+  "verdict": "PASS"
+ },
+ "XR_3": {
+  "criterion": "same bars as X-3",
+  "n_genes": 872,
+  "neighbourhood": "real genomic neighbours from the full Gate X set, in scope or not",
+  "spearman": 0.0746,
+  "caution": false,
+  "verdict": "PASS"
+ },
+ "XR_4": {
+  "criterion": "same bars as X-4",
+  "spearman": {
+   "n_guides": {
+    "spearman": -0.0519
+   },
+   "guide_multitarget_mean": {
+    "spearman": null,
+    "note": "constant or too few values inside the scope; 1 distinct value(s)"
+   },
+   "guide_alignments_mean": {
+    "spearman": 0.0039
+   }
+  },
+  "max_abs": 0.0519,
+  "verdict": "PASS"
+ },
+ "XR_5_paralogue": {
+  "verdict": "NOT APPLICABLE BY CONSTRUCTION",
+  "why": "inside the scope n_paralogs is identically 0 and HGNC family size is at most 1, so there is no paralogue variable to adjust for. This is precisely why Gate X-R is a SCOPE RESTRICTION and not a repair: the criterion that failed has not been satisfied, it has been placed outside the claim.",
+  "gate_X_X5_result": {
+   "spearman": 0.9035,
+   "class_survival_aggressive": 0.466,
+   "class_survival_gentle": 0.768,
+   "bar": 0.8,
+   "verdict": "FAIL"
+  }
+ },
+ "XR_6": {
+  "criterion": "same bars as X-6",
+  "n_genes": 905,
+  "spearman": 0.9873,
+  "verdict": "PASS"
+ },
+ "XR_class_size": {
+  "criterion": "the in-scope equivalence class must contain at least 50 genes, so a pass cannot be bought with an empty class",
+  "equivalence_class_in_scope": 175,
+  "equivalence_class_full_set": 393,
+  "verdict": "PASS"
+ },
+ "bias_audit": {
+  "mandated_by": "pre-registration record 10 ruling 1 condition 4; reported whatever the verdict",
+  "loeuf": {
+   "in_scope_median": 0.774,
+   "excluded_median": 0.5825,
+   "n_in_scope": 869,
+   "n_excluded": 1514,
+   "mannwhitney_p": 4.0867762604895947e-10
+  },
+  "crispr_essentiality_calibrated": {
+   "in_scope_median": -0.656,
+   "excluded_median": -0.4744,
+   "n_in_scope": 906,
+   "n_excluded": 1554,
+   "mannwhitney_p": 1.3213579292765863e-22
+  },
+  "rnai_calibrated": {
+   "in_scope_median": -0.7791,
+   "excluded_median": -0.809,
+   "n_in_scope": 906,
+   "n_excluded": 1554,
+   "mannwhitney_p": 0.0011364569820154862
+  },
+  "expression": {
+   "in_scope_median": 5.2807,
+   "excluded_median": 4.6674,
+   "n_in_scope": 906,
+   "n_excluded": 1554,
+   "mannwhitney_p": 2.7656344487201458e-14
+  },
+  "contrast": {
+   "in_scope_median": 0.2217,
+   "excluded_median": 0.6079,
+   "n_in_scope": 906,
+   "n_excluded": 1554,
+   "mannwhitney_p": 2.3027855472514714e-20
+  },
+  "copy_number": {
+   "in_scope_median": 3.0071,
+   "excluded_median": 3.0458,
+   "n_in_scope": 884,
+   "n_excluded": 1473,
+   "mannwhitney_p": 1.628322772438084e-05
+  },
+  "genes_within_1mb": {
+   "in_scope_median": 24.0,
+   "excluded_median": 25.0,
+   "n_in_scope": 853,
+   "n_excluded": 1441,
+   "mannwhitney_p": 0.9365134972453089
+  },
+  "n_lines_used": {
+   "in_scope_median": 263.0,
+   "excluded_median": 258.0,
+   "n_in_scope": 906,
+   "n_excluded": 1554,
+   "mannwhitney_p": 0.34077518531606255
+  },
+  "equivalence_rate": {
+   "in_scope": 0.1932,
+   "excluded": 0.1403
+  }
+ },
+ "XR_calibration_stability": {
+  "criterion": "share of in-scope genes whose equivalence-class membership is the same under the raw and the externally calibrated contrast must be >= 0.8",
+  "n": 906,
+  "class_membership_agreement": 0.6369,
+  "sign_flip_share_in_scope": 0.3675,
+  "sign_flip_share_full_set_for_reference": 0.3106,
+  "expected_in_advance": "M4 expected this criterion to fail (session 10 ruling 1b)",
+  "verdict": "FAIL"
+ },
+ "gate_X_R": {
+  "sub_verdicts": {
+   "XR_2": "PASS",
+   "XR_3": "PASS",
+   "XR_4": "PASS",
+   "XR_6": "PASS",
+   "XR_class_size": "PASS",
+   "XR_calibration_stability": "FAIL"
+  },
+  "x5": "NOT APPLICABLE BY CONSTRUCTION",
+  "verdict": "FAIL",
+  "what_a_pass_licenses": "for genes with no paralogue by either operationalisation, the calibrated contrast's class assignment is not explained by copy number, genomic proximity, reagent multiplicity or p53 status. Gate X FAILED on the full set and that is not changed by this.",
+  "what_a_pass_does_not_license": [
+   "S* - forbidden regardless; only G8 can license it (session 10 ruling 2)",
+   "anything about the 1,554 genes outside the scope",
+   "any escape from the assay-format concern: the 2.68x dynamic-range ratio and the 31 % sign flips under calibration apply inside the scope exactly as outside it",
+   "any validity claim: the measured-truth comparison is 14 genes, Spearman -0.077, 95 % CI [-0.584, 0.473]"
+  ]
+ },
+ "AMENDMENT_1_XR4_restated": {
+  "type": "additive; no number edited, and Gate X-R's calibration FAIL is UNCHANGED",
+  "the_defect": "XR-4's PASS was taken from max_abs 0.0519 while guide_multitarget_mean's spearman was null, with the artifact's own note reading 'constant or too few values inside the scope; 1 distinct value(s)'. A verdict may not rest on a quantity the run failed to compute (refusal 29).",
+  "measured_at_source": "all 69,863 Chronos-used guides in AvanaGuideMap.csv map to exactly one gene, so genes-per-guide is constant at 1 by construction.",
+  "correct_status": "PASS on n_guides -0.0519 and guide_alignments_mean 0.0039; guide_multitarget_mean NOT APPLICABLE.",
+  "ruled_by": "pre-registration record 20, ruling 4"
+ }
+}

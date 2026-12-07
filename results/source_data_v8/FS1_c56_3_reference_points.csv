@@ -1,0 +1,4 @@
+arm,accuracy
+pooled rule,0.9053
+transcriptome corner,0.8958
+equal split,0.8428

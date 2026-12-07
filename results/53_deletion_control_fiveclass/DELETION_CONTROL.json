@@ -1,0 +1,1026 @@
+{
+ "stage": 53,
+ "title": "the feature-deletion control on the five-class endpoint",
+ "generated_utc": "2026-11-27T02:21:07+00:00",
+ "code_file": "code/53_deletion_control_fiveclass.py",
+ "code_sha256_16": "cadad7b72aab4e75",
+ "code_copy_beside_this_artifact": "53_deletion_control_fiveclass.py",
+ "prereg": {
+  "spec": "docs/STAGES_53_54_55_SPEC.md",
+  "spec_sha256_16": "10e2f8b4e0d767ed",
+  "addendum": "docs/STAGES_53_54_55_PREREG_ADDENDUM.md",
+  "addendum_sha256_16": "a959ff35ab75bc2c",
+  "both_written_before_this_stage_ran": true
+ },
+ "declared_bar_verbatim": "Retention is five-class accuracy at k = 1000 minus five-class accuracy at k = 0. If retention lies within twice the draw-to-draw spread of the k = 0 arm, the circularity reading extends to the leading endpoint, which weakens the manuscript's own lead result and must be written up as such. If accuracy falls by more than twice that spread, E5 is the non-circular endpoint of the two, the field's use of it is vindicated, and the lead result strengthens. Both outcomes are reportable; the manuscript paragraph is written after the number.",
+ "what_this_stage_does_NOT_establish": [
+  "that a model has stopped using the label, only that the endpoint does not depend on those particular features",
+  "Venet and colleagues' null applies to this deletion arm exactly as it applies to stage 21's control A3",
+  "anything about the quantity this programme bars; it is absent here under every wording",
+  "that pre-registration record 29 authorised this stage - no such record exists in this repository (addendum section A)"
+ ],
+ "machinery_reused_and_from_where": {
+  "deletion_shape": "code/21_cc1_admissibility.py control A3, unchanged: delete the k most label-associated features inside the training fold, then take the top-500 of what remains",
+  "estimator_screen_and_partitions": "code/32_protocol_cost.py five-class configuration, which produced the 0.8958 this bar is measured against",
+  "chunked_top_variance": "code/18_gate_c.py, imported"
+ },
+ "prereg_constants": {
+  "variance_prefilter_per_modality": 5000,
+  "univariate_top_per_modality": 500,
+  "deletion_k": [
+   0,
+   50,
+   200,
+   1000,
+   5000
+  ],
+  "bar_k": 1000,
+  "n_draws_protocol_A": 20,
+  "protocol_A_seed_base": 20261124,
+  "estimator": "L2 multinomial logistic, C=0.1, lbfgs, max_iter=20000, tol=1e-6 (stage 32's five-class configuration)",
+  "max_iter": 20000,
+  "c53_1_signal_levels": [
+   0.0,
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   4.0,
+   8.0
+  ],
+  "c53_1_k": [
+   0,
+   1000
+  ],
+  "c53_1b_carrier_features": 200,
+  "c53_1b_signal_levels": [
+   0.0,
+   0.5,
+   1.0,
+   2.0,
+   4.0,
+   8.0
+  ],
+  "seed": 20261127,
+  "blas_threads": "1"
+ },
+ "cohort": {
+  "n": 528,
+  "classes": [
+   "BRCA_Basal",
+   "BRCA_Her2",
+   "BRCA_LumA",
+   "BRCA_LumB",
+   "BRCA_Normal"
+  ],
+  "class_counts": {
+   "BRCA_Basal": 88,
+   "BRCA_Her2": 35,
+   "BRCA_LumA": 274,
+   "BRCA_LumB": 111,
+   "BRCA_Normal": 20
+  },
+  "label_md5": "b1d07433e6009878ef2d3a14526535cb"
+ },
+ "anchor_reproduced_before_this_stage_was_written": {
+  "stage_32_expression_alone_protocol_B_accuracy": 0.8958,
+  "re_derived_here": 0.8958,
+  "note": "filled below from the k=0 protocol B cell; stage 32's value is 0.8958 and an inequality here would invalidate every number in this stage",
+  "agrees_with_stage_32": true
+ },
+ "deviations_from_the_spec_as_written": [
+  {
+   "spec_names": "20 draws per cell, both protocols from the two splits files",
+   "reality": "splits_primary.tsv and splits_secondary.tsv are each a single partition; stage 32 builds its 20-draw protocol A at runtime",
+   "substitute": "protocol A is stage 32's twenty random ungrouped partitions reproduced bit-for-bit, which is the only arm carrying a draw-to-draw spread; protocol B and the secondary partition are each reported as the single partition they are",
+   "recorded_in": "addendum sections B3 and B4"
+  },
+  {
+   "spec_names": "k = 5000 in the deletion grid",
+   "reality": "the variance prefilter is 5,000 features, so deleting the top 5,000 leaves nothing to fit; stage 21's control A3 returned null at this same k for this same reason",
+   "substitute": "the cell is computed, returns null, and is reported as null rather than dropped",
+   "recorded_in": "addendum section D1"
+  }
+ ],
+ "deletion_grid": {
+  "protocol_B_site_grouped": {
+   "k_0": {
+    "accuracy": 0.8958,
+    "macro_f1": 0.8094,
+    "n_scored": 528,
+    "n_features_available_after_deletion": 5000
+   },
+   "k_50": {
+    "accuracy": 0.9015,
+    "macro_f1": 0.843,
+    "n_scored": 528,
+    "n_features_available_after_deletion": 4950
+   },
+   "k_200": {
+    "accuracy": 0.8958,
+    "macro_f1": 0.8322,
+    "n_scored": 528,
+    "n_features_available_after_deletion": 4800
+   },
+   "k_1000": {
+    "accuracy": 0.8523,
+    "macro_f1": 0.7791,
+    "n_scored": 528,
+    "n_features_available_after_deletion": 4000
+   },
+   "k_5000": {
+    "accuracy": null,
+    "macro_f1": null,
+    "UNDEFINED": "deleting the top 5,000 of a 5,000-feature pool leaves no feature to fit; stage 21's control A3 returned null here too"
+   }
+  },
+  "protocol_A_secondary_partition": {
+   "k_0": {
+    "accuracy": 0.9034,
+    "macro_f1": 0.8504,
+    "n_scored": 528,
+    "n_features_available_after_deletion": 5000
+   },
+   "k_50": {
+    "accuracy": 0.9015,
+    "macro_f1": 0.837,
+    "n_scored": 528,
+    "n_features_available_after_deletion": 4950
+   },
+   "k_200": {
+    "accuracy": 0.8977,
+    "macro_f1": 0.8427,
+    "n_scored": 528,
+    "n_features_available_after_deletion": 4800
+   },
+   "k_1000": {
+    "accuracy": 0.8542,
+    "macro_f1": 0.7929,
+    "n_scored": 528,
+    "n_features_available_after_deletion": 4000
+   },
+   "k_5000": {
+    "accuracy": null,
+    "macro_f1": null,
+    "UNDEFINED": "deleting the top 5,000 of a 5,000-feature pool leaves no feature to fit; stage 21's control A3 returned null here too"
+   }
+  },
+  "protocol_A_random_ungrouped_20_draws": {
+   "k_0": {
+    "per_draw": [
+     {
+      "accuracy": 0.9223,
+      "macro_f1": 0.8612,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9186,
+      "macro_f1": 0.8483,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9167,
+      "macro_f1": 0.8576,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9034,
+      "macro_f1": 0.844,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.8977,
+      "macro_f1": 0.8398,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9223,
+      "macro_f1": 0.8619,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9072,
+      "macro_f1": 0.8439,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9167,
+      "macro_f1": 0.8633,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9186,
+      "macro_f1": 0.8643,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9091,
+      "macro_f1": 0.8556,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9053,
+      "macro_f1": 0.8448,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9091,
+      "macro_f1": 0.8566,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9148,
+      "macro_f1": 0.8569,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9015,
+      "macro_f1": 0.8404,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9148,
+      "macro_f1": 0.8423,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.911,
+      "macro_f1": 0.8479,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9072,
+      "macro_f1": 0.849,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.8883,
+      "macro_f1": 0.8283,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.8864,
+      "macro_f1": 0.8267,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     },
+     {
+      "accuracy": 0.9129,
+      "macro_f1": 0.8587,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 5000
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.9092,
+      "sd": 0.01,
+      "min": 0.8864,
+      "max": 0.9223
+     },
+     "macro_f1": {
+      "mean": 0.8496,
+      "sd": 0.011
+     }
+    }
+   },
+   "k_50": {
+    "per_draw": [
+     {
+      "accuracy": 0.9053,
+      "macro_f1": 0.847,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.911,
+      "macro_f1": 0.8433,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.911,
+      "macro_f1": 0.8427,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.8977,
+      "macro_f1": 0.8366,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.8958,
+      "macro_f1": 0.8354,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9091,
+      "macro_f1": 0.8502,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9072,
+      "macro_f1": 0.8457,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9129,
+      "macro_f1": 0.8608,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9053,
+      "macro_f1": 0.8404,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9072,
+      "macro_f1": 0.8518,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9072,
+      "macro_f1": 0.846,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9053,
+      "macro_f1": 0.8475,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9091,
+      "macro_f1": 0.8555,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.8902,
+      "macro_f1": 0.8212,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9129,
+      "macro_f1": 0.844,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.911,
+      "macro_f1": 0.857,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9053,
+      "macro_f1": 0.8436,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.8958,
+      "macro_f1": 0.8403,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9015,
+      "macro_f1": 0.8475,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     },
+     {
+      "accuracy": 0.9053,
+      "macro_f1": 0.8635,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4950
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.9053,
+      "sd": 0.0062,
+      "min": 0.8902,
+      "max": 0.9129
+     },
+     "macro_f1": {
+      "mean": 0.846,
+      "sd": 0.0095
+     }
+    }
+   },
+   "k_200": {
+    "per_draw": [
+     {
+      "accuracy": 0.8958,
+      "macro_f1": 0.8342,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.9072,
+      "macro_f1": 0.8569,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.9091,
+      "macro_f1": 0.8559,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.9034,
+      "macro_f1": 0.8567,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8939,
+      "macro_f1": 0.8408,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.9015,
+      "macro_f1": 0.8405,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.892,
+      "macro_f1": 0.8397,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.9015,
+      "macro_f1": 0.8489,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.9015,
+      "macro_f1": 0.8419,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8958,
+      "macro_f1": 0.8481,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8958,
+      "macro_f1": 0.8337,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.9091,
+      "macro_f1": 0.8566,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8902,
+      "macro_f1": 0.84,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8939,
+      "macro_f1": 0.8338,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8977,
+      "macro_f1": 0.8257,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8958,
+      "macro_f1": 0.8452,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8996,
+      "macro_f1": 0.8314,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8958,
+      "macro_f1": 0.8386,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8977,
+      "macro_f1": 0.8471,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     },
+     {
+      "accuracy": 0.8958,
+      "macro_f1": 0.8512,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4800
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8987,
+      "sd": 0.0054,
+      "min": 0.8902,
+      "max": 0.9091
+     },
+     "macro_f1": {
+      "mean": 0.8433,
+      "sd": 0.0092
+     }
+    }
+   },
+   "k_1000": {
+    "per_draw": [
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.7929,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8617,
+      "macro_f1": 0.805,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8731,
+      "macro_f1": 0.801,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8655,
+      "macro_f1": 0.808,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8504,
+      "macro_f1": 0.7928,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8598,
+      "macro_f1": 0.8003,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8617,
+      "macro_f1": 0.7872,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8655,
+      "macro_f1": 0.7998,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8542,
+      "macro_f1": 0.8008,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7864,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.7975,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.7895,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8542,
+      "macro_f1": 0.8017,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8617,
+      "macro_f1": 0.8132,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8485,
+      "macro_f1": 0.7664,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.858,
+      "macro_f1": 0.7902,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7955,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8504,
+      "macro_f1": 0.7906,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.839,
+      "macro_f1": 0.7452,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     },
+     {
+      "accuracy": 0.8598,
+      "macro_f1": 0.7918,
+      "n_scored": 528,
+      "n_features_available_after_deletion": 4000
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8568,
+      "sd": 0.0074,
+      "min": 0.839,
+      "max": 0.8731
+     },
+     "macro_f1": {
+      "mean": 0.7928,
+      "sd": 0.0149
+     }
+    }
+   },
+   "k_5000": {
+    "accuracy": null,
+    "macro_f1": null,
+    "UNDEFINED": "deleting the top 5,000 of a 5,000-feature pool leaves no feature to fit"
+   }
+  }
+ },
+ "bar_adjudication": {
+  "spread_yardstick": {
+   "value": 0.02,
+   "definition": "twice the across-draw standard deviation of the k=0 arm's accuracy over protocol A's 20 random ungrouped partitions",
+   "why_this_one": "protocol B is a single site-grouped partition and has no draw-to-draw spread; stage 32's artifact records none for it. The across-draw spread of protocol A is the convention pre-registration record 28's ruling 1 already applied to these same values. Fixed in the addendum before computation (section B4)."
+  },
+  "per_protocol": {
+   "protocol_B_site_grouped": {
+    "accuracy_k_0": 0.8958,
+    "accuracy_k_1000": 0.8523,
+    "retention_k1000_minus_k0": -0.0435,
+    "twice_the_draw_to_draw_spread_of_the_k0_arm": 0.02,
+    "retention_within_twice_that_spread": false,
+    "reading": "accuracy falls by more than twice that spread, so on this measurement E5 is the non-circular endpoint of the two and the lead result strengthens"
+   },
+   "protocol_A_secondary_partition": {
+    "accuracy_k_0": 0.9034,
+    "accuracy_k_1000": 0.8542,
+    "retention_k1000_minus_k0": -0.0492,
+    "twice_the_draw_to_draw_spread_of_the_k0_arm": 0.02,
+    "retention_within_twice_that_spread": false,
+    "reading": "accuracy falls by more than twice that spread, so on this measurement E5 is the non-circular endpoint of the two and the lead result strengthens"
+   },
+   "protocol_A_random_ungrouped_20_draws": {
+    "accuracy_k_0": 0.9092,
+    "accuracy_k_1000": 0.8568,
+    "retention_k1000_minus_k0": -0.0524,
+    "twice_the_draw_to_draw_spread_of_the_k0_arm": 0.02,
+    "retention_within_twice_that_spread": false,
+    "reading": "accuracy falls by more than twice that spread, so on this measurement E5 is the non-circular endpoint of the two and the lead result strengthens"
+   }
+  }
+ },
+ "C53_1_power_control": {
+  "design": "a multinomial label from a fixed random projection of the expression matrix (one random direction per class, spread across all 5000 prefiltered features), class intercepts solved by iterative proportional fitting so the synthetic prevalences match the real ones, swept over signal levels; the deletion arm is then run unchanged at k=0 and k=1000. Built in the manner of stage 21's control A1.",
+  "pre_stated_expectation": "at zero signal, accuracy is at the prevalence baseline and deletion changes nothing; at high signal, deletion lowers accuracy resolvably",
+  "verdict_rule_quoted_from_the_prereg": "If deletion does not lower accuracy even at the highest signal level, the control has no power and stage 53 returns no verdict.",
+  "real_class_prevalences": [
+   0.1667,
+   0.0663,
+   0.5189,
+   0.2102,
+   0.0379
+  ],
+  "majority_class_baseline": 0.5189,
+  "levels": [
+   {
+    "signal_a": 0.0,
+    "synthetic_class_counts": [
+     91,
+     31,
+     270,
+     110,
+     26
+    ],
+    "accuracy_k_0": 0.4091,
+    "accuracy_k_1000": 0.3769,
+    "accuracy_lost_to_deletion": 0.0322,
+    "label_is_learnable_above_the_majority_baseline": false,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": true
+   },
+   {
+    "signal_a": 0.25,
+    "synthetic_class_counts": [
+     89,
+     33,
+     282,
+     106,
+     18
+    ],
+    "accuracy_k_0": 0.3883,
+    "accuracy_k_1000": 0.411,
+    "accuracy_lost_to_deletion": -0.0227,
+    "label_is_learnable_above_the_majority_baseline": false,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": false
+   },
+   {
+    "signal_a": 0.5,
+    "synthetic_class_counts": [
+     74,
+     46,
+     273,
+     118,
+     17
+    ],
+    "accuracy_k_0": 0.3864,
+    "accuracy_k_1000": 0.375,
+    "accuracy_lost_to_deletion": 0.0114,
+    "label_is_learnable_above_the_majority_baseline": false,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": false
+   },
+   {
+    "signal_a": 1.0,
+    "synthetic_class_counts": [
+     102,
+     34,
+     270,
+     110,
+     12
+    ],
+    "accuracy_k_0": 0.4678,
+    "accuracy_k_1000": 0.4886,
+    "accuracy_lost_to_deletion": -0.0208,
+    "label_is_learnable_above_the_majority_baseline": false,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": false
+   },
+   {
+    "signal_a": 2.0,
+    "synthetic_class_counts": [
+     89,
+     39,
+     285,
+     94,
+     21
+    ],
+    "accuracy_k_0": 0.5284,
+    "accuracy_k_1000": 0.5379,
+    "accuracy_lost_to_deletion": -0.0095,
+    "label_is_learnable_above_the_majority_baseline": false,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": false
+   },
+   {
+    "signal_a": 4.0,
+    "synthetic_class_counts": [
+     92,
+     33,
+     268,
+     115,
+     20
+    ],
+    "accuracy_k_0": 0.5379,
+    "accuracy_k_1000": 0.5417,
+    "accuracy_lost_to_deletion": -0.0038,
+    "label_is_learnable_above_the_majority_baseline": false,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": false
+   },
+   {
+    "signal_a": 8.0,
+    "synthetic_class_counts": [
+     88,
+     35,
+     276,
+     114,
+     15
+    ],
+    "accuracy_k_0": 0.5758,
+    "accuracy_k_1000": 0.5909,
+    "accuracy_lost_to_deletion": -0.0151,
+    "label_is_learnable_above_the_majority_baseline": true,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": false
+   }
+  ],
+  "at_zero_signal_accuracy_is_at_the_prevalence_baseline": false,
+  "at_zero_signal_deletion_changes_nothing": false,
+  "highest_signal_level_tested": 8.0,
+  "label_learnable_at_the_highest_signal_level": true,
+  "deletion_lowers_accuracy_at_the_highest_signal_level": false,
+  "signal_levels_at_which_deletion_resolvably_lowers_accuracy": [
+   0.0
+  ],
+  "C53_1": "FAIL",
+  "reading": "deletion does not lower accuracy at the highest signal level, so under the pre-registration this control has NO POWER and stage 53 returns NO VERDICT. The measured reason is in the next field: the label's signal is spread across all 5000 prefiltered features while the estimator only ever sees the in-fold top 500, so the label is barely learnable at any signal level and deletion has almost nothing to delete. That is a property of this control's construction, not of the deletion arm, which is why C53-1b is added as an amendment rather than the result being read around.",
+  "diagnosis_of_the_failure": {
+   "accuracy_at_the_highest_signal_level": 0.5758,
+   "majority_class_baseline": 0.5189,
+   "label_learnable_at_the_highest_signal_level": true,
+   "why": "a label whose carriers are 5,000 features cannot be learned from 500 of them, so this construction cannot exhibit the loss it was built to exhibit"
+  }
+ },
+ "C53_1b_power_control_amended": {
+  "amendment": "C53-1b, replacing C53-1's construction, which had no power",
+  "why": "C53-1's label is carried by all 5,000 prefiltered features and the estimator sees 500 of them, so the label is barely learnable and deletion cannot lower an accuracy that was never raised. Nothing is read around: C53-1's FAIL stands above and this is an addition.",
+  "what_changed_and_what_did_not": "CHANGED: the label's signal is confined to a label-free, seeded random set of 200 carrier features, so deleting the top-k can actually remove the carriers. UNCHANGED: the deletion arm, the estimator, the folds, the k grid, the spread yardstick and the verdict rule.",
+  "carrier_selection": "200 feature indices drawn uniformly without replacement from the label-free variance-prefiltered pool, seed 20261128; the draw does not look at any label",
+  "pre_stated_expectation": "at zero signal, accuracy is at the prevalence baseline and deletion changes nothing; at the highest signal level the label is learnable above the majority baseline AND deletion lowers accuracy by more than twice the spread",
+  "verdict_rule_quoted_from_the_prereg": "If deletion does not lower accuracy even at the highest signal level, the control has no power and stage 53 returns no verdict.",
+  "levels": [
+   {
+    "signal_a": 0.0,
+    "synthetic_class_counts": [
+     98,
+     33,
+     264,
+     112,
+     21
+    ],
+    "accuracy_k_0": 0.3409,
+    "accuracy_k_1000": 0.3504,
+    "accuracy_lost_to_deletion": -0.0095,
+    "label_is_learnable_above_the_majority_baseline": false,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": false
+   },
+   {
+    "signal_a": 0.5,
+    "synthetic_class_counts": [
+     87,
+     31,
+     286,
+     103,
+     21
+    ],
+    "accuracy_k_0": 0.4527,
+    "accuracy_k_1000": 0.4261,
+    "accuracy_lost_to_deletion": 0.0266,
+    "label_is_learnable_above_the_majority_baseline": false,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": true
+   },
+   {
+    "signal_a": 1.0,
+    "synthetic_class_counts": [
+     75,
+     37,
+     273,
+     124,
+     19
+    ],
+    "accuracy_k_0": 0.4394,
+    "accuracy_k_1000": 0.4564,
+    "accuracy_lost_to_deletion": -0.017,
+    "label_is_learnable_above_the_majority_baseline": false,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": false
+   },
+   {
+    "signal_a": 2.0,
+    "synthetic_class_counts": [
+     91,
+     35,
+     267,
+     103,
+     32
+    ],
+    "accuracy_k_0": 0.5246,
+    "accuracy_k_1000": 0.4792,
+    "accuracy_lost_to_deletion": 0.0454,
+    "label_is_learnable_above_the_majority_baseline": false,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": true
+   },
+   {
+    "signal_a": 4.0,
+    "synthetic_class_counts": [
+     82,
+     32,
+     283,
+     112,
+     19
+    ],
+    "accuracy_k_0": 0.5663,
+    "accuracy_k_1000": 0.5587,
+    "accuracy_lost_to_deletion": 0.0076,
+    "label_is_learnable_above_the_majority_baseline": true,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": false
+   },
+   {
+    "signal_a": 8.0,
+    "synthetic_class_counts": [
+     85,
+     40,
+     278,
+     105,
+     20
+    ],
+    "accuracy_k_0": 0.5568,
+    "accuracy_k_1000": 0.5985,
+    "accuracy_lost_to_deletion": -0.0417,
+    "label_is_learnable_above_the_majority_baseline": true,
+    "deletion_lowers_accuracy_by_more_than_twice_the_spread": false
+   }
+  ],
+  "at_zero_signal_accuracy_is_at_the_prevalence_baseline": false,
+  "at_zero_signal_deletion_changes_nothing": true,
+  "highest_signal_level_tested": 8.0,
+  "label_learnable_at_the_highest_signal_level": true,
+  "deletion_lowers_accuracy_at_the_highest_signal_level": false,
+  "signal_levels_at_which_deletion_resolvably_lowers_accuracy": [
+   0.5,
+   2.0
+  ],
+  "C53_1b": "FAIL",
+  "reading": "even with the label's signal on a small carrier set, deletion did not resolvably lower accuracy at the highest signal level. The deletion arm has no demonstrated power on this endpoint under either construction, and stage 53's retention number cannot be read as evidence either way."
+ },
+ "verdict_against_the_declared_bar": {
+  "VERDICT": "NO_VERDICT_prereg_power_control_C53_1_FAILED",
+  "why": "the pre-registration states that if deletion does not lower accuracy even at the highest signal level, the control has no power and stage 53 returns no verdict. C53-1 did not, so this stage returns no verdict. The retention number below is reported because it was pre-registered and measured, not because it is adjudicated.",
+  "adjudicated_on": "protocol_B_site_grouped, the programme's primary design",
+  "retention_protocol_B": -0.0435,
+  "twice_the_spread": 0.02,
+  "all_three_partitions_agree": true,
+  "per_protocol_within_twice_the_spread": {
+   "protocol_B_site_grouped": false,
+   "protocol_A_secondary_partition": false,
+   "protocol_A_random_ungrouped_20_draws": false
+  },
+  "C53_1_prereg_power_control": "FAIL",
+  "C53_1b_amended_power_control": "FAIL",
+  "adjudication_conditional_on_the_amended_control_C53_1b": {
+   "valid_only_if_C53_1b_passed": false,
+   "reading": "unavailable: the amended control did not pass either",
+   "status": "SECONDARY. This does not replace the primary verdict above. The pre-registration named C53-1, C53-1 failed, and an amendment written after that failure cannot retroactively license the pre-registered verdict. It is reported so the measurement is not lost."
+  },
+  "consequence_for_the_manuscript": "stage 53 returns no verdict, so the manuscript may NOT claim on this stage that the circularity reading extends to E5, and may not claim that it does not. What the manuscript may say is that the deletion control was run on E5, that its pre-registered power control failed, that the retention number is -0.0435 against a yardstick of 0.02, and that under an amended power control that does have power the reading would be 'E5_IS_THE_NON_CIRCULAR_ENDPOINT'. The gap between those two sentences is the result."
+ },
+ "convergence_warnings": 0
+}

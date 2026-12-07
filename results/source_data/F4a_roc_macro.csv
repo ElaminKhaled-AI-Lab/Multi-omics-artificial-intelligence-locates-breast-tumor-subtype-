@@ -1,0 +1,604 @@
+arm,arm_label,fpr,tpr
+T,Transcriptome only,0.0,0.41386
+T,Transcriptome only,0.005,0.61384
+T,Transcriptome only,0.01,0.67774
+T,Transcriptome only,0.015,0.742699
+T,Transcriptome only,0.02,0.795693
+T,Transcriptome only,0.025,0.811321
+T,Transcriptome only,0.03,0.838747
+T,Transcriptome only,0.035,0.86209
+T,Transcriptome only,0.04,0.879994
+T,Transcriptome only,0.045,0.880724
+T,Transcriptome only,0.05,0.885916
+T,Transcriptome only,0.055,0.893511
+T,Transcriptome only,0.06,0.91617
+T,Transcriptome only,0.065,0.920503
+T,Transcriptome only,0.07,0.923035
+T,Transcriptome only,0.075,0.923765
+T,Transcriptome only,0.08,0.928099
+T,Transcriptome only,0.085,0.928829
+T,Transcriptome only,0.09,0.931018
+T,Transcriptome only,0.095,0.942868
+T,Transcriptome only,0.1,0.942868
+T,Transcriptome only,0.105,0.944328
+T,Transcriptome only,0.11,0.947248
+T,Transcriptome only,0.115,0.957248
+T,Transcriptome only,0.12,0.959049
+T,Transcriptome only,0.125,0.959049
+T,Transcriptome only,0.13,0.960851
+T,Transcriptome only,0.135,0.960851
+T,Transcriptome only,0.14,0.970851
+T,Transcriptome only,0.145,0.970851
+T,Transcriptome only,0.15,0.974113
+T,Transcriptome only,0.155,0.974113
+T,Transcriptome only,0.16,0.984113
+T,Transcriptome only,0.165,0.986644
+T,Transcriptome only,0.17,0.986644
+T,Transcriptome only,0.175,0.986644
+T,Transcriptome only,0.18,0.986644
+T,Transcriptome only,0.185,0.986644
+T,Transcriptome only,0.19,0.986644
+T,Transcriptome only,0.195,0.988446
+T,Transcriptome only,0.2,0.988446
+T,Transcriptome only,0.205,0.988446
+T,Transcriptome only,0.21,0.988446
+T,Transcriptome only,0.215,0.988446
+T,Transcriptome only,0.22,0.988446
+T,Transcriptome only,0.225,0.989906
+T,Transcriptome only,0.23,0.99562
+T,Transcriptome only,0.235,0.99635
+T,Transcriptome only,0.24,0.99708
+T,Transcriptome only,0.245,0.99708
+T,Transcriptome only,0.25,0.99781
+T,Transcriptome only,0.255,0.99781
+T,Transcriptome only,0.26,0.99781
+T,Transcriptome only,0.265,0.99854
+T,Transcriptome only,0.27,0.99854
+T,Transcriptome only,0.275,0.99854
+T,Transcriptome only,0.28,0.99854
+T,Transcriptome only,0.285,0.99927
+T,Transcriptome only,0.29,0.99927
+T,Transcriptome only,0.295,0.99927
+T,Transcriptome only,0.3,0.99927
+T,Transcriptome only,0.305,0.99927
+T,Transcriptome only,0.31,0.99927
+T,Transcriptome only,0.315,0.99927
+T,Transcriptome only,0.32,0.99927
+T,Transcriptome only,0.325,0.99927
+T,Transcriptome only,0.33,0.99927
+T,Transcriptome only,0.335,0.99927
+T,Transcriptome only,0.34,0.99927
+T,Transcriptome only,0.345,0.99927
+T,Transcriptome only,0.35,0.99927
+T,Transcriptome only,0.355,0.99927
+T,Transcriptome only,0.36,0.99927
+T,Transcriptome only,0.365,0.99927
+T,Transcriptome only,0.37,0.99927
+T,Transcriptome only,0.375,0.99927
+T,Transcriptome only,0.38,0.99927
+T,Transcriptome only,0.385,0.99927
+T,Transcriptome only,0.39,0.99927
+T,Transcriptome only,0.395,0.99927
+T,Transcriptome only,0.4,1.0
+T,Transcriptome only,0.405,1.0
+T,Transcriptome only,0.41,1.0
+T,Transcriptome only,0.415,1.0
+T,Transcriptome only,0.42,1.0
+T,Transcriptome only,0.425,1.0
+T,Transcriptome only,0.43,1.0
+T,Transcriptome only,0.435,1.0
+T,Transcriptome only,0.44,1.0
+T,Transcriptome only,0.445,1.0
+T,Transcriptome only,0.45,1.0
+T,Transcriptome only,0.455,1.0
+T,Transcriptome only,0.46,1.0
+T,Transcriptome only,0.465,1.0
+T,Transcriptome only,0.47,1.0
+T,Transcriptome only,0.475,1.0
+T,Transcriptome only,0.48,1.0
+T,Transcriptome only,0.485,1.0
+T,Transcriptome only,0.49,1.0
+T,Transcriptome only,0.495,1.0
+T,Transcriptome only,0.5,1.0
+T,Transcriptome only,0.505,1.0
+T,Transcriptome only,0.51,1.0
+T,Transcriptome only,0.515,1.0
+T,Transcriptome only,0.52,1.0
+T,Transcriptome only,0.525,1.0
+T,Transcriptome only,0.53,1.0
+T,Transcriptome only,0.535,1.0
+T,Transcriptome only,0.54,1.0
+T,Transcriptome only,0.545,1.0
+T,Transcriptome only,0.55,1.0
+T,Transcriptome only,0.555,1.0
+T,Transcriptome only,0.56,1.0
+T,Transcriptome only,0.565,1.0
+T,Transcriptome only,0.57,1.0
+T,Transcriptome only,0.575,1.0
+T,Transcriptome only,0.58,1.0
+T,Transcriptome only,0.585,1.0
+T,Transcriptome only,0.59,1.0
+T,Transcriptome only,0.595,1.0
+T,Transcriptome only,0.6,1.0
+T,Transcriptome only,0.605,1.0
+T,Transcriptome only,0.61,1.0
+T,Transcriptome only,0.615,1.0
+T,Transcriptome only,0.62,1.0
+T,Transcriptome only,0.625,1.0
+T,Transcriptome only,0.63,1.0
+T,Transcriptome only,0.635,1.0
+T,Transcriptome only,0.64,1.0
+T,Transcriptome only,0.645,1.0
+T,Transcriptome only,0.65,1.0
+T,Transcriptome only,0.655,1.0
+T,Transcriptome only,0.66,1.0
+T,Transcriptome only,0.665,1.0
+T,Transcriptome only,0.67,1.0
+T,Transcriptome only,0.675,1.0
+T,Transcriptome only,0.68,1.0
+T,Transcriptome only,0.685,1.0
+T,Transcriptome only,0.69,1.0
+T,Transcriptome only,0.695,1.0
+T,Transcriptome only,0.7,1.0
+T,Transcriptome only,0.705,1.0
+T,Transcriptome only,0.71,1.0
+T,Transcriptome only,0.715,1.0
+T,Transcriptome only,0.72,1.0
+T,Transcriptome only,0.725,1.0
+T,Transcriptome only,0.73,1.0
+T,Transcriptome only,0.735,1.0
+T,Transcriptome only,0.74,1.0
+T,Transcriptome only,0.745,1.0
+T,Transcriptome only,0.75,1.0
+T,Transcriptome only,0.755,1.0
+T,Transcriptome only,0.76,1.0
+T,Transcriptome only,0.765,1.0
+T,Transcriptome only,0.77,1.0
+T,Transcriptome only,0.775,1.0
+T,Transcriptome only,0.78,1.0
+T,Transcriptome only,0.785,1.0
+T,Transcriptome only,0.79,1.0
+T,Transcriptome only,0.795,1.0
+T,Transcriptome only,0.8,1.0
+T,Transcriptome only,0.805,1.0
+T,Transcriptome only,0.81,1.0
+T,Transcriptome only,0.815,1.0
+T,Transcriptome only,0.82,1.0
+T,Transcriptome only,0.825,1.0
+T,Transcriptome only,0.83,1.0
+T,Transcriptome only,0.835,1.0
+T,Transcriptome only,0.84,1.0
+T,Transcriptome only,0.845,1.0
+T,Transcriptome only,0.85,1.0
+T,Transcriptome only,0.855,1.0
+T,Transcriptome only,0.86,1.0
+T,Transcriptome only,0.865,1.0
+T,Transcriptome only,0.87,1.0
+T,Transcriptome only,0.875,1.0
+T,Transcriptome only,0.88,1.0
+T,Transcriptome only,0.885,1.0
+T,Transcriptome only,0.89,1.0
+T,Transcriptome only,0.895,1.0
+T,Transcriptome only,0.9,1.0
+T,Transcriptome only,0.905,1.0
+T,Transcriptome only,0.91,1.0
+T,Transcriptome only,0.915,1.0
+T,Transcriptome only,0.92,1.0
+T,Transcriptome only,0.925,1.0
+T,Transcriptome only,0.93,1.0
+T,Transcriptome only,0.935,1.0
+T,Transcriptome only,0.94,1.0
+T,Transcriptome only,0.945,1.0
+T,Transcriptome only,0.95,1.0
+T,Transcriptome only,0.955,1.0
+T,Transcriptome only,0.96,1.0
+T,Transcriptome only,0.965,1.0
+T,Transcriptome only,0.97,1.0
+T,Transcriptome only,0.975,1.0
+T,Transcriptome only,0.98,1.0
+T,Transcriptome only,0.985,1.0
+T,Transcriptome only,0.99,1.0
+T,Transcriptome only,0.995,1.0
+T,Transcriptome only,1.0,1.0
+P,Layer-informed pooled,0.0,0.279199
+P,Layer-informed pooled,0.005,0.589747
+P,Layer-informed pooled,0.01,0.652373
+P,Layer-informed pooled,0.015,0.699453
+P,Layer-informed pooled,0.02,0.764277
+P,Layer-informed pooled,0.025,0.802214
+P,Layer-informed pooled,0.03,0.826163
+P,Layer-informed pooled,0.035,0.833417
+P,Layer-informed pooled,0.04,0.84479
+P,Layer-informed pooled,0.045,0.852386
+P,Layer-informed pooled,0.05,0.855647
+P,Layer-informed pooled,0.055,0.869297
+P,Layer-informed pooled,0.06,0.88436
+P,Layer-informed pooled,0.065,0.88582
+P,Layer-informed pooled,0.07,0.88582
+P,Layer-informed pooled,0.075,0.892084
+P,Layer-informed pooled,0.08,0.90106
+P,Layer-informed pooled,0.085,0.906124
+P,Layer-informed pooled,0.09,0.914028
+P,Layer-informed pooled,0.095,0.923471
+P,Layer-informed pooled,0.1,0.925273
+P,Layer-informed pooled,0.105,0.927075
+P,Layer-informed pooled,0.11,0.930724
+P,Layer-informed pooled,0.115,0.942914
+P,Layer-informed pooled,0.12,0.943644
+P,Layer-informed pooled,0.125,0.956176
+P,Layer-informed pooled,0.13,0.958365
+P,Layer-informed pooled,0.135,0.960897
+P,Layer-informed pooled,0.14,0.960897
+P,Layer-informed pooled,0.145,0.970897
+P,Layer-informed pooled,0.15,0.974501
+P,Layer-informed pooled,0.155,0.974501
+P,Layer-informed pooled,0.16,0.974501
+P,Layer-informed pooled,0.165,0.974501
+P,Layer-informed pooled,0.17,0.974501
+P,Layer-informed pooled,0.175,0.974501
+P,Layer-informed pooled,0.18,0.974501
+P,Layer-informed pooled,0.185,0.984501
+P,Layer-informed pooled,0.19,0.984501
+P,Layer-informed pooled,0.195,0.984501
+P,Layer-informed pooled,0.2,0.986303
+P,Layer-informed pooled,0.205,0.987032
+P,Layer-informed pooled,0.21,0.987032
+P,Layer-informed pooled,0.215,0.987032
+P,Layer-informed pooled,0.22,0.987032
+P,Layer-informed pooled,0.225,0.987032
+P,Layer-informed pooled,0.23,0.987032
+P,Layer-informed pooled,0.235,0.987762
+P,Layer-informed pooled,0.24,0.987762
+P,Layer-informed pooled,0.245,0.987762
+P,Layer-informed pooled,0.25,0.987762
+P,Layer-informed pooled,0.255,0.987762
+P,Layer-informed pooled,0.26,0.987762
+P,Layer-informed pooled,0.265,0.987762
+P,Layer-informed pooled,0.27,0.987762
+P,Layer-informed pooled,0.275,0.987762
+P,Layer-informed pooled,0.28,0.987762
+P,Layer-informed pooled,0.285,0.988492
+P,Layer-informed pooled,0.29,0.988492
+P,Layer-informed pooled,0.295,0.988492
+P,Layer-informed pooled,0.3,0.988492
+P,Layer-informed pooled,0.305,0.988492
+P,Layer-informed pooled,0.31,0.988492
+P,Layer-informed pooled,0.315,0.988492
+P,Layer-informed pooled,0.32,0.988492
+P,Layer-informed pooled,0.325,0.988492
+P,Layer-informed pooled,0.33,0.988492
+P,Layer-informed pooled,0.335,0.989222
+P,Layer-informed pooled,0.34,0.994937
+P,Layer-informed pooled,0.345,0.994937
+P,Layer-informed pooled,0.35,0.996738
+P,Layer-informed pooled,0.355,0.996738
+P,Layer-informed pooled,0.36,0.996738
+P,Layer-informed pooled,0.365,0.996738
+P,Layer-informed pooled,0.37,0.996738
+P,Layer-informed pooled,0.375,0.996738
+P,Layer-informed pooled,0.38,0.996738
+P,Layer-informed pooled,0.385,0.996738
+P,Layer-informed pooled,0.39,0.996738
+P,Layer-informed pooled,0.395,0.996738
+P,Layer-informed pooled,0.4,0.996738
+P,Layer-informed pooled,0.405,0.997468
+P,Layer-informed pooled,0.41,0.997468
+P,Layer-informed pooled,0.415,0.997468
+P,Layer-informed pooled,0.42,0.997468
+P,Layer-informed pooled,0.425,0.997468
+P,Layer-informed pooled,0.43,0.997468
+P,Layer-informed pooled,0.435,0.997468
+P,Layer-informed pooled,0.44,0.997468
+P,Layer-informed pooled,0.445,0.997468
+P,Layer-informed pooled,0.45,0.997468
+P,Layer-informed pooled,0.455,0.997468
+P,Layer-informed pooled,0.46,0.997468
+P,Layer-informed pooled,0.465,0.997468
+P,Layer-informed pooled,0.47,0.997468
+P,Layer-informed pooled,0.475,0.997468
+P,Layer-informed pooled,0.48,0.997468
+P,Layer-informed pooled,0.485,0.997468
+P,Layer-informed pooled,0.49,0.997468
+P,Layer-informed pooled,0.495,0.997468
+P,Layer-informed pooled,0.5,0.998198
+P,Layer-informed pooled,0.505,0.998198
+P,Layer-informed pooled,0.51,1.0
+P,Layer-informed pooled,0.515,1.0
+P,Layer-informed pooled,0.52,1.0
+P,Layer-informed pooled,0.525,1.0
+P,Layer-informed pooled,0.53,1.0
+P,Layer-informed pooled,0.535,1.0
+P,Layer-informed pooled,0.54,1.0
+P,Layer-informed pooled,0.545,1.0
+P,Layer-informed pooled,0.55,1.0
+P,Layer-informed pooled,0.555,1.0
+P,Layer-informed pooled,0.56,1.0
+P,Layer-informed pooled,0.565,1.0
+P,Layer-informed pooled,0.57,1.0
+P,Layer-informed pooled,0.575,1.0
+P,Layer-informed pooled,0.58,1.0
+P,Layer-informed pooled,0.585,1.0
+P,Layer-informed pooled,0.59,1.0
+P,Layer-informed pooled,0.595,1.0
+P,Layer-informed pooled,0.6,1.0
+P,Layer-informed pooled,0.605,1.0
+P,Layer-informed pooled,0.61,1.0
+P,Layer-informed pooled,0.615,1.0
+P,Layer-informed pooled,0.62,1.0
+P,Layer-informed pooled,0.625,1.0
+P,Layer-informed pooled,0.63,1.0
+P,Layer-informed pooled,0.635,1.0
+P,Layer-informed pooled,0.64,1.0
+P,Layer-informed pooled,0.645,1.0
+P,Layer-informed pooled,0.65,1.0
+P,Layer-informed pooled,0.655,1.0
+P,Layer-informed pooled,0.66,1.0
+P,Layer-informed pooled,0.665,1.0
+P,Layer-informed pooled,0.67,1.0
+P,Layer-informed pooled,0.675,1.0
+P,Layer-informed pooled,0.68,1.0
+P,Layer-informed pooled,0.685,1.0
+P,Layer-informed pooled,0.69,1.0
+P,Layer-informed pooled,0.695,1.0
+P,Layer-informed pooled,0.7,1.0
+P,Layer-informed pooled,0.705,1.0
+P,Layer-informed pooled,0.71,1.0
+P,Layer-informed pooled,0.715,1.0
+P,Layer-informed pooled,0.72,1.0
+P,Layer-informed pooled,0.725,1.0
+P,Layer-informed pooled,0.73,1.0
+P,Layer-informed pooled,0.735,1.0
+P,Layer-informed pooled,0.74,1.0
+P,Layer-informed pooled,0.745,1.0
+P,Layer-informed pooled,0.75,1.0
+P,Layer-informed pooled,0.755,1.0
+P,Layer-informed pooled,0.76,1.0
+P,Layer-informed pooled,0.765,1.0
+P,Layer-informed pooled,0.77,1.0
+P,Layer-informed pooled,0.775,1.0
+P,Layer-informed pooled,0.78,1.0
+P,Layer-informed pooled,0.785,1.0
+P,Layer-informed pooled,0.79,1.0
+P,Layer-informed pooled,0.795,1.0
+P,Layer-informed pooled,0.8,1.0
+P,Layer-informed pooled,0.805,1.0
+P,Layer-informed pooled,0.81,1.0
+P,Layer-informed pooled,0.815,1.0
+P,Layer-informed pooled,0.82,1.0
+P,Layer-informed pooled,0.825,1.0
+P,Layer-informed pooled,0.83,1.0
+P,Layer-informed pooled,0.835,1.0
+P,Layer-informed pooled,0.84,1.0
+P,Layer-informed pooled,0.845,1.0
+P,Layer-informed pooled,0.85,1.0
+P,Layer-informed pooled,0.855,1.0
+P,Layer-informed pooled,0.86,1.0
+P,Layer-informed pooled,0.865,1.0
+P,Layer-informed pooled,0.87,1.0
+P,Layer-informed pooled,0.875,1.0
+P,Layer-informed pooled,0.88,1.0
+P,Layer-informed pooled,0.885,1.0
+P,Layer-informed pooled,0.89,1.0
+P,Layer-informed pooled,0.895,1.0
+P,Layer-informed pooled,0.9,1.0
+P,Layer-informed pooled,0.905,1.0
+P,Layer-informed pooled,0.91,1.0
+P,Layer-informed pooled,0.915,1.0
+P,Layer-informed pooled,0.92,1.0
+P,Layer-informed pooled,0.925,1.0
+P,Layer-informed pooled,0.93,1.0
+P,Layer-informed pooled,0.935,1.0
+P,Layer-informed pooled,0.94,1.0
+P,Layer-informed pooled,0.945,1.0
+P,Layer-informed pooled,0.95,1.0
+P,Layer-informed pooled,0.955,1.0
+P,Layer-informed pooled,0.96,1.0
+P,Layer-informed pooled,0.965,1.0
+P,Layer-informed pooled,0.97,1.0
+P,Layer-informed pooled,0.975,1.0
+P,Layer-informed pooled,0.98,1.0
+P,Layer-informed pooled,0.985,1.0
+P,Layer-informed pooled,0.99,1.0
+P,Layer-informed pooled,0.995,1.0
+P,Layer-informed pooled,1.0,1.0
+E,Equal six-layer split,0.0,0.261786
+E,Equal six-layer split,0.005,0.458682
+E,Equal six-layer split,0.01,0.543568
+E,Equal six-layer split,0.015,0.589037
+E,Equal six-layer split,0.02,0.639558
+E,Equal six-layer split,0.025,0.673283
+E,Equal six-layer split,0.03,0.711735
+E,Equal six-layer split,0.035,0.716115
+E,Equal six-layer split,0.04,0.725216
+E,Equal six-layer split,0.045,0.745858
+E,Equal six-layer split,0.05,0.790921
+E,Equal six-layer split,0.055,0.80144
+E,Equal six-layer split,0.06,0.810495
+E,Equal six-layer split,0.065,0.813757
+E,Equal six-layer split,0.07,0.815946
+E,Equal six-layer split,0.075,0.818136
+E,Equal six-layer split,0.08,0.821398
+E,Equal six-layer split,0.085,0.841104
+E,Equal six-layer split,0.09,0.842564
+E,Equal six-layer split,0.095,0.846943
+E,Equal six-layer split,0.1,0.8578
+E,Equal six-layer split,0.105,0.861062
+E,Equal six-layer split,0.11,0.861792
+E,Equal six-layer split,0.115,0.870551
+E,Equal six-layer split,0.12,0.874154
+E,Equal six-layer split,0.125,0.879606
+E,Equal six-layer split,0.13,0.880336
+E,Equal six-layer split,0.135,0.885057
+E,Equal six-layer split,0.14,0.889049
+E,Equal six-layer split,0.145,0.890509
+E,Equal six-layer split,0.15,0.892698
+E,Equal six-layer split,0.155,0.892698
+E,Equal six-layer split,0.16,0.89596
+E,Equal six-layer split,0.165,0.89596
+E,Equal six-layer split,0.17,0.89888
+E,Equal six-layer split,0.175,0.90888
+E,Equal six-layer split,0.18,0.920682
+E,Equal six-layer split,0.185,0.930682
+E,Equal six-layer split,0.19,0.934673
+E,Equal six-layer split,0.195,0.941117
+E,Equal six-layer split,0.2,0.941117
+E,Equal six-layer split,0.205,0.951553
+E,Equal six-layer split,0.21,0.953355
+E,Equal six-layer split,0.215,0.956959
+E,Equal six-layer split,0.22,0.95876
+E,Equal six-layer split,0.225,0.95876
+E,Equal six-layer split,0.23,0.961292
+E,Equal six-layer split,0.235,0.964554
+E,Equal six-layer split,0.24,0.965284
+E,Equal six-layer split,0.245,0.966744
+E,Equal six-layer split,0.25,0.968545
+E,Equal six-layer split,0.255,0.969275
+E,Equal six-layer split,0.26,0.970005
+E,Equal six-layer split,0.265,0.970005
+E,Equal six-layer split,0.27,0.970005
+E,Equal six-layer split,0.275,0.970005
+E,Equal six-layer split,0.28,0.970005
+E,Equal six-layer split,0.285,0.971807
+E,Equal six-layer split,0.29,0.977683
+E,Equal six-layer split,0.295,0.977683
+E,Equal six-layer split,0.3,0.979485
+E,Equal six-layer split,0.305,0.979485
+E,Equal six-layer split,0.31,0.979485
+E,Equal six-layer split,0.315,0.979485
+E,Equal six-layer split,0.32,0.979485
+E,Equal six-layer split,0.325,0.979485
+E,Equal six-layer split,0.33,0.979485
+E,Equal six-layer split,0.335,0.991287
+E,Equal six-layer split,0.34,0.991287
+E,Equal six-layer split,0.345,0.991287
+E,Equal six-layer split,0.35,0.992747
+E,Equal six-layer split,0.355,0.992747
+E,Equal six-layer split,0.36,0.993477
+E,Equal six-layer split,0.365,0.993477
+E,Equal six-layer split,0.37,0.993477
+E,Equal six-layer split,0.375,0.993477
+E,Equal six-layer split,0.38,0.995278
+E,Equal six-layer split,0.385,0.99708
+E,Equal six-layer split,0.39,0.99708
+E,Equal six-layer split,0.395,0.99781
+E,Equal six-layer split,0.4,0.99781
+E,Equal six-layer split,0.405,0.99781
+E,Equal six-layer split,0.41,0.99781
+E,Equal six-layer split,0.415,0.99781
+E,Equal six-layer split,0.42,0.99781
+E,Equal six-layer split,0.425,0.99781
+E,Equal six-layer split,0.43,0.99781
+E,Equal six-layer split,0.435,0.99781
+E,Equal six-layer split,0.44,0.99781
+E,Equal six-layer split,0.445,0.99781
+E,Equal six-layer split,0.45,0.99781
+E,Equal six-layer split,0.455,0.99781
+E,Equal six-layer split,0.46,0.99854
+E,Equal six-layer split,0.465,0.99854
+E,Equal six-layer split,0.47,0.99854
+E,Equal six-layer split,0.475,0.99854
+E,Equal six-layer split,0.48,0.99854
+E,Equal six-layer split,0.485,0.99854
+E,Equal six-layer split,0.49,0.99854
+E,Equal six-layer split,0.495,0.99854
+E,Equal six-layer split,0.5,0.99854
+E,Equal six-layer split,0.505,0.99854
+E,Equal six-layer split,0.51,0.99854
+E,Equal six-layer split,0.515,0.99854
+E,Equal six-layer split,0.52,0.99854
+E,Equal six-layer split,0.525,0.99854
+E,Equal six-layer split,0.53,0.99854
+E,Equal six-layer split,0.535,0.99854
+E,Equal six-layer split,0.54,0.99854
+E,Equal six-layer split,0.545,0.99854
+E,Equal six-layer split,0.55,0.99854
+E,Equal six-layer split,0.555,0.99854
+E,Equal six-layer split,0.56,0.99854
+E,Equal six-layer split,0.565,0.99854
+E,Equal six-layer split,0.57,0.99854
+E,Equal six-layer split,0.575,0.99927
+E,Equal six-layer split,0.58,0.99927
+E,Equal six-layer split,0.585,0.99927
+E,Equal six-layer split,0.59,0.99927
+E,Equal six-layer split,0.595,0.99927
+E,Equal six-layer split,0.6,0.99927
+E,Equal six-layer split,0.605,0.99927
+E,Equal six-layer split,0.61,0.99927
+E,Equal six-layer split,0.615,0.99927
+E,Equal six-layer split,0.62,0.99927
+E,Equal six-layer split,0.625,0.99927
+E,Equal six-layer split,0.63,0.99927
+E,Equal six-layer split,0.635,0.99927
+E,Equal six-layer split,0.64,0.99927
+E,Equal six-layer split,0.645,0.99927
+E,Equal six-layer split,0.65,1.0
+E,Equal six-layer split,0.655,1.0
+E,Equal six-layer split,0.66,1.0
+E,Equal six-layer split,0.665,1.0
+E,Equal six-layer split,0.67,1.0
+E,Equal six-layer split,0.675,1.0
+E,Equal six-layer split,0.68,1.0
+E,Equal six-layer split,0.685,1.0
+E,Equal six-layer split,0.69,1.0
+E,Equal six-layer split,0.695,1.0
+E,Equal six-layer split,0.7,1.0
+E,Equal six-layer split,0.705,1.0
+E,Equal six-layer split,0.71,1.0
+E,Equal six-layer split,0.715,1.0
+E,Equal six-layer split,0.72,1.0
+E,Equal six-layer split,0.725,1.0
+E,Equal six-layer split,0.73,1.0
+E,Equal six-layer split,0.735,1.0
+E,Equal six-layer split,0.74,1.0
+E,Equal six-layer split,0.745,1.0
+E,Equal six-layer split,0.75,1.0
+E,Equal six-layer split,0.755,1.0
+E,Equal six-layer split,0.76,1.0
+E,Equal six-layer split,0.765,1.0
+E,Equal six-layer split,0.77,1.0
+E,Equal six-layer split,0.775,1.0
+E,Equal six-layer split,0.78,1.0
+E,Equal six-layer split,0.785,1.0
+E,Equal six-layer split,0.79,1.0
+E,Equal six-layer split,0.795,1.0
+E,Equal six-layer split,0.8,1.0
+E,Equal six-layer split,0.805,1.0
+E,Equal six-layer split,0.81,1.0
+E,Equal six-layer split,0.815,1.0
+E,Equal six-layer split,0.82,1.0
+E,Equal six-layer split,0.825,1.0
+E,Equal six-layer split,0.83,1.0
+E,Equal six-layer split,0.835,1.0
+E,Equal six-layer split,0.84,1.0
+E,Equal six-layer split,0.845,1.0
+E,Equal six-layer split,0.85,1.0
+E,Equal six-layer split,0.855,1.0
+E,Equal six-layer split,0.86,1.0
+E,Equal six-layer split,0.865,1.0
+E,Equal six-layer split,0.87,1.0
+E,Equal six-layer split,0.875,1.0
+E,Equal six-layer split,0.88,1.0
+E,Equal six-layer split,0.885,1.0
+E,Equal six-layer split,0.89,1.0
+E,Equal six-layer split,0.895,1.0
+E,Equal six-layer split,0.9,1.0
+E,Equal six-layer split,0.905,1.0
+E,Equal six-layer split,0.91,1.0
+E,Equal six-layer split,0.915,1.0
+E,Equal six-layer split,0.92,1.0
+E,Equal six-layer split,0.925,1.0
+E,Equal six-layer split,0.93,1.0
+E,Equal six-layer split,0.935,1.0
+E,Equal six-layer split,0.94,1.0
+E,Equal six-layer split,0.945,1.0
+E,Equal six-layer split,0.95,1.0
+E,Equal six-layer split,0.955,1.0
+E,Equal six-layer split,0.96,1.0
+E,Equal six-layer split,0.965,1.0
+E,Equal six-layer split,0.97,1.0
+E,Equal six-layer split,0.975,1.0
+E,Equal six-layer split,0.98,1.0
+E,Equal six-layer split,0.985,1.0
+E,Equal six-layer split,0.99,1.0
+E,Equal six-layer split,0.995,1.0
+E,Equal six-layer split,1.0,1.0

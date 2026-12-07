@@ -1,0 +1,5 @@
+reference,K,mean,sd,min,median,max
+N1 conditional,200,0.8822,0.0068,0.8674,0.8807,0.8977
+N1a restricted,200,0.8911,0.0058,0.8769,0.892,0.9072
+N2 unconditional,200,0.8409,0.023,0.7879,0.839,0.8939
+N3 random subset,100,0.8511,0.01,0.8258,0.8523,0.8788

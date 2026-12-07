@@ -1,0 +1,400 @@
+{
+  "stage": "67",
+  "stage_dir": "67_hcc1937_feasibility",
+  "title": "Model-side feasibility of the admitted set in HCC1937",
+  "generated_utc": "2026-11-30T13:47:02.377004+00:00",
+  "code_file": "/path/to/project2/code/67_hcc1937_feasibility.py",
+  "code_sha256_16": "f6f74a318260ded4",
+  "authority": {
+    "licensed_by": "pre-registration record 32, section 3.5, route B2 'model-side feasibility of the admitted set in HCC1937' (amended and renamed), plus the stage-67 assignment",
+    "pre_registration_record": "preregistration/record-32.md",
+    "objective_served": "Objective 5 only",
+    "objective_6_claim": "STRUCK by the pre-registration record's own amendment to route B2 and not made here"
+  },
+  "line_identity": {
+    "model_id": "ACH-000223",
+    "verified_against": "/path/to/project2/results/02_acquire/depmap_24Q4/Model.csv",
+    "stripped_cell_line_name": "HCC1937",
+    "oncotree_lineage": "Breast",
+    "oncotree_subtype": "Breast Invasive Ductal Carcinoma",
+    "rrid": "CVCL_0290",
+    "demeter2_column": "HCC1937_BREAST",
+    "breast_lineage_models_in_release": 96,
+    "breast_models_with_a_crispr_row": 53,
+    "caveat": "this is DepMap's record of the line, not an authentication of any vial. Nothing was assayed."
+  },
+  "inputs": {
+    "admission": {
+      "path": "/path/to/project2/results/39_admission/ADMISSION.json",
+      "sha256_16": "488580eb1dd17ebf"
+    },
+    "cellline03": {
+      "path": "/path/to/project2/results/03_cellline/cellline_m11.json",
+      "sha256_16": "ea620aa70d10dd80"
+    },
+    "model": {
+      "path": "/path/to/project2/results/02_acquire/depmap_24Q4/Model.csv",
+      "sha256_16": "b7a0c1385e6cef30"
+    },
+    "expr": {
+      "path": "/path/to/project2/results/02_acquire/depmap_24Q4/OmicsExpressionProteinCodingGenesTPMLogp1.csv",
+      "sha256_16": "2a71dc94110efcc0"
+    },
+    "crispr": {
+      "path": "/path/to/project2/results/02_acquire/depmap_24Q4/CRISPRGeneEffect.csv",
+      "sha256_16": "3d8f3ec6dbf2db7f"
+    },
+    "d2": {
+      "path": "/path/to/project2/results/02_acquire/demeter2_rnai/D2_combined_gene_dep_scores.csv",
+      "sha256_16": "6bfe7b24ef191deb"
+    },
+    "shrna": {
+      "path": "/path/to/project2/results/02_acquire/demeter2_rnai/shRNA-mapping.csv",
+      "sha256_16": "88893b8c4d66cc02"
+    },
+    "negv1": {
+      "path": "/path/to/project2/results/02_acquire/reference_genesets/NEGv1.txt",
+      "sha256_16": "18a6b37a8f182a1b"
+    },
+    "cegv2": {
+      "path": "/path/to/project2/results/02_acquire/reference_genesets/CEGv2.txt",
+      "sha256_16": "1b1df46f829e2c47"
+    }
+  },
+  "prereg_constants": {
+    "expression_floor_log2_tpm1": 1.0,
+    "expression_floor_source": "fixed in results/03_cellline/cellline_m11.json (gate_E.expression_log2_tpm1_min), before this stage existed",
+    "conventional_essentiality_cut": -1.0,
+    "post_hoc_cut": -0.5,
+    "post_hoc_cut_label": "POST HOC. Reported for completeness only and load-bearing on nothing.",
+    "bottom_decile_quantile": 0.1,
+    "c1_rescue_r_squared": 0.25,
+    "c1_rescue_decile_factor": 2.0,
+    "admission_rule": {
+      "panel_suffix": "_BREAST",
+      "min_panel_lines": 20,
+      "min_negv1_per_stratum": 15,
+      "z_cut": -2.0,
+      "ci_z": 1.96,
+      "shrna_bins": [
+        [
+          1,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          10,
+          20
+        ],
+        [
+          21,
+          1000000
+        ]
+      ],
+      "source": "results/39_admission/39_admission_instrument.py, read and re-implemented, not reinvented"
+    },
+    "percentile_definition": "the percent of breast-panel values strictly below this line's value, the panel including this line - stage 03's definition, reused unchanged"
+  },
+  "admitted_set": {
+    "n": 1345,
+    "source": "results/39_admission/ADMISSION.json, state 'admitted'",
+    "stage_39_counts_by_state": {
+      "admitted": 1345,
+      "not_admitted": 14497,
+      "not_resolved_at_this_reagent_depth": 1181,
+      "information_insufficient": 286
+    }
+  },
+  "measurement_a_to_d": {
+    "a_carry_an_hcc1937_expression_value": 1287,
+    "b_carry_an_hcc1937_chronos_gene_effect": 1250,
+    "c_clear_the_prefixed_expression_floor": 1170,
+    "d_pass_the_conventional_essentiality_cut": 582,
+    "carry_both_an_expression_value_and_a_gene_effect": 1250,
+    "clear_the_floor_and_pass_the_conventional_cut": 582,
+    "POST_HOC_pass_the_looser_minus_0_5_cut": 821,
+    "no_expression_column_in_this_matrix": 58,
+    "no_crispr_column_in_this_matrix": 95,
+    "denominators": "every count is out of the 1,345 admitted genes. A missing value is a missing column in a protein-coding-only matrix under a DEMETER2-era symbol, not a measurement of zero.",
+    "duplicate_symbols_in_the_expression_header": [],
+    "n_duplicate_symbols_expression": 0,
+    "n_duplicate_symbols_crispr": 0,
+    "duplicate_symbol_handling": "the leftmost column wins and the duplicates are listed. Refusal 62: no binding constraint is inferred from a duplicate annotation."
+  },
+  "control_1_cross_assay_percentile_reproducibility": {
+    "what_it_tests": "whether the line's selectivity percentile within the breast panel reproduces between two screens of the same lineage - DepMap CRISPR (Chronos) against DEMETER2 RNAi",
+    "this_falsifier_already_fired_in_review": true,
+    "primary": {
+      "set": "the 1,345 admitted genes",
+      "n_paired_genes": 1236,
+      "crispr_percentile_vs_rnai_percentile_pearson_r": 0.1682,
+      "r_squared": 0.0283,
+      "spearman_rho": 0.1659,
+      "bottom_decile_cut_crispr_percentile": 10.4167,
+      "bottom_decile_cut_rnai_percentile": 15.8537,
+      "n_in_crispr_bottom_decile": 125,
+      "n_in_both_bottom_deciles": 20,
+      "bottom_decile_concordance": 0.16,
+      "chance_expectation": 0.1028,
+      "concordance_over_chance": 1.5572
+    },
+    "secondary_all_genes": {
+      "set": "every gene with a percentile in both assays",
+      "n_paired_genes": 14825,
+      "crispr_percentile_vs_rnai_percentile_pearson_r": 0.0316,
+      "r_squared": 0.001,
+      "spearman_rho": 0.031,
+      "bottom_decile_cut_crispr_percentile": 13.2075,
+      "bottom_decile_cut_rnai_percentile": 13.9241,
+      "n_in_crispr_bottom_decile": 1497,
+      "n_in_both_bottom_deciles": 176,
+      "bottom_decile_concordance": 0.1176,
+      "chance_expectation": 0.101,
+      "concordance_over_chance": 1.1635
+    },
+    "verdict": {
+      "pre_registered_rescue_condition": "the percentile is reported only if r^2 >= 0.25 AND bottom-decile concordance >= 2.0 x chance, on the admitted set",
+      "the_bar_is_not_blind": "pre-registration record 32 already reported r^2 about 0.03 and bottom-decile concordance at chance for this control, so the numbers were seen before this bar was written down. The bar is recorded as NOT BLIND. What this run adds is the re-measurement from the files, with the gene sets and the chance expectation stated, not an independent test of the same hypothesis.",
+      "both_answers_were_reachable": "yes, in the arithmetic: r^2 is unbounded above within [0,1] and the two percentiles are computed from two separate screens with no shared values, so a reproducible percentile would have returned a high r^2 and a concordance far above 0.1. The condition is not decidable before the data are read.",
+      "rescued_on_admitted_set": false,
+      "consequence": "the line's selectivity percentile within the breast panel is WITHDRAWN as a reported quantity of this programme"
+    }
+  },
+  "control_2_leave_hcc1937_out_admission_z": {
+    "what_is_dropped": "the single DEMETER2 column HCC1937_BREAST, one of the 82 _BREAST columns that built the admission z",
+    "rule_source": "results/39_admission/39_admission_instrument.py, re-implemented and validated by fixture F5",
+    "primary_variant": "bands RECOMPUTED from the 81-line panel means, because the NEGv1 band is itself a function of the panel",
+    "panel_columns_full": 82,
+    "panel_columns_leave_out": 81,
+    "admitted_genes_tested": 1345,
+    "admitted_genes_that_lost_a_panel_line": 1325,
+    "n_changed_state": 13,
+    "fraction_changed_state": 0.009665,
+    "transitions": {
+      "admitted -> not_resolved_at_this_reagent_depth": 13
+    },
+    "genes_that_changed_state": [
+      {
+        "gene": "C1QBP",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.7376,
+        "z_leave_out": -2.6958,
+        "ci95_leave_out": [
+          -3.4159,
+          -1.9757
+        ]
+      },
+      {
+        "gene": "CDC25B",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.7218,
+        "z_leave_out": -2.7107,
+        "ci95_leave_out": [
+          -3.4303,
+          -1.9911
+        ]
+      },
+      {
+        "gene": "KAT5",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.6091,
+        "z_leave_out": -2.6031,
+        "ci95_leave_out": [
+          -3.2115,
+          -1.9948
+        ]
+      },
+      {
+        "gene": "LETM1",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.5326,
+        "z_leave_out": -2.4878,
+        "ci95_leave_out": [
+          -2.9766,
+          -1.999
+        ]
+      },
+      {
+        "gene": "NRF1",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.533,
+        "z_leave_out": -2.5027,
+        "ci95_leave_out": [
+          -3.0185,
+          -1.987
+        ]
+      },
+      {
+        "gene": "OR8D1",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.5972,
+        "z_leave_out": -2.5875,
+        "ci95_leave_out": [
+          -3.1822,
+          -1.9928
+        ]
+      },
+      {
+        "gene": "PLEKHD1",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.8995,
+        "z_leave_out": -2.8399,
+        "ci95_leave_out": [
+          -3.7088,
+          -1.971
+        ]
+      },
+      {
+        "gene": "SETD2",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.4503,
+        "z_leave_out": -2.4294,
+        "ci95_leave_out": [
+          -2.879,
+          -1.9798
+        ]
+      },
+      {
+        "gene": "SPINT3",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.74,
+        "z_leave_out": -2.7164,
+        "ci95_leave_out": [
+          -3.4585,
+          -1.9744
+        ]
+      },
+      {
+        "gene": "SPX",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.87,
+        "z_leave_out": -2.8625,
+        "ci95_leave_out": [
+          -3.7747,
+          -1.9502
+        ]
+      },
+      {
+        "gene": "SUDS3",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.5501,
+        "z_leave_out": -2.5153,
+        "ci95_leave_out": [
+          -3.0426,
+          -1.9879
+        ]
+      },
+      {
+        "gene": "UBAP1L",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.8405,
+        "z_leave_out": -2.8555,
+        "ci95_leave_out": [
+          -3.7195,
+          -1.9915
+        ]
+      },
+      {
+        "gene": "USP9X",
+        "to": "not_resolved_at_this_reagent_depth",
+        "z_full": -2.5816,
+        "z_leave_out": -2.5346,
+        "ci95_leave_out": [
+          -3.0999,
+          -1.9692
+        ]
+      }
+    ],
+    "delta_admission_z_leave_out_minus_full": {
+      "n": 1345,
+      "mean": 0.010241,
+      "sd": 0.031109,
+      "min": -0.1856,
+      "max": 0.1452,
+      "max_abs": 0.1856,
+      "note": "leave-out z minus stage 39 z, over admitted genes that carry a z in both runs"
+    },
+    "secondary_variant_bands_frozen_at_stage_39": {
+      "n_of_1345_no_longer_admitted": 12,
+      "why_it_is_secondary": "freezing the band holds a quantity fixed that the dropped column helped compute, so it answers a narrower question than the primary variant"
+    },
+    "both_answers_were_reachable": "yes. A single line out of 82 can move a gene's interval across the cut whenever the interval lies near it, and stage 39 records 1,181 genes whose interval already spans the cut, so a non-zero count was available. The measured count is reported as it came out; no bar was set on it.",
+    "interpretation": "this measures how much of the admitted set depends on the line it is being applied to. It does not make the instrument independent of the panel, and it does not license applying a panel-level quantity to a single line."
+  },
+  "fixtures": [
+    {
+      "fixture": "F6_admission_counts",
+      "held": true,
+      "detail": "ADMISSION.json admitted=1345 panel_columns=82; expected 1345 and 82"
+    },
+    {
+      "fixture": "F4a_breast_models_96",
+      "held": true,
+      "detail": "Model.csv Breast lineage models = 96; stage 03 recorded 96"
+    },
+    {
+      "fixture": "F1_expression_three_genes",
+      "held": true,
+      "detail": "measured {'RPL9': 9.567157525180694, 'RPS14': 10.286326727090549, 'ALDOA': 10.86611979330307} against results/03_cellline/cellline_m11.json {'RPL9': 9.567157525180694, 'RPS14': 10.286326727090549, 'ALDOA': 10.86611979330307}"
+    },
+    {
+      "fixture": "F4b_breast_models_with_crispr_53",
+      "held": true,
+      "detail": "breast models with a CRISPR row = 53; stage 03 recorded 53"
+    },
+    {
+      "fixture": "F2_crispr_effect_three_genes",
+      "held": true,
+      "detail": "measured {'RPL9': -1.891238964391318, 'RPS14': -1.9892616471418585, 'ALDOA': -0.8567330479126465} against stage 03 {'RPL9': -1.891238964391318, 'RPS14': -1.9892616471418585, 'ALDOA': -0.8567330479126465}"
+    },
+    {
+      "fixture": "F3_breast_percentile_three_genes",
+      "held": true,
+      "detail": "measured {'RPL9': {'n': 48, 'pct': 60.4}, 'RPS14': {'n': 53, 'pct': 69.8}, 'ALDOA': {'n': 53, 'pct': 67.9}} against stage 03 {'RPL9': {'n': 48, 'pct': 60.4}, 'RPS14': {'n': 53, 'pct': 69.8}, 'ALDOA': {'n': 53, 'pct': 67.9}}"
+    },
+    {
+      "fixture": "F5_rule_reimplementation_matches_stage39",
+      "held": true,
+      "detail": "0 band mismatches, 0 state mismatches and 0 z mismatches over 17309 genes recorded by stage 39"
+    }
+  ],
+  "hard_scope": [
+    "The admission instrument's inputs are four cell-line and reference-geneset files with ZERO rows from the 528-patient cohort, so this stage contains no patient-derived quantity.",
+    "The arrow this stage closes runs from a cell-line panel to a member of that panel. It serves Objective 5 only; the Objective 6 traceability claim is STRUCK.",
+    "Nothing here was assayed. No computation in this stage demonstrates cellular uptake, gene silencing or cell death, and no bench experiment was performed.",
+    "This cohort's label is PAM50 basal-like. HCC1937 is recorded by DepMap as Breast Invasive Ductal Carcinoma; it is not called TNBC anywhere in this artifact.",
+    "A CRISPR gene effect is near-complete knockout. It is not a suppression requirement and says nothing about how much knockdown would be needed."
+  ],
+  "carried_from_the_admission_artifact": {
+    "verbatim_lines_of_ADMISSION_json_what_this_is_not": [
+      "not a suppression requirement, and not differenceable against one",
+      "not an efficacy prediction: every quantity here is measured in the screen or derived from it arithmetically",
+      "not a statement about any single cell line: the unit of observation is the gene's mean across the panel"
+    ],
+    "attribution_erratum": "the stage-67 assignment and pre-registration record 32 section 3.5 both attribute to ADMISSION.json the line that the instrument 'ranks no therapeutic target'. That exact phrase is NOT in results/39_admission/ADMISSION.json or ADMISSION.md; the words 'rank' and 'therapeutic' do not occur in either file. The three lines above are what the artifact actually says, and they are carried verbatim in their place. The intent is unchanged and stronger: the instrument nominates nothing.",
+    "consequence": "this table ranks nothing and may not be reformatted into a shortlist of targets. It is an availability lookup.",
+    "the_third_line_cuts_against_this_stage_and_is_recorded_so": "ADMISSION.json says it is 'not a statement about any single cell line'. This stage looks a panel-level admitted set up in one line using two OTHER files (DepMap expression and CRISPR), and it makes no single-line claim from the admission z itself. Control 2 measures the single line's contribution to that panel-level quantity rather than re-reading the z as a line-level number."
+  },
+  "absent_target_control": {
+    "gene": "ANKRD60",
+    "stage_39_state": "not_admitted",
+    "asserted_in_code": "the run refuses with exit 6 if this symbol is in the admitted set or in any emitted gene list"
+  },
+  "what_this_stage_does_NOT_establish": [
+    "that any admitted gene is a target, a candidate or a priority: nothing here ranks and nothing here nominates",
+    "that HCC1937 is selectively dependent on anything: control 1 withdrew the percentile that would have said so",
+    "that the admission instrument is independent of HCC1937: control 2 measures the dependence rather than removing it",
+    "any patient-derived quantity whatsoever: no row of the 528-patient cohort was read",
+    "any suppression requirement, depth, dose or concentration",
+    "cellular uptake, gene silencing, cell death or any phenotype",
+    "that the vial of this line in any laboratory is this line: short-tandem-repeat authentication is a separate, unperformed step",
+    "that a gene below the expression floor is absent from HCC1937: a missing column is missing data"
+  ]
+}

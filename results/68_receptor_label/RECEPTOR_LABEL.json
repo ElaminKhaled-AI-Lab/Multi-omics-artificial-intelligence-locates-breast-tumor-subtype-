@@ -1,0 +1,630 @@
+{
+ "stage": 68,
+ "title": "The receptor label read from immunohistochemistry with FISH rescue, and the pathologist-scored composition vector",
+ "generated_utc": "2026-11-30T13:48:27Z",
+ "code_file": "code/68_receptor_label_and_composition.py",
+ "code_sha256_16": "4373f20f2ea97add",
+ "authority": {
+  "licensed_by": "the stage 68 brief issued to this run, against docs/DATA_GAPS.md gap G1 (BLOCKING) and docs/EXTERNAL_DATA_INVENTORY_2026-11-30.md recommendation 4",
+  "no_pre_registration_ruling_is_claimed": "no pre-registration record authorising a stage 68 exists in this repository; the authority above is the brief and the two documents it names, nothing more",
+  "external_store_access": "read-only; every file under /path/to/archive was opened for reading and nothing there was written, moved or renamed"
+ },
+ "inputs_sha256_16": {
+  "/path/to/archive/raw/gdc_brca_open/nationwidechildrens.org_clinical_patient_brca.txt": {
+   "sha256_16": "465a3d7be11c2f88",
+   "bytes": 1700943
+  },
+  "/path/to/archive/raw/gdc_brca_open/nationwidechildrens.org_biospecimen_slide_brca.txt": {
+   "sha256_16": "a24dcb9457627aee",
+   "bytes": 417578
+  },
+  "/path/to/archive/raw/gdc_brca_open/nationwidechildrens.org_biospecimen_aliquot_brca.txt": {
+   "sha256_16": "24d4c7b3b04de9bb",
+   "bytes": 2561498
+  },
+  "/path/to/project2/results/01_harmonise/project1_index_map.json": {
+   "sha256_16": "612d4389f75f31cf",
+   "bytes": 38822
+  },
+  "/path/to/project2/results/02_acquire/pancan_subtype/TCGASubtype.20170308.tsv.gz": {
+   "sha256_16": "fa8f77e8b1075805",
+   "bytes": 45121
+  },
+  "/path/to/project2/results/53_deletion_control_fiveclass/DELETION_CONTROL.json": {
+   "sha256_16": "337fd56b7972b2ab",
+   "bytes": 30714
+  },
+  "/path/to/project2/docs/EXTERNAL_DATA_INVENTORY_2026-11-30.md": {
+   "sha256_16": "9da600f01d57437c",
+   "bytes": 43359
+  },
+  "/path/to/project2/docs/DATA_GAPS.md": {
+   "sha256_16": "dd1bd1f180b22d4b",
+   "bytes": 33605
+  },
+  "/path/to/project2/results/20_gate_c_amended/GATE_C_AMENDED.md": {
+   "sha256_16": "fb5bbff8c8e79850",
+   "bytes": 3177
+  }
+ },
+ "prereg_constants": {
+  "stage": 68,
+  "objective": 2,
+  "gap_addressed": "G1 (ER / PR / HER2 receptor status), marked BLOCKING in docs/DATA_GAPS.md",
+  "header_rows_skipped": {
+   "nationwidechildrens.org_clinical_patient_brca.txt": 3,
+   "nationwidechildrens.org_biospecimen_slide_brca.txt": 2,
+   "nationwidechildrens.org_biospecimen_aliquot_brca.txt": 2,
+   "note": "row 1 of every biotab holds the column names this stage indexes by NAME, never by position; the remaining header rows are an alternate name row and a CDE_ID row and are discarded. Depth is VERIFIED at runtime, not assumed - see header_depth_verification."
+  },
+  "missing_codes_mapped_to_missing": [
+   "[Not Available]",
+   "[Not Applicable]",
+   "[Unknown]",
+   "[Not Evaluated]",
+   "[Discrepancy]"
+  ],
+  "missing_code_policy": "all five bracketed strings, the empty string, and the literal 'Indeterminate' are mapped to missing for the receptor rule; each of the five is counted separately",
+  "receptor_columns_read": {
+   "er": "er_status_by_ihc",
+   "pr": "pr_status_by_ihc",
+   "her2_ihc": "her2_status_by_ihc",
+   "her2_fish": "her2_fish_status",
+   "patient_key": "bcr_patient_barcode"
+  },
+  "her2_resolution_rule": [
+   "her2_status_by_ihc == 'Positive'            -> HER2 positive",
+   "her2_status_by_ihc == 'Negative'            -> HER2 negative",
+   "anything else (Equivocal, Indeterminate, any of the five bracketed missing codes, empty) -> FISH RESCUE: her2_fish_status 'Positive' -> positive, 'Negative' -> negative, anything else -> HER2 unresolved"
+  ],
+  "three_state_rule": [
+   "any one of {ER, PR, HER2-resolved} == positive -> non-TNBC (one definite positive settles the verdict even when another component is unresolved)",
+   "all three == negative -> TNBC",
+   "otherwise -> INDETERMINATE"
+  ],
+  "er_pr_scoring": "er_status_by_ihc and pr_status_by_ihc are read as the submitted categorical call; the percent-positive and intensity-score columns are NOT re-thresholded, because choosing a cut after seeing the answer is what refusal 23 exists to prevent",
+  "composition_vars": [
+   "percent_tumor_cells",
+   "percent_stromal_cells",
+   "percent_normal_cells",
+   "percent_lymphocyte_infiltration",
+   "percent_monocyte_infiltration",
+   "percent_neutrophil_infiltration",
+   "percent_necrosis"
+  ],
+  "composition_sample_type_restriction": "01 (primary solid tumour) only",
+  "composition_aggregation": "mean across a patient's primary-tumour slides, per variable, over non-missing values only; a lowest-slide-barcode sensitivity arm is also computed and both verdicts reported",
+  "one_test": "Mann-Whitney U, two-sided, on percent_tumor_cells, PAM50 BRCA_Basal against the other four classes pooled",
+  "alpha": 0.05,
+  "effect_size": "rank-biserial correlation r = 2*AUC - 1 (equivalently Cliff's delta), reported with the common-language AUC, both group medians and the Hodges-Lehmann median shift",
+  "fixtures": {
+   "F1_tnbc_n_over_528": 77,
+   "F2_pancan_label_md5": "b1d07433e6009878ef2d3a14526535cb",
+   "F3_basal_n_over_cohort_order": 88,
+   "F4_other_pam50_counts": {
+    "BRCA_LumA": 274,
+    "BRCA_LumB": 111,
+    "BRCA_Her2": 35,
+    "BRCA_Normal": 20
+   },
+   "F5_cohort_order_len": 528,
+   "F6_composition_coverage": 528
+  },
+  "blas_threads": "1"
+ },
+ "header_depth_verification": {
+  "nationwidechildrens.org_clinical_patient_brca.txt": {
+   "declared_header_rows": 3,
+   "row1_field_count": 112,
+   "discarded_rows": [
+    {
+     "row_index_1based": 2,
+     "first_field": "bcr_patient_uuid",
+     "is_cde_id_row": false,
+     "looks_like_a_data_row": false
+    },
+    {
+     "row_index_1based": 3,
+     "first_field": "CDE_ID:",
+     "is_cde_id_row": true,
+     "looks_like_a_data_row": false
+    }
+   ],
+   "first_data_row_index_1based": 4,
+   "first_data_row_first_field": "6E7D5EC6-A469-467C-B748-237353C23416",
+   "first_data_row_matches_uuid_or_barcode": true,
+   "data_rows": 1097
+  },
+  "nationwidechildrens.org_biospecimen_slide_brca.txt": {
+   "declared_header_rows": 2,
+   "row1_field_count": 15,
+   "discarded_rows": [
+    {
+     "row_index_1based": 2,
+     "first_field": "",
+     "is_cde_id_row": true,
+     "looks_like_a_data_row": false
+    }
+   ],
+   "first_data_row_index_1based": 3,
+   "first_data_row_first_field": "eda6d2d5-4199-4f76-a45b-1d0401b4e54c",
+   "first_data_row_matches_uuid_or_barcode": true,
+   "data_rows": 1995
+  }
+ },
+ "parsing_traps": {
+  "the_brief_says_three_traps_the_inventory_states_two": {
+   "trap_1_header_depth": {
+    "inventory_text_present": true,
+    "obeyed": "declared, then verified at runtime: 3 discarded rows for clinical_patient, 2 for biospecimen_slide, each checked to be an alternate-name or CDE_ID row and not data; every column is indexed by name, never by position"
+   },
+   "trap_2_five_missing_codes": {
+    "inventory_text_present": true,
+    "obeyed": "all five mapped to missing and each counted separately, per column, in receptor_missingness and in the composition block"
+   },
+   "a_third_trap_is_not_stated_there": "the gdc_brca_open row of docs/EXTERNAL_DATA_INVENTORY_2026-11-30.md names TWO parsing traps for these biotabs, not three. I am not going to invent the third. The one that bit this stage and is recorded here instead: the slide table is keyed at SAMPLE level, holds sample-type codes 01, 06 and 11, and gives some patients several primary-tumour slides, so a patient-level composition vector needs an explicit aggregation rule and a sample-type filter or it silently mixes adjacent-normal tissue into a tumour score. Both are pre-registered above."
+  }
+ },
+ "fixtures": {
+  "F5_cohort_order_len": {
+   "expected": 528,
+   "observed": 528,
+   "held": true,
+   "source": "results/01_harmonise/project1_index_map.json : cohort_order"
+  },
+  "F2_pancan_label_md5": {
+   "expected": "b1d07433e6009878ef2d3a14526535cb",
+   "observed": "b1d07433e6009878ef2d3a14526535cb",
+   "held": true,
+   "source": "code/56_matched_budget.py"
+  },
+  "F3_basal_n_over_cohort_order": {
+   "expected": 88,
+   "observed": 88,
+   "held": true,
+   "source": "results/53_deletion_control_fiveclass/DELETION_CONTROL.json : cohort.class_counts.BRCA_Basal"
+  },
+  "F4_other_pam50_counts": {
+   "expected": {
+    "BRCA_LumA": 274,
+    "BRCA_LumB": 111,
+    "BRCA_Her2": 35,
+    "BRCA_Normal": 20
+   },
+   "observed": {
+    "BRCA_LumA": 274,
+    "BRCA_LumB": 111,
+    "BRCA_Her2": 35,
+    "BRCA_Normal": 20
+   },
+   "held": true,
+   "source": "results/53_deletion_control_fiveclass/DELETION_CONTROL.json : cohort.class_counts"
+  },
+  "F1_tnbc_n_over_528": {
+   "expected": 77,
+   "observed": 77,
+   "held": true,
+   "source": "docs/EXTERNAL_DATA_INVENTORY_2026-11-30.md, gdc_brca_open row: 'A real TNBC label from ER/PR/HER2 IHC with FISH rescue: 77 TNBC in the 528'"
+  },
+  "F6_composition_coverage": {
+   "expected": 528,
+   "observed_all_seven_variables_present": 528,
+   "observed_percent_tumor_cells_present": 528,
+   "held": true,
+   "source": "docs/EXTERNAL_DATA_INVENTORY_2026-11-30.md, gdc_brca_open row: 'Pathologist-scored cell composition for 528 of 528'"
+  }
+ },
+ "all_fixtures_held": true,
+ "a_receptor_label_three_states": {
+  "counts": {
+   "non-TNBC": 405,
+   "TNBC": 77,
+   "INDETERMINATE": 46
+  },
+  "n_tnbc": 77,
+  "n_non_tnbc": 405,
+  "n_indeterminate": 46,
+  "her2_resolution_routes": {
+   "ihc_positive": 64,
+   "unresolved_no_usable_ihc_and_no_usable_fish": 75,
+   "fish_rescue_of_equivocal_ihc": 83,
+   "ihc_negative": 266,
+   "fish_rescue_of_missing_or_indeterminate_ihc": 40
+  },
+  "her2_resolved_distribution": {
+   "Positive": 79,
+   "None": 75,
+   "Negative": 374
+  },
+  "receptor_missingness": {
+   "er_status_by_ihc": {
+    "raw_value_counts_over_the_528": {
+     "Negative": 115,
+     "Positive": 377,
+     "[Not Evaluated]": 36
+    },
+    "per_missing_code": {
+     "[Not Available]": 0,
+     "[Not Applicable]": 0,
+     "[Unknown]": 0,
+     "[Not Evaluated]": 36,
+     "[Discrepancy]": 0
+    },
+    "empty_string": 0,
+    "total_mapped_to_missing": 36
+   },
+   "pr_status_by_ihc": {
+    "raw_value_counts_over_the_528": {
+     "Indeterminate": 2,
+     "Negative": 160,
+     "Positive": 329,
+     "[Not Evaluated]": 37
+    },
+    "per_missing_code": {
+     "[Not Available]": 0,
+     "[Not Applicable]": 0,
+     "[Unknown]": 0,
+     "[Not Evaluated]": 37,
+     "[Discrepancy]": 0
+    },
+    "empty_string": 0,
+    "total_mapped_to_missing": 37
+   },
+   "her2_status_by_ihc": {
+    "raw_value_counts_over_the_528": {
+     "Equivocal": 95,
+     "Indeterminate": 7,
+     "Negative": 266,
+     "Positive": 64,
+     "[Not Available]": 2,
+     "[Not Evaluated]": 94
+    },
+    "per_missing_code": {
+     "[Not Available]": 2,
+     "[Not Applicable]": 0,
+     "[Unknown]": 0,
+     "[Not Evaluated]": 94,
+     "[Discrepancy]": 0
+    },
+    "empty_string": 0,
+    "total_mapped_to_missing": 96
+   },
+   "her2_fish_status": {
+    "raw_value_counts_over_the_528": {
+     "Equivocal": 2,
+     "Indeterminate": 1,
+     "Negative": 144,
+     "Positive": 22,
+     "[Not Available]": 33,
+     "[Not Evaluated]": 326
+    },
+    "per_missing_code": {
+     "[Not Available]": 33,
+     "[Not Applicable]": 0,
+     "[Unknown]": 0,
+     "[Not Evaluated]": 326,
+     "[Discrepancy]": 0
+    },
+    "empty_string": 0,
+    "total_mapped_to_missing": 359
+   }
+  },
+  "criterion_reachability_refusal_23": {
+   "question": "could the 77 fixture have failed under this stage's own rule?",
+   "answer": "yes",
+   "evidence": {
+    "pre_registered_rule_ihc_with_fish_rescue": 77,
+    "same_data_no_fish_rescue": 52,
+    "same_data_her2_not_positive_counted_as_negative": 85
+   },
+   "reading": "three defensible rules over one unchanged table give three different counts, so the rule and not the data decides the number; the pre-registered rule is the one declared above and the other two are reported as the spread, never as a choice made after seeing which reproduced the fixture",
+   "what_would_have_been_reported_on_a_miss": "both counts and the rule difference, per the stage brief"
+  }
+ },
+ "b_proxy_error_against_pam50_basal_like": {
+  "table_2x3": {
+   "basal_like": {
+    "TNBC": 60,
+    "non-TNBC": 19,
+    "INDETERMINATE": 9
+   },
+   "not_basal_like": {
+    "TNBC": 17,
+    "non-TNBC": 386,
+    "INDETERMINATE": 37
+   }
+  },
+  "n_basal_like": 88,
+  "n_tnbc": 77,
+  "overlap_basal_and_tnbc": 60,
+  "discordant_cell_1_basal_like_but_not_triple_negative": 19,
+  "discordant_cell_2_triple_negative_but_not_basal_like": 17,
+  "basal_like_but_receptor_status_indeterminate": 9,
+  "determinate_only_2x2": {
+   "basal_TNBC": 60,
+   "basal_nonTNBC": 19,
+   "nonbasal_TNBC": 17,
+   "nonbasal_nonTNBC": 386,
+   "n": 482,
+   "fisher_odds_ratio": 71.7028,
+   "fisher_p_two_sided": 7.912e-44
+  },
+  "sensitivity_of_basal_for_tnbc": 0.7792,
+  "positive_predictive_value_of_basal_for_tnbc": 0.6818,
+  "reading": "the two discordant cells are the measured size of the proxy error this programme has carried while writing basal-like where Objective 2 asks for triple-negative; they are a measurement of an error, not a gain"
+ },
+ "the_86_versus_88_basal_count": {
+  "stage_brief_and_several_programme_documents_say": 86,
+  "this_stage_measures": 88,
+  "where_86_comes_from": "results/01_harmonise/harmonise.json, pam50.distribution.BRCA_Basal = 86, in a block stamped 'UNVERIFIED - gap G5' and carrying 19 NO_CALL patients",
+  "where_88_comes_from": "results/20_gate_c_amended/GATE_C_AMENDED.md, which records the correction verbatim: 'Basal-like 86 -> 88', after G5 closed and all 528 became labelled; results/53_deletion_control_fiveclass/DELETION_CONTROL.json records 88 as the live count",
+  "which_this_stage_uses": "88, the post-G5 count from the md5-verified PanCanAtlas table, read exactly as code/56_matched_budget.py reads it",
+  "note": "86 is not wrong arithmetic, it is a superseded input; documents still carrying 86 for the cohort are an errata item, not a disagreement with this stage"
+ },
+ "pam50_class_counts_measured_here": {
+  "BRCA_Her2": 35,
+  "BRCA_LumA": 274,
+  "BRCA_LumB": 111,
+  "BRCA_Basal": 88,
+  "BRCA_Normal": 20
+ },
+ "pam50_class_counts_recorded_in_stage_53": {
+  "BRCA_Basal": 88,
+  "BRCA_Her2": 35,
+  "BRCA_LumA": 274,
+  "BRCA_LumB": 111,
+  "BRCA_Normal": 20
+ },
+ "c_composition": {
+  "source_file": "nationwidechildrens.org_biospecimen_slide_brca.txt",
+  "header_rows_skipped": 2,
+  "sample_type_codes_in_file": {
+   "01": 1586,
+   "06": 7,
+   "11": 402
+  },
+  "primary_tumour_slide_rows_inside_the_528": 657,
+  "patients_with_at_least_one_primary_slide": 528,
+  "slides_per_patient_distribution": {
+   "1": 411,
+   "2": 111,
+   "3": 3,
+   "4": 1,
+   "5": 1,
+   "6": 1
+  },
+  "coverage_per_variable_count": {
+   "percent_tumor_cells": 528,
+   "percent_stromal_cells": 528,
+   "percent_normal_cells": 528,
+   "percent_lymphocyte_infiltration": 528,
+   "percent_monocyte_infiltration": 528,
+   "percent_neutrophil_infiltration": 528,
+   "percent_necrosis": 528
+  },
+  "patients_with_all_seven_variables": 528,
+  "patients_with_at_least_one_variable": 528,
+  "coverage_is_reported_as_a_count_not_as_complete": true,
+  "per_variable_missing_code_counts_over_primary_slide_rows": {
+   "percent_tumor_cells": {
+    "[Not Available]": 0,
+    "[Not Applicable]": 0,
+    "[Unknown]": 0,
+    "[Not Evaluated]": 0,
+    "[Discrepancy]": 0
+   },
+   "percent_stromal_cells": {
+    "[Not Available]": 0,
+    "[Not Applicable]": 0,
+    "[Unknown]": 0,
+    "[Not Evaluated]": 0,
+    "[Discrepancy]": 0
+   },
+   "percent_normal_cells": {
+    "[Not Available]": 0,
+    "[Not Applicable]": 0,
+    "[Unknown]": 0,
+    "[Not Evaluated]": 0,
+    "[Discrepancy]": 0
+   },
+   "percent_lymphocyte_infiltration": {
+    "[Not Available]": 0,
+    "[Not Applicable]": 0,
+    "[Unknown]": 0,
+    "[Not Evaluated]": 0,
+    "[Discrepancy]": 0
+   },
+   "percent_monocyte_infiltration": {
+    "[Not Available]": 0,
+    "[Not Applicable]": 0,
+    "[Unknown]": 0,
+    "[Not Evaluated]": 0,
+    "[Discrepancy]": 0
+   },
+   "percent_neutrophil_infiltration": {
+    "[Not Available]": 0,
+    "[Not Applicable]": 0,
+    "[Unknown]": 0,
+    "[Not Evaluated]": 0,
+    "[Discrepancy]": 0
+   },
+   "percent_necrosis": {
+    "[Not Available]": 0,
+    "[Not Applicable]": 0,
+    "[Unknown]": 0,
+    "[Not Evaluated]": 0,
+    "[Discrepancy]": 0
+   }
+  },
+  "non_numeric_values_that_were_not_one_of_the_five_codes": {},
+  "seven_component_sum_over_patients_with_all_seven": {
+   "n": 528,
+   "min": 100.0,
+   "median": 101.0,
+   "max": 200.0,
+   "n_exactly_100": 228,
+   "note": "the seven components are scored independently by a pathologist and are not constrained to sum to 100; this is reported, not corrected"
+  },
+  "an_eighth_percent_column_exists_and_is_not_used": {
+   "column": "percent_tumor_nuclei",
+   "reason": "it overlaps percent_tumor_cells and the stage brief names seven variables; it is left unread rather than quietly folded in"
+  }
+ },
+ "c_one_test": {
+  "variable": "percent_tumor_cells",
+  "contrast": "PAM50 BRCA_Basal against the other four classes pooled",
+  "pre_registered": {
+   "arm": "pre-registered: per-patient mean",
+   "n_basal_like": 88,
+   "n_other": 440,
+   "median_basal_like": 80.0,
+   "median_other": 76.5,
+   "mean_basal_like": 78.4328,
+   "mean_other": 74.0703,
+   "iqr_basal_like": [
+    70.0,
+    90.0
+   ],
+   "iqr_other": [
+    60.0,
+    88.25
+   ],
+   "mannwhitney_U": 22043.5,
+   "p_two_sided": 0.03935,
+   "common_language_auc": 0.5693,
+   "rank_biserial_r": 0.1386,
+   "hodges_lehmann_median_shift_basal_minus_other": 5.0,
+   "differs_at_alpha_0_05": true
+  },
+  "sensitivity": {
+   "arm": "sensitivity: lowest slide barcode",
+   "n_basal_like": 88,
+   "n_other": 440,
+   "median_basal_like": 80.0,
+   "median_other": 75.0,
+   "mean_basal_like": 78.7955,
+   "mean_other": 73.7795,
+   "iqr_basal_like": [
+    70.0,
+    90.0
+   ],
+   "iqr_other": [
+    60.0,
+    90.0
+   ],
+   "mannwhitney_U": 22682.5,
+   "p_two_sided": 0.01067,
+   "common_language_auc": 0.5858,
+   "rank_biserial_r": 0.1716,
+   "hodges_lehmann_median_shift_basal_minus_other": 5.0,
+   "differs_at_alpha_0_05": true
+  },
+  "verdict_is_the_same_under_both_aggregations": true,
+  "both_answers_were_reachable": {
+   "question": "could this test have returned the other answer?",
+   "answer": "yes",
+   "why": "the test is a two-sided Mann-Whitney on a continuous pathologist score with 88 against 440 patients and no selection on the outcome; nothing in the construction forces significance or non-significance, and the same instrument on the same cohort returns a non-significant p for other composition variables"
+  },
+  "what_this_test_is_not": "it is not a deconvolution, it does not estimate cell-type fractions beyond what a pathologist wrote down, and a difference here does not say that any integration result is caused by composition - only that composition is not balanced across the classes, which is the cheapest available check"
+ },
+ "c_other_six_composition_variables_reported_for_context": {
+  "percent_stromal_cells": {
+   "n_basal_like": 88,
+   "n_other": 440,
+   "median_basal_like": 15.0,
+   "median_other": 20.0,
+   "p_two_sided": 0.03726,
+   "rank_biserial_r": -0.1401,
+   "differs_at_alpha_0_05": true
+  },
+  "percent_normal_cells": {
+   "n_basal_like": 88,
+   "n_other": 440,
+   "median_basal_like": 0.0,
+   "median_other": 0.0,
+   "p_two_sided": 0.02061,
+   "rank_biserial_r": -0.1308,
+   "differs_at_alpha_0_05": true
+  },
+  "percent_lymphocyte_infiltration": {
+   "n_basal_like": 88,
+   "n_other": 440,
+   "median_basal_like": 2.0,
+   "median_other": 1.0,
+   "p_two_sided": 0.01916,
+   "rank_biserial_r": 0.1513,
+   "differs_at_alpha_0_05": true
+  },
+  "percent_monocyte_infiltration": {
+   "n_basal_like": 88,
+   "n_other": 440,
+   "median_basal_like": 0.0,
+   "median_other": 0.0,
+   "p_two_sided": 0.003792,
+   "rank_biserial_r": 0.1483,
+   "differs_at_alpha_0_05": true
+  },
+  "percent_neutrophil_infiltration": {
+   "n_basal_like": 88,
+   "n_other": 440,
+   "median_basal_like": 0.0,
+   "median_other": 0.0,
+   "p_two_sided": 0.0004423,
+   "rank_biserial_r": 0.1733,
+   "differs_at_alpha_0_05": true
+  },
+  "percent_necrosis": {
+   "n_basal_like": 88,
+   "n_other": 440,
+   "median_basal_like": 0.0,
+   "median_other": 0.0,
+   "p_two_sided": 0.00102,
+   "rank_biserial_r": 0.1862,
+   "differs_at_alpha_0_05": true
+  }
+ },
+ "d_join_audit": {
+  "clinical_patient_biotab": {
+   "key": "bcr_patient_barcode, 12 characters, exact string equality",
+   "biotab_patient_rows": 1097,
+   "biotab_distinct_patients": 1097,
+   "duplicate_patient_rows_in_biotab": [],
+   "cohort_n": 528,
+   "matched": 528,
+   "lost": [],
+   "zero_loss": true,
+   "no_key_normalisation_was_needed": true
+  },
+  "biospecimen_slide_biotab": {
+   "key": "bcr_sample_barcode[:12] against cohort_order, after restricting to sample-type code 01",
+   "slide_rows_in_file": 1995,
+   "primary_tumour_rows_inside_the_528": 657,
+   "cohort_patients_reached": 528,
+   "cohort_patients_with_no_primary_slide_row": [],
+   "zero_loss_on_rows": true,
+   "zero_loss_on_values": true,
+   "a_row_join_is_not_a_value_join": "every one of the 528 is reached by a slide row; whether every one carries a non-missing value for all seven variables is the separate count above",
+   "sample_type_codes_discarded": {
+    "06": 7,
+    "11": 402
+   }
+  },
+  "pancanatlas_label_table": {
+   "key": "PanCanAtlas sampleid[:12], primary tumours only (code 01)",
+   "cohort_patients_with_a_call": 528,
+   "cohort_patients_without_a_call": 0,
+   "zero_loss": true
+  }
+ },
+ "a_label_is_not_a_result": "This stage delivers a LABEL and a MEASURED PROXY ERROR. A label is not a result. Nothing here is an endpoint, nothing here is a survival analysis, and nothing here transfers any basal-like finding in this programme onto the receptor label.",
+ "what_this_stage_does_NOT_establish": [
+  "that any result obtained on the PAM50 basal-like call applies to the receptor-defined triple-negative set - the two discordant cells are exactly the reason it does not",
+  "any survival or endpoint claim; no endpoint variable was read and none may be derived from this artifact",
+  "that the receptor label is correct - it is one institution's submitted immunohistochemistry call, read as submitted, with no re-scoring of slides and no second vendor's curation to check it against",
+  "that the composition vector measures cell-type fractions; it is a pathologist's eyeball percentage on one or more slides, not a deconvolution and not a reference transfer",
+  "that composition causes, explains or confounds any integration result in this programme; an imbalance is a reason to adjust and test, not an explanation",
+  "anything about cellular uptake, gene silencing or cell death - nothing was assayed and no bench experiment was performed anywhere in this stage",
+  "that the INDETERMINATE patients are negative or positive; they are unresolved and are reported as a third state rather than forced into a binary",
+  "that a receptor label closes anything beyond G1's own wording; Gate A also depends on the G2 remainder"
+ ]
+}

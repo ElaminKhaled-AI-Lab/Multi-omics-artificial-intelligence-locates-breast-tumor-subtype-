@@ -1,0 +1,406 @@
+{
+ "stage": "68b",
+ "title": "Corrigendum to stage 68: the composition test's reachability measured, and the multiplicity stated",
+ "generated_utc": "2026-11-30T13:50:34Z",
+ "code_file": "code/68b_reachability_corrigendum.py",
+ "code_sha256_16": "479dd93f0b5af716",
+ "authority": {
+  "licensed_by": "house rule 2 of the stage brief - outputs are immutable and a correction is a new run under a new stage letter - together with house rule 10, a criterion with only one possible answer is not a criterion",
+  "no_pre_registration_ruling_is_claimed": true,
+  "external_store_access": "none; this stage reads only inside Project_2"
+ },
+ "inputs_sha256_16": {
+  "/path/to/project2/results/68_receptor_label/RECEPTOR_LABEL.json": {
+   "sha256_16": "c80ba9dbac21b44b",
+   "bytes": 23463
+  },
+  "/path/to/project2/results/68_receptor_label/RECEPTOR_LABEL_per_patient.tsv": {
+   "sha256_16": "8c487142949ff562",
+   "bytes": 77777
+  },
+  "/path/to/project2/results/01_harmonise/project1_index_map.json": {
+   "sha256_16": "612d4389f75f31cf",
+   "bytes": 38822
+  }
+ },
+ "prereg_constants": {
+  "stage": "68b",
+  "kind": "corrigendum to stage 68; no number in stage 68 is revised",
+  "objective": 2,
+  "n_permutations": 10000,
+  "permutation_seed": 20261130,
+  "alpha": 0.05,
+  "family_size_for_multiplicity": 7,
+  "bonferroni_threshold": 0.0071428571428571435,
+  "bh_procedure": "Benjamini-Hochberg over the seven composition variables",
+  "reachability_control": "permute the basal-like indicator within the 528 and re-run the identical two-sided Mann-Whitney on percent_tumor_cells; the share of permutations returning p < 0.05 is the rate at which this instrument calls a difference when none exists",
+  "real_negative_contrast_search": "the same instrument on the same variable across every pair of PAM50 classes and every one-against-rest class contrast, looking for a contrast where it returns non-significant",
+  "fixtures": {
+   "G1_stage68_n_tnbc": 77,
+   "G2_stage68_basal": 88,
+   "G3_stage68_overlap": 60,
+   "G4_stage68_pre_registered_p": 0.03935,
+   "G5_cohort_len": 528
+  },
+  "blas_threads": "1"
+ },
+ "fixtures": {
+  "G1_stage68_n_tnbc": {
+   "expected": 77,
+   "observed": 77,
+   "held": true,
+   "source": "results/68_receptor_label/RECEPTOR_LABEL_per_patient.tsv"
+  },
+  "G2_stage68_basal": {
+   "expected": 88,
+   "observed": 88,
+   "held": true,
+   "source": "same table"
+  },
+  "G3_stage68_overlap": {
+   "expected": 60,
+   "observed": 60,
+   "held": true,
+   "source": "results/68_receptor_label/RECEPTOR_LABEL.json : b_proxy_error_against_pam50_basal_like.overlap_basal_and_tnbc"
+  },
+  "G4_stage68_pre_registered_p": {
+   "expected": 0.03935,
+   "observed": 0.03935,
+   "held": true,
+   "source": "results/68_receptor_label/RECEPTOR_LABEL.json : c_one_test.pre_registered.p_two_sided"
+  },
+  "G5_cohort_len": {
+   "expected": 528,
+   "observed": 528,
+   "held": true,
+   "source": "results/01_harmonise/project1_index_map.json"
+  }
+ },
+ "all_fixtures_held": true,
+ "defect_recorded": {
+  "artifact": "results/68_receptor_label/RECEPTOR_LABEL.json",
+  "key": "c_one_test.both_answers_were_reachable.why",
+  "defect": "asserts that the instrument returns non-significant on other composition variables; the same artifact's c_other_six_composition_variables_reported_for_context shows all six significant at 0.05",
+  "status": "SUPERSEDED by this stage's measured permutation null and real contrast search; the conclusion 'both answers were reachable' survives, its stated reason does not",
+  "second_defect": "c_one_test does not state the multiplicity created by reporting six further tests of the same contrast; stage 68b section 2 supplies it",
+  "numbers_revised_in_stage_68": "none",
+  "for_the_errata_generator": "ERRATA.md is generated, never hand-edited; this block is the input, not the entry"
+ },
+ "section_1_reachability": {
+  "what_stage_68_asserted_without_measuring": "that 'the same instrument on the same cohort returns a non-significant p for other composition variables'",
+  "why_that_was_defective": "stage 68's own context block reports all six other composition variables significant at alpha 0.05, so the stated evidence is contradicted by the same artifact; an assertion about an instrument's behaviour is not a control",
+  "measured_replacement_permutation_null": {
+   "n_permutations": 10000,
+   "seed": 20261130,
+   "share_of_permutations_with_p_below_0_05": 0.0484,
+   "expected_share_if_the_test_is_calibrated": 0.05,
+   "median_permuted_p": 0.5023,
+   "min_permuted_p": 8.002e-05,
+   "max_permuted_p": 1.0,
+   "observed_p_rank_based_permutation_p": 0.038196180381961806,
+   "reading": "the instrument returns a non-significant p on the great majority of label permutations of this very variable, so non-significance was reachable; the calibration is close to the nominal 0.05 and the observed split is not what this test does by construction"
+  },
+  "measured_replacement_real_contrasts": {
+   "contrasts_tested": 15,
+   "non_significant_contrasts": [
+    {
+     "contrast": "BRCA_Basal vs BRCA_Her2",
+     "n1": 88,
+     "n2": 35,
+     "p_two_sided": 0.917,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Basal vs BRCA_LumB",
+     "n1": 88,
+     "n2": 111,
+     "p_two_sided": 0.6752,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Basal vs BRCA_Normal",
+     "n1": 88,
+     "n2": 20,
+     "p_two_sided": 0.1373,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Her2 vs BRCA_LumB",
+     "n1": 35,
+     "n2": 111,
+     "p_two_sided": 0.6471,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Her2 vs BRCA_Normal",
+     "n1": 35,
+     "n2": 20,
+     "p_two_sided": 0.1453,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_LumA vs BRCA_Normal",
+     "n1": 274,
+     "n2": 20,
+     "p_two_sided": 0.9924,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_LumB vs BRCA_Normal",
+     "n1": 111,
+     "n2": 20,
+     "p_two_sided": 0.2815,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Her2 vs rest",
+     "n1": 35,
+     "n2": 493,
+     "p_two_sided": 0.1589,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_LumB vs rest",
+     "n1": 111,
+     "n2": 417,
+     "p_two_sided": 0.1112,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Normal vs rest",
+     "n1": 20,
+     "n2": 508,
+     "p_two_sided": 0.5153,
+     "significant_at_0_05": false
+    }
+   ],
+   "n_non_significant": 10,
+   "all_contrasts": [
+    {
+     "contrast": "BRCA_Basal vs BRCA_Her2",
+     "n1": 88,
+     "n2": 35,
+     "p_two_sided": 0.917,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Basal vs BRCA_LumA",
+     "n1": 88,
+     "n2": 274,
+     "p_two_sided": 0.005866,
+     "significant_at_0_05": true
+    },
+    {
+     "contrast": "BRCA_Basal vs BRCA_LumB",
+     "n1": 88,
+     "n2": 111,
+     "p_two_sided": 0.6752,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Basal vs BRCA_Normal",
+     "n1": 88,
+     "n2": 20,
+     "p_two_sided": 0.1373,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Her2 vs BRCA_LumA",
+     "n1": 35,
+     "n2": 274,
+     "p_two_sided": 0.03927,
+     "significant_at_0_05": true
+    },
+    {
+     "contrast": "BRCA_Her2 vs BRCA_LumB",
+     "n1": 35,
+     "n2": 111,
+     "p_two_sided": 0.6471,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Her2 vs BRCA_Normal",
+     "n1": 35,
+     "n2": 20,
+     "p_two_sided": 0.1453,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_LumA vs BRCA_LumB",
+     "n1": 274,
+     "n2": 111,
+     "p_two_sided": 0.01628,
+     "significant_at_0_05": true
+    },
+    {
+     "contrast": "BRCA_LumA vs BRCA_Normal",
+     "n1": 274,
+     "n2": 20,
+     "p_two_sided": 0.9924,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_LumB vs BRCA_Normal",
+     "n1": 111,
+     "n2": 20,
+     "p_two_sided": 0.2815,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Basal vs rest",
+     "n1": 88,
+     "n2": 440,
+     "p_two_sided": 0.03935,
+     "significant_at_0_05": true
+    },
+    {
+     "contrast": "BRCA_Her2 vs rest",
+     "n1": 35,
+     "n2": 493,
+     "p_two_sided": 0.1589,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_LumA vs rest",
+     "n1": 274,
+     "n2": 254,
+     "p_two_sided": 0.001006,
+     "significant_at_0_05": true
+    },
+    {
+     "contrast": "BRCA_LumB vs rest",
+     "n1": 111,
+     "n2": 417,
+     "p_two_sided": 0.1112,
+     "significant_at_0_05": false
+    },
+    {
+     "contrast": "BRCA_Normal vs rest",
+     "n1": 20,
+     "n2": 508,
+     "p_two_sided": 0.5153,
+     "significant_at_0_05": false
+    }
+   ],
+   "reading": "the same instrument on the same variable returns non-significant on 10 of 15 real within-cohort PAM50 contrasts, which is the direct demonstration stage 68 should have carried"
+  },
+  "verdict": "both answers were reachable, and this is now measured rather than asserted; stage 68's p and effect size are unchanged"
+ },
+ "section_2_multiplicity": {
+  "what_stage_68_did": "declared ONE pre-registered test on percent_tumor_cells and then reported the other six composition variables 'for context', without ever stating what seven tests do to the threshold",
+  "family_size": 7,
+  "bonferroni_threshold": 0.007143,
+  "per_variable": [
+   {
+    "variable": "percent_tumor_cells",
+    "p_two_sided": 0.03935,
+    "rank_biserial_r": 0.1386,
+    "median_basal_like": 80.0,
+    "median_other": 76.5,
+    "bh_q": 0.03935,
+    "survives_bonferroni_0_05_over_7": false,
+    "survives_bh_0_05": true
+   },
+   {
+    "variable": "percent_stromal_cells",
+    "p_two_sided": 0.03726,
+    "rank_biserial_r": -0.1401,
+    "median_basal_like": 15.0,
+    "median_other": 20.0,
+    "bh_q": 0.03935,
+    "survives_bonferroni_0_05_over_7": false,
+    "survives_bh_0_05": true
+   },
+   {
+    "variable": "percent_normal_cells",
+    "p_two_sided": 0.02061,
+    "rank_biserial_r": -0.1308,
+    "median_basal_like": 0.0,
+    "median_other": 0.0,
+    "bh_q": 0.02886,
+    "survives_bonferroni_0_05_over_7": false,
+    "survives_bh_0_05": true
+   },
+   {
+    "variable": "percent_lymphocyte_infiltration",
+    "p_two_sided": 0.01916,
+    "rank_biserial_r": 0.1513,
+    "median_basal_like": 2.0,
+    "median_other": 1.0,
+    "bh_q": 0.02886,
+    "survives_bonferroni_0_05_over_7": false,
+    "survives_bh_0_05": true
+   },
+   {
+    "variable": "percent_monocyte_infiltration",
+    "p_two_sided": 0.003792,
+    "rank_biserial_r": 0.1483,
+    "median_basal_like": 0.0,
+    "median_other": 0.0,
+    "bh_q": 0.008848,
+    "survives_bonferroni_0_05_over_7": true,
+    "survives_bh_0_05": true
+   },
+   {
+    "variable": "percent_neutrophil_infiltration",
+    "p_two_sided": 0.0004423,
+    "rank_biserial_r": 0.1733,
+    "median_basal_like": 0.0,
+    "median_other": 0.0,
+    "bh_q": 0.003096,
+    "survives_bonferroni_0_05_over_7": true,
+    "survives_bh_0_05": true
+   },
+   {
+    "variable": "percent_necrosis",
+    "p_two_sided": 0.00102,
+    "rank_biserial_r": 0.1862,
+    "median_basal_like": 0.0,
+    "median_other": 0.0,
+    "bh_q": 0.003571,
+    "survives_bonferroni_0_05_over_7": true,
+    "survives_bh_0_05": true
+   }
+  ],
+  "the_pre_registered_variable": {
+   "variable": "percent_tumor_cells",
+   "p_two_sided": 0.03935,
+   "survives_unadjusted_0_05": true,
+   "survives_bonferroni_0_05_over_7": false,
+   "bh_q": 0.03935,
+   "survives_bh_0_05": true
+  },
+  "n_surviving_bonferroni": 3,
+  "n_surviving_bh": 7,
+  "honest_reading": "percent_tumor_cells is the weakest of the seven on this contrast. It clears the unadjusted 0.05 that stage 68 pre-registered for it as a single test, and that pre-registration stands. It does NOT clear a Bonferroni threshold over the seven variables stage 68 went on to report. Anyone reading the seven as a family must use the adjusted column, and the composition imbalance in this cohort rests on the other variables rather than on percent-tumour."
+ },
+ "stage_68_numbers_that_stand_unchanged": {
+  "n_tnbc": 77,
+  "n_non_tnbc": 405,
+  "n_indeterminate": 46,
+  "table_2x3": {
+   "basal_like": {
+    "TNBC": 60,
+    "non-TNBC": 19,
+    "INDETERMINATE": 9
+   },
+   "not_basal_like": {
+    "TNBC": 17,
+    "non-TNBC": 386,
+    "INDETERMINATE": 37
+   }
+  },
+  "overlap": 60,
+  "basal_not_tnbc": 19,
+  "tnbc_not_basal": 17,
+  "composition_coverage_all_seven": 528
+ },
+ "a_label_is_not_a_result": "unchanged from stage 68: this is a label and a measured proxy error, not an endpoint and not a result",
+ "what_this_stage_does_NOT_establish": [
+  "any revision to stage 68's label, cross-tabulation, join audit or fixtures - every one of those numbers stands and was re-read, not recomputed from the source store",
+  "that the composition imbalance explains or confounds any integration result in this programme; an imbalance is a reason to adjust and test",
+  "that a permutation null validates the pathologist scores; it characterises the test, not the measurement",
+  "that the Bonferroni family of seven is the right family; it is the family stage 68 created by reporting seven tests, and a reader who treats the pre-registered variable as a single test is reading stage 68's pre-registration as written",
+  "anything about cellular uptake, gene silencing or cell death; nothing was assayed and no bench experiment was performed"
+ ]
+}

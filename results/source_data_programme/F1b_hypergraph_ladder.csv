@@ -1,0 +1,8 @@
+config,n_modalities,accuracy,accuracy_sd,weighted_f1,weighted_f1_sd,macro_f1,macro_f1_sd,source_file,verified
+mRNA,1,0.8411,0.0203,0.8574,0.0217,0.837,0.0163,Supplemental_Tables.XLSX FigureS2(b),pdf_on_disk
+Methylation,1,0.76,0.022,0.773,0.0197,0.7504,0.0137,Supplemental_Tables.XLSX FigureS2(b),pdf_on_disk
+miRNA,1,0.7943,0.0081,0.7993,0.004,0.7555,0.015,Supplemental_Tables.XLSX FigureS2(b),pdf_on_disk
+mRNA + Meth,2,0.8549,0.0272,0.8619,0.0271,0.8402,0.0227,Supplemental_Tables.XLSX FigureS2(b),pdf_on_disk
+mRNA + miRNA,2,0.8457,0.0226,0.8535,0.0226,0.8316,0.0197,Supplemental_Tables.XLSX FigureS2(b),pdf_on_disk
+Meth + miRNA,2,0.7943,0.0248,0.798,0.0231,0.7751,0.0205,Supplemental_Tables.XLSX FigureS2(b),pdf_on_disk
+All Three,3,0.8583,0.0225,0.8625,0.0226,0.8411,0.0191,Supplemental_Tables.XLSX FigureS2(b),pdf_on_disk

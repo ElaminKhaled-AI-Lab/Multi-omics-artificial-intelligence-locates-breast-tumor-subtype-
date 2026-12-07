@@ -1,0 +1,777 @@
+{
+ "generated": "2026-11-22T12:39:06",
+ "stage": "26 - programme-wide criterion audit",
+ "scope": "55 json artifacts scanned, 29 carry a verdict field",
+ "what_this_is": "a mechanical FLAGGING pass against refusals 23 (and its three amendments), 27, 28 and 29. It adjudicates nothing: keyword presence is not evidence that a control was adequate, and keyword absence is not evidence that none was run. Pre-registration record 20 adjudicates.",
+ "known_limitation": "this audit cannot tell a real control from the word 'control', nor which side of a null a threshold must fall on. Every flag needs a human read, and that is the point of producing the list.",
+ "artifacts": [
+  {
+   "artifact": "00_inventory/inventory.json",
+   "n_verdict_fields": 6,
+   "verdicts": {
+    "gate0/Q1_complete_case_size/verdict": "PASS",
+    "gate0/Q2_model_class/verdict_pan_subtype": "PASS",
+    "gate0/Q2_model_class/verdict_tnbc_specific": "FAIL",
+    "gate0/Q3_aggressiveness_answerable/verdict": "FAIL",
+    "gate0/Q4_treatment_resistance_analysable/verdict": "FAIL",
+    "gate0/Q5_receptor_status_present/verdict": "FAIL"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 6,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": true,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "B: thresholds but no null distribution (refusal 23 amended)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "01_harmonise/GATE_L_VERDICT.json",
+   "n_verdict_fields": 1,
+   "verdicts": {
+    "verdict": "PASS"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 0,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "02_s_star_pilot/INDEPENDENCE_GUARD.json",
+   "n_verdict_fields": 1,
+   "verdicts": {
+    "verdict": "FAIL - the axes are the same quantity"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 0,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "04_gate_d/D3_OVERRIDE.json",
+   "n_verdict_fields": 3,
+   "verdicts": {
+    "verdict_unchanged": "FAIL",
+    "verdict_is_not_reopened_by[0]": "the CAD/COX11 estimator diagnosis (results/05_perturbseq_axis/CAD_COX11_DIAGNOSIS.md)",
+    "verdict_is_not_reopened_by[1]": "any pseudobulk sensitivity analysis, which is reported separately and is never a gate outcome"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 0,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "04_gate_d/GATE_D_VERDICT.json",
+   "n_verdict_fields": 4,
+   "verdicts": {
+    "D1/verdict": "FAIL",
+    "D2/verdict": "FAIL",
+    "D3/verdict": "FAIL",
+    "gate_D/verdict": "FAIL"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 1,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "A: thresholds but no control language (refusal 23)",
+    "B: thresholds but no null distribution (refusal 23 amended)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "high"
+  },
+  {
+   "artifact": "05_perturbseq_axis/perturbseq_axis.json",
+   "n_verdict_fields": 1,
+   "verdicts": {
+    "verdict": "FAIL"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 41,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "B: thresholds but no null distribution (refusal 23 amended)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "06_gate_d2/GATE_D2_VERDICT.json",
+   "n_verdict_fields": 3,
+   "verdicts": {
+    "mapping/verdict": "PASS",
+    "genes/verdict": "PASS",
+    "gate_D2/verdict": "PASS"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 1,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "A: thresholds but no control language (refusal 23)",
+    "B: thresholds but no null distribution (refusal 23 amended)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "high"
+  },
+  {
+   "artifact": "07_gate_x_prime/GATE_X_PRIME_VERDICT.json",
+   "n_verdict_fields": 5,
+   "verdicts": {
+    "X_prime_3/verdict": "PASS",
+    "X_prime_2/verdict": "PASS",
+    "X_prime_1/verdict": "FAIL",
+    "X_prime_4/verdict": "PASS",
+    "gate_X_prime/verdict": "FAIL"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 4,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "B: thresholds but no null distribution (refusal 23 amended)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "09_gate_x_double_prime/GATE_X2_VERDICT.json",
+   "n_verdict_fields": 5,
+   "verdicts": {
+    "strict_entry/verdict": "APPLIED",
+    "X2_1/verdict": "PASS",
+    "X2_2/verdict": "PASS",
+    "X2_3/verdict": "PASS",
+    "gate_X_double_prime/verdict": "PASS"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 5,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "B: thresholds but no null distribution (refusal 23 amended)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "10_gate_x/GATE_X_VERDICT.json",
+   "n_verdict_fields": 7,
+   "verdicts": {
+    "X_1/verdict": "DIAGNOSTIC",
+    "X_2/verdict": "PASS",
+    "X_3/verdict": "PASS",
+    "X_4/verdict": "PASS",
+    "X_5/verdict": "FAIL",
+    "X_6/verdict": "PASS",
+    "gate_X/verdict": "FAIL"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 11,
+   "D_nonfinite_or_null_leaves": 1,
+   "D_examples": [
+    "X_4/spearman/guide_multitarget_mean"
+   ],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "B: thresholds but no null distribution (refusal 23 amended)",
+    "D: 1 non-finite/null leaves (refusal 29)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "high"
+  },
+  {
+   "artifact": "11_gate_x_restricted/GATE_XR_VERDICT.json",
+   "n_verdict_fields": 9,
+   "verdicts": {
+    "XR_2/verdict": "PASS",
+    "XR_3/verdict": "PASS",
+    "XR_4/verdict": "PASS",
+    "XR_5_paralogue/verdict": "NOT APPLICABLE BY CONSTRUCTION",
+    "XR_5_paralogue/gate_X_X5_result/verdict": "FAIL",
+    "XR_6/verdict": "PASS",
+    "XR_class_size/verdict": "PASS",
+    "XR_calibration_stability/verdict": "FAIL"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 8,
+   "D_nonfinite_or_null_leaves": 1,
+   "D_examples": [
+    "XR_4/spearman/guide_multitarget_mean/spearman"
+   ],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": true,
+   "flags": [
+    "A: thresholds but no control language (refusal 23)",
+    "B: thresholds but no null distribution (refusal 23 amended)",
+    "D: 1 non-finite/null leaves (refusal 29)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "high"
+  },
+  {
+   "artifact": "11_gate_x_restricted/READJUDICATION.json",
+   "n_verdict_fields": 3,
+   "verdicts": {
+    "original_verdict/verdict": "FAIL",
+    "successor/verdict": "PASS",
+    "re_adjudicated_verdict": "PASS on substantive criteria"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 0,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": true,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "E: no endpoint-admissibility statement (refusal 27)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "13_gate_x_calibration/GATE_XC_VERDICT.json",
+   "n_verdict_fields": 7,
+   "verdicts": {
+    "XC_4/hart_scheme/verdict": "PASS",
+    "XC_4/not_expressed_scheme/verdict": "PASS",
+    "XC_4/verdict": "PASS",
+    "XC_1/verdict": "PASS",
+    "XC_2/verdict": "PASS",
+    "XC_3/verdict": "PASS",
+    "gate_X_C/verdict": "PASS"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 9,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "A: thresholds but no control language (refusal 23)",
+    "B: thresholds but no null distribution (refusal 23 amended)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "high"
+  },
+  {
+   "artifact": "15_gate_xc2_xp/GATE_XC2_XP_VERDICT.json",
+   "n_verdict_fields": 6,
+   "verdicts": {
+    "XC2_1/verdict": "PASS",
+    "XC2_2/verdict": "PASS",
+    "XC2_3/verdict": "PASS",
+    "gate_X_C2/verdict": "PASS",
+    "XP_2/verdict": "FAIL",
+    "gate_X_P/verdict": "FAIL"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 8,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "17_g5_label/G5_LABEL_VERIFICATION.json",
+   "n_verdict_fields": 10,
+   "verdicts": {
+    "fitness_checks[0]/verdict": "PASS",
+    "fitness_checks[1]/verdict": "PASS",
+    "fitness_checks[2]/verdict": "PASS",
+    "fitness_checks[3]/verdict": "PASS",
+    "fitness_checks[4]/verdict": "FAIL",
+    "fitness_checks[5]/verdict": "PASS",
+    "fitness_checks[6]/verdict": "PASS",
+    "fitness_checks[7]/verdict": "PASS"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 0,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": true,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "18_gate_c/GATE_C_VERDICT.json",
+   "n_verdict_fields": 7,
+   "verdicts": {
+    "gate_C_E1/CC_1/verdict": "FAIL",
+    "gate_C_E1/CC_2/verdict": "PASS",
+    "gate_C_E1/verdict": "FAIL",
+    "gate_C_E2/CC_1/verdict": "PASS",
+    "gate_C_E2/CC_2/verdict": "LEAK - NO VERDICT ISSUED",
+    "gate_C_E2/verdict": "NO VERDICT (pipeline leaks)",
+    "AMENDMENT_2026-11-22_record_15/E2_verdict": "NO VERDICT stands."
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 4,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": true,
+   "G_marked_superseded": false,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "19_g5_identity/G5_IDENTITY.json",
+   "n_verdict_fields": 4,
+   "verdicts": {
+    "G5_1_coverage/verdict": "PASS",
+    "G5_2_label_identity/verdict": "PASS",
+    "G5_3_restriction_rule/verdict": "FAIL",
+    "G5/verdict": "STILL OPEN"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 0,
+   "D_nonfinite_or_null_leaves": 1,
+   "D_examples": [
+    "G5_3_restriction_rule/identified_rule"
+   ],
+   "E_admissibility_language": true,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "D: 1 non-finite/null leaves (refusal 29)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "high"
+  },
+  {
+   "artifact": "20_gate_c_amended/GATE_C_VERDICT.json",
+   "n_verdict_fields": 3,
+   "verdicts": {
+    "gate_C_E1/CC_1/verdict": "FAIL",
+    "gate_C_E1/CC_2/verdict": "PASS",
+    "gate_C_E1/verdict": "FAIL"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 3,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": true,
+   "G_marked_superseded": false,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "21_cc1_admissibility/CC1_ADMISSIBILITY.json",
+   "n_verdict_fields": 1,
+   "verdicts": {
+    "changes_no_verdict": "stage 20's Gate C E1 FAIL stands unchanged"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": false,
+   "C_threshold_keys": 1,
+   "D_nonfinite_or_null_leaves": 1,
+   "D_examples": [
+    "A3_footprint_ablation/levels[4]/auroc"
+   ],
+   "E_admissibility_language": true,
+   "F_resolution_language": false,
+   "G_has_amendment": true,
+   "G_marked_superseded": true,
+   "flags": [
+    "B: thresholds but no null distribution (refusal 23 amended)",
+    "D: 1 non-finite/null leaves (refusal 29)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "high"
+  },
+  {
+   "artifact": "22_gate_cs_power/GATE_CS_POWER.json",
+   "n_verdict_fields": 5,
+   "verdicts": {
+    "states_no_verdict": "this script fixes no criterion and licenses nothing; it exists so that refusal 23 (amended) can be satisfied b",
+    "N3_instrument_validation/verdict": "DISAGREES - the estimator is not usable",
+    "AMENDMENT_1_instrument_validation_was_a_bad_test/why_that_verdict_was_wrong": "the comparison fitted lifelines at its DEFAULT precision 1e-7, whose own partial-likelihood gradient norm is 1",
+    "AMENDMENT_1_instrument_validation_was_a_bad_test/corrected_validation/verdict": "AGREES",
+    "AMENDMENT_1_instrument_validation_was_a_bad_test/corrected_verdict": "AGREES"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 0,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": true,
+   "G_marked_superseded": true,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "22c_gate_cs_power_corrected/GATE_CS_POWER.json",
+   "n_verdict_fields": 2,
+   "verdicts": {
+    "states_no_verdict": "this script fixes no criterion and licenses nothing; it exists so that refusal 23 (amended) can be satisfied b",
+    "N3_instrument_validation/verdict": "AGREES"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 0,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": true,
+   "G_marked_superseded": true,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "22c_gate_cs_power_corrected/GATE_CS_POWER_CONCAT_FIXED.json",
+   "n_verdict_fields": 1,
+   "verdicts": {
+    "instrument_validation/verdict": "AGREES"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 0,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": true,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "22c_gate_cs_power_corrected/GATE_CS_POWER_FIXED_WIDTH.json",
+   "n_verdict_fields": 1,
+   "verdicts": {
+    "instrument_validation/verdict": "AGREES"
+   },
+   "A_has_control_language": false,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 0,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "23_gate_cs/GATE_CS_VERDICT.json",
+   "n_verdict_fields": 6,
+   "verdicts": {
+    "CS_0_admissibility/verdict": "ADMISSIBLE",
+    "CS_1_resolution/verdict": "RESOLVED",
+    "CS_2_model_class/verdict": "FAIL",
+    "CS_3_power_declaration/instrument_validation_in_this_run/verdict": "AGREES",
+    "CS_3_power_declaration/instrument_validation_in_the_null_run/verdict": "AGREES",
+    "gate_C_S/verdict": "FAIL"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 23,
+   "D_nonfinite_or_null_leaves": 1,
+   "D_examples": [
+    "CS_2_model_class/fit_diagnostics/B0_degenerate_kmeans/max_abs_coef"
+   ],
+   "E_admissibility_language": true,
+   "F_resolution_language": true,
+   "G_has_amendment": true,
+   "G_marked_superseded": true,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)",
+    "D: 1 non-finite/null leaves (refusal 29)"
+   ],
+   "priority": "high"
+  },
+  {
+   "artifact": "23_gate_cs_first_run/GATE_CS_VERDICT.json",
+   "n_verdict_fields": 7,
+   "verdicts": {
+    "CS_0_admissibility/verdict": "ADMISSIBLE",
+    "CS_1_resolution/verdict": "RESOLVED",
+    "CS_2_model_class/verdict": "FAIL",
+    "CS_3_power_declaration/instrument_validation_in_this_run/verdict": "AGREES",
+    "CS_3_power_declaration/instrument_validation_in_the_null_run/verdict": "AGREES",
+    "gate_C_S/verdict": "FAIL",
+    "AMENDMENT_1_superseded_by_the_second_run/verdict_unchanged": "FAIL. It rests on RPPA alone 0.6762 and methylation alone 0.6489 against the single-modality bar 0.6243, none "
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 17,
+   "D_nonfinite_or_null_leaves": 1,
+   "D_examples": [
+    "CS_2_model_class/baselines/B3_concat_ridge_cox"
+   ],
+   "E_admissibility_language": true,
+   "F_resolution_language": true,
+   "G_has_amendment": true,
+   "G_marked_superseded": true,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)",
+    "D: 1 non-finite/null leaves (refusal 29)"
+   ],
+   "priority": "high"
+  },
+  {
+   "artifact": "23_gate_cs_second_run/GATE_CS_VERDICT.json",
+   "n_verdict_fields": 7,
+   "verdicts": {
+    "CS_0_admissibility/verdict": "ADMISSIBLE",
+    "CS_1_resolution/verdict": "RESOLVED",
+    "CS_2_model_class/verdict": "FAIL",
+    "CS_3_power_declaration/instrument_validation_in_this_run/verdict": "AGREES",
+    "CS_3_power_declaration/instrument_validation_in_the_null_run/verdict": "AGREES",
+    "gate_C_S/verdict": "FAIL",
+    "AMENDMENT_1_superseded_by_the_final_run/verdict_rests_on": "RPPA alone 0.6762 and methylation alone 0.6489 against the single-modality bar 0.6243, and the concatenation a"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 20,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": true,
+   "F_resolution_language": true,
+   "G_has_amendment": true,
+   "G_marked_superseded": true,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "24_xe_criterion_control/XE_CRITERION_CONTROL.json",
+   "n_verdict_fields": 2,
+   "verdicts": {
+    "changes_no_verdict": "True",
+    "verdict_on_the_criterion/verdict": "VOID - the association is arithmetically forced by the contrast's own definition and cannot collapse, so the c"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 2,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": false,
+   "F_resolution_language": false,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)",
+    "E: no endpoint-admissibility statement (refusal 27)",
+    "F: no resolution statement or positive control (refusal 28)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "25_gate_xe/GATE_XE_VERDICT.json",
+   "n_verdict_fields": 5,
+   "verdicts": {
+    "XE_5_admissibility/verdict": "ADMISSIBLE",
+    "XE_4_resolution/verdict": "RESOLVED",
+    "XE_1_class_survival/verdict": "NO VERDICT (the 0.80 bar lies BELOW the null's range [0.8372, 0.8505], so a count-matched random entry rule wo",
+    "XE_3_precision_prediction/verdict": "PASS",
+    "gate_X_E/verdict": "NO VERDICT on the verdict criterion (XE-1 had no power); the substantive findings are XE-2, XE-3, XE-4 and XE-"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 11,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": true,
+   "F_resolution_language": true,
+   "G_has_amendment": false,
+   "G_marked_superseded": false,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)"
+   ],
+   "priority": "medium"
+  },
+  {
+   "artifact": "25_gate_xe_first_run/GATE_XE_VERDICT.json",
+   "n_verdict_fields": 5,
+   "verdicts": {
+    "XE_5_admissibility/verdict": "ADMISSIBLE",
+    "XE_4_resolution/verdict": "RESOLVED",
+    "XE_1_class_survival/verdict": "PASS",
+    "XE_3_precision_prediction/verdict": "PASS",
+    "gate_X_E/verdict": "PASS"
+   },
+   "A_has_control_language": true,
+   "B_has_null_distribution": true,
+   "C_threshold_keys": 11,
+   "D_nonfinite_or_null_leaves": 0,
+   "D_examples": [],
+   "E_admissibility_language": true,
+   "F_resolution_language": true,
+   "G_has_amendment": true,
+   "G_marked_superseded": true,
+   "flags": [
+    "C: has a null - needs a human read for WHICH SIDE the threshold falls on (refusal 23 third amendment)"
+   ],
+   "priority": "medium"
+  }
+ ],
+ "summary_by_priority": {
+  "high": [
+   "04_gate_d/GATE_D_VERDICT.json",
+   "06_gate_d2/GATE_D2_VERDICT.json",
+   "10_gate_x/GATE_X_VERDICT.json",
+   "11_gate_x_restricted/GATE_XR_VERDICT.json",
+   "13_gate_x_calibration/GATE_XC_VERDICT.json",
+   "19_g5_identity/G5_IDENTITY.json",
+   "21_cc1_admissibility/CC1_ADMISSIBILITY.json",
+   "23_gate_cs/GATE_CS_VERDICT.json",
+   "23_gate_cs_first_run/GATE_CS_VERDICT.json"
+  ],
+  "medium": [
+   "00_inventory/inventory.json",
+   "01_harmonise/GATE_L_VERDICT.json",
+   "02_s_star_pilot/INDEPENDENCE_GUARD.json",
+   "04_gate_d/D3_OVERRIDE.json",
+   "05_perturbseq_axis/perturbseq_axis.json",
+   "07_gate_x_prime/GATE_X_PRIME_VERDICT.json",
+   "09_gate_x_double_prime/GATE_X2_VERDICT.json",
+   "11_gate_x_restricted/READJUDICATION.json",
+   "15_gate_xc2_xp/GATE_XC2_XP_VERDICT.json",
+   "17_g5_label/G5_LABEL_VERIFICATION.json",
+   "18_gate_c/GATE_C_VERDICT.json",
+   "20_gate_c_amended/GATE_C_VERDICT.json",
+   "22_gate_cs_power/GATE_CS_POWER.json",
+   "22c_gate_cs_power_corrected/GATE_CS_POWER.json",
+   "22c_gate_cs_power_corrected/GATE_CS_POWER_CONCAT_FIXED.json",
+   "22c_gate_cs_power_corrected/GATE_CS_POWER_FIXED_WIDTH.json",
+   "23_gate_cs_second_run/GATE_CS_VERDICT.json",
+   "24_xe_criterion_control/XE_CRITERION_CONTROL.json",
+   "25_gate_xe/GATE_XE_VERDICT.json",
+   "25_gate_xe_first_run/GATE_XE_VERDICT.json"
+  ]
+ }
+}

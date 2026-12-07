@@ -1,0 +1,45 @@
+Added 2026-11-25 after the fact, and additive only: DUPLEX_ARM0.json and
+DUPLEX_ARM0.md in this directory are untouched and their digest is unchanged
+(sha256[:16] of the JSON body = 5e54a80befbc9891).
+
+Instrument that produced this artifact (filter stack "prereg"):
+  code/_frozen/43_duplex_design.prereg.py
+  sha256[:16] = bee3c91bfeea3778   (verified to match, 2026-11-25)
+
+This artifact predates the `stack` field and carries `tag: arm0` instead, and it
+predates the `code_sha256_16` field entirely, which is why the digest above is
+recorded here rather than inside the JSON. Stacks from a3 onward copy their own
+source into their output directory, so this file is not needed for them
+(refusal 60, amendment A3.4).
+
+Result: ZERO admissible sites for all three G8 Arm 0 calibration genes under the
+pre-registered eleven-rule conjunction. That FAIL is a measurement of the design
+space and it stands; it is not superseded by any later stack.
+
+--- ADDED 2026-11-25 after an adversarial review of this stage, additive only ---
+
+TWO CORRECTIONS ABOUT THIS ARTIFACT. DUPLEX_ARM0.json is untouched and its digest
+is still 5e54a80befbc9891.
+
+1. ITS OWN RULE TABLE MISDESCRIBES THIS RUN. The entry for `scf_below_median` says
+   the seed-complement count "is used only to rank candidates within this run".
+   This run used it as an ADMISSION CUT, and it removed 20 sites for RPL9, 9 for
+   RPS14 and 4 for ALDOA. The artifact is immutable, so the correction lives here.
+   The sentence was correct about what refusal 58 LICENSES and wrong about what
+   the code did - which is the gap A1.1 later closed by making it ranking-only in
+   fact as well as in prose.
+
+2. THE FIGURES QUOTED FOR THIS RUN ARE NOW REPRODUCIBLE. This artifact records
+   only `candidate_sites_examined` and `admissible_candidates`; the per-rule
+   attrition table was added to the instrument at stack a2. So the counts 457 of
+   483, 350 of 360 and 989 of 999, quoted in ARCHITECTURE.md refusal 59, in
+   DECISION_LOG.md and in the version-line narrative, came from a scratch
+   re-derivation that never entered the repository - a dangling figure, the same
+   defect refusal 60 names for a dangling code digest.
+
+   PREREG_ATTRITION.json in this directory (digest 96b9aaa39b89d2e3) re-derives
+   them by importing the frozen pre-registered instrument and applying its own
+   rules in its own order. It confirms them exactly, and adds the number that
+   matters more: only 6, 1 and 1 sites respectively ever REACHED the specificity
+   stage, and every one of them was removed there. 457 is the six compositional
+   rules; 477 were gone before specificity once the seed cut is included.

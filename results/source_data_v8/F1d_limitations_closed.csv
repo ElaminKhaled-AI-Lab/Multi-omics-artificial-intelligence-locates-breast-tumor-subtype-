@@ -1,0 +1,8 @@
+id,limitation,stage,state,outcome,key_number
+L1,one cohort; no external validation of the arms that matter,"80, 80r",answered,FAIL on both bars at 1756 external patients,1
+L2,"the endpoint is expression-derived, so expression is circular",82,answered,PARTIAL,0.0171
+L3,the label-free filter sees the whole cohort,81,answered,PASS,0.0019
+L4,the triple-negative count is a lower bound,83,answered,replaced by a two-sided interval,123
+L5,the screen is not an alignment,84,partly answered,PASS,208
+L6,the half-maximal guard is uncertified,85,answered,NOT_CERTIFIED,0.0742
+L7,the census did not reach every index,86,partly answered,"one route added, five still unreachable",3

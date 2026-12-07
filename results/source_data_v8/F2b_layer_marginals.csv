@@ -1,0 +1,7 @@
+layer,n_patients,fraction_of_base
+Transcriptome,1095,0.9973
+DNA Methylation,782,0.7122
+Copy Number,1060,0.9654
+Somatic Mutation,969,0.8825
+MicroRNA,1078,0.9818
+Protein Array,881,0.8024

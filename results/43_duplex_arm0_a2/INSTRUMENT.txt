@@ -1,0 +1,21 @@
+Added 2026-11-25 after the fact, and additive only: DUPLEX_ARM0.json and
+DUPLEX_ARM0.md in this directory are untouched (sha256[:16] of the JSON body =
+be35ceaa2ad8d6b7).
+
+Instrument that produced this artifact (filter stack "a2"):
+  code/_frozen/43_duplex_design.a2.py
+  sha256[:16] = 9563958092843ba8, VERIFIED to equal the artifact's own
+  code_sha256_16 field.
+
+**WARNING, and the reason this file exists for a2:** this stack's five RPL9
+duplexes each occur in exactly 1 of that gene's 7 protein-coding isoforms, because
+all five lie beyond the stop codon at 771 in the 3' untranslated region - while the
+artifact records `isoform_complete: true` for each of them, the criterion being a
+tautology at isoform tier 2, where RPL9's requirement set reduces to the scaffold
+transcript itself. A duplex silencing one isoform of seven is not a knockdown
+reagent for the gene.
+
+**Do not order this stack's RPL9 duplexes.** Its RPS14 duplexes are unaffected:
+all three occur in all 5 protein-coding isoforms, at isoform tier 1. The artifact
+stands as the record of the defect (refusals 23 and 59), and stack a3 supersedes
+its RPL9 selection by reporting measured isoform coverage and ranking on it.

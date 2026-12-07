@@ -1,0 +1,12 @@
+duplex_id,gene,role,isoforms_covered,isoforms_in_gene,gene_maximum_achieved_by_any_duplex,at_gene_maximum,gc_fraction,longest_homopolymer_run,seed_complement_count_whole_transcriptome,target_site_start,target_site_end,search_space_tier,isoform_tier,source_file,source
+ARM0-RPL9-01,RPL9,primary,7,7,7,True,0.4211,3,67599,399,417,A,1,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours
+ARM0-RPL9-02,RPL9,primary,7,7,7,True,0.4211,3,76407,652,670,A,1,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours
+ARM0-RPL9-03,RPL9,primary,7,7,7,True,0.4211,2,125582,720,738,A,1,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours
+ARM0-RPL9-04,RPL9,reserve,7,7,7,True,0.4737,3,219782,602,620,A,1,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours
+ARM0-RPS14-01,RPS14,primary,5,5,5,True,0.4737,3,125510,346,364,A,1,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours
+ARM0-RPS14-02,RPS14,primary,5,5,5,True,0.4211,3,140492,295,313,A,1,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours
+ARM0-RPS14-03,RPS14,primary,5,5,5,True,0.4737,3,119722,506,524,A,1,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours
+ARM0-ALDOA-01,ALDOA,primary,12,13,12,True,0.4737,2,121441,536,554,A,2,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours
+ARM0-ALDOA-02,ALDOA,primary,12,13,12,True,0.3684,3,102995,593,611,A,2,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours
+ARM0-ALDOA-03,ALDOA,primary,11,13,12,False,0.4737,2,208994,753,771,A,2,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours
+ARM0-ALDOA-04,ALDOA,reserve,9,13,12,False,0.4737,3,12475,813,831,A,2,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours

@@ -1,0 +1,206 @@
+{
+ "generated": "2026-11-22T10:49:42",
+ "stage": "21 - CC-1 admissibility audit",
+ "question": "could CC-1 have returned PASS on endpoint E1?",
+ "criteria_and_expectations_fixed_before_computation": true,
+ "changes_no_verdict": "stage 20's Gate C E1 FAIL stands unchanged",
+ "gates": {
+  "cc1_pass_if_best_simple_auroc_below": 0.8,
+  "variance_prefilter_per_modality": 5000,
+  "univariate_top_per_modality": 500,
+  "a1_signal_levels": [
+   0.0,
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   4.0
+  ],
+  "a2_flip_fractions": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5
+  ],
+  "a3_ablation_k": [
+   0,
+   50,
+   200,
+   1000,
+   5000
+  ],
+  "a4_centroid_genes": 50,
+  "seed": 20261122
+ },
+ "E1": {
+  "positives": 88,
+  "evaluable": 528,
+  "prevalence": 0.1667,
+  "label_source": "verified PanCanAtlas TCGASubtype.20170308 (G5 closed)"
+ },
+ "A1_power_control": {
+  "design": "y ~ Bernoulli(sigmoid(a*z + c)), z a projection of expression on a fixed random direction, c solved for E1's prevalence; CC-1 applied unchanged",
+  "pre_stated_expectation": "PASS at a=0, FAIL at a=4",
+  "levels": [
+   {
+    "signal_a": 0.0,
+    "positives": 95,
+    "best_simple_auroc": 0.5025,
+    "CC_1": "PASS"
+   },
+   {
+    "signal_a": 0.25,
+    "positives": 87,
+    "best_simple_auroc": 0.4355,
+    "CC_1": "PASS"
+   },
+   {
+    "signal_a": 0.5,
+    "positives": 85,
+    "best_simple_auroc": 0.5833,
+    "CC_1": "PASS"
+   },
+   {
+    "signal_a": 1.0,
+    "positives": 87,
+    "best_simple_auroc": 0.4866,
+    "CC_1": "PASS"
+   },
+   {
+    "signal_a": 2.0,
+    "positives": 74,
+    "best_simple_auroc": 0.759,
+    "CC_1": "PASS"
+   },
+   {
+    "signal_a": 4.0,
+    "positives": 90,
+    "best_simple_auroc": 0.7987,
+    "CC_1": "PASS"
+   }
+  ],
+  "cc1_can_return_pass": true,
+  "reading": "CC-1 is NOT an arithmetic identity: it returns PASS for weak labels and FAIL for strong ones. Its defect on E1 is therefore not its threshold."
+ },
+ "A2_feature_derived_label": {
+  "design": "y = indicator(z above its (1-prevalence) quantile), a DETERMINISTIC function of the expression matrix, then a fraction of labels flipped at random",
+  "pre_stated_expectation": "CC-1 does not pass until the label is heavily corrupted",
+  "levels": [
+   {
+    "flip_fraction": 0.0,
+    "positives": 88,
+    "best_simple_auroc": 0.8376,
+    "CC_1": "FAIL"
+   },
+   {
+    "flip_fraction": 0.1,
+    "positives": 117,
+    "best_simple_auroc": 0.6852,
+    "CC_1": "PASS"
+   },
+   {
+    "flip_fraction": 0.2,
+    "positives": 152,
+    "best_simple_auroc": 0.5973,
+    "CC_1": "PASS"
+   },
+   {
+    "flip_fraction": 0.3,
+    "positives": 200,
+    "best_simple_auroc": 0.5039,
+    "CC_1": "PASS"
+   },
+   {
+    "flip_fraction": 0.4,
+    "positives": 237,
+    "best_simple_auroc": 0.5096,
+    "CC_1": "PASS"
+   },
+   {
+    "flip_fraction": 0.5,
+    "positives": 262,
+    "best_simple_auroc": 0.4614,
+    "CC_1": "PASS"
+   }
+  ],
+  "smallest_flip_fraction_at_which_cc1_passes": 0.1,
+  "reading": "a label that is a function of an offered modality must be corrupted by 10% random label noise before CC-1 can pass"
+ },
+ "A3_footprint_ablation": {
+  "design": "expression-alone ENET with the k most label-associated features removed inside the training fold before the usual top-500 selection",
+  "levels": [
+   {
+    "dropped_top_k": 0,
+    "auroc": 0.997,
+    "CC_1": "FAIL"
+   },
+   {
+    "dropped_top_k": 50,
+    "auroc": 0.9958,
+    "CC_1": "FAIL"
+   },
+   {
+    "dropped_top_k": 200,
+    "auroc": 0.9972,
+    "CC_1": "FAIL"
+   },
+   {
+    "dropped_top_k": 1000,
+    "auroc": 0.9927,
+    "CC_1": "FAIL"
+   },
+   {
+    "dropped_top_k": 5000,
+    "auroc": null,
+    "CC_1": "FAIL"
+   }
+  ]
+ },
+ "A4_centroid_reconstruction": {
+  "design": "two centroids on the top-50 in-fold-selected genes, held-out patients scored by correlation difference",
+  "auroc": 0.9624,
+  "reading": "this is the shape of a PAM50 call; a high value means E1 is an expression summary rather than an independent clinical fact"
+ },
+ "A5_admissibility_statistic": {
+  "stage20_single_modality_aurocs": {
+   "B2_single_expression": 0.9971,
+   "B2_single_methylation": 0.9942,
+   "B2_single_cnv": 0.878,
+   "B2_single_mutation": 0.8501,
+   "B2_single_mirna": 0.9874,
+   "B2_single_rppa": 0.9882
+  },
+  "max_single_modality_auroc": 0.9971,
+  "modalities_at_or_above_0_95": [
+   "B2_single_expression",
+   "B2_single_methylation",
+   "B2_single_mirna",
+   "B2_single_rppa"
+  ],
+  "proposal_for_pre_registration": "an endpoint is INADMISSIBLE to a model-class gate when any single offered modality alone reaches an AUROC at which A2 shows CC-1 can no longer return PASS. The pre-registration record decides; this script only measures.",
+  "E2_note": "E2 (overall survival) is not derived from any omics layer and is admissible in principle. Its defect, measured at stage 18b, is power, not admissibility."
+ },
+ "AMENDMENT_1_nan_reported_as_FAIL": {
+  "type": "additive correction; no verdict changed",
+  "where": "A3_footprint_ablation, dropped_top_k = 5000",
+  "what_happened": "every prefiltered feature was removed, so there was no model and no AUROC. The verdict helper returns FAIL on a non-finite value, so the artifact printed 'CC-1 FAIL' where there was nothing to judge.",
+  "correct_status": "NO VALUE. The A3 reading rests on the k = 0 to 1000 rows (0.9970, 0.9958, 0.9972, 0.9927), which are unaffected.",
+  "ruled_by": "pre-registration record 17, ruling 6"
+ },
+ "AMENDMENT_2_A2_construction_superseded": {
+  "type": "additive correction; A2 is NOT withdrawn",
+  "what_was_wrong": "A2 built its 'label derived from the features' as the indicator of a RANDOM direction in the 5000-dimensional expression space. That is a function of the features but a poorly learnable one - 0.8376 with no corruption at all - so A2 under-instantiated the mechanism it was written to test.",
+  "superseded_by": "stage 21b (CC1_ADMISSIBILITY_A2B.json), which builds the label as a COHERENT axis of the expression matrix, the shape a PAM50 call actually has: 0.9742 and 0.9759 uncorrupted, CC-1 FAIL, and PASS only from 10% random label flips onward.",
+  "A2_numbers_stand": true,
+  "ruled_by": "pre-registration record 17, ruling 7"
+ },
+ "AMENDMENT_3_reading": {
+  "type": "additive; records what the pre-registration record made of this stage",
+  "ruling_1": "CC-1 has power and its threshold is sound; it returned PASS at every synthetic signal level tested, so it is not an arithmetic identity and the 0.80 bar may not be moved.",
+  "ruling_2": "Endpoint E1 was INADMISSIBLE to Gate C. PC1 of the label-free expression matrix separates basal-like at AUROC 0.9897 with no label and no model; the label survives removal of its 1000 most associated features at 0.9927; a 50-gene centroid reproduces it at 0.9624. No transformation available to the gate could have made the simple baseline fail.",
+  "ruling_3": "The Gate C E1 FAIL verdict STANDS and no architecture may be claimed for subtype calling. What is withdrawn is the inference that this bears on whether integration helps.",
+  "session": "preregistration/record-17.md"
+ }
+}

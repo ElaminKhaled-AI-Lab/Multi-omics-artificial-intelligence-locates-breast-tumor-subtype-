@@ -1,0 +1,2191 @@
+{
+ "stage": 56,
+ "title": "the matched-budget arm: the five-class deficit at matched total dimensionality",
+ "generated_utc": "2026-11-27T02:52:41+00:00",
+ "code_file": "code/56_matched_budget.py",
+ "code_sha256_16": "395cf9caab37638e",
+ "code_copy_beside_this_artifact": "56_matched_budget.py",
+ "prereg": {
+  "spec": "docs/STAGE_56_SPEC.md",
+  "spec_sha256_16": "099721ed14326506",
+  "authorised_by": "preregistration/record-29.md Ruling 9",
+  "prereg_record_sha256_16": "b3cc9abe2fa7b2e0",
+  "written_before_this_stage_ran": true
+ },
+ "declared_bar_verbatim": "The budget reading is supported if Arm T at b = 3000 falls to within twice the across-draw spread of Arm T at the matching budget of 0.8428 - that is, if the transcriptome alone, given 3,000 of its own features, loses the deficit too. The allocation reading is supported if Arm P or Arm E at b = 500 recovers to within twice that spread of Arm T at b = 500, while Arm T at b = 3000 does not fall. Both supported is reported as both, with no ranking. Neither supported means dimensionality at matched budget does not explain the deficit, and stage 55's dimensional reading is then restricted to the permuted-column construction that produced it.",
+ "what_this_stage_does_NOT_establish": [
+  "that any arm is preferable to any other",
+  "that any feature budget is right or wrong; a budget is a design choice and this stage measures what the choice is worth, not what it should be",
+  "that the pattern would hold on another cohort, estimator, endpoint or selection statistic",
+  "anything about the quantity this programme bars; it is absent here under every wording",
+  "that the RPPA panel is anything other than a 487-antibody reverse-phase array",
+  "that any experiment on cells was performed; no reagent exists and nothing was assayed"
+ ],
+ "prereg_constants": {
+  "layers": [
+   "expression",
+   "methylation",
+   "cnv",
+   "mutation",
+   "mirna",
+   "rppa"
+  ],
+  "variance_prefilter_per_modality": 5000,
+  "total_budgets": [
+   500,
+   1000,
+   2000,
+   3000
+  ],
+  "arms": {
+   "T": "transcriptome at total budget b",
+   "P": "pooled-selection concatenation at total budget b",
+   "E": "equal-allocation concatenation, floor(b/6) per layer"
+  },
+  "n_draws_protocol_A": 20,
+  "protocol_A_seed_base": 20261124,
+  "max_iter": 20000,
+  "fixtures": {
+   "arm_T_budget_500_site_grouped": 0.8958,
+   "arm_E_budget_3000_site_grouped": 0.8428,
+   "source": "results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json"
+  },
+  "c56_2_permuted_anchor_from_stage_55": 0.8295,
+  "c56_1_vacuity_threshold_expression_share": 0.9,
+  "blas_threads": "1"
+ },
+ "arms": {
+  "protocol_B_site_grouped": {
+   "T": {
+    "b_500": {
+     "accuracy": 0.8958,
+     "macro_f1": 0.8094,
+     "n_scored": 528
+    },
+    "b_1000": {
+     "accuracy": 0.8996,
+     "macro_f1": 0.8316,
+     "n_scored": 528
+    },
+    "b_2000": {
+     "accuracy": 0.892,
+     "macro_f1": 0.8183,
+     "n_scored": 528
+    },
+    "b_3000": {
+     "accuracy": 0.8845,
+     "macro_f1": 0.8135,
+     "n_scored": 528
+    }
+   },
+   "P": {
+    "b_500": {
+     "accuracy": 0.9053,
+     "macro_f1": 0.8488,
+     "n_scored": 528,
+     "detail": {
+      "per_fold_composition": [
+       {
+        "expression": 296,
+        "methylation": 192,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 8,
+        "rppa": 3
+       },
+       {
+        "expression": 286,
+        "methylation": 203,
+        "cnv": 0,
+        "mutation": 0,
+        "mirna": 8,
+        "rppa": 3
+       },
+       {
+        "expression": 297,
+        "methylation": 192,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 6,
+        "rppa": 4
+       },
+       {
+        "expression": 302,
+        "methylation": 185,
+        "cnv": 0,
+        "mutation": 0,
+        "mirna": 9,
+        "rppa": 4
+       },
+       {
+        "expression": 305,
+        "methylation": 181,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 9,
+        "rppa": 4
+       }
+      ],
+      "summed_composition": {
+       "expression": 1486,
+       "methylation": 953,
+       "cnv": 0,
+       "mutation": 3,
+       "mirna": 40,
+       "rppa": 18
+      },
+      "expression_share_of_selected": 0.5944
+     }
+    },
+    "b_1000": {
+     "accuracy": 0.8864,
+     "macro_f1": 0.8342,
+     "n_scored": 528,
+     "detail": {
+      "per_fold_composition": [
+       {
+        "expression": 600,
+        "methylation": 364,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 26,
+        "rppa": 9
+       },
+       {
+        "expression": 581,
+        "methylation": 384,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 25,
+        "rppa": 9
+       },
+       {
+        "expression": 592,
+        "methylation": 379,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 19,
+        "rppa": 9
+       },
+       {
+        "expression": 607,
+        "methylation": 363,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 20,
+        "rppa": 9
+       },
+       {
+        "expression": 609,
+        "methylation": 350,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 29,
+        "rppa": 11
+       }
+      ],
+      "summed_composition": {
+       "expression": 2989,
+       "methylation": 1840,
+       "cnv": 0,
+       "mutation": 5,
+       "mirna": 119,
+       "rppa": 47
+      },
+      "expression_share_of_selected": 0.5978
+     }
+    },
+    "b_2000": {
+     "accuracy": 0.8826,
+     "macro_f1": 0.8336,
+     "n_scored": 528,
+     "detail": {
+      "per_fold_composition": [
+       {
+        "expression": 1130,
+        "methylation": 763,
+        "cnv": 10,
+        "mutation": 1,
+        "mirna": 76,
+        "rppa": 20
+       },
+       {
+        "expression": 1098,
+        "methylation": 801,
+        "cnv": 9,
+        "mutation": 1,
+        "mirna": 69,
+        "rppa": 22
+       },
+       {
+        "expression": 1120,
+        "methylation": 799,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 60,
+        "rppa": 20
+       },
+       {
+        "expression": 1137,
+        "methylation": 753,
+        "cnv": 12,
+        "mutation": 1,
+        "mirna": 75,
+        "rppa": 22
+       },
+       {
+        "expression": 1123,
+        "methylation": 752,
+        "cnv": 17,
+        "mutation": 1,
+        "mirna": 85,
+        "rppa": 22
+       }
+      ],
+      "summed_composition": {
+       "expression": 5608,
+       "methylation": 3868,
+       "cnv": 48,
+       "mutation": 5,
+       "mirna": 365,
+       "rppa": 106
+      },
+      "expression_share_of_selected": 0.5608
+     }
+    },
+    "b_3000": {
+     "accuracy": 0.8826,
+     "macro_f1": 0.8315,
+     "n_scored": 528,
+     "detail": {
+      "per_fold_composition": [
+       {
+        "expression": 1604,
+        "methylation": 1140,
+        "cnv": 108,
+        "mutation": 1,
+        "mirna": 111,
+        "rppa": 36
+       },
+       {
+        "expression": 1584,
+        "methylation": 1248,
+        "cnv": 12,
+        "mutation": 1,
+        "mirna": 117,
+        "rppa": 38
+       },
+       {
+        "expression": 1605,
+        "methylation": 1233,
+        "cnv": 12,
+        "mutation": 1,
+        "mirna": 109,
+        "rppa": 40
+       },
+       {
+        "expression": 1647,
+        "methylation": 1161,
+        "cnv": 36,
+        "mutation": 1,
+        "mirna": 115,
+        "rppa": 40
+       },
+       {
+        "expression": 1608,
+        "methylation": 1195,
+        "cnv": 29,
+        "mutation": 1,
+        "mirna": 122,
+        "rppa": 45
+       }
+      ],
+      "summed_composition": {
+       "expression": 8048,
+       "methylation": 5977,
+       "cnv": 197,
+       "mutation": 5,
+       "mirna": 574,
+       "rppa": 199
+      },
+      "expression_share_of_selected": 0.5365
+     }
+    }
+   },
+   "E": {
+    "b_500": {
+     "accuracy": 0.8447,
+     "macro_f1": 0.7497,
+     "n_scored": 528,
+     "detail": {
+      "features_per_layer": 83,
+      "total_features": 498
+     }
+    },
+    "b_1000": {
+     "accuracy": 0.8485,
+     "macro_f1": 0.7635,
+     "n_scored": 528,
+     "detail": {
+      "features_per_layer": 166,
+      "total_features": 996
+     }
+    },
+    "b_2000": {
+     "accuracy": 0.8352,
+     "macro_f1": 0.7155,
+     "n_scored": 528,
+     "detail": {
+      "features_per_layer": 333,
+      "total_features": 1998
+     }
+    },
+    "b_3000": {
+     "accuracy": 0.8428,
+     "macro_f1": 0.7459,
+     "n_scored": 528,
+     "detail": {
+      "features_per_layer": 500,
+      "total_features": 3000
+     }
+    }
+   }
+  },
+  "protocol_A_secondary_partition": {
+   "T": {
+    "b_500": {
+     "accuracy": 0.9034,
+     "macro_f1": 0.8504,
+     "n_scored": 528
+    },
+    "b_1000": {
+     "accuracy": 0.8996,
+     "macro_f1": 0.8405,
+     "n_scored": 528
+    },
+    "b_2000": {
+     "accuracy": 0.8939,
+     "macro_f1": 0.8353,
+     "n_scored": 528
+    },
+    "b_3000": {
+     "accuracy": 0.8864,
+     "macro_f1": 0.8402,
+     "n_scored": 528
+    }
+   },
+   "P": {
+    "b_500": {
+     "accuracy": 0.9034,
+     "macro_f1": 0.8619,
+     "n_scored": 528,
+     "detail": {
+      "per_fold_composition": [
+       {
+        "expression": 298,
+        "methylation": 191,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 8,
+        "rppa": 2
+       },
+       {
+        "expression": 296,
+        "methylation": 192,
+        "cnv": 0,
+        "mutation": 0,
+        "mirna": 9,
+        "rppa": 3
+       },
+       {
+        "expression": 300,
+        "methylation": 187,
+        "cnv": 0,
+        "mutation": 0,
+        "mirna": 10,
+        "rppa": 3
+       },
+       {
+        "expression": 294,
+        "methylation": 196,
+        "cnv": 0,
+        "mutation": 0,
+        "mirna": 7,
+        "rppa": 3
+       },
+       {
+        "expression": 300,
+        "methylation": 189,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 6,
+        "rppa": 4
+       }
+      ],
+      "summed_composition": {
+       "expression": 1488,
+       "methylation": 955,
+       "cnv": 0,
+       "mutation": 2,
+       "mirna": 40,
+       "rppa": 15
+      },
+      "expression_share_of_selected": 0.5952
+     }
+    },
+    "b_1000": {
+     "accuracy": 0.8883,
+     "macro_f1": 0.8391,
+     "n_scored": 528,
+     "detail": {
+      "per_fold_composition": [
+       {
+        "expression": 607,
+        "methylation": 360,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 24,
+        "rppa": 8
+       },
+       {
+        "expression": 588,
+        "methylation": 377,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 24,
+        "rppa": 10
+       },
+       {
+        "expression": 600,
+        "methylation": 358,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 30,
+        "rppa": 11
+       },
+       {
+        "expression": 591,
+        "methylation": 374,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 23,
+        "rppa": 11
+       },
+       {
+        "expression": 588,
+        "methylation": 381,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 21,
+        "rppa": 9
+       }
+      ],
+      "summed_composition": {
+       "expression": 2974,
+       "methylation": 1850,
+       "cnv": 0,
+       "mutation": 5,
+       "mirna": 122,
+       "rppa": 49
+      },
+      "expression_share_of_selected": 0.5948
+     }
+    },
+    "b_2000": {
+     "accuracy": 0.8845,
+     "macro_f1": 0.8213,
+     "n_scored": 528,
+     "detail": {
+      "per_fold_composition": [
+       {
+        "expression": 1149,
+        "methylation": 740,
+        "cnv": 12,
+        "mutation": 1,
+        "mirna": 76,
+        "rppa": 22
+       },
+       {
+        "expression": 1098,
+        "methylation": 789,
+        "cnv": 13,
+        "mutation": 1,
+        "mirna": 78,
+        "rppa": 21
+       },
+       {
+        "expression": 1139,
+        "methylation": 746,
+        "cnv": 14,
+        "mutation": 1,
+        "mirna": 78,
+        "rppa": 22
+       },
+       {
+        "expression": 1117,
+        "methylation": 790,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 73,
+        "rppa": 19
+       },
+       {
+        "expression": 1128,
+        "methylation": 782,
+        "cnv": 0,
+        "mutation": 1,
+        "mirna": 67,
+        "rppa": 22
+       }
+      ],
+      "summed_composition": {
+       "expression": 5631,
+       "methylation": 3847,
+       "cnv": 39,
+       "mutation": 5,
+       "mirna": 372,
+       "rppa": 106
+      },
+      "expression_share_of_selected": 0.5631
+     }
+    },
+    "b_3000": {
+     "accuracy": 0.8769,
+     "macro_f1": 0.8186,
+     "n_scored": 528,
+     "detail": {
+      "per_fold_composition": [
+       {
+        "expression": 1653,
+        "methylation": 1182,
+        "cnv": 17,
+        "mutation": 1,
+        "mirna": 110,
+        "rppa": 37
+       },
+       {
+        "expression": 1602,
+        "methylation": 1219,
+        "cnv": 20,
+        "mutation": 1,
+        "mirna": 117,
+        "rppa": 41
+       },
+       {
+        "expression": 1638,
+        "methylation": 1179,
+        "cnv": 24,
+        "mutation": 1,
+        "mirna": 118,
+        "rppa": 40
+       },
+       {
+        "expression": 1615,
+        "methylation": 1223,
+        "cnv": 12,
+        "mutation": 1,
+        "mirna": 110,
+        "rppa": 39
+       },
+       {
+        "expression": 1506,
+        "methylation": 1092,
+        "cnv": 263,
+        "mutation": 1,
+        "mirna": 103,
+        "rppa": 35
+       }
+      ],
+      "summed_composition": {
+       "expression": 8014,
+       "methylation": 5895,
+       "cnv": 336,
+       "mutation": 5,
+       "mirna": 558,
+       "rppa": 192
+      },
+      "expression_share_of_selected": 0.5343
+     }
+    }
+   },
+   "E": {
+    "b_500": {
+     "accuracy": 0.8485,
+     "macro_f1": 0.7442,
+     "n_scored": 528,
+     "detail": {
+      "features_per_layer": 83,
+      "total_features": 498
+     }
+    },
+    "b_1000": {
+     "accuracy": 0.8561,
+     "macro_f1": 0.7693,
+     "n_scored": 528,
+     "detail": {
+      "features_per_layer": 166,
+      "total_features": 996
+     }
+    },
+    "b_2000": {
+     "accuracy": 0.858,
+     "macro_f1": 0.7797,
+     "n_scored": 528,
+     "detail": {
+      "features_per_layer": 333,
+      "total_features": 1998
+     }
+    },
+    "b_3000": {
+     "accuracy": 0.8561,
+     "macro_f1": 0.7734,
+     "n_scored": 528,
+     "detail": {
+      "features_per_layer": 500,
+      "total_features": 3000
+     }
+    }
+   }
+  },
+  "protocol_A_random_ungrouped_20_draws": {
+   "T": {
+    "b_500": {
+     "per_draw": [
+      {
+       "accuracy": 0.9223,
+       "macro_f1": 0.8612,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9186,
+       "macro_f1": 0.8483,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9167,
+       "macro_f1": 0.8576,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.844,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8977,
+       "macro_f1": 0.8398,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9223,
+       "macro_f1": 0.8619,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9072,
+       "macro_f1": 0.8439,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9167,
+       "macro_f1": 0.8633,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9186,
+       "macro_f1": 0.8643,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9091,
+       "macro_f1": 0.8556,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9053,
+       "macro_f1": 0.8448,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9091,
+       "macro_f1": 0.8566,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9148,
+       "macro_f1": 0.8569,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9015,
+       "macro_f1": 0.8404,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9148,
+       "macro_f1": 0.8423,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.911,
+       "macro_f1": 0.8479,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9072,
+       "macro_f1": 0.849,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.8283,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8864,
+       "macro_f1": 0.8267,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9129,
+       "macro_f1": 0.8587,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.9092,
+       "sd": 0.01,
+       "min": 0.8864,
+       "max": 0.9223
+      }
+     }
+    },
+    "b_1000": {
+     "per_draw": [
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8489,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8377,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.911,
+       "macro_f1": 0.8538,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8527,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8939,
+       "macro_f1": 0.8244,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9053,
+       "macro_f1": 0.8508,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.892,
+       "macro_f1": 0.8316,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9053,
+       "macro_f1": 0.8506,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9015,
+       "macro_f1": 0.8451,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9129,
+       "macro_f1": 0.8608,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8977,
+       "macro_f1": 0.8368,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9072,
+       "macro_f1": 0.846,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8958,
+       "macro_f1": 0.8509,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9091,
+       "macro_f1": 0.8537,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.911,
+       "macro_f1": 0.8485,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9072,
+       "macro_f1": 0.8487,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.911,
+       "macro_f1": 0.8464,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8977,
+       "macro_f1": 0.8441,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8996,
+       "macro_f1": 0.8482,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9015,
+       "macro_f1": 0.8505,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.9035,
+       "sd": 0.0061,
+       "min": 0.892,
+       "max": 0.9129
+      }
+     }
+    },
+    "b_2000": {
+     "per_draw": [
+      {
+       "accuracy": 0.892,
+       "macro_f1": 0.8279,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8958,
+       "macro_f1": 0.8371,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8958,
+       "macro_f1": 0.8255,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9015,
+       "macro_f1": 0.8491,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8807,
+       "macro_f1": 0.8097,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8977,
+       "macro_f1": 0.8401,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8939,
+       "macro_f1": 0.8306,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8939,
+       "macro_f1": 0.8397,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.845,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8543,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8939,
+       "macro_f1": 0.8363,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8902,
+       "macro_f1": 0.8315,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8902,
+       "macro_f1": 0.8365,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8958,
+       "macro_f1": 0.8445,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.892,
+       "macro_f1": 0.8249,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.8329,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8902,
+       "macro_f1": 0.8247,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8845,
+       "macro_f1": 0.828,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8731,
+       "macro_f1": 0.7952,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8864,
+       "macro_f1": 0.8392,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.8921,
+       "sd": 0.0074,
+       "min": 0.8731,
+       "max": 0.9034
+      }
+     }
+    },
+    "b_3000": {
+     "per_draw": [
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.8317,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.892,
+       "macro_f1": 0.8339,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8977,
+       "macro_f1": 0.8384,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.8427,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8788,
+       "macro_f1": 0.8187,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8845,
+       "macro_f1": 0.8278,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8902,
+       "macro_f1": 0.8222,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8864,
+       "macro_f1": 0.8238,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.815,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.8228,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8845,
+       "macro_f1": 0.8278,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8826,
+       "macro_f1": 0.8187,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8807,
+       "macro_f1": 0.8273,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8807,
+       "macro_f1": 0.8336,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8902,
+       "macro_f1": 0.8345,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8939,
+       "macro_f1": 0.8398,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8807,
+       "macro_f1": 0.8173,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8693,
+       "macro_f1": 0.8188,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8693,
+       "macro_f1": 0.7897,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8731,
+       "macro_f1": 0.8274,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.8844,
+       "sd": 0.0077,
+       "min": 0.8693,
+       "max": 0.8977
+      }
+     }
+    }
+   },
+   "P": {
+    "b_500": {
+     "per_draw": [
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8474,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9205,
+       "macro_f1": 0.8615,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9148,
+       "macro_f1": 0.8627,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8958,
+       "macro_f1": 0.8421,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.892,
+       "macro_f1": 0.8399,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8532,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8996,
+       "macro_f1": 0.8544,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9091,
+       "macro_f1": 0.8626,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9072,
+       "macro_f1": 0.8539,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9091,
+       "macro_f1": 0.8498,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9091,
+       "macro_f1": 0.8521,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8529,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8623,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8366,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9015,
+       "macro_f1": 0.8457,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9072,
+       "macro_f1": 0.8578,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9053,
+       "macro_f1": 0.8502,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8977,
+       "macro_f1": 0.8601,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8939,
+       "macro_f1": 0.8529,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8977,
+       "macro_f1": 0.8579,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.9039,
+       "sd": 0.0069,
+       "min": 0.892,
+       "max": 0.9205
+      }
+     }
+    },
+    "b_1000": {
+     "per_draw": [
+      {
+       "accuracy": 0.8902,
+       "macro_f1": 0.8383,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9072,
+       "macro_f1": 0.856,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9091,
+       "macro_f1": 0.8581,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8977,
+       "macro_f1": 0.8409,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.8268,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8597,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9015,
+       "macro_f1": 0.8564,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9015,
+       "macro_f1": 0.8497,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8512,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8603,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8864,
+       "macro_f1": 0.8334,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.892,
+       "macro_f1": 0.833,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.892,
+       "macro_f1": 0.8539,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.892,
+       "macro_f1": 0.8432,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8996,
+       "macro_f1": 0.8416,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8902,
+       "macro_f1": 0.8541,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8977,
+       "macro_f1": 0.842,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8939,
+       "macro_f1": 0.8511,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8902,
+       "macro_f1": 0.8486,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.892,
+       "macro_f1": 0.8479,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.8966,
+       "sd": 0.0067,
+       "min": 0.8864,
+       "max": 0.9091
+      }
+     }
+    },
+    "b_2000": {
+     "per_draw": [
+      {
+       "accuracy": 0.8731,
+       "macro_f1": 0.8175,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.8352,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9015,
+       "macro_f1": 0.8329,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9015,
+       "macro_f1": 0.8504,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8674,
+       "macro_f1": 0.8091,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.892,
+       "macro_f1": 0.8423,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8788,
+       "macro_f1": 0.8245,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8902,
+       "macro_f1": 0.8368,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8826,
+       "macro_f1": 0.8181,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8902,
+       "macro_f1": 0.8464,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8769,
+       "macro_f1": 0.8218,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8693,
+       "macro_f1": 0.8049,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8788,
+       "macro_f1": 0.8206,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.875,
+       "macro_f1": 0.8244,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8864,
+       "macro_f1": 0.8345,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8769,
+       "macro_f1": 0.824,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.828,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.8399,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8864,
+       "macro_f1": 0.8285,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.875,
+       "macro_f1": 0.814,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.8833,
+       "sd": 0.0096,
+       "min": 0.8674,
+       "max": 0.9015
+      }
+     }
+    },
+    "b_3000": {
+     "per_draw": [
+      {
+       "accuracy": 0.8883,
+       "macro_f1": 0.8409,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8864,
+       "macro_f1": 0.8397,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.9034,
+       "macro_f1": 0.8413,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8939,
+       "macro_f1": 0.8358,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8731,
+       "macro_f1": 0.8155,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8807,
+       "macro_f1": 0.8146,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8769,
+       "macro_f1": 0.8153,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8845,
+       "macro_f1": 0.8324,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8807,
+       "macro_f1": 0.8173,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8826,
+       "macro_f1": 0.8406,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8769,
+       "macro_f1": 0.8218,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8674,
+       "macro_f1": 0.8062,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8769,
+       "macro_f1": 0.822,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8769,
+       "macro_f1": 0.8298,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8788,
+       "macro_f1": 0.8205,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8807,
+       "macro_f1": 0.8299,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8939,
+       "macro_f1": 0.8319,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8807,
+       "macro_f1": 0.8252,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.875,
+       "macro_f1": 0.8176,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8731,
+       "macro_f1": 0.8223,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.8815,
+       "sd": 0.0084,
+       "min": 0.8674,
+       "max": 0.9034
+      }
+     }
+    }
+   },
+   "E": {
+    "b_500": {
+     "per_draw": [
+      {
+       "accuracy": 0.8561,
+       "macro_f1": 0.7961,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8352,
+       "macro_f1": 0.7241,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.858,
+       "macro_f1": 0.7665,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8674,
+       "macro_f1": 0.7925,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8485,
+       "macro_f1": 0.7403,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8542,
+       "macro_f1": 0.761,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8371,
+       "macro_f1": 0.7161,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8447,
+       "macro_f1": 0.7389,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8409,
+       "macro_f1": 0.7414,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8466,
+       "macro_f1": 0.7523,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8504,
+       "macro_f1": 0.7209,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8485,
+       "macro_f1": 0.7454,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8409,
+       "macro_f1": 0.7578,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8314,
+       "macro_f1": 0.7268,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8523,
+       "macro_f1": 0.757,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8655,
+       "macro_f1": 0.7859,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8447,
+       "macro_f1": 0.7484,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8428,
+       "macro_f1": 0.7438,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8371,
+       "macro_f1": 0.7517,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8409,
+       "macro_f1": 0.7679,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.8472,
+       "sd": 0.0097,
+       "min": 0.8314,
+       "max": 0.8674
+      }
+     }
+    },
+    "b_1000": {
+     "per_draw": [
+      {
+       "accuracy": 0.8636,
+       "macro_f1": 0.7892,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8447,
+       "macro_f1": 0.7541,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8561,
+       "macro_f1": 0.7532,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8617,
+       "macro_f1": 0.7798,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8542,
+       "macro_f1": 0.7654,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8617,
+       "macro_f1": 0.7855,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8504,
+       "macro_f1": 0.7675,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8428,
+       "macro_f1": 0.7577,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8523,
+       "macro_f1": 0.7628,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8466,
+       "macro_f1": 0.7669,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.839,
+       "macro_f1": 0.7031,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8542,
+       "macro_f1": 0.7442,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8542,
+       "macro_f1": 0.7689,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8504,
+       "macro_f1": 0.7272,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8561,
+       "macro_f1": 0.7555,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.858,
+       "macro_f1": 0.7858,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8542,
+       "macro_f1": 0.7637,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8371,
+       "macro_f1": 0.736,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8466,
+       "macro_f1": 0.7646,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8466,
+       "macro_f1": 0.7735,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.8515,
+       "sd": 0.0074,
+       "min": 0.8371,
+       "max": 0.8636
+      }
+     }
+    },
+    "b_2000": {
+     "per_draw": [
+      {
+       "accuracy": 0.8504,
+       "macro_f1": 0.7799,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8466,
+       "macro_f1": 0.7564,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8485,
+       "macro_f1": 0.7515,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8542,
+       "macro_f1": 0.7867,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.839,
+       "macro_f1": 0.7438,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8561,
+       "macro_f1": 0.77,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8466,
+       "macro_f1": 0.761,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8277,
+       "macro_f1": 0.7248,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.839,
+       "macro_f1": 0.743,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8352,
+       "macro_f1": 0.7535,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8333,
+       "macro_f1": 0.714,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8352,
+       "macro_f1": 0.7396,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8466,
+       "macro_f1": 0.7638,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.839,
+       "macro_f1": 0.7242,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8485,
+       "macro_f1": 0.7526,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8371,
+       "macro_f1": 0.7478,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8523,
+       "macro_f1": 0.7738,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8371,
+       "macro_f1": 0.7578,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8447,
+       "macro_f1": 0.7654,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8485,
+       "macro_f1": 0.7705,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.8433,
+       "sd": 0.0077,
+       "min": 0.8277,
+       "max": 0.8561
+      }
+     }
+    },
+    "b_3000": {
+     "per_draw": [
+      {
+       "accuracy": 0.858,
+       "macro_f1": 0.7928,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8617,
+       "macro_f1": 0.786,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8655,
+       "macro_f1": 0.7989,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8561,
+       "macro_f1": 0.7839,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.858,
+       "macro_f1": 0.7834,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8447,
+       "macro_f1": 0.7512,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8428,
+       "macro_f1": 0.7515,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8314,
+       "macro_f1": 0.7435,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8466,
+       "macro_f1": 0.754,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8485,
+       "macro_f1": 0.7699,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8428,
+       "macro_f1": 0.7258,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8485,
+       "macro_f1": 0.7721,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8542,
+       "macro_f1": 0.7615,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8258,
+       "macro_f1": 0.7041,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.858,
+       "macro_f1": 0.7593,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8504,
+       "macro_f1": 0.7605,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8523,
+       "macro_f1": 0.7715,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8485,
+       "macro_f1": 0.7688,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.8314,
+       "macro_f1": 0.7496,
+       "n_scored": 528
+      },
+      {
+       "accuracy": 0.839,
+       "macro_f1": 0.7546,
+       "n_scored": 528
+      }
+     ],
+     "n_draws": 20,
+     "aggregate": {
+      "accuracy": {
+       "mean": 0.8482,
+       "sd": 0.0105,
+       "min": 0.8258,
+       "max": 0.8655
+      }
+     }
+    }
+   }
+  }
+ },
+ "fixtures_checked": {
+  "arm_T_b500": 0.8958,
+  "arm_E_b3000": 0.8428,
+  "expected_arm_T_b500": 0.8958,
+  "expected_arm_E_b3000": 0.8428,
+  "both_hold": true
+ },
+ "C56_1_composition_control": {
+  "pre_stated_expectation": "at b=500 the expression share of arm P's selection is below 0.90",
+  "vacuity_threshold": 0.9,
+  "by_budget": {
+   "b_500": {
+    "summed_composition": {
+     "expression": 1486,
+     "methylation": 953,
+     "cnv": 0,
+     "mutation": 3,
+     "mirna": 40,
+     "rppa": 18
+    },
+    "expression_share_of_selected": 0.5944,
+    "arm_P_vacuous_at_this_budget": false
+   },
+   "b_1000": {
+    "summed_composition": {
+     "expression": 2989,
+     "methylation": 1840,
+     "cnv": 0,
+     "mutation": 5,
+     "mirna": 119,
+     "rppa": 47
+    },
+    "expression_share_of_selected": 0.5978,
+    "arm_P_vacuous_at_this_budget": false
+   },
+   "b_2000": {
+    "summed_composition": {
+     "expression": 5608,
+     "methylation": 3868,
+     "cnv": 48,
+     "mutation": 5,
+     "mirna": 365,
+     "rppa": 106
+    },
+    "expression_share_of_selected": 0.5608,
+    "arm_P_vacuous_at_this_budget": false
+   },
+   "b_3000": {
+    "summed_composition": {
+     "expression": 8048,
+     "methylation": 5977,
+     "cnv": 197,
+     "mutation": 5,
+     "mirna": 574,
+     "rppa": 199
+    },
+    "expression_share_of_selected": 0.5365,
+    "arm_P_vacuous_at_this_budget": false
+   }
+  },
+  "C56_1": "PASS",
+  "consequence_if_FAIL": "arm P is the transcriptome arm under another name at that budget and the allocation reading is adjudicated on arm E only"
+ },
+ "bar_adjudication": {
+  "spread_yardstick": "twice the across-draw sd of arm T at the matching budget over protocol A's 20 partitions",
+  "arm_T_spreads": {
+   "500": 0.01,
+   "1000": 0.0061,
+   "2000": 0.0074,
+   "3000": 0.0077
+  },
+  "per_protocol": {
+   "protocol_B_site_grouped": {
+    "arm_T_curve": {
+     "b_500": 0.8958,
+     "b_1000": 0.8996,
+     "b_2000": 0.892,
+     "b_3000": 0.8845
+    },
+    "arm_P_curve": {
+     "b_500": 0.9053,
+     "b_1000": 0.8864,
+     "b_2000": 0.8826,
+     "b_3000": 0.8826
+    },
+    "arm_E_curve": {
+     "b_500": 0.8447,
+     "b_1000": 0.8485,
+     "b_2000": 0.8352,
+     "b_3000": 0.8428
+    },
+    "twice_spread_arm_T_b3000": 0.0154,
+    "twice_spread_arm_T_b500": 0.02,
+    "arm_T_b3000": 0.8845,
+    "arm_T_b3000_falls_to_the_concatenation_value": false,
+    "arm_P_b500_recovers_arm_T_b500": true,
+    "arm_E_b500_recovers_arm_T_b500": false,
+    "budget_reading_supported": false,
+    "allocation_reading_supported": true
+   },
+   "protocol_A_secondary_partition": {
+    "arm_T_curve": {
+     "b_500": 0.9034,
+     "b_1000": 0.8996,
+     "b_2000": 0.8939,
+     "b_3000": 0.8864
+    },
+    "arm_P_curve": {
+     "b_500": 0.9034,
+     "b_1000": 0.8883,
+     "b_2000": 0.8845,
+     "b_3000": 0.8769
+    },
+    "arm_E_curve": {
+     "b_500": 0.8485,
+     "b_1000": 0.8561,
+     "b_2000": 0.858,
+     "b_3000": 0.8561
+    },
+    "twice_spread_arm_T_b3000": 0.0154,
+    "twice_spread_arm_T_b500": 0.02,
+    "arm_T_b3000": 0.8864,
+    "arm_T_b3000_falls_to_the_concatenation_value": false,
+    "arm_P_b500_recovers_arm_T_b500": true,
+    "arm_E_b500_recovers_arm_T_b500": false,
+    "budget_reading_supported": false,
+    "allocation_reading_supported": true
+   },
+   "protocol_A_random_ungrouped_20_draws": {
+    "arm_T_curve": {
+     "b_500": 0.9092,
+     "b_1000": 0.9035,
+     "b_2000": 0.8921,
+     "b_3000": 0.8844
+    },
+    "arm_P_curve": {
+     "b_500": 0.9039,
+     "b_1000": 0.8966,
+     "b_2000": 0.8833,
+     "b_3000": 0.8815
+    },
+    "arm_E_curve": {
+     "b_500": 0.8472,
+     "b_1000": 0.8515,
+     "b_2000": 0.8433,
+     "b_3000": 0.8482
+    },
+    "twice_spread_arm_T_b3000": 0.0154,
+    "twice_spread_arm_T_b500": 0.02,
+    "arm_T_b3000": 0.8844,
+    "arm_T_b3000_falls_to_the_concatenation_value": false,
+    "arm_P_b500_recovers_arm_T_b500": true,
+    "arm_E_b500_recovers_arm_T_b500": false,
+    "budget_reading_supported": false,
+    "allocation_reading_supported": true
+   }
+  }
+ },
+ "C56_2_permuted_anchor": {
+  "anchor": 0.8295,
+  "anchor_source": "results/55_layer_ablation_fiveclass/, control C55-1, the transcriptome's 500 features plus 2,500 permuted columns, site-grouped",
+  "arm_T_b3000": 0.8845,
+  "within_twice_the_spread_of_the_anchor": false,
+  "pre_stated_expectation": "if the budget reading holds, arm T at b=3000 and the permuted arm lie within twice the spread of each other",
+  "C56_2": "THIRD_READING_added_columns_cost_accuracy_only_when_they_are_not_the_transcriptomes_own",
+  "reading": "arm T holds its accuracy at 3,000 of its own features while the transcriptome plus 2,500 permuted columns does not, so added columns cost accuracy only when they are not the transcriptome's own. Neither stage anticipated this and it is reported as a third reading, not folded into either of the two."
+ },
+ "verdict_against_the_declared_bar": {
+  "VERDICT": "ALLOCATION_READING_SUPPORTED_deficit_is_about_spending_a_budget_across_layers",
+  "adjudicated_on": "protocol_B_site_grouped, the programme's primary design",
+  "all_three_partitions_agree_on_the_budget_reading": true,
+  "C56_1": "PASS",
+  "C56_2": "THIRD_READING_added_columns_cost_accuracy_only_when_they_are_not_the_transcriptomes_own",
+  "what_this_changes_for_the_manuscript": "at matched total dimensionality the concatenation does not give up accuracy, so the deficit is a statement about allocating a budget across layers"
+ },
+ "convergence_warnings": 0
+}

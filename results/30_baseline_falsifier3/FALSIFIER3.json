@@ -1,0 +1,495 @@
+{
+  "stage": 30,
+  "what": "Paper 1 falsifier 3, the baseline comparison that had never been run",
+  "endpoint": "measured half-maximal residual of a graded CRISPRi series in K562, pan-essential genes. NOT called S*: Gate X has FAILED.",
+  "endpoint_status": "DESCRIPTIVE ONLY - fixed as such by pre-registration record 8 ruling 4 before the first computation. No threshold, no claim rests on it.",
+  "seed": 20261122,
+  "bootstrap_draws": 10000,
+  "baselines": {
+    "LOEUF": "gnomAD v2.1.1 oe_lof_upper, Karczewski 2020, DOI 10.1038/s41586-020-2308-7",
+    "pHaplo/pTriplo": "Collins 2022, DOI 10.1016/j.cell.2022.06.036, AUTOSOMAL ONLY - a gene without a score is uncovered, not unconstrained"
+  },
+  "results": {
+    "median_primary": {
+      "n_genes": 14,
+      "genes": [
+        "ALDOA",
+        "DUT",
+        "EIF2S1",
+        "HSPA5",
+        "HSPA9",
+        "HSPE1",
+        "POLR2H",
+        "RAN",
+        "RPL9",
+        "RPS14",
+        "RPS15",
+        "RPS18",
+        "SEC61A1",
+        "TUBB"
+      ],
+      "scored": {
+        "contrast_calibrated": {
+          "spearman": -0.0769,
+          "abs_spearman": 0.0769,
+          "p_value": 0.7938,
+          "n_scored": 14,
+          "ci95": [
+            -0.6473,
+            0.6053
+          ],
+          "coverage": "14 of 14 genes carry this predictor",
+          "beats_random_null_p95": false
+        },
+        "contrast_raw": {
+          "spearman": -0.156,
+          "abs_spearman": 0.156,
+          "p_value": 0.5942,
+          "n_scored": 14,
+          "ci95": [
+            -0.6965,
+            0.4667
+          ],
+          "coverage": "14 of 14 genes carry this predictor",
+          "beats_random_null_p95": false
+        },
+        "LOEUF": {
+          "spearman": -0.3143,
+          "abs_spearman": 0.3143,
+          "p_value": 0.2738,
+          "n_scored": 14,
+          "ci95": [
+            -0.7822,
+            0.3348
+          ],
+          "coverage": "14 of 14 genes carry this predictor",
+          "beats_random_null_p95": false
+        },
+        "pHaplo": {
+          "spearman": 0.2615,
+          "abs_spearman": 0.2615,
+          "p_value": 0.3664,
+          "n_scored": 14,
+          "ci95": [
+            -0.3973,
+            0.7723
+          ],
+          "coverage": "14 of 14 genes carry this predictor",
+          "beats_random_null_p95": false
+        },
+        "pTriplo": {
+          "spearman": 0.3934,
+          "abs_spearman": 0.3934,
+          "p_value": 0.164,
+          "n_scored": 14,
+          "ci95": [
+            -0.2845,
+            0.8744
+          ],
+          "coverage": "14 of 14 genes carry this predictor",
+          "beats_random_null_p95": false
+        },
+        "random_control": {
+          "spearman": -0.2484,
+          "abs_spearman": 0.2484,
+          "p_value": 0.3919,
+          "n_scored": 14,
+          "ci95": [
+            -0.7444,
+            0.3122
+          ],
+          "coverage": "14 of 14 genes carry this predictor",
+          "beats_random_null_p95": false
+        }
+      },
+      "random_null_abs_rho": {
+        "mean": 0.2265,
+        "p95": 0.5341,
+        "p97_5": 0.6,
+        "max": 0.8901,
+        "draws": 10000
+      },
+      "paired_vs_our_contrast": {
+        "contrast_raw": {
+          "n_shared": 14,
+          "delta_abs_rho_ours_minus_theirs": -0.0791,
+          "ci95": [
+            -0.4777,
+            0.4626
+          ],
+          "interval_excludes_zero": false
+        },
+        "LOEUF": {
+          "n_shared": 14,
+          "delta_abs_rho_ours_minus_theirs": -0.2374,
+          "ci95": [
+            -0.5906,
+            0.4855
+          ],
+          "interval_excludes_zero": false
+        },
+        "pHaplo": {
+          "n_shared": 14,
+          "delta_abs_rho_ours_minus_theirs": -0.1846,
+          "ci95": [
+            -0.5987,
+            0.4966
+          ],
+          "interval_excludes_zero": false
+        },
+        "pTriplo": {
+          "n_shared": 14,
+          "delta_abs_rho_ours_minus_theirs": -0.3165,
+          "ci95": [
+            -0.7188,
+            0.446
+          ],
+          "interval_excludes_zero": false
+        },
+        "random_control": {
+          "n_shared": 14,
+          "delta_abs_rho_ours_minus_theirs": -0.1714,
+          "ci95": [
+            -0.5598,
+            0.5312
+          ],
+          "interval_excludes_zero": false
+        }
+      },
+      "detectable_abs_rho_at_80pc_power": 0.7012
+    },
+    "pseudobulk": {
+      "n_genes": 20,
+      "genes": [
+        "ALDOA",
+        "CAD",
+        "CDC23",
+        "COX11",
+        "DBR1",
+        "DUT",
+        "EIF2S1",
+        "GINS1",
+        "HSPA5",
+        "HSPA9",
+        "HSPE1",
+        "MTOR",
+        "POLR2H",
+        "RAN",
+        "RPL9",
+        "RPS14",
+        "RPS15",
+        "RPS18",
+        "SEC61A1",
+        "TUBB"
+      ],
+      "scored": {
+        "contrast_calibrated": {
+          "spearman": 0.1669,
+          "abs_spearman": 0.1669,
+          "p_value": 0.4818,
+          "n_scored": 20,
+          "ci95": [
+            -0.3323,
+            0.6344
+          ],
+          "coverage": "20 of 20 genes carry this predictor",
+          "beats_random_null_p95": false
+        },
+        "contrast_raw": {
+          "spearman": 0.1564,
+          "abs_spearman": 0.1564,
+          "p_value": 0.5103,
+          "n_scored": 20,
+          "ci95": [
+            -0.3749,
+            0.6566
+          ],
+          "coverage": "20 of 20 genes carry this predictor",
+          "beats_random_null_p95": false
+        },
+        "LOEUF": {
+          "spearman": -0.5955,
+          "abs_spearman": 0.5955,
+          "p_value": 0.0056,
+          "n_scored": 20,
+          "ci95": [
+            -0.8591,
+            -0.1396
+          ],
+          "coverage": "20 of 20 genes carry this predictor",
+          "beats_random_null_p95": true
+        },
+        "pHaplo": {
+          "spearman": 0.6511,
+          "abs_spearman": 0.6511,
+          "p_value": 0.0019,
+          "n_scored": 20,
+          "ci95": [
+            0.2557,
+            0.8772
+          ],
+          "coverage": "20 of 20 genes carry this predictor",
+          "beats_random_null_p95": true
+        },
+        "pTriplo": {
+          "spearman": 0.6165,
+          "abs_spearman": 0.6165,
+          "p_value": 0.0038,
+          "n_scored": 20,
+          "ci95": [
+            0.1624,
+            0.8892
+          ],
+          "coverage": "20 of 20 genes carry this predictor",
+          "beats_random_null_p95": true
+        },
+        "random_control": {
+          "spearman": 0.0466,
+          "abs_spearman": 0.0466,
+          "p_value": 0.8453,
+          "n_scored": 20,
+          "ci95": [
+            -0.3779,
+            0.4537
+          ],
+          "coverage": "20 of 20 genes carry this predictor",
+          "beats_random_null_p95": false
+        }
+      },
+      "random_null_abs_rho": {
+        "mean": 0.1859,
+        "p95": 0.4496,
+        "p97_5": 0.5083,
+        "max": 0.7519,
+        "draws": 10000
+      },
+      "paired_vs_our_contrast": {
+        "contrast_raw": {
+          "n_shared": 20,
+          "delta_abs_rho_ours_minus_theirs": 0.0105,
+          "ci95": [
+            -0.3581,
+            0.3232
+          ],
+          "interval_excludes_zero": false
+        },
+        "LOEUF": {
+          "n_shared": 20,
+          "delta_abs_rho_ours_minus_theirs": -0.4286,
+          "ci95": [
+            -0.7233,
+            0.1631
+          ],
+          "interval_excludes_zero": false
+        },
+        "pHaplo": {
+          "n_shared": 20,
+          "delta_abs_rho_ours_minus_theirs": -0.4842,
+          "ci95": [
+            -0.7614,
+            0.082
+          ],
+          "interval_excludes_zero": false
+        },
+        "pTriplo": {
+          "n_shared": 20,
+          "delta_abs_rho_ours_minus_theirs": -0.4496,
+          "ci95": [
+            -0.754,
+            0.1469
+          ],
+          "interval_excludes_zero": false
+        },
+        "random_control": {
+          "n_shared": 20,
+          "delta_abs_rho_ours_minus_theirs": 0.1203,
+          "ci95": [
+            -0.3328,
+            0.5216
+          ],
+          "interval_excludes_zero": false
+        }
+      },
+      "detectable_abs_rho_at_80pc_power": 0.6041
+    }
+  },
+  "verdict": "FALSIFIER 3 FIRES - a published baseline predicts the measured threshold where our contrast does not",
+  "beats_random_null": {
+    "median_primary": [],
+    "pseudobulk": [
+      "LOEUF",
+      "pHaplo",
+      "pTriplo"
+    ]
+  },
+  "paired_intervals_excluding_zero": {
+    "median_primary": [],
+    "pseudobulk": []
+  },
+  "discrepancy_with_paper_design": "PAPER_1.md's design text says 25 pan-essential genes. The public deposit yields 20 at most (pseudobulk) and 14 for the primary estimator. Reported, not rounded over.",
+  "refusal_23_control": "the uniform random predictor, scored identically on the same endpoint. Any predictor inside the random null's p95 predicts nothing at this n, OURS INCLUDED - the control can and does fire against us.",
+  "AMENDMENT_stage30b_multiplicity": {
+    "what_stage_30_reported": "per-predictor adjudication against the random null's p95, one predictor at a time, with 5 predictors tested.",
+    "status": "SUPERSEDED IN PART. Stage 30's per-predictor 'beats_random_null_p95' flags stand as descriptions of a one-at-a-time rule, but the VERDICT line of stage 30 is replaced by the corrected verdict below.",
+    "why": "five predictors against a p95 bar gives a family-wise false-positive rate of 1 - 0.95^5 = 22.6 %. A bar that fires once in four families by chance is not a bar.",
+    "corrected_verdict": "FALSIFIER 3 FIRES, AND IT SURVIVES CORRECTION FOR MULTIPLICITY. Published gene-level constraint and dosage-sensitivity scores predict the measured threshold where the two-point screen contrast does not. Paper 1 reports that there is no contribution on this endpoint and recommends the existing scores.",
+    "ruling": "stage 30b, this file"
+  },
+  "multiplicity_correction_stage30b": {
+    "seed": 20261122,
+    "draws": 200000,
+    "family": [
+      "contrast_calibrated",
+      "contrast_raw",
+      "LOEUF",
+      "pHaplo",
+      "pTriplo"
+    ],
+    "method": "exact permutation p-value, Benjamini-Hochberg across the five real predictors, plus the Bonferroni-corrected null quantile 1 - 0.05/5",
+    "results": {
+      "median_primary": {
+        "n_genes": 14,
+        "null_quantiles": {
+          "p95": 0.5341,
+          "p99": 0.6747,
+          "bonferroni_q": 0.6747,
+          "max": 0.9341,
+          "draws": 200000
+        },
+        "per_predictor": {
+          "contrast_calibrated": {
+            "abs_spearman": 0.0769,
+            "perm_p": 0.79638,
+            "bh_p": 0.79638,
+            "bh_significant_0.05": false,
+            "above_bonferroni_null_quantile": false,
+            "above_null_p99": false,
+            "ci95_excludes_zero": false
+          },
+          "contrast_raw": {
+            "abs_spearman": 0.156,
+            "perm_p": 0.59313,
+            "bh_p": 0.74141,
+            "bh_significant_0.05": false,
+            "above_bonferroni_null_quantile": false,
+            "above_null_p99": false,
+            "ci95_excludes_zero": false
+          },
+          "LOEUF": {
+            "abs_spearman": 0.3143,
+            "perm_p": 0.26687,
+            "bh_p": 0.60928,
+            "bh_significant_0.05": false,
+            "above_bonferroni_null_quantile": false,
+            "above_null_p99": false,
+            "ci95_excludes_zero": false
+          },
+          "pHaplo": {
+            "abs_spearman": 0.2615,
+            "perm_p": 0.36557,
+            "bh_p": 0.60928,
+            "bh_significant_0.05": false,
+            "above_bonferroni_null_quantile": false,
+            "above_null_p99": false,
+            "ci95_excludes_zero": false
+          },
+          "pTriplo": {
+            "abs_spearman": 0.3934,
+            "perm_p": 0.16581,
+            "bh_p": 0.60928,
+            "bh_significant_0.05": false,
+            "above_bonferroni_null_quantile": false,
+            "above_null_p99": false,
+            "ci95_excludes_zero": false
+          },
+          "random_control": {
+            "abs_spearman": 0.2484,
+            "perm_p": 0.38138,
+            "note": "the control, adjudicated outside the BH family",
+            "above_bonferroni_null_quantile": false
+          }
+        },
+        "survivors_under_correction": [],
+        "ours_survives": false,
+        "baselines_surviving": [],
+        "detectable_abs_rho_at_80pc_power": 0.7012
+      },
+      "pseudobulk": {
+        "n_genes": 20,
+        "null_quantiles": {
+          "p95": 0.4451,
+          "p99": 0.5669,
+          "bonferroni_q": 0.5669,
+          "max": 0.8286,
+          "draws": 200000
+        },
+        "per_predictor": {
+          "contrast_calibrated": {
+            "abs_spearman": 0.1669,
+            "perm_p": 0.47987,
+            "bh_p": 0.50487,
+            "bh_significant_0.05": false,
+            "above_bonferroni_null_quantile": false,
+            "above_null_p99": false,
+            "ci95_excludes_zero": false
+          },
+          "contrast_raw": {
+            "abs_spearman": 0.1564,
+            "perm_p": 0.50487,
+            "bh_p": 0.50487,
+            "bh_significant_0.05": false,
+            "above_bonferroni_null_quantile": false,
+            "above_null_p99": false,
+            "ci95_excludes_zero": false
+          },
+          "LOEUF": {
+            "abs_spearman": 0.5955,
+            "perm_p": 0.00631,
+            "bh_p": 0.01052,
+            "bh_significant_0.05": true,
+            "above_bonferroni_null_quantile": true,
+            "above_null_p99": true,
+            "ci95_excludes_zero": true
+          },
+          "pHaplo": {
+            "abs_spearman": 0.6511,
+            "perm_p": 0.00232,
+            "bh_p": 0.01052,
+            "bh_significant_0.05": true,
+            "above_bonferroni_null_quantile": true,
+            "above_null_p99": true,
+            "ci95_excludes_zero": true
+          },
+          "pTriplo": {
+            "abs_spearman": 0.6165,
+            "perm_p": 0.00451,
+            "bh_p": 0.01052,
+            "bh_significant_0.05": true,
+            "above_bonferroni_null_quantile": true,
+            "above_null_p99": true,
+            "ci95_excludes_zero": true
+          },
+          "random_control": {
+            "abs_spearman": 0.0466,
+            "perm_p": 0.84654,
+            "note": "the control, adjudicated outside the BH family",
+            "above_bonferroni_null_quantile": false
+          }
+        },
+        "survivors_under_correction": [
+          "LOEUF",
+          "pHaplo",
+          "pTriplo"
+        ],
+        "ours_survives": false,
+        "baselines_surviving": [
+          "LOEUF",
+          "pHaplo",
+          "pTriplo"
+        ],
+        "detectable_abs_rho_at_80pc_power": 0.6041
+      }
+    },
+    "verdict": "FALSIFIER 3 FIRES, AND IT SURVIVES CORRECTION FOR MULTIPLICITY. Published gene-level constraint and dosage-sensitivity scores predict the measured threshold where the two-point screen contrast does not. Paper 1 reports that there is no contribution on this endpoint and recommends the existing scores."
+  }
+}

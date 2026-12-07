@@ -1,0 +1,4 @@
+quantity,n_loci,n_in_both_classes,loci_in_both_classes,note,source_file,source
+Perfect 19-Nucleotide Complements,24,4,AL365357.1; RPL9P16; RPL9P25; TIPIN,union over DISTINCT loci; the per-duplex counts in F9a sum higher because loci recur across duplexes and must not be totalled,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+"Partial, 16 Nucleotides Only",8,4,AL365357.1; RPL9P16; RPL9P25; TIPIN,cleavage is not implied by a partial match,results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours
+Distinct Loci in Either Class,28,4,AL365357.1; RPL9P16; RPL9P25; TIPIN,"the two classes OVERLAP, so this is the union and NOT the sum of the two rows above; the overlapping loci are listed in loci_in_both_classes",results/43_duplex_arm0_a5/MATCH_SPLIT.json,ours

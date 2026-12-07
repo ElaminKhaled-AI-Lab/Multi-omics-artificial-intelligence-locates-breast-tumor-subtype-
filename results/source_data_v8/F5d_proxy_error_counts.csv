@@ -1,0 +1,7 @@
+quantity,n_patients
+basal-like calls,88
+triple-negative calls,77
+both,60
+"basal-like, not triple-negative",19
+"triple-negative, not basal-like",17
+"basal-like, receptor status indeterminate",9

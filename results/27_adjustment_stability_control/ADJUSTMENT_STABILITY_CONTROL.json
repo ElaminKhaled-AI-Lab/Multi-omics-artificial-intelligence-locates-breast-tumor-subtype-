@@ -1,0 +1,185 @@
+{
+ "generated": "2026-11-22T12:44:12",
+ "stage": "27 - power control for the adjustment-stability criterion",
+ "found_by": "stage 26's programme-wide audit",
+ "judges": "Gate X's X-5 and Gate X-P's XP-2 as CRITERIA. No gene is judged.",
+ "config": {
+  "delta_equivalence": 0.25,
+  "alpha_one_sided": 0.05,
+  "class_survival_bar": 0.8,
+  "n_null_draws": 50,
+  "gbt_estimators": 200,
+  "gbt_depth": 3,
+  "seed": 20261122
+ },
+ "n_genes": 2460,
+ "baseline_equivalent_class": 353,
+ "reproduction_check": {
+  "gate_X_reported": 393,
+  "gate_XP_reported": 400,
+  "recomputed_here": 353,
+  "note": "small differences are expected: the gates used their own entry and line sets. This stage judges the CRITERION's behaviour, which does not depend on matching them exactly."
+ },
+ "adjusters": {
+  "X5_paralogue": {
+   "description": "paralogue count and closest-paralogue sequence identity, as Gate X's X-5 used",
+   "A_real": {
+    "class_survival": 0.6912,
+    "spearman_before_after": 0.9192,
+    "median_abs_shift": 0.1368,
+    "median_abs_shift_in_delta_units": 0.547,
+    "variance_explained_by_the_smooth": 0.1957,
+    "n": 2460
+   },
+   "B_permuted_adjuster": {
+    "class_survival": {
+     "mean": 0.8342,
+     "sd": 0.0241,
+     "min": 0.7904,
+     "max": 0.8924,
+     "share_of_draws_below_the_bar": 0.1,
+     "false_fail_reading": "the share of UNRELATED adjusters that would nonetheless have failed this criterion. A criterion with power still has a false-FAIL rate, and it is this."
+    },
+    "spearman_before_after": {
+     "mean": 0.9664,
+     "sd": 0.0024,
+     "min": 0.9617,
+     "max": 0.9713
+    },
+    "median_abs_shift_in_delta_units": {
+     "mean": 0.2004,
+     "sd": 0.0412,
+     "min": 0.1244,
+     "max": 0.2858
+    },
+    "variance_explained_by_the_smooth": {
+     "mean": 0.1731,
+     "sd": 0.0087,
+     "min": 0.1596,
+     "max": 0.1939
+    },
+    "draws": 50
+   },
+   "C_noise_adjuster": {
+    "class_survival": {
+     "mean": 0.825,
+     "sd": 0.0219,
+     "min": 0.7677,
+     "max": 0.8782,
+     "share_of_draws_below_the_bar": 0.1,
+     "false_fail_reading": "the share of UNRELATED adjusters that would nonetheless have failed this criterion. A criterion with power still has a false-FAIL rate, and it is this."
+    },
+    "spearman_before_after": {
+     "mean": 0.965,
+     "sd": 0.0032,
+     "min": 0.9577,
+     "max": 0.9706
+    },
+    "median_abs_shift_in_delta_units": {
+     "mean": 0.2745,
+     "sd": 0.0255,
+     "min": 0.2111,
+     "max": 0.3457
+    },
+    "variance_explained_by_the_smooth": {
+     "mean": 0.2254,
+     "sd": 0.0083,
+     "min": 0.2069,
+     "max": 0.2451
+    },
+    "draws": 50
+   },
+   "bar": 0.8,
+   "an_unrelated_adjuster_can_reach_the_bar": true,
+   "verdict_on_the_criterion": "USABLE - an adjuster with no association can clear the 0.80 bar, so the criterion can return either answer"
+  },
+  "XP2_pan_dependency": {
+   "description": "CRISPR pan-dependency share, as Gate X-P's XP-2 used",
+   "A_real": {
+    "class_survival": 0.2408,
+    "spearman_before_after": 0.6665,
+    "median_abs_shift": 0.3934,
+    "median_abs_shift_in_delta_units": 1.5736,
+    "variance_explained_by_the_smooth": 0.497,
+    "n": 2460
+   },
+   "B_permuted_adjuster": {
+    "class_survival": {
+     "mean": 0.8421,
+     "sd": 0.0237,
+     "min": 0.7875,
+     "max": 0.8895,
+     "share_of_draws_below_the_bar": 0.04,
+     "false_fail_reading": "the share of UNRELATED adjusters that would nonetheless have failed this criterion. A criterion with power still has a false-FAIL rate, and it is this."
+    },
+    "spearman_before_after": {
+     "mean": 0.9694,
+     "sd": 0.0033,
+     "min": 0.962,
+     "max": 0.9745
+    },
+    "median_abs_shift_in_delta_units": {
+     "mean": 0.1633,
+     "sd": 0.0385,
+     "min": 0.0996,
+     "max": 0.2566
+    },
+    "variance_explained_by_the_smooth": {
+     "mean": 0.1415,
+     "sd": 0.0094,
+     "min": 0.1215,
+     "max": 0.1598
+    },
+    "draws": 50
+   },
+   "C_noise_adjuster": {
+    "class_survival": {
+     "mean": 0.8415,
+     "sd": 0.023,
+     "min": 0.7734,
+     "max": 0.881,
+     "share_of_draws_below_the_bar": 0.04,
+     "false_fail_reading": "the share of UNRELATED adjusters that would nonetheless have failed this criterion. A criterion with power still has a false-FAIL rate, and it is this."
+    },
+    "spearman_before_after": {
+     "mean": 0.9707,
+     "sd": 0.0027,
+     "min": 0.9609,
+     "max": 0.9768
+    },
+    "median_abs_shift_in_delta_units": {
+     "mean": 0.2256,
+     "sd": 0.0317,
+     "min": 0.1541,
+     "max": 0.291
+    },
+    "variance_explained_by_the_smooth": {
+     "mean": 0.1823,
+     "sd": 0.0067,
+     "min": 0.1685,
+     "max": 0.1996
+    },
+    "draws": 50
+   },
+   "bar": 0.8,
+   "an_unrelated_adjuster_can_reach_the_bar": true,
+   "verdict_on_the_criterion": "USABLE - an adjuster with no association can clear the 0.80 bar, so the criterion can return either answer"
+  }
+ },
+ "consequence": {
+  "criteria_affected": [],
+  "what_it_means": "both criteria have power and both verdicts stand as evidence.",
+  "what_it_does_NOT_mean": "it does NOT license S*, and it does NOT reinstate any withdrawn claim. A criterion with no power supports neither its FAIL nor the opposite. Every conservative consequence that followed from those FAILs stays in force until a criterion that CAN pass is run.",
+  "false_fail_rate": {
+   "X5_paralogue": {
+    "permuted": 0.1,
+    "noise": 0.1
+   },
+   "XP2_pan_dependency": {
+    "permuted": 0.04,
+    "noise": 0.04
+   }
+  },
+  "the_spearman_leg_is_unaffected": "X-5's other leg - Spearman >= 0.8 after adjustment - PASSED at 0.9035 and is not touched by this control. The ordering of the contrast is stable under adjustment; it is membership of the narrow equivalence band that is not."
+ }
+}

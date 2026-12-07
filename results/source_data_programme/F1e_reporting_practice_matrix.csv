@@ -1,0 +1,31 @@
+framework,criterion,reported,source,verified,source_file
+Hypergraph 2024,Single-Modality Arm,1,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Hypergraph 2024,Clinical Variables Only,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Hypergraph 2024,Label-Free Partition Scored on the Label,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Hypergraph 2024,Penalized Linear on Concatenated Features,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Hypergraph 2024,Grouping Variable Named for Resampling,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Graph convolutional 2022,Single-Modality Arm,1,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Graph convolutional 2022,Clinical Variables Only,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Graph convolutional 2022,Label-Free Partition Scored on the Label,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Graph convolutional 2022,Penalized Linear on Concatenated Features,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Graph convolutional 2022,Grouping Variable Named for Resampling,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Deep neural network 2020,Single-Modality Arm,1,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Deep neural network 2020,Clinical Variables Only,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Deep neural network 2020,Label-Free Partition Scored on the Label,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Deep neural network 2020,Penalized Linear on Concatenated Features,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Deep neural network 2020,Grouping Variable Named for Resampling,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Canonical correlation 2021,Single-Modality Arm,1,published,agent_sourced,full text not obtained; retrieval record only
+Canonical correlation 2021,Clinical Variables Only,0,published,agent_sourced,full text not obtained; retrieval record only
+Canonical correlation 2021,Label-Free Partition Scored on the Label,0,published,agent_sourced,full text not obtained; retrieval record only
+Canonical correlation 2021,Penalized Linear on Concatenated Features,0,published,agent_sourced,full text not obtained; retrieval record only
+Canonical correlation 2021,Grouping Variable Named for Resampling,0,published,agent_sourced,full text not obtained; retrieval record only
+Integrative clustering 2017,Single-Modality Arm,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Integrative clustering 2017,Clinical Variables Only,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Integrative clustering 2017,Label-Free Partition Scored on the Label,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Integrative clustering 2017,Penalized Linear on Concatenated Features,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+Integrative clustering 2017,Grouping Variable Named for Resampling,0,published,pdf_on_disk,"full text on disk in literature/01_head_to_head_comparison/, negative established in the text"
+This Work,Single-Modality Arm,1,ours,ours,results/20_gate_c_amended/GATE_C_VERDICT.json; results/23_gate_cs/GATE_CS.md; results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json; results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json
+This Work,Clinical Variables Only,1,ours,ours,results/20_gate_c_amended/GATE_C_VERDICT.json; results/23_gate_cs/GATE_CS.md; results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json; results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json
+This Work,Label-Free Partition Scored on the Label,1,ours,ours,results/20_gate_c_amended/GATE_C_VERDICT.json; results/23_gate_cs/GATE_CS.md; results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json; results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json
+This Work,Penalized Linear on Concatenated Features,1,ours,ours,results/20_gate_c_amended/GATE_C_VERDICT.json; results/23_gate_cs/GATE_CS.md; results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json; results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json
+This Work,Grouping Variable Named for Resampling,1,ours,ours,results/20_gate_c_amended/GATE_C_VERDICT.json; results/23_gate_cs/GATE_CS.md; results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json; results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json

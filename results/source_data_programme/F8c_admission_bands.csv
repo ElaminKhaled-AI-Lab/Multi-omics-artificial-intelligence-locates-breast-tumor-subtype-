@@ -1,0 +1,6 @@
+stratum,shrna_lo,shrna_hi,prereg_order,usable,n_negv1,band_centre,band_spread,min_negv1_required,source_file,source
+1-4,1,4,1,True,39,0.021604,0.10868,15,results/39_admission/ADMISSION.json,ours
+5-5,5,5,2,True,276,0.006468,0.116963,15,results/39_admission/ADMISSION.json,ours
+6-9,6,9,3,True,164,-0.009023,0.111748,15,results/39_admission/ADMISSION.json,ours
+10-20,10,20,4,True,165,-0.02259,0.104261,15,results/39_admission/ADMISSION.json,ours
+21-max,21,,5,True,192,-0.028031,0.093138,15,results/39_admission/ADMISSION.json,ours

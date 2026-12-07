@@ -1,0 +1,56 @@
+{
+  "status": "DIAGNOSTIC ONLY. Gate C's NO VERDICT on E2 stands.",
+  "evaluable": 165,
+  "events": 46,
+  "excluded_by_the_five_year_binarisation": 363,
+  "why_excluded": "censored before 1825 days with no event, so five-year status is unknown",
+  "per_fold": {
+    "0": {
+      "n": 44,
+      "events": 17,
+      "event_rate": 0.3864
+    },
+    "1": {
+      "n": 10,
+      "events": 4,
+      "event_rate": 0.4
+    },
+    "2": {
+      "n": 55,
+      "events": 5,
+      "event_rate": 0.0909
+    },
+    "3": {
+      "n": 20,
+      "events": 11,
+      "event_rate": 0.55
+    },
+    "4": {
+      "n": 36,
+      "events": 9,
+      "event_rate": 0.25
+    }
+  },
+  "event_rate_spread": {
+    "min": 0.0909,
+    "max": 0.55,
+    "ratio": 6.05
+  },
+  "auroc_of_fold_membership_alone": 0.7155,
+  "null_on_pure_noise_features": {
+    "note": "features are random normals, so ANY departure from 0.50 is an artefact of the evaluation design, not of the data",
+    "pooled_out_of_fold_auroc": {
+      "mean": 0.4977,
+      "sd": 0.0623,
+      "p95": 0.6151,
+      "max": 0.6445
+    },
+    "mean_within_fold_auroc": {
+      "mean": 0.5007,
+      "sd": 0.0787,
+      "p95": 0.6291,
+      "max": 0.6992
+    }
+  },
+  "reading": "if pooled out-of-fold AUROC departs from 0.50 on random features while the mean within-fold AUROC does not, then Gate C's E2 evaluation was measuring fold structure and the NO VERDICT was correct. The repair is an EVALUATION design change, to be fixed by a pre-registration record before any E2 number is reported."
+}

@@ -1,0 +1,135 @@
+{
+ "stage": 37,
+ "what": "Pre-registration of the turnover-confound estimand, fixed before any mRNA half-life is read.",
+ "authority": "pre-registration record 26, preregistration/record-26.md",
+ "written_before": "stage 38 (half-life acquisition). Stage 40 refuses to run unless this artifact is present and its digest matches the DECISION_LOG entry.",
+ "estimand": {
+  "statistic": "Spearman rho between consensus mRNA half-life RANK and the per-gene RNAi-detectability admission z",
+  "unit": "dimensionless rank correlation",
+  "computed_within": "shRNA-count stratum",
+  "band": "line-matched AND stratum-matched Hart NEGv1 band (refusal 48)",
+  "adjustment": "partial rho adjusting for panel log2(TPM+1) and CRISPR gene effect",
+  "is_not": "a suppression requirement; a threshold on residual level; S* in any scope. There is no depth axis in this estimand, so there is nothing to difference against a required depth."
+ },
+ "gene_entry_rule": {
+  "rule": "OUTCOME-BLIND. A gene enters on coverage only: it must carry a DEMETER2 score in the breast panel and a measured mRNA half-life. No entry condition reads the admission class, the half-life value, or any predictor.",
+  "why": "Gate X-E measured that an entry rule able to read its own predictor inflated a typical contrast magnitude by 59 %, two outcome-blind routes agreeing to 0.0004. Entry must be blind.",
+  "no_imputation": "A gene without a MEASURED half-life is NO VALUE and is excluded. Sequence-model imputation is refused (refusal 55): sequence -> half-life -> depth is a sequence-efficacy composite whether or not anything was trained here."
+ },
+ "admission_states": {
+  "states": [
+   "admitted",
+   "not_admitted",
+   "not_resolved_at_this_reagent_depth",
+   "information_insufficient"
+  ],
+  "why_four": "Two states would assert resolution the per-gene standard error does not support, and a gene absent from DEMETER2 is not a negative. The resolvability bar is computed at stage 39 from the measured per-gene SD and the line-matched band, and is NOT fixed here, because fixing a bar from a number this stage has not measured would be inventing it.",
+  "operating_characteristics": "Reported at the cut ACTUALLY APPLIED, not at a stricter one that flatters the instrument (refusal 49)."
+ },
+ "margin_and_failure": {
+  "margin_abs_rho": 0.15,
+  "why_a_margin_not_a_difference_test": "At the n this test will have, 'differs from zero' could only return one answer. A bare difference test at n = 8000 fires on rho = 0.033, which is scientifically empty.",
+  "power_table": {
+   "500": {
+    "detectable_abs_rho_at_80pc_power": 0.1287,
+    "permutation_null_p97_5_abs_rho": 0.0903,
+    "margin_outside_null_range": true,
+    "margin_above_detectable": true
+   },
+   "1000": {
+    "detectable_abs_rho_at_80pc_power": 0.0911,
+    "permutation_null_p97_5_abs_rho": 0.0638,
+    "margin_outside_null_range": true,
+    "margin_above_detectable": true
+   },
+   "2000": {
+    "detectable_abs_rho_at_80pc_power": 0.0645,
+    "permutation_null_p97_5_abs_rho": 0.0451,
+    "margin_outside_null_range": true,
+    "margin_above_detectable": true
+   },
+   "5000": {
+    "detectable_abs_rho_at_80pc_power": 0.0408,
+    "permutation_null_p97_5_abs_rho": 0.0285,
+    "margin_outside_null_range": true,
+    "margin_above_detectable": true
+   },
+   "8000": {
+    "detectable_abs_rho_at_80pc_power": 0.0322,
+    "permutation_null_p97_5_abs_rho": 0.0226,
+    "margin_outside_null_range": true,
+    "margin_above_detectable": true
+   }
+  },
+  "harness": "Fisher-z, Spearman variance 1.06/(n-3), as implemented at code/30_baseline_falsifier3.py line 117.",
+  "F1_no_power": "If the permuted-half-life null's |rho| p97.5 at the REALISED n exceeds the margin, the criterion has no power: NO VERDICT, and the contribution is WITHDRAWN rather than rescued by widening the margin.",
+  "F2_independence": "If |rho| < margin with its bootstrap interval entirely below the margin, the two axes are independent, the confound claim is WITHDRAWN, and the intersection shortlist stands on its own. This equivalence branch is printed BESIDE the difference branch in the same artifact.",
+  "F3_degeneracy": "If >= 90 % of resolvable genes fall in one admission state, or fewer than 500 genes carry both a measured half-life and a resolvable admission class: NO VERDICT for the whole stage. 500 is the floor at which the margin still sits outside the null's range.",
+  "F4_collapse_to_covariate": "If the partial |rho| adjusting for panel expression and CRISPR gene effect falls below the margin with an interval containing zero while the unadjusted does not, the finding collapses to 'abundant essential genes are easier to see' and is WITHDRAWN. This channel is known to exist.",
+  "F5_provenance": "If any input to the half-life axis is found to derive from an RNAi knockdown measurement on the same gene, the run is VOID. Asserted in code, not in prose.",
+  "nothing_rescues_a_fired_criterion": "Not adding genes, not re-reading the direction, not switching to the unadjusted estimate, not reporting the stratified subset that survived. A fired branch is written as the verdict and the contribution leaves the ruling of record."
+ },
+ "bootstrap": {
+  "minimum_draws": 20,
+  "why": "refusal 39: five draws is not a spread."
+ },
+ "verified_algebra_not_asserted": {
+  "rank_order_invariant_to_cleavage_rate": true,
+  "ceiling_strictly_monotone_in_half_life": true,
+  "cleavage_rates_checked": [
+   0.36,
+   0.5,
+   0.7,
+   0.9,
+   1.1,
+   1.44
+  ],
+  "probe_genes": 400,
+  "doubling_time_h": 40.0,
+  "permutation_leaves_ceiling_multiset_unchanged": true,
+  "permutation_leaves_count_above_0_30_unchanged": true,
+  "consequence_refusal_52": "Only the RANK ORDER of the ceiling may carry a claim. No gene is admitted or rejected on the ceiling, and it is never differenced against any required depth.",
+  "consequence_refusal_51": "A permuted-half-life null is a POINT MASS for any cut-based count, so it cannot serve as that statistic's control; it IS a proper null for the rank concordance, which reads the gene-to-class pairing the permutation breaks."
+ },
+ "reachability_use": {
+  "single_declared_use": "A G8 grid-siting design note: per gene, which of the eight residual levels of docs/G8_TITRATION_DESIGN.md section 3 lie above the ceiling interval's upper end and are predicted unreachable.",
+  "reported_as": "an INTERVAL across the cleavage range, never a point value",
+  "resiting_flag": "fewer than 6 of 8 levels reachable across the whole range -> FLAGGED FOR GRID RE-SITING, because section 3 requires more than five points to fit a four-parameter logistic",
+  "stability_cut": 0.1,
+  "stability_rule": "If more than 10 % of genes change their reachable-level count across 0.36-1.44 /h, the computation reports NO VERDICT for every gene. Enforced as a refusal in the consumer, firing on a MISSING field as well as a wrong value (refusal 40).",
+  "excluded": [
+   "admission",
+   "rejection",
+   "any rejection set",
+   "sequence-model imputation of half-life",
+   "any differencing against a required depth"
+  ]
+ },
+ "lin29_comparator_rule": {
+  "status": "PRE-REGISTERED HERE, computed at stage 42, and the list is NOT YET ON DISK (gap G9).",
+  "rule": "The 29 genes are classified into the same four admission states by the same band, stratum and bar as every other gene, with no per-gene exception and no post-hoc reclassification.",
+  "why_prereg": "A previously circulated nominee was chosen after its admission call had been seen. Fixing the rule now is the only thing that makes the comparator column readable.",
+  "output": "which of their 29 this instrument would reject, and which it cannot resolve - never a ranking against them"
+ },
+ "forbidden_in_every_output_of_this_line": [
+  "S* in any scope, and any rename of it such as 'suppression threshold' or 'required knockdown depth'",
+  "'a novel siRNA', 'novel siRNA sequences', 'an optimised siRNA', 'a validated siRNA', 'precision-targeted siRNA'",
+  "'the first', 'outperforms', 'better than', 'superior'",
+  "'no precedent' before a calibrated sequence-and-patent census returns its blinded positive controls (refusal 54)",
+  "any ensemble efficacy score as a point value (M9's contract)",
+  "'TNBC' for our cohort; the population is PAM50 basal-like (gap G1)",
+  "any statement that a computation demonstrates cellular uptake, gene silencing or cell death",
+  "any claim that an experiment was performed"
+ ],
+ "refusals_this_line_adds": [
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55
+ ],
+ "review_disclosure": "The criteria in this record were fixed in writing before the stage ran. No external scientist was consulted and no part of it may be presented as outside consultation."
+}

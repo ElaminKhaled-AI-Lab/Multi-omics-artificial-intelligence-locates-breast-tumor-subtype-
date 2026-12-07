@@ -1,0 +1,248 @@
+{
+  "gate": "G6",
+  "stage": "29 + 29b + 29c + 29d",
+  "run_utc": "2026-11-22T07:47:50Z",
+  "criteria": "preregistration/record-21.md",
+  "verdict": "PASS - SCOPED",
+  "G6_0": {
+    "pass": true,
+    "controls_retrieved": 3,
+    "of": 3,
+    "detail": {
+      "P1": {
+        "retrieved": true,
+        "target_pmid": "37612728",
+        "target": "Krill-Burger 2023 Genome Biol 24:192",
+        "doi": "10.1186/s13059-023-03020-w",
+        "query_verbatim": "CRISPR RNAi screens identify cancer vulnerabilities knockout lethal all cell lines",
+        "records_returned": 1,
+        "rank_of_target": 1
+      },
+      "P2": {
+        "retrieved": true,
+        "target_pmid": "27083490",
+        "target": "Hart & Moffat 2016 BAGEL, BMC Bioinformatics 17:164",
+        "doi": "10.1186/s12859-016-1015-8",
+        "query_verbatim": "gold standard reference essential genes nonessential CRISPR screen performance",
+        "records_returned": 1,
+        "rank_of_target": 1
+      },
+      "P3": {
+        "retrieved": true,
+        "target_pmid": "30389920",
+        "target": "McFarland 2018 DEMETER2, Nat Commun 9:4610",
+        "doi": "10.1038/s41467-018-06916-5",
+        "query_verbatim": "DEMETER2 RNAi dependency estimates",
+        "records_returned": 1,
+        "rank_of_target": 1
+      }
+    },
+    "amendment": "The first protocol retrieved 0 of 3 controls. Amended to (a) describe the mechanism in plain words rather than the programme's jargon and (b) keep the term count low enough that PubMed's implicit AND does not annihilate the query. No negative finding from the pre-amendment protocol is cited."
+  },
+  "G6_N": {
+    "pass": true,
+    "basis": "the decoy reaches 11 records at 3 terms, in the same range as the claims, and all 11 were read and make no claim about a screen contrast. Stage 29's zero-hit decoy is SUPERSEDED as vacuous.",
+    "decoy_max_yield": 11
+  },
+  "G6_1": {
+    "names_queried": [
+      "Achilles",
+      "Avana",
+      "CERES",
+      "Chronos",
+      "DEMETER",
+      "DEMETER2",
+      "DRIVE",
+      "GeCKO",
+      "Score"
+    ],
+    "pass": true
+  },
+  "G6_3": [
+    {
+      "source": "PubMed / NCBI E-utilities",
+      "answered": true,
+      "queries_executed": 38,
+      "queries_failed": 0,
+      "note": ""
+    },
+    {
+      "source": "Consensus (Semantic Scholar, OpenAlex, PubMed)",
+      "answered": false,
+      "queries_executed": 0,
+      "queries_failed": 1,
+      "note": "NOT REACHED 2026-11-22: free monthly quota exhausted, resets 1 December. This is the SAME source that was out of quota on 2026-11-21 when the original census was written and reported as a census. Recorded as a gap."
+    },
+    {
+      "source": "bioRxiv / medRxiv API",
+      "answered": true,
+      "queries_executed": 0,
+      "queries_failed": 0,
+      "note": "REACHABLE BUT NOT KEYWORD-SEARCHABLE: the API filters by date range and subject category only. A keyword census of preprints is NOT possible by this route. Recorded as a capability gap, not a null result."
+    },
+    {
+      "source": "Scopus",
+      "answered": false,
+      "queries_executed": 0,
+      "queries_failed": 0,
+      "note": "NOT REACHED: no institutional access route from this session."
+    },
+    {
+      "source": "Web of Science",
+      "answered": false,
+      "queries_executed": 0,
+      "queries_failed": 0,
+      "note": "NOT REACHED: no institutional access route from this session."
+    },
+    {
+      "source": "Google Scholar",
+      "answered": false,
+      "queries_executed": 0,
+      "queries_failed": 0,
+      "note": "NOT REACHED: no programmatic route; blocks automated querying."
+    }
+  ],
+  "G6_2": {
+    "C1": {
+      "claim": "Entry on a union-of-dependencies gene set inflates the median |contrast| by +59 % (0.4053 -> 0.6438) over an outcome-blind rule matched on counts.",
+      "state": "PARTIAL",
+      "nearest": [
+        "dempster_2019",
+        "jaiswal_2017"
+      ],
+      "reasoning": "The general phenomenon - selecting on the outcome and then measuring the outcome's components - is textbook selection bias and this programme claims no credit for it. The question the census asks is whether the INSTANCE is published: does anyone report that restricting a CRISPR-RNAi comparison to a union-of-hits gene set inflates the between-screen difference, and by how much? Dempster 2019 is the closest retrieved work and it does not: it compares two CRISPR datasets, finds them highly concordant, and attributes the batch effects it does find to the reagent library and the assay length. Jaiswal 2017 analyses the consistency of two shRNA screens and attributes the inconsistency to seed-mediated off-target effects, not to gene-set selection. Neither quantifies a selection effect on the comparison.",
+      "residue_that_may_be_claimed": "the MEASURED SIZE of the effect in this design, against a matched outcome-blind rule, reported in magnitude as well as rank - with the explicit statement that the mechanism is standard selection bias, not a discovery",
+      "forbidden": "any phrasing that presents selection-on-the-outcome as a new insight"
+    },
+    "C2": {
+      "claim": "Not rescaling before differencing changes 31 % of gene-level signs, from a 2.65-fold dynamic-range difference (anchor separation 1.3799 vs 0.5208); both screens are already non-essential-centred, so the correction is one scale factor per screen, and making it per-line moves 0.65 % of signs.",
+      "state": "PARTIAL",
+      "nearest": [
+        "krill_burger_2023",
+        "vinceti_2024",
+        "dempster_2019"
+      ],
+      "reasoning": "The REQUIREMENT was already withdrawn at pre-registration record 13: Krill-Burger centre on non-essentials and scale on core essentials, citing Hart. The census asked whether the COST of ignoring it is published. Vinceti 2024 benchmarks eight methods for correcting copy-number and proximity bias WITHIN CRISPR screens - a different bias, and no cross-pipeline scale term. Dempster 2019 quantifies agreement between two CRISPR datasets but not the sign consequence of a cross-era CRISPR-minus-RNAi subtraction. The measured cost was not retrieved.",
+      "residue_that_may_be_claimed": "the measured consequence - 31 % of signs, 2.65-fold range ratio, and the finding that one scale factor per screen is sufficient while per-line moves 0.65 %",
+      "forbidden": "'nobody calibrates before differencing' - withdrawn, stays withdrawn"
+    },
+    "C3": {
+      "claim": "The two-point screen contrast has never been tested against graded titration; tested here it is null at every n, best case rho +0.612 at n = 10, CI [-0.029, 0.896].",
+      "state": "NO PRIOR ART FOUND",
+      "nearest": [
+        "krill_burger_2023"
+      ],
+      "reasoning": "Krill-Burger validate RNAi selectivity against multi-omics features, drug sensitivity and co-dependencies - all other screens - and their Discussion PROPOSES single-base-mismatch guide attenuation to explore selectivity further. Proposing the experiment is not performing the comparison. No retrieved record tests a between-screen contrast against a measured dose-response series. The protocol that returns this null is the one that retrieved all three positive controls, so this negative is a negative OF A STATED INSTRUMENT.",
+      "residue_that_may_be_claimed": "the comparison and its null, stated with the instrument and with Krill-Burger's proposal cited as the prior suggestion",
+      "forbidden": "'first' - the word stays forbidden; 'we did not find' is the form"
+    },
+    "C4": {
+      "claim": "Eight criteria of five kinds that could only return one answer, with the arithmetic for each.",
+      "state": "PARTIAL",
+      "nearest": [
+        "forking_paths",
+        "multiverse_tutorial",
+        "double_dipping",
+        "leakage_radiomics",
+        "rahman_2021",
+        "vinceti_2024"
+      ],
+      "reasoning": "Pre-registration record 21 ruling 5 predicted this is the claim the programme would lose, and it is. The GENERAL LESSON is a developed literature in other fields, retrieved here under its own vocabulary: researcher degrees of freedom and the garden of forking paths; specification-curve and multiverse analysis, now with tutorials and software; circular analysis / double dipping in neuroimaging; and preprocessing leakage in radiomics. Within functional genomics, Rahman 2021 (FLEX) shows a benchmark's dominant signal can be a screen-dynamics artifact rather than a dependency, and Vinceti 2024 benchmarks bias-correction methods. So neither the lesson nor benchmark-artifact analysis is ours.",
+      "residue_that_may_be_claimed": "the eight worked instances, each with the arithmetic of WHY the criterion could not fail, in dependency-screen gate criteria - a setting in which the meta-research literature above has not to our retrieval been applied; and the specific taxonomy of five kinds (identity, unfalsifiable threshold, bar inside the null, bar on the non-failing side, inadmissible endpoint)",
+      "forbidden": "'the most transferable thing the programme has produced' as written in PAPER_1.md section 4 - it overstates against this literature and must be rewritten to cite it"
+    },
+    "C5": {
+      "claim": "A three-state cross-pipeline inventory: 1,552 differs / 531 equivalent / 377 information-insufficient of 2,460 genes, under expression entry, by two one-sided equivalence tests at delta 0.25 with BH control.",
+      "state": "PARTIAL",
+      "nearest": [
+        "dempster_2019",
+        "krill_burger_2023"
+      ],
+      "reasoning": "Cross-dataset agreement analysis is established: Dempster 2019 does it across multiple metrics for two CRISPR datasets, and Krill-Burger do it for CRISPR against RNAi and report selectivity classes. What was not retrieved is a THREE-STATE classification in which a gene can be declared statistically equivalent, declared different, or declared unresolvable at the available precision, with multiplicity control - the third state is what distinguishes it, and reporting the size of the unresolvable class is the part agreement metrics discard.",
+      "residue_that_may_be_claimed": "the three-state form and the size of the information-insufficient class (377 of 2,460, 15.3 %), framed as a reporting change to an established comparison",
+      "forbidden": "presenting cross-pipeline comparison itself as new"
+    }
+  },
+  "states": {
+    "C1": "PARTIAL",
+    "C2": "PARTIAL",
+    "C3": "NO PRIOR ART FOUND",
+    "C4": "PARTIAL",
+    "C5": "PARTIAL"
+  },
+  "incidental_findings": [
+    {
+      "ref": "dandage_2019",
+      "why": "Found in the neighbourhood sieve for C1, bears directly on GATE X's X-5. It reports that heteromeric paralogues are MORE deleterious on loss, by dosage balance and interaction partners - so paralogue buffering is not uniform and the paralogue axis of Gate X has published structure. Gate X's FAIL is unaffected (it is about adjustment stability), but any paralogue sentence in Paper 1 must cite this rather than treat buffering as a simple expectation."
+    },
+    {
+      "ref": "rahman_2021",
+      "why": "Independent precedent for the programme's central discipline: a benchmark's dominant signal shown to be an artifact of the assay rather than biology."
+    }
+  ],
+  "references": {
+    "krill_burger_2023": {
+      "pmid": "37612728",
+      "doi": "10.1186/s13059-023-03020-w",
+      "cite": "Krill-Burger JM et al. Genome Biol 2023;24:192"
+    },
+    "hart_2016": {
+      "pmid": "27083490",
+      "doi": "10.1186/s12859-016-1015-8",
+      "cite": "Hart T, Moffat J. BMC Bioinformatics 2016;17:164 (BAGEL)"
+    },
+    "mcfarland_2018": {
+      "pmid": "30389920",
+      "doi": "10.1038/s41467-018-06916-5",
+      "cite": "McFarland JM et al. Nat Commun 2018;9:4610 (DEMETER2)"
+    },
+    "dempster_2019": {
+      "pmid": "31862961",
+      "doi": "10.1038/s41467-019-13805-y",
+      "cite": "Dempster JM et al. Nat Commun 2019;10:5817"
+    },
+    "vinceti_2024": {
+      "pmid": "39030569",
+      "doi": "10.1186/s13059-024-03336-1",
+      "cite": "Vinceti A et al. Genome Biol 2024;25:192"
+    },
+    "rahman_2021": {
+      "pmid": "34018332",
+      "doi": "10.15252/msb.202010013",
+      "cite": "Rahman M et al. Mol Syst Biol 2021;17:e10013 (FLEX)"
+    },
+    "jaiswal_2017": {
+      "pmid": "28569207",
+      "doi": "10.1186/s13073-017-0440-2",
+      "cite": "Jaiswal A et al. Genome Med 2017;9:51"
+    },
+    "dandage_2019": {
+      "pmid": "31556487",
+      "doi": "10.15252/msb.20198871",
+      "cite": "Dandage R, Landry CR. Mol Syst Biol 2019;15:e8871"
+    },
+    "forking_paths": {
+      "pmid": "31841112",
+      "doi": "",
+      "cite": "eLife 2019 - forking paths for data exclusions; retrieved as C4-1"
+    },
+    "multiverse_tutorial": {
+      "pmid": "39030767",
+      "doi": "",
+      "cite": "Int J Psychol 2024 - multiverse tutorial; retrieved as C4-2"
+    },
+    "double_dipping": {
+      "pmid": "35970472",
+      "doi": "",
+      "cite": "NeuroImage 2022 - pitfalls in post hoc analyses; retrieved as C4-5"
+    },
+    "leakage_radiomics": {
+      "pmid": "42844394",
+      "doi": "",
+      "cite": "Eur Radiol 2026 - preprocessing leakage amplifies performance; C4-3"
+    }
+  },
+  "queries_executed": 90,
+  "records_title_screened": 182,
+  "scope_limit": "4 of 6 sources NOT REACHED (Consensus out of quota, Scopus, Web of Science, Google Scholar no route) and bioRxiv/medRxiv is reachable but NOT keyword-searchable. The census is PubMed-only in substance. No sentence in this programme may say 'novel' or 'first' on it."
+}

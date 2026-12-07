@@ -1,0 +1,997 @@
+{
+  "stage": "48_absent_target_control",
+  "generated_utc": "2026-11-26T06:05:51.907636+00:00",
+  "code_sha256_16": "2af95ac78e8a1fec",
+  "code_copy_beside_this_artifact": "48_absent_target_control.py",
+  "rules_imported_from": {
+    "path": "code/43_duplex_design.py",
+    "sha256_16": "814ce0ea263990a6",
+    "stack": "a5",
+    "note": "the a5 rule stack is used UNCHANGED. This stage adds no rule and relaxes none; it only chooses which gene the existing rules are applied to."
+  },
+  "what_this_is": "the absent-target control for G8 Arm 0: a gene confirmed absent from the line, with duplexes against it, so that a viability loss on that arm identifies delivery load or innate sensing rather than silencing.",
+  "what_this_is_not": [
+    "not a therapeutic target and not a candidate: this gene is chosen BECAUSE it does nothing in this line, and it must never enter any target list",
+    "not a potency prediction: stage 43's rules are filters and no aggregate activity value is emitted (refusals 55, 56)",
+    "not a novelty claim: no sequence or patent search has been run (gap G13, refusal 54)",
+    "not a measurement of innate sensing: this builds the control that would detect it",
+    "not a reagent: nothing here has been synthesised or assayed"
+  ],
+  "selection_rule": {
+    "R1": "absent in HCC1937: log2(TPM+1) exactly 0.0, ACH-000223",
+    "R2": "no protein-coding paralogue above the Gate E floor of 1.0 in the same line",
+    "R3": "a protein_coding transcript and a reviewed UniProt entry",
+    "R4": "at least N_PRIMARY separable sites under stack a5",
+    "order": [
+      "ascending protein-coding paralogue count",
+      "ascending protein-coding isoform count",
+      "ascending gene symbol"
+    ],
+    "fixed_before_any_design_was_read": true,
+    "search_budget": 40
+  },
+  "controls": {
+    "C1_rule_rejects_expressed_genes": {
+      "RPL9": {
+        "admitted": false,
+        "reason": "expressed at log2(TPM+1) 9.5672",
+        "log2_tpm1_in_hcc1937": 9.567157525180694
+      },
+      "RPS14": {
+        "admitted": false,
+        "reason": "expressed at log2(TPM+1) 10.2863",
+        "log2_tpm1_in_hcc1937": 10.286326727090549
+      },
+      "ALDOA": {
+        "admitted": false,
+        "reason": "expressed at log2(TPM+1) 10.8661",
+        "log2_tpm1_in_hcc1937": 10.86611979330307
+      }
+    },
+    "C2_pool_is_neither_empty_nor_everything": "enforced at exit 5 for each variant; counts are in each variant's n_admitted against n_genes_with_a_value",
+    "C3_paralogue_rule_effect": {
+      "absent_genes_removed_by_the_paralogue_rule": 1639,
+      "reading": "the paralogue rule removed genes, so it is not decorative"
+    },
+    "C4_no_duplex_matches_another_coding_locus": "enforced at exit 6 for every emitted duplex",
+    "C5_absence_in_k562": {
+      "k562_model_id": "ACH-000551",
+      "reading": "the hcc1937_and_k562 variant exists, so a control is available whichever way the open two-line decision goes"
+    }
+  },
+  "variants": {
+    "hcc1937_only": {
+      "label": "hcc1937_only",
+      "requires_absence_in_k562": false,
+      "n_genes_with_a_value": 19193,
+      "n_admitted": 901,
+      "queue_length": 901,
+      "queue_order_keys": [
+        "ascending protein-coding paralogue count",
+        "ascending protein-coding isoform count",
+        "ascending gene symbol"
+      ],
+      "genes_tried_in_fixed_order": [
+        {
+          "gene_symbol": "AC002456.2",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AC022414.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AC092329.3",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AC140504.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AL354761.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AL445238.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AL445989.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AL603764.2",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AL845331.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "ANKRD60",
+          "paralogue_count": 0,
+          "protein_coding_isoforms": 1,
+          "admissible_candidates": 42,
+          "duplexes_emitted": 5,
+          "outcome": "CHOSEN"
+        }
+      ],
+      "rejected_examples": [
+        {
+          "gene_symbol": "A1BG",
+          "reason": "expressed at log2(TPM+1) 4.3484"
+        },
+        {
+          "gene_symbol": "A1CF",
+          "reason": "paralogue HNRNPA3 expressed at log2(TPM+1) 8.5919, above the Gate E floor"
+        },
+        {
+          "gene_symbol": "A2M",
+          "reason": "expressed at log2(TPM+1) 0.0566"
+        },
+        {
+          "gene_symbol": "A2ML1",
+          "reason": "expressed at log2(TPM+1) 2.0496"
+        },
+        {
+          "gene_symbol": "A3GALT2",
+          "reason": "paralogue ABO expressed at log2(TPM+1) 2.7442, above the Gate E floor"
+        },
+        {
+          "gene_symbol": "A4GALT",
+          "reason": "expressed at log2(TPM+1) 3.0841"
+        },
+        {
+          "gene_symbol": "A4GNT",
+          "reason": "expressed at log2(TPM+1) 0.0841"
+        },
+        {
+          "gene_symbol": "AAAS",
+          "reason": "expressed at log2(TPM+1) 5.2118"
+        },
+        {
+          "gene_symbol": "AACS",
+          "reason": "expressed at log2(TPM+1) 4.5460"
+        },
+        {
+          "gene_symbol": "AADAC",
+          "reason": "paralogue NCEH1 expressed at log2(TPM+1) 5.3216, above the Gate E floor"
+        }
+      ],
+      "chosen": {
+        "gene_symbol": "ANKRD60",
+        "ensembl_gene": "ENSG00000124227",
+        "status": "designed",
+        "scaffold_transcript": "ENST00000457363.1",
+        "scaffold_transcript_length": 1038,
+        "scaffold_choice_reason": "the longest protein_coding transcript of this gene whose longest open reading frame translates EXACTLY to reviewed UniProt entry Q9BZ19 (345 aa). Isoforms that do not reproduce the reviewed sequence were not used as the scaffold, and a gene with no such isoform would have stopped this stage (exit 5).",
+        "uniprot_accession": "Q9BZ19",
+        "uniprot_protein_length": 345,
+        "orf_1based": [
+          1,
+          1038
+        ],
+        "isoform_census": {
+          "transcripts_total": 1,
+          "protein_coding": 1,
+          "protein_coding_isoform_ids": [
+            "ENST00000457363.1"
+          ],
+          "biotypes": [
+            "protein_coding"
+          ]
+        },
+        "duplicate_annotations_of_the_target": {},
+        "search_space_tier_applied": "A",
+        "isoform_tier_applied": 1,
+        "isoform_tier_relaxation": null,
+        "max_separated_sites_available": 7,
+        "selection_rule_used": "rank_greedy",
+        "attrition_by_attempt": [
+          {
+            "space_tier": "A",
+            "isoform_tier": 1,
+            "sites_examined": 942,
+            "admissible": 42,
+            "max_separated": 7,
+            "gc_fraction_of_examined_sites": {
+              "sites_with_a_defined_gc": 942,
+              "min": 0.1579,
+              "q25": 0.4737,
+              "median": 0.5789,
+              "q75": 0.6842,
+              "max": 0.9474,
+              "inside_the_window": 235,
+              "note": "the window is an unsourced convention (refusal 57). A gene excluded by it is excluded visibly, here."
+            },
+            "attrition": {
+              "in_space_tier": 0,
+              "gc_window": 707,
+              "no_homopolymer_run": 42,
+              "no_inverted_repeat": 32,
+              "asym_guide_5p_weak": 62,
+              "asym_sense_5p_strong": 55,
+              "asym_differential_au": 0,
+              "isoform_complete": 0,
+              "unique_19mer": 0,
+              "no_16mer_other_gene": 2,
+              "scf_below_median": 0,
+              "has_ambiguous_base": 0
+            }
+          }
+        ],
+        "candidate_sites_examined": 942,
+        "admissible_candidates": 42,
+        "duplexes": [
+          {
+            "duplex_id": "ARM0-ANKRD60-01",
+            "role": "primary",
+            "gene_symbol": "ANKRD60",
+            "ensembl_gene": "ENSG00000124227",
+            "scaffold_transcript": "ENST00000457363.1",
+            "search_space_tier": "A",
+            "target_site_1based_on_scaffold": [
+              591,
+              609
+            ],
+            "target_site_dna_19": "CTTCTACCGAACCGCAAAT",
+            "sense_rna_19_5to3": "CUUCUACCGAACCGCAAAU",
+            "sense_overhang_3p": "dTdT",
+            "guide_rna_19_5to3": "AUUUGCGGUUCGGUAGAAG",
+            "guide_overhang_3p": "dTdT",
+            "duplex_format": "19-bp duplex with 2-nt 3' overhangs on both strands (Elbashir 2001, PMID 11373684, DOI 10.1038/35078107)",
+            "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+            "gc_fraction": 0.4737,
+            "longest_homopolymer_run": 3,
+            "au_terminal_5_minus_first_5": 1,
+            "guide_seed_hexamer_positions_2_7": "UUUGCG",
+            "seed_complement_hexamer_on_target": "CGCAAA",
+            "seed_complement_count_whole_transcriptome": 22951,
+            "rule_table": {
+              "gc_window": true,
+              "no_homopolymer_run": true,
+              "no_inverted_repeat": true,
+              "asym_guide_5p_weak": true,
+              "asym_sense_5p_strong": true,
+              "asym_differential_au": true,
+              "in_space_tier": true,
+              "isoform_complete": "NOT_APPLIED_vacuous_at_this_tier",
+              "scf_below_median": true,
+              "unique_19mer": true,
+              "no_16mer_other_gene": true
+            },
+            "isoform_tier": 1,
+            "measured_isoform_coverage": [
+              1,
+              1
+            ],
+            "measured_isoform_coverage_note": "the number of this gene's protein-coding isoforms that contain this site, out of all of them. This is the quantity the isoform tiers approximate, and it is reported whether or not the tier in force had any content: for a gene whose shorter isoforms fall below the tier-2 length fraction the requirement set reduces to the scaffold alone and `isoform_complete` is a tautology, recorded as NOT_APPLIED_vacuous_at_this_tier rather than as a pass.",
+            "isoform_criterion_vacuous_at_this_tier": true,
+            "other_protein_coding_genes_matched": [],
+            "noncoding_locus_matches": [],
+            "noncoding_locus_match_biotypes": {},
+            "noncoding_locus_matches_obligation": "each locus listed above shares at least 16 contiguous nucleotides with this duplex and is NOT protein-coding. It is not excluded and it is not dismissed: whether it is transcribed in HCC1937 has not been measured, and must be before a plate is run (amendment A1.3).",
+            "expected_activity": null,
+            "expected_activity_source": "no prediction is made. The published rule sets are applied as filters, not as a model of activity (refusal 56); measuring activity is what G8 Arm 0 does.",
+            "measured_knockdown": null,
+            "measured_knockdown_source": "not measured. This duplex has never been synthesised, transfected or assayed.",
+            "required_suppression_depth": null,
+            "required_suppression_depth_source": "not measured. G8 Arm 0 is the experiment that would measure it; no value may be carried from any model (refusal 55).",
+            "novelty_status": "not searched",
+            "novelty_source": "no sequence search and no patent search has been performed in this programme (gap G13). The permitted sentence is 'we did not search' (refusal 54)."
+          },
+          {
+            "duplex_id": "ARM0-ANKRD60-02",
+            "role": "primary",
+            "gene_symbol": "ANKRD60",
+            "ensembl_gene": "ENSG00000124227",
+            "scaffold_transcript": "ENST00000457363.1",
+            "search_space_tier": "A",
+            "target_site_1based_on_scaffold": [
+              993,
+              1011
+            ],
+            "target_site_dna_19": "CAAGTCTGGGTTTAGGTCT",
+            "sense_rna_19_5to3": "CAAGUCUGGGUUUAGGUCU",
+            "sense_overhang_3p": "dTdT",
+            "guide_rna_19_5to3": "AGACCUAAACCCAGACUUG",
+            "guide_overhang_3p": "dTdT",
+            "duplex_format": "19-bp duplex with 2-nt 3' overhangs on both strands (Elbashir 2001, PMID 11373684, DOI 10.1038/35078107)",
+            "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+            "gc_fraction": 0.4737,
+            "longest_homopolymer_run": 3,
+            "au_terminal_5_minus_first_5": -1,
+            "guide_seed_hexamer_positions_2_7": "GACCUA",
+            "seed_complement_hexamer_on_target": "TAGGTC",
+            "seed_complement_count_whole_transcriptome": 27365,
+            "rule_table": {
+              "gc_window": true,
+              "no_homopolymer_run": true,
+              "no_inverted_repeat": true,
+              "asym_guide_5p_weak": true,
+              "asym_sense_5p_strong": true,
+              "asym_differential_au": false,
+              "in_space_tier": true,
+              "isoform_complete": "NOT_APPLIED_vacuous_at_this_tier",
+              "scf_below_median": true,
+              "unique_19mer": true,
+              "no_16mer_other_gene": true
+            },
+            "isoform_tier": 1,
+            "measured_isoform_coverage": [
+              1,
+              1
+            ],
+            "measured_isoform_coverage_note": "the number of this gene's protein-coding isoforms that contain this site, out of all of them. This is the quantity the isoform tiers approximate, and it is reported whether or not the tier in force had any content: for a gene whose shorter isoforms fall below the tier-2 length fraction the requirement set reduces to the scaffold alone and `isoform_complete` is a tautology, recorded as NOT_APPLIED_vacuous_at_this_tier rather than as a pass.",
+            "isoform_criterion_vacuous_at_this_tier": true,
+            "other_protein_coding_genes_matched": [],
+            "noncoding_locus_matches": [],
+            "noncoding_locus_match_biotypes": {},
+            "noncoding_locus_matches_obligation": "each locus listed above shares at least 16 contiguous nucleotides with this duplex and is NOT protein-coding. It is not excluded and it is not dismissed: whether it is transcribed in HCC1937 has not been measured, and must be before a plate is run (amendment A1.3).",
+            "expected_activity": null,
+            "expected_activity_source": "no prediction is made. The published rule sets are applied as filters, not as a model of activity (refusal 56); measuring activity is what G8 Arm 0 does.",
+            "measured_knockdown": null,
+            "measured_knockdown_source": "not measured. This duplex has never been synthesised, transfected or assayed.",
+            "required_suppression_depth": null,
+            "required_suppression_depth_source": "not measured. G8 Arm 0 is the experiment that would measure it; no value may be carried from any model (refusal 55).",
+            "novelty_status": "not searched",
+            "novelty_source": "no sequence search and no patent search has been performed in this programme (gap G13). The permitted sentence is 'we did not search' (refusal 54)."
+          },
+          {
+            "duplex_id": "ARM0-ANKRD60-03",
+            "role": "primary",
+            "gene_symbol": "ANKRD60",
+            "ensembl_gene": "ENSG00000124227",
+            "scaffold_transcript": "ENST00000457363.1",
+            "search_space_tier": "A",
+            "target_site_1based_on_scaffold": [
+              791,
+              809
+            ],
+            "target_site_dna_19": "GCCGGTCAGACTGTATAAT",
+            "sense_rna_19_5to3": "GCCGGUCAGACUGUAUAAU",
+            "sense_overhang_3p": "dTdT",
+            "guide_rna_19_5to3": "AUUAUACAGUCUGACCGGC",
+            "guide_overhang_3p": "dTdT",
+            "duplex_format": "19-bp duplex with 2-nt 3' overhangs on both strands (Elbashir 2001, PMID 11373684, DOI 10.1038/35078107)",
+            "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+            "gc_fraction": 0.4737,
+            "longest_homopolymer_run": 2,
+            "au_terminal_5_minus_first_5": 5,
+            "guide_seed_hexamer_positions_2_7": "UUAUAC",
+            "seed_complement_hexamer_on_target": "GTATAA",
+            "seed_complement_count_whole_transcriptome": 55428,
+            "rule_table": {
+              "gc_window": true,
+              "no_homopolymer_run": true,
+              "no_inverted_repeat": true,
+              "asym_guide_5p_weak": true,
+              "asym_sense_5p_strong": true,
+              "asym_differential_au": true,
+              "in_space_tier": true,
+              "isoform_complete": "NOT_APPLIED_vacuous_at_this_tier",
+              "scf_below_median": true,
+              "unique_19mer": true,
+              "no_16mer_other_gene": true
+            },
+            "isoform_tier": 1,
+            "measured_isoform_coverage": [
+              1,
+              1
+            ],
+            "measured_isoform_coverage_note": "the number of this gene's protein-coding isoforms that contain this site, out of all of them. This is the quantity the isoform tiers approximate, and it is reported whether or not the tier in force had any content: for a gene whose shorter isoforms fall below the tier-2 length fraction the requirement set reduces to the scaffold alone and `isoform_complete` is a tautology, recorded as NOT_APPLIED_vacuous_at_this_tier rather than as a pass.",
+            "isoform_criterion_vacuous_at_this_tier": true,
+            "other_protein_coding_genes_matched": [],
+            "noncoding_locus_matches": [],
+            "noncoding_locus_match_biotypes": {},
+            "noncoding_locus_matches_obligation": "each locus listed above shares at least 16 contiguous nucleotides with this duplex and is NOT protein-coding. It is not excluded and it is not dismissed: whether it is transcribed in HCC1937 has not been measured, and must be before a plate is run (amendment A1.3).",
+            "expected_activity": null,
+            "expected_activity_source": "no prediction is made. The published rule sets are applied as filters, not as a model of activity (refusal 56); measuring activity is what G8 Arm 0 does.",
+            "measured_knockdown": null,
+            "measured_knockdown_source": "not measured. This duplex has never been synthesised, transfected or assayed.",
+            "required_suppression_depth": null,
+            "required_suppression_depth_source": "not measured. G8 Arm 0 is the experiment that would measure it; no value may be carried from any model (refusal 55).",
+            "novelty_status": "not searched",
+            "novelty_source": "no sequence search and no patent search has been performed in this programme (gap G13). The permitted sentence is 'we did not search' (refusal 54)."
+          },
+          {
+            "duplex_id": "ARM0-ANKRD60-04",
+            "role": "reserve",
+            "gene_symbol": "ANKRD60",
+            "ensembl_gene": "ENSG00000124227",
+            "scaffold_transcript": "ENST00000457363.1",
+            "search_space_tier": "A",
+            "target_site_1based_on_scaffold": [
+              513,
+              531
+            ],
+            "target_site_dna_19": "CGGATGGACAGAACTTGTT",
+            "sense_rna_19_5to3": "CGGAUGGACAGAACUUGUU",
+            "sense_overhang_3p": "dTdT",
+            "guide_rna_19_5to3": "AACAAGUUCUGUCCAUCCG",
+            "guide_overhang_3p": "dTdT",
+            "duplex_format": "19-bp duplex with 2-nt 3' overhangs on both strands (Elbashir 2001, PMID 11373684, DOI 10.1038/35078107)",
+            "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+            "gc_fraction": 0.4737,
+            "longest_homopolymer_run": 2,
+            "au_terminal_5_minus_first_5": 2,
+            "guide_seed_hexamer_positions_2_7": "ACAAGU",
+            "seed_complement_hexamer_on_target": "ACTTGT",
+            "seed_complement_count_whole_transcriptome": 78326,
+            "rule_table": {
+              "gc_window": true,
+              "no_homopolymer_run": true,
+              "no_inverted_repeat": true,
+              "asym_guide_5p_weak": true,
+              "asym_sense_5p_strong": true,
+              "asym_differential_au": true,
+              "in_space_tier": true,
+              "isoform_complete": "NOT_APPLIED_vacuous_at_this_tier",
+              "scf_below_median": true,
+              "unique_19mer": true,
+              "no_16mer_other_gene": true
+            },
+            "isoform_tier": 1,
+            "measured_isoform_coverage": [
+              1,
+              1
+            ],
+            "measured_isoform_coverage_note": "the number of this gene's protein-coding isoforms that contain this site, out of all of them. This is the quantity the isoform tiers approximate, and it is reported whether or not the tier in force had any content: for a gene whose shorter isoforms fall below the tier-2 length fraction the requirement set reduces to the scaffold alone and `isoform_complete` is a tautology, recorded as NOT_APPLIED_vacuous_at_this_tier rather than as a pass.",
+            "isoform_criterion_vacuous_at_this_tier": true,
+            "other_protein_coding_genes_matched": [],
+            "noncoding_locus_matches": [],
+            "noncoding_locus_match_biotypes": {},
+            "noncoding_locus_matches_obligation": "each locus listed above shares at least 16 contiguous nucleotides with this duplex and is NOT protein-coding. It is not excluded and it is not dismissed: whether it is transcribed in HCC1937 has not been measured, and must be before a plate is run (amendment A1.3).",
+            "expected_activity": null,
+            "expected_activity_source": "no prediction is made. The published rule sets are applied as filters, not as a model of activity (refusal 56); measuring activity is what G8 Arm 0 does.",
+            "measured_knockdown": null,
+            "measured_knockdown_source": "not measured. This duplex has never been synthesised, transfected or assayed.",
+            "required_suppression_depth": null,
+            "required_suppression_depth_source": "not measured. G8 Arm 0 is the experiment that would measure it; no value may be carried from any model (refusal 55).",
+            "novelty_status": "not searched",
+            "novelty_source": "no sequence search and no patent search has been performed in this programme (gap G13). The permitted sentence is 'we did not search' (refusal 54)."
+          },
+          {
+            "duplex_id": "ARM0-ANKRD60-05",
+            "role": "reserve",
+            "gene_symbol": "ANKRD60",
+            "ensembl_gene": "ENSG00000124227",
+            "scaffold_transcript": "ENST00000457363.1",
+            "search_space_tier": "A",
+            "target_site_1based_on_scaffold": [
+              659,
+              677
+            ],
+            "target_site_dna_19": "CGTTTGTGGCGTTGTATGT",
+            "sense_rna_19_5to3": "CGUUUGUGGCGUUGUAUGU",
+            "sense_overhang_3p": "dTdT",
+            "guide_rna_19_5to3": "ACAUACAACGCCACAAACG",
+            "guide_overhang_3p": "dTdT",
+            "duplex_format": "19-bp duplex with 2-nt 3' overhangs on both strands (Elbashir 2001, PMID 11373684, DOI 10.1038/35078107)",
+            "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+            "gc_fraction": 0.4737,
+            "longest_homopolymer_run": 3,
+            "au_terminal_5_minus_first_5": 1,
+            "guide_seed_hexamer_positions_2_7": "CAUACA",
+            "seed_complement_hexamer_on_target": "TGTATG",
+            "seed_complement_count_whole_transcriptome": 92973,
+            "rule_table": {
+              "gc_window": true,
+              "no_homopolymer_run": true,
+              "no_inverted_repeat": true,
+              "asym_guide_5p_weak": true,
+              "asym_sense_5p_strong": true,
+              "asym_differential_au": true,
+              "in_space_tier": true,
+              "isoform_complete": "NOT_APPLIED_vacuous_at_this_tier",
+              "scf_below_median": false,
+              "unique_19mer": true,
+              "no_16mer_other_gene": true
+            },
+            "isoform_tier": 1,
+            "measured_isoform_coverage": [
+              1,
+              1
+            ],
+            "measured_isoform_coverage_note": "the number of this gene's protein-coding isoforms that contain this site, out of all of them. This is the quantity the isoform tiers approximate, and it is reported whether or not the tier in force had any content: for a gene whose shorter isoforms fall below the tier-2 length fraction the requirement set reduces to the scaffold alone and `isoform_complete` is a tautology, recorded as NOT_APPLIED_vacuous_at_this_tier rather than as a pass.",
+            "isoform_criterion_vacuous_at_this_tier": true,
+            "other_protein_coding_genes_matched": [],
+            "noncoding_locus_matches": [],
+            "noncoding_locus_match_biotypes": {},
+            "noncoding_locus_matches_obligation": "each locus listed above shares at least 16 contiguous nucleotides with this duplex and is NOT protein-coding. It is not excluded and it is not dismissed: whether it is transcribed in HCC1937 has not been measured, and must be before a plate is run (amendment A1.3).",
+            "expected_activity": null,
+            "expected_activity_source": "no prediction is made. The published rule sets are applied as filters, not as a model of activity (refusal 56); measuring activity is what G8 Arm 0 does.",
+            "measured_knockdown": null,
+            "measured_knockdown_source": "not measured. This duplex has never been synthesised, transfected or assayed.",
+            "required_suppression_depth": null,
+            "required_suppression_depth_source": "not measured. G8 Arm 0 is the experiment that would measure it; no value may be carried from any model (refusal 55).",
+            "novelty_status": "not searched",
+            "novelty_source": "no sequence search and no patent search has been performed in this programme (gap G13). The permitted sentence is 'we did not search' (refusal 54)."
+          }
+        ]
+      }
+    },
+    "hcc1937_and_k562": {
+      "label": "hcc1937_and_k562",
+      "requires_absence_in_k562": true,
+      "n_genes_with_a_value": 19193,
+      "n_admitted": 485,
+      "queue_length": 485,
+      "queue_order_keys": [
+        "ascending protein-coding paralogue count",
+        "ascending protein-coding isoform count",
+        "ascending gene symbol"
+      ],
+      "genes_tried_in_fixed_order": [
+        {
+          "gene_symbol": "AC002456.2",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AC022414.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AC092329.3",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AC140504.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AL354761.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AL445238.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AL445989.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AL603764.2",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "AL845331.1",
+          "outcome": "no reviewed UniProt entry with this gene name"
+        },
+        {
+          "gene_symbol": "ANKRD60",
+          "paralogue_count": 0,
+          "protein_coding_isoforms": 1,
+          "admissible_candidates": 42,
+          "duplexes_emitted": 5,
+          "outcome": "CHOSEN"
+        }
+      ],
+      "rejected_examples": [
+        {
+          "gene_symbol": "A1BG",
+          "reason": "expressed at log2(TPM+1) 4.3484"
+        },
+        {
+          "gene_symbol": "A1CF",
+          "reason": "expressed in K562 at log2(TPM+1) 0.0286"
+        },
+        {
+          "gene_symbol": "A2M",
+          "reason": "expressed at log2(TPM+1) 0.0566"
+        },
+        {
+          "gene_symbol": "A2ML1",
+          "reason": "expressed at log2(TPM+1) 2.0496"
+        },
+        {
+          "gene_symbol": "A3GALT2",
+          "reason": "paralogue ABO expressed at log2(TPM+1) 2.7442, above the Gate E floor"
+        },
+        {
+          "gene_symbol": "A4GALT",
+          "reason": "expressed at log2(TPM+1) 3.0841"
+        },
+        {
+          "gene_symbol": "A4GNT",
+          "reason": "expressed at log2(TPM+1) 0.0841"
+        },
+        {
+          "gene_symbol": "AAAS",
+          "reason": "expressed at log2(TPM+1) 5.2118"
+        },
+        {
+          "gene_symbol": "AACS",
+          "reason": "expressed at log2(TPM+1) 4.5460"
+        },
+        {
+          "gene_symbol": "AADAC",
+          "reason": "expressed in K562 at log2(TPM+1) 0.0144"
+        }
+      ],
+      "chosen": {
+        "gene_symbol": "ANKRD60",
+        "ensembl_gene": "ENSG00000124227",
+        "status": "designed",
+        "scaffold_transcript": "ENST00000457363.1",
+        "scaffold_transcript_length": 1038,
+        "scaffold_choice_reason": "the longest protein_coding transcript of this gene whose longest open reading frame translates EXACTLY to reviewed UniProt entry Q9BZ19 (345 aa). Isoforms that do not reproduce the reviewed sequence were not used as the scaffold, and a gene with no such isoform would have stopped this stage (exit 5).",
+        "uniprot_accession": "Q9BZ19",
+        "uniprot_protein_length": 345,
+        "orf_1based": [
+          1,
+          1038
+        ],
+        "isoform_census": {
+          "transcripts_total": 1,
+          "protein_coding": 1,
+          "protein_coding_isoform_ids": [
+            "ENST00000457363.1"
+          ],
+          "biotypes": [
+            "protein_coding"
+          ]
+        },
+        "duplicate_annotations_of_the_target": {},
+        "search_space_tier_applied": "A",
+        "isoform_tier_applied": 1,
+        "isoform_tier_relaxation": null,
+        "max_separated_sites_available": 7,
+        "selection_rule_used": "rank_greedy",
+        "attrition_by_attempt": [
+          {
+            "space_tier": "A",
+            "isoform_tier": 1,
+            "sites_examined": 942,
+            "admissible": 42,
+            "max_separated": 7,
+            "gc_fraction_of_examined_sites": {
+              "sites_with_a_defined_gc": 942,
+              "min": 0.1579,
+              "q25": 0.4737,
+              "median": 0.5789,
+              "q75": 0.6842,
+              "max": 0.9474,
+              "inside_the_window": 235,
+              "note": "the window is an unsourced convention (refusal 57). A gene excluded by it is excluded visibly, here."
+            },
+            "attrition": {
+              "in_space_tier": 0,
+              "gc_window": 707,
+              "no_homopolymer_run": 42,
+              "no_inverted_repeat": 32,
+              "asym_guide_5p_weak": 62,
+              "asym_sense_5p_strong": 55,
+              "asym_differential_au": 0,
+              "isoform_complete": 0,
+              "unique_19mer": 0,
+              "no_16mer_other_gene": 2,
+              "scf_below_median": 0,
+              "has_ambiguous_base": 0
+            }
+          }
+        ],
+        "candidate_sites_examined": 942,
+        "admissible_candidates": 42,
+        "duplexes": [
+          {
+            "duplex_id": "ARM0-ANKRD60-01",
+            "role": "primary",
+            "gene_symbol": "ANKRD60",
+            "ensembl_gene": "ENSG00000124227",
+            "scaffold_transcript": "ENST00000457363.1",
+            "search_space_tier": "A",
+            "target_site_1based_on_scaffold": [
+              591,
+              609
+            ],
+            "target_site_dna_19": "CTTCTACCGAACCGCAAAT",
+            "sense_rna_19_5to3": "CUUCUACCGAACCGCAAAU",
+            "sense_overhang_3p": "dTdT",
+            "guide_rna_19_5to3": "AUUUGCGGUUCGGUAGAAG",
+            "guide_overhang_3p": "dTdT",
+            "duplex_format": "19-bp duplex with 2-nt 3' overhangs on both strands (Elbashir 2001, PMID 11373684, DOI 10.1038/35078107)",
+            "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+            "gc_fraction": 0.4737,
+            "longest_homopolymer_run": 3,
+            "au_terminal_5_minus_first_5": 1,
+            "guide_seed_hexamer_positions_2_7": "UUUGCG",
+            "seed_complement_hexamer_on_target": "CGCAAA",
+            "seed_complement_count_whole_transcriptome": 22951,
+            "rule_table": {
+              "gc_window": true,
+              "no_homopolymer_run": true,
+              "no_inverted_repeat": true,
+              "asym_guide_5p_weak": true,
+              "asym_sense_5p_strong": true,
+              "asym_differential_au": true,
+              "in_space_tier": true,
+              "isoform_complete": "NOT_APPLIED_vacuous_at_this_tier",
+              "scf_below_median": true,
+              "unique_19mer": true,
+              "no_16mer_other_gene": true
+            },
+            "isoform_tier": 1,
+            "measured_isoform_coverage": [
+              1,
+              1
+            ],
+            "measured_isoform_coverage_note": "the number of this gene's protein-coding isoforms that contain this site, out of all of them. This is the quantity the isoform tiers approximate, and it is reported whether or not the tier in force had any content: for a gene whose shorter isoforms fall below the tier-2 length fraction the requirement set reduces to the scaffold alone and `isoform_complete` is a tautology, recorded as NOT_APPLIED_vacuous_at_this_tier rather than as a pass.",
+            "isoform_criterion_vacuous_at_this_tier": true,
+            "other_protein_coding_genes_matched": [],
+            "noncoding_locus_matches": [],
+            "noncoding_locus_match_biotypes": {},
+            "noncoding_locus_matches_obligation": "each locus listed above shares at least 16 contiguous nucleotides with this duplex and is NOT protein-coding. It is not excluded and it is not dismissed: whether it is transcribed in HCC1937 has not been measured, and must be before a plate is run (amendment A1.3).",
+            "expected_activity": null,
+            "expected_activity_source": "no prediction is made. The published rule sets are applied as filters, not as a model of activity (refusal 56); measuring activity is what G8 Arm 0 does.",
+            "measured_knockdown": null,
+            "measured_knockdown_source": "not measured. This duplex has never been synthesised, transfected or assayed.",
+            "required_suppression_depth": null,
+            "required_suppression_depth_source": "not measured. G8 Arm 0 is the experiment that would measure it; no value may be carried from any model (refusal 55).",
+            "novelty_status": "not searched",
+            "novelty_source": "no sequence search and no patent search has been performed in this programme (gap G13). The permitted sentence is 'we did not search' (refusal 54)."
+          },
+          {
+            "duplex_id": "ARM0-ANKRD60-02",
+            "role": "primary",
+            "gene_symbol": "ANKRD60",
+            "ensembl_gene": "ENSG00000124227",
+            "scaffold_transcript": "ENST00000457363.1",
+            "search_space_tier": "A",
+            "target_site_1based_on_scaffold": [
+              993,
+              1011
+            ],
+            "target_site_dna_19": "CAAGTCTGGGTTTAGGTCT",
+            "sense_rna_19_5to3": "CAAGUCUGGGUUUAGGUCU",
+            "sense_overhang_3p": "dTdT",
+            "guide_rna_19_5to3": "AGACCUAAACCCAGACUUG",
+            "guide_overhang_3p": "dTdT",
+            "duplex_format": "19-bp duplex with 2-nt 3' overhangs on both strands (Elbashir 2001, PMID 11373684, DOI 10.1038/35078107)",
+            "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+            "gc_fraction": 0.4737,
+            "longest_homopolymer_run": 3,
+            "au_terminal_5_minus_first_5": -1,
+            "guide_seed_hexamer_positions_2_7": "GACCUA",
+            "seed_complement_hexamer_on_target": "TAGGTC",
+            "seed_complement_count_whole_transcriptome": 27365,
+            "rule_table": {
+              "gc_window": true,
+              "no_homopolymer_run": true,
+              "no_inverted_repeat": true,
+              "asym_guide_5p_weak": true,
+              "asym_sense_5p_strong": true,
+              "asym_differential_au": false,
+              "in_space_tier": true,
+              "isoform_complete": "NOT_APPLIED_vacuous_at_this_tier",
+              "scf_below_median": true,
+              "unique_19mer": true,
+              "no_16mer_other_gene": true
+            },
+            "isoform_tier": 1,
+            "measured_isoform_coverage": [
+              1,
+              1
+            ],
+            "measured_isoform_coverage_note": "the number of this gene's protein-coding isoforms that contain this site, out of all of them. This is the quantity the isoform tiers approximate, and it is reported whether or not the tier in force had any content: for a gene whose shorter isoforms fall below the tier-2 length fraction the requirement set reduces to the scaffold alone and `isoform_complete` is a tautology, recorded as NOT_APPLIED_vacuous_at_this_tier rather than as a pass.",
+            "isoform_criterion_vacuous_at_this_tier": true,
+            "other_protein_coding_genes_matched": [],
+            "noncoding_locus_matches": [],
+            "noncoding_locus_match_biotypes": {},
+            "noncoding_locus_matches_obligation": "each locus listed above shares at least 16 contiguous nucleotides with this duplex and is NOT protein-coding. It is not excluded and it is not dismissed: whether it is transcribed in HCC1937 has not been measured, and must be before a plate is run (amendment A1.3).",
+            "expected_activity": null,
+            "expected_activity_source": "no prediction is made. The published rule sets are applied as filters, not as a model of activity (refusal 56); measuring activity is what G8 Arm 0 does.",
+            "measured_knockdown": null,
+            "measured_knockdown_source": "not measured. This duplex has never been synthesised, transfected or assayed.",
+            "required_suppression_depth": null,
+            "required_suppression_depth_source": "not measured. G8 Arm 0 is the experiment that would measure it; no value may be carried from any model (refusal 55).",
+            "novelty_status": "not searched",
+            "novelty_source": "no sequence search and no patent search has been performed in this programme (gap G13). The permitted sentence is 'we did not search' (refusal 54)."
+          },
+          {
+            "duplex_id": "ARM0-ANKRD60-03",
+            "role": "primary",
+            "gene_symbol": "ANKRD60",
+            "ensembl_gene": "ENSG00000124227",
+            "scaffold_transcript": "ENST00000457363.1",
+            "search_space_tier": "A",
+            "target_site_1based_on_scaffold": [
+              791,
+              809
+            ],
+            "target_site_dna_19": "GCCGGTCAGACTGTATAAT",
+            "sense_rna_19_5to3": "GCCGGUCAGACUGUAUAAU",
+            "sense_overhang_3p": "dTdT",
+            "guide_rna_19_5to3": "AUUAUACAGUCUGACCGGC",
+            "guide_overhang_3p": "dTdT",
+            "duplex_format": "19-bp duplex with 2-nt 3' overhangs on both strands (Elbashir 2001, PMID 11373684, DOI 10.1038/35078107)",
+            "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+            "gc_fraction": 0.4737,
+            "longest_homopolymer_run": 2,
+            "au_terminal_5_minus_first_5": 5,
+            "guide_seed_hexamer_positions_2_7": "UUAUAC",
+            "seed_complement_hexamer_on_target": "GTATAA",
+            "seed_complement_count_whole_transcriptome": 55428,
+            "rule_table": {
+              "gc_window": true,
+              "no_homopolymer_run": true,
+              "no_inverted_repeat": true,
+              "asym_guide_5p_weak": true,
+              "asym_sense_5p_strong": true,
+              "asym_differential_au": true,
+              "in_space_tier": true,
+              "isoform_complete": "NOT_APPLIED_vacuous_at_this_tier",
+              "scf_below_median": true,
+              "unique_19mer": true,
+              "no_16mer_other_gene": true
+            },
+            "isoform_tier": 1,
+            "measured_isoform_coverage": [
+              1,
+              1
+            ],
+            "measured_isoform_coverage_note": "the number of this gene's protein-coding isoforms that contain this site, out of all of them. This is the quantity the isoform tiers approximate, and it is reported whether or not the tier in force had any content: for a gene whose shorter isoforms fall below the tier-2 length fraction the requirement set reduces to the scaffold alone and `isoform_complete` is a tautology, recorded as NOT_APPLIED_vacuous_at_this_tier rather than as a pass.",
+            "isoform_criterion_vacuous_at_this_tier": true,
+            "other_protein_coding_genes_matched": [],
+            "noncoding_locus_matches": [],
+            "noncoding_locus_match_biotypes": {},
+            "noncoding_locus_matches_obligation": "each locus listed above shares at least 16 contiguous nucleotides with this duplex and is NOT protein-coding. It is not excluded and it is not dismissed: whether it is transcribed in HCC1937 has not been measured, and must be before a plate is run (amendment A1.3).",
+            "expected_activity": null,
+            "expected_activity_source": "no prediction is made. The published rule sets are applied as filters, not as a model of activity (refusal 56); measuring activity is what G8 Arm 0 does.",
+            "measured_knockdown": null,
+            "measured_knockdown_source": "not measured. This duplex has never been synthesised, transfected or assayed.",
+            "required_suppression_depth": null,
+            "required_suppression_depth_source": "not measured. G8 Arm 0 is the experiment that would measure it; no value may be carried from any model (refusal 55).",
+            "novelty_status": "not searched",
+            "novelty_source": "no sequence search and no patent search has been performed in this programme (gap G13). The permitted sentence is 'we did not search' (refusal 54)."
+          },
+          {
+            "duplex_id": "ARM0-ANKRD60-04",
+            "role": "reserve",
+            "gene_symbol": "ANKRD60",
+            "ensembl_gene": "ENSG00000124227",
+            "scaffold_transcript": "ENST00000457363.1",
+            "search_space_tier": "A",
+            "target_site_1based_on_scaffold": [
+              513,
+              531
+            ],
+            "target_site_dna_19": "CGGATGGACAGAACTTGTT",
+            "sense_rna_19_5to3": "CGGAUGGACAGAACUUGUU",
+            "sense_overhang_3p": "dTdT",
+            "guide_rna_19_5to3": "AACAAGUUCUGUCCAUCCG",
+            "guide_overhang_3p": "dTdT",
+            "duplex_format": "19-bp duplex with 2-nt 3' overhangs on both strands (Elbashir 2001, PMID 11373684, DOI 10.1038/35078107)",
+            "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+            "gc_fraction": 0.4737,
+            "longest_homopolymer_run": 2,
+            "au_terminal_5_minus_first_5": 2,
+            "guide_seed_hexamer_positions_2_7": "ACAAGU",
+            "seed_complement_hexamer_on_target": "ACTTGT",
+            "seed_complement_count_whole_transcriptome": 78326,
+            "rule_table": {
+              "gc_window": true,
+              "no_homopolymer_run": true,
+              "no_inverted_repeat": true,
+              "asym_guide_5p_weak": true,
+              "asym_sense_5p_strong": true,
+              "asym_differential_au": true,
+              "in_space_tier": true,
+              "isoform_complete": "NOT_APPLIED_vacuous_at_this_tier",
+              "scf_below_median": true,
+              "unique_19mer": true,
+              "no_16mer_other_gene": true
+            },
+            "isoform_tier": 1,
+            "measured_isoform_coverage": [
+              1,
+              1
+            ],
+            "measured_isoform_coverage_note": "the number of this gene's protein-coding isoforms that contain this site, out of all of them. This is the quantity the isoform tiers approximate, and it is reported whether or not the tier in force had any content: for a gene whose shorter isoforms fall below the tier-2 length fraction the requirement set reduces to the scaffold alone and `isoform_complete` is a tautology, recorded as NOT_APPLIED_vacuous_at_this_tier rather than as a pass.",
+            "isoform_criterion_vacuous_at_this_tier": true,
+            "other_protein_coding_genes_matched": [],
+            "noncoding_locus_matches": [],
+            "noncoding_locus_match_biotypes": {},
+            "noncoding_locus_matches_obligation": "each locus listed above shares at least 16 contiguous nucleotides with this duplex and is NOT protein-coding. It is not excluded and it is not dismissed: whether it is transcribed in HCC1937 has not been measured, and must be before a plate is run (amendment A1.3).",
+            "expected_activity": null,
+            "expected_activity_source": "no prediction is made. The published rule sets are applied as filters, not as a model of activity (refusal 56); measuring activity is what G8 Arm 0 does.",
+            "measured_knockdown": null,
+            "measured_knockdown_source": "not measured. This duplex has never been synthesised, transfected or assayed.",
+            "required_suppression_depth": null,
+            "required_suppression_depth_source": "not measured. G8 Arm 0 is the experiment that would measure it; no value may be carried from any model (refusal 55).",
+            "novelty_status": "not searched",
+            "novelty_source": "no sequence search and no patent search has been performed in this programme (gap G13). The permitted sentence is 'we did not search' (refusal 54)."
+          },
+          {
+            "duplex_id": "ARM0-ANKRD60-05",
+            "role": "reserve",
+            "gene_symbol": "ANKRD60",
+            "ensembl_gene": "ENSG00000124227",
+            "scaffold_transcript": "ENST00000457363.1",
+            "search_space_tier": "A",
+            "target_site_1based_on_scaffold": [
+              659,
+              677
+            ],
+            "target_site_dna_19": "CGTTTGTGGCGTTGTATGT",
+            "sense_rna_19_5to3": "CGUUUGUGGCGUUGUAUGU",
+            "sense_overhang_3p": "dTdT",
+            "guide_rna_19_5to3": "ACAUACAACGCCACAAACG",
+            "guide_overhang_3p": "dTdT",
+            "duplex_format": "19-bp duplex with 2-nt 3' overhangs on both strands (Elbashir 2001, PMID 11373684, DOI 10.1038/35078107)",
+            "chemistry": "Unmodified ribonucleotides, with 2'-deoxythymidine 3' overhangs. No 2'-O-methyl or 2'-fluoro patterning is specified. Arm 0's job is to estimate the residual standard deviation of the phenotype assay; a modification pattern is a second factor and would be confounded with sequence identity in an arm this size, which is the defect pre-registration record 26 found in Arm A. Chemistry patterning is deferred to the arm that can vary it against a fixed sequence set.",
+            "gc_fraction": 0.4737,
+            "longest_homopolymer_run": 3,
+            "au_terminal_5_minus_first_5": 1,
+            "guide_seed_hexamer_positions_2_7": "CAUACA",
+            "seed_complement_hexamer_on_target": "TGTATG",
+            "seed_complement_count_whole_transcriptome": 92973,
+            "rule_table": {
+              "gc_window": true,
+              "no_homopolymer_run": true,
+              "no_inverted_repeat": true,
+              "asym_guide_5p_weak": true,
+              "asym_sense_5p_strong": true,
+              "asym_differential_au": true,
+              "in_space_tier": true,
+              "isoform_complete": "NOT_APPLIED_vacuous_at_this_tier",
+              "scf_below_median": false,
+              "unique_19mer": true,
+              "no_16mer_other_gene": true
+            },
+            "isoform_tier": 1,
+            "measured_isoform_coverage": [
+              1,
+              1
+            ],
+            "measured_isoform_coverage_note": "the number of this gene's protein-coding isoforms that contain this site, out of all of them. This is the quantity the isoform tiers approximate, and it is reported whether or not the tier in force had any content: for a gene whose shorter isoforms fall below the tier-2 length fraction the requirement set reduces to the scaffold alone and `isoform_complete` is a tautology, recorded as NOT_APPLIED_vacuous_at_this_tier rather than as a pass.",
+            "isoform_criterion_vacuous_at_this_tier": true,
+            "other_protein_coding_genes_matched": [],
+            "noncoding_locus_matches": [],
+            "noncoding_locus_match_biotypes": {},
+            "noncoding_locus_matches_obligation": "each locus listed above shares at least 16 contiguous nucleotides with this duplex and is NOT protein-coding. It is not excluded and it is not dismissed: whether it is transcribed in HCC1937 has not been measured, and must be before a plate is run (amendment A1.3).",
+            "expected_activity": null,
+            "expected_activity_source": "no prediction is made. The published rule sets are applied as filters, not as a model of activity (refusal 56); measuring activity is what G8 Arm 0 does.",
+            "measured_knockdown": null,
+            "measured_knockdown_source": "not measured. This duplex has never been synthesised, transfected or assayed.",
+            "required_suppression_depth": null,
+            "required_suppression_depth_source": "not measured. G8 Arm 0 is the experiment that would measure it; no value may be carried from any model (refusal 55).",
+            "novelty_status": "not searched",
+            "novelty_source": "no sequence search and no patent search has been performed in this programme (gap G13). The permitted sentence is 'we did not search' (refusal 54)."
+          }
+        ]
+      }
+    }
+  },
+  "measured_in_this_stage": null,
+  "measured_in_this_stage_source": "nothing. G8 Arm 0 at the bench is the unperformed experiment that would measure anything about these duplexes (refusal 53).",
+  "transcribed_in_hcc1937_verified": null,
+  "transcribed_in_hcc1937_verified_source": "unmeasured. Gap G17: transcription of matched non-coding loci in this line has never been measured, and the DepMap file in hand covers protein-coding genes only.",
+  "viability_effect_of_these_duplexes": null,
+  "viability_effect_of_these_duplexes_source": "unmeasured. This is precisely the quantity the control exists to read, and reading it requires the plate.",
+  "inputs": {
+    "expression": {
+      "path": "results/02_acquire/depmap_24Q4/OmicsExpressionProteinCodingGenesTPMLogp1.csv",
+      "bytes": 506628654
+    },
+    "model_table": {
+      "path": "results/02_acquire/depmap_24Q4/Model.csv"
+    },
+    "paralogues": {
+      "path": "results/02_acquire/confounders/ensembl_paralogs_pc.tsv",
+      "sha256_16": "4ec2e50c70508e43"
+    },
+    "transcriptome_fa_gz": {
+      "path": "/path/to/project1/reference/transcriptome.fa.gz",
+      "sha256_16": "d466d80c567789d4",
+      "n_transcripts": 232117
+    },
+    "human_proteome_fasta_gz": {
+      "path": "/path/to/project1/reference/human_proteome.fasta.gz",
+      "sha256_16": "dc8ef8cbf0fc1b85"
+    }
+  },
+  "artifact_digest": "740402d99ca3cd9b"
+}

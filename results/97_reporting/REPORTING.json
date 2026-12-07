@@ -1,0 +1,870 @@
+{
+  "stage": 97,
+  "title": "discrimination, calibration, layer attribution and subgroup reporting for the frozen cohort",
+  "generated_utc": "2026-12-02T08:44:32+00:00",
+  "code_file": "code/97_classifier_reporting.py",
+  "code_sha256_16": "a2db3e1c01093a68",
+  "shared_machinery": "code/budgetlib.py",
+  "shared_machinery_sha256_16": "f1a6aa29cddb455d",
+  "clinical_supplement": "nationwidechildrens.org_clinical_patient_brca.txt",
+  "clinical_supplement_sha256_16": "465a3d7be11c2f88",
+  "clinical_header_verification": {
+    "declared_header_rows": 3,
+    "row1_field_count": 112,
+    "discarded_rows": [
+      {
+        "row_index_1based": 2,
+        "first_field": "bcr_patient_uuid",
+        "looks_like_a_data_row": false
+      },
+      {
+        "row_index_1based": 3,
+        "first_field": "CDE_ID:",
+        "looks_like_a_data_row": false
+      }
+    ],
+    "data_rows": 1097,
+    "first_data_row_first_field": "6E7D5EC6-A469-467C-B748-237353C23416"
+  },
+  "clinical_cross_check_against_stage_68": {
+    "sha256_16": "465a3d7be11c2f88",
+    "header_fields": 112,
+    "patient_rows": 1097,
+    "cohort_matched": 528,
+    "all_four_agree": true,
+    "why": "stage 68 read this file with different code; four of its recorded facts are pinned here, so a reimplementation that drifts refuses instead of reporting"
+  },
+  "cohort_n": 528,
+  "folds": {
+    "0": 106,
+    "1": 106,
+    "2": 106,
+    "3": 105,
+    "4": 105
+  },
+  "class_counts": {
+    "BRCA_Basal": 88,
+    "BRCA_Her2": 35,
+    "BRCA_LumA": 274,
+    "BRCA_LumB": 111,
+    "BRCA_Normal": 20
+  },
+  "no_information_rate": 0.5189,
+  "no_information_rate_class": "BRCA_LumA",
+  "reproduction_gate": [
+    {
+      "arm": "P",
+      "budget": 500,
+      "on_record": 0.9053,
+      "budgetlib_run_arm": "not comparable: budgetlib's pooled branch ranks a different matrix",
+      "this_stage": 0.9053,
+      "agrees": true
+    },
+    {
+      "arm": "P",
+      "budget": 3000,
+      "on_record": 0.8826,
+      "budgetlib_run_arm": "not comparable: budgetlib's pooled branch ranks a different matrix",
+      "this_stage": 0.8826,
+      "agrees": true
+    },
+    {
+      "arm": "T",
+      "budget": 500,
+      "on_record": 0.8958,
+      "budgetlib_run_arm": "not comparable: budgetlib's pooled branch ranks a different matrix",
+      "this_stage": 0.8958,
+      "agrees": true
+    },
+    {
+      "arm": "T",
+      "budget": 3000,
+      "on_record": 0.8845,
+      "budgetlib_run_arm": "not comparable: budgetlib's pooled branch ranks a different matrix",
+      "this_stage": 0.8845,
+      "agrees": true
+    },
+    {
+      "arm": "E",
+      "budget": 500,
+      "on_record": 0.8447,
+      "budgetlib_run_arm": 0.8447,
+      "this_stage": 0.8447,
+      "agrees": true
+    },
+    {
+      "arm": "E",
+      "budget": 3000,
+      "on_record": 0.8428,
+      "budgetlib_run_arm": 0.8428,
+      "this_stage": 0.8428,
+      "agrees": true
+    }
+  ],
+  "reproduction_gate_all_agree": true,
+  "discrimination_and_calibration": {
+    "P": {
+      "budget": 500,
+      "accuracy": 0.9053,
+      "accuracy_ci95": [
+        0.8807,
+        0.9299
+      ],
+      "no_information_rate": 0.5189,
+      "accuracy_minus_no_information_rate": 0.3864,
+      "auroc_macro_ovr": 0.9766,
+      "auroc_weighted_ovr": 0.9749,
+      "brier_multiclass": 0.1607,
+      "expected_calibration_error": 0.0397,
+      "reliability_bins": [
+        {
+          "bin_low": 0.3333,
+          "bin_high": 0.4,
+          "n": 1,
+          "mean_confidence": 0.3998,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.4667,
+          "n": 1,
+          "mean_confidence": 0.4273,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "bin_low": 0.4667,
+          "bin_high": 0.5333,
+          "n": 8,
+          "mean_confidence": 0.5183,
+          "empirical_accuracy": 0.625
+        },
+        {
+          "bin_low": 0.5333,
+          "bin_high": 0.6,
+          "n": 22,
+          "mean_confidence": 0.5698,
+          "empirical_accuracy": 0.7727
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.6667,
+          "n": 16,
+          "mean_confidence": 0.6318,
+          "empirical_accuracy": 0.625
+        },
+        {
+          "bin_low": 0.6667,
+          "bin_high": 0.7333,
+          "n": 23,
+          "mean_confidence": 0.6959,
+          "empirical_accuracy": 0.8261
+        },
+        {
+          "bin_low": 0.7333,
+          "bin_high": 0.8,
+          "n": 20,
+          "mean_confidence": 0.7671,
+          "empirical_accuracy": 0.6
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.8667,
+          "n": 30,
+          "mean_confidence": 0.8367,
+          "empirical_accuracy": 0.8333
+        },
+        {
+          "bin_low": 0.8667,
+          "bin_high": 0.9333,
+          "n": 56,
+          "mean_confidence": 0.9051,
+          "empirical_accuracy": 0.8929
+        },
+        {
+          "bin_low": 0.9333,
+          "bin_high": 1.0,
+          "n": 351,
+          "mean_confidence": 0.9869,
+          "empirical_accuracy": 0.9658
+        }
+      ],
+      "per_class": [
+        {
+          "class": "BRCA_Basal",
+          "support": 88,
+          "prevalence": 0.1667,
+          "precision": 0.977,
+          "recall": 0.9659,
+          "f1": 0.9714,
+          "auroc_ovr": 0.998,
+          "auprc_ovr": 0.9913,
+          "auprc_baseline_is_prevalence": 0.1667
+        },
+        {
+          "class": "BRCA_Her2",
+          "support": 35,
+          "prevalence": 0.0663,
+          "precision": 0.8571,
+          "recall": 0.8571,
+          "f1": 0.8571,
+          "auroc_ovr": 0.9834,
+          "auprc_ovr": 0.8967,
+          "auprc_baseline_is_prevalence": 0.0663
+        },
+        {
+          "class": "BRCA_LumA",
+          "support": 274,
+          "prevalence": 0.5189,
+          "precision": 0.9007,
+          "recall": 0.9599,
+          "f1": 0.9293,
+          "auroc_ovr": 0.9696,
+          "auprc_ovr": 0.9662,
+          "auprc_baseline_is_prevalence": 0.5189
+        },
+        {
+          "class": "BRCA_LumB",
+          "support": 111,
+          "prevalence": 0.2102,
+          "precision": 0.8738,
+          "recall": 0.8108,
+          "f1": 0.8411,
+          "auroc_ovr": 0.9692,
+          "auprc_ovr": 0.8963,
+          "auprc_baseline_is_prevalence": 0.2102
+        },
+        {
+          "class": "BRCA_Normal",
+          "support": 20,
+          "prevalence": 0.0379,
+          "precision": 0.9091,
+          "recall": 0.5,
+          "f1": 0.6452,
+          "auroc_ovr": 0.9625,
+          "auprc_ovr": 0.6438,
+          "auprc_baseline_is_prevalence": 0.0379
+        }
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          85,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          30,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          263,
+          10,
+          1
+        ],
+        [
+          0,
+          0,
+          21,
+          90,
+          0
+        ],
+        [
+          1,
+          2,
+          7,
+          0,
+          10
+        ]
+      ]
+    },
+    "T": {
+      "budget": 500,
+      "accuracy": 0.8958,
+      "accuracy_ci95": [
+        0.8693,
+        0.9223
+      ],
+      "no_information_rate": 0.5189,
+      "accuracy_minus_no_information_rate": 0.3769,
+      "auroc_macro_ovr": 0.9818,
+      "auroc_weighted_ovr": 0.9813,
+      "brier_multiclass": 0.1557,
+      "expected_calibration_error": 0.025,
+      "reliability_bins": [
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.4667,
+          "n": 2,
+          "mean_confidence": 0.426,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "bin_low": 0.4667,
+          "bin_high": 0.5333,
+          "n": 12,
+          "mean_confidence": 0.5148,
+          "empirical_accuracy": 0.5833
+        },
+        {
+          "bin_low": 0.5333,
+          "bin_high": 0.6,
+          "n": 21,
+          "mean_confidence": 0.5544,
+          "empirical_accuracy": 0.5238
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.6667,
+          "n": 14,
+          "mean_confidence": 0.625,
+          "empirical_accuracy": 0.6429
+        },
+        {
+          "bin_low": 0.6667,
+          "bin_high": 0.7333,
+          "n": 15,
+          "mean_confidence": 0.6974,
+          "empirical_accuracy": 0.7333
+        },
+        {
+          "bin_low": 0.7333,
+          "bin_high": 0.8,
+          "n": 17,
+          "mean_confidence": 0.766,
+          "empirical_accuracy": 0.7059
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.8667,
+          "n": 32,
+          "mean_confidence": 0.838,
+          "empirical_accuracy": 0.7812
+        },
+        {
+          "bin_low": 0.8667,
+          "bin_high": 0.9333,
+          "n": 55,
+          "mean_confidence": 0.9038,
+          "empirical_accuracy": 0.8364
+        },
+        {
+          "bin_low": 0.9333,
+          "bin_high": 1.0,
+          "n": 360,
+          "mean_confidence": 0.9876,
+          "empirical_accuracy": 0.9778
+        }
+      ],
+      "per_class": [
+        {
+          "class": "BRCA_Basal",
+          "support": 88,
+          "prevalence": 0.1667,
+          "precision": 0.9767,
+          "recall": 0.9545,
+          "f1": 0.9655,
+          "auroc_ovr": 0.9989,
+          "auprc_ovr": 0.995,
+          "auprc_baseline_is_prevalence": 0.1667
+        },
+        {
+          "class": "BRCA_Her2",
+          "support": 35,
+          "prevalence": 0.0663,
+          "precision": 0.8571,
+          "recall": 0.8571,
+          "f1": 0.8571,
+          "auroc_ovr": 0.9873,
+          "auprc_ovr": 0.9002,
+          "auprc_baseline_is_prevalence": 0.0663
+        },
+        {
+          "class": "BRCA_LumA",
+          "support": 274,
+          "prevalence": 0.5189,
+          "precision": 0.8946,
+          "recall": 0.9599,
+          "f1": 0.9261,
+          "auroc_ovr": 0.9778,
+          "auprc_ovr": 0.9789,
+          "auprc_baseline_is_prevalence": 0.5189
+        },
+        {
+          "class": "BRCA_LumB",
+          "support": 111,
+          "prevalence": 0.2102,
+          "precision": 0.8641,
+          "recall": 0.8018,
+          "f1": 0.8318,
+          "auroc_ovr": 0.9766,
+          "auprc_ovr": 0.9139,
+          "auprc_baseline_is_prevalence": 0.2102
+        },
+        {
+          "class": "BRCA_Normal",
+          "support": 20,
+          "prevalence": 0.0379,
+          "precision": 0.7,
+          "recall": 0.35,
+          "f1": 0.4667,
+          "auroc_ovr": 0.9683,
+          "auprc_ovr": 0.6362,
+          "auprc_baseline_is_prevalence": 0.0379
+        }
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          84,
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          30,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          263,
+          8,
+          2
+        ],
+        [
+          0,
+          1,
+          21,
+          89,
+          0
+        ],
+        [
+          2,
+          1,
+          10,
+          0,
+          7
+        ]
+      ]
+    },
+    "E": {
+      "budget": 500,
+      "accuracy": 0.8447,
+      "accuracy_ci95": [
+        0.8125,
+        0.875
+      ],
+      "no_information_rate": 0.5189,
+      "accuracy_minus_no_information_rate": 0.3258,
+      "auroc_macro_ovr": 0.9579,
+      "auroc_weighted_ovr": 0.9511,
+      "brier_multiclass": 0.2442,
+      "expected_calibration_error": 0.0759,
+      "reliability_bins": [
+        {
+          "bin_low": 0.3333,
+          "bin_high": 0.4,
+          "n": 2,
+          "mean_confidence": 0.3603,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.4667,
+          "n": 3,
+          "mean_confidence": 0.4438,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "bin_low": 0.4667,
+          "bin_high": 0.5333,
+          "n": 7,
+          "mean_confidence": 0.5031,
+          "empirical_accuracy": 0.4286
+        },
+        {
+          "bin_low": 0.5333,
+          "bin_high": 0.6,
+          "n": 13,
+          "mean_confidence": 0.5712,
+          "empirical_accuracy": 0.7692
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.6667,
+          "n": 17,
+          "mean_confidence": 0.6331,
+          "empirical_accuracy": 0.5294
+        },
+        {
+          "bin_low": 0.6667,
+          "bin_high": 0.7333,
+          "n": 26,
+          "mean_confidence": 0.6985,
+          "empirical_accuracy": 0.6154
+        },
+        {
+          "bin_low": 0.7333,
+          "bin_high": 0.8,
+          "n": 30,
+          "mean_confidence": 0.7721,
+          "empirical_accuracy": 0.6
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.8667,
+          "n": 34,
+          "mean_confidence": 0.8377,
+          "empirical_accuracy": 0.8235
+        },
+        {
+          "bin_low": 0.8667,
+          "bin_high": 0.9333,
+          "n": 64,
+          "mean_confidence": 0.9017,
+          "empirical_accuracy": 0.7656
+        },
+        {
+          "bin_low": 0.9333,
+          "bin_high": 1.0,
+          "n": 332,
+          "mean_confidence": 0.9852,
+          "empirical_accuracy": 0.9367
+        }
+      ],
+      "per_class": [
+        {
+          "class": "BRCA_Basal",
+          "support": 88,
+          "prevalence": 0.1667,
+          "precision": 0.9659,
+          "recall": 0.9659,
+          "f1": 0.9659,
+          "auroc_ovr": 0.9945,
+          "auprc_ovr": 0.9794,
+          "auprc_baseline_is_prevalence": 0.1667
+        },
+        {
+          "class": "BRCA_Her2",
+          "support": 35,
+          "prevalence": 0.0663,
+          "precision": 0.9,
+          "recall": 0.7714,
+          "f1": 0.8308,
+          "auroc_ovr": 0.982,
+          "auprc_ovr": 0.88,
+          "auprc_baseline_is_prevalence": 0.0663
+        },
+        {
+          "class": "BRCA_LumA",
+          "support": 274,
+          "prevalence": 0.5189,
+          "precision": 0.8527,
+          "recall": 0.9088,
+          "f1": 0.8799,
+          "auroc_ovr": 0.9412,
+          "auprc_ovr": 0.9422,
+          "auprc_baseline_is_prevalence": 0.5189
+        },
+        {
+          "class": "BRCA_LumB",
+          "support": 111,
+          "prevalence": 0.2102,
+          "precision": 0.7339,
+          "recall": 0.7207,
+          "f1": 0.7273,
+          "auroc_ovr": 0.9338,
+          "auprc_ovr": 0.7822,
+          "auprc_baseline_is_prevalence": 0.2102
+        },
+        {
+          "class": "BRCA_Normal",
+          "support": 20,
+          "prevalence": 0.0379,
+          "precision": 0.5556,
+          "recall": 0.25,
+          "f1": 0.3448,
+          "auroc_ovr": 0.938,
+          "auprc_ovr": 0.4606,
+          "auprc_baseline_is_prevalence": 0.0379
+        }
+      ],
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          85,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          27,
+          1,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          249,
+          22,
+          3
+        ],
+        [
+          0,
+          2,
+          29,
+          80,
+          0
+        ],
+        [
+          2,
+          0,
+          13,
+          0,
+          5
+        ]
+      ]
+    }
+  },
+  "attribution": {
+    "source": "results/56_matched_budget/MATCHED_BUDGET.json, block arms.protocol_B_site_grouped.P",
+    "recomputed_here": "b = 500 only, as a check; see composition_check",
+    "composition_check": [
+      {
+        "fold": 1,
+        "this_stage": {
+          "expression": 296,
+          "methylation": 192,
+          "cnv": 0,
+          "mutation": 1,
+          "mirna": 8,
+          "rppa": 3
+        },
+        "stage_56": {
+          "expression": 296,
+          "methylation": 192,
+          "cnv": 0,
+          "mutation": 1,
+          "mirna": 8,
+          "rppa": 3
+        },
+        "agree": true
+      },
+      {
+        "fold": 2,
+        "this_stage": {
+          "expression": 286,
+          "methylation": 203,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 8,
+          "rppa": 3
+        },
+        "stage_56": {
+          "expression": 286,
+          "methylation": 203,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 8,
+          "rppa": 3
+        },
+        "agree": true
+      },
+      {
+        "fold": 3,
+        "this_stage": {
+          "expression": 297,
+          "methylation": 192,
+          "cnv": 0,
+          "mutation": 1,
+          "mirna": 6,
+          "rppa": 4
+        },
+        "stage_56": {
+          "expression": 297,
+          "methylation": 192,
+          "cnv": 0,
+          "mutation": 1,
+          "mirna": 6,
+          "rppa": 4
+        },
+        "agree": true
+      },
+      {
+        "fold": 4,
+        "this_stage": {
+          "expression": 302,
+          "methylation": 185,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 9,
+          "rppa": 4
+        },
+        "stage_56": {
+          "expression": 302,
+          "methylation": 185,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 9,
+          "rppa": 4
+        },
+        "agree": true
+      },
+      {
+        "fold": 5,
+        "this_stage": {
+          "expression": 305,
+          "methylation": 181,
+          "cnv": 0,
+          "mutation": 1,
+          "mirna": 9,
+          "rppa": 4
+        },
+        "stage_56": {
+          "expression": 305,
+          "methylation": 181,
+          "cnv": 0,
+          "mutation": 1,
+          "mirna": 9,
+          "rppa": 4
+        },
+        "agree": true
+      }
+    ],
+    "cells": 20,
+    "budgets_at_which_a_layer_receives_nothing_in_every_fold": {
+      "expression": [],
+      "methylation": [],
+      "cnv": [
+        500,
+        1000
+      ],
+      "mutation": [],
+      "mirna": [],
+      "rppa": []
+    },
+    "declared_all_zero_at_some_budget": [
+      "cnv"
+    ],
+    "per_layer_range": {
+      "expression": [
+        286,
+        1647
+      ],
+      "methylation": [
+        181,
+        1248
+      ],
+      "cnv": [
+        0,
+        108
+      ],
+      "mutation": [
+        0,
+        1
+      ],
+      "mirna": [
+        6,
+        122
+      ],
+      "rppa": [
+        3,
+        45
+      ]
+    },
+    "summed_composition_by_budget": {
+      "500": {
+        "expression": 1486,
+        "methylation": 953,
+        "cnv": 0,
+        "mutation": 3,
+        "mirna": 40,
+        "rppa": 18
+      },
+      "1000": {
+        "expression": 2989,
+        "methylation": 1840,
+        "cnv": 0,
+        "mutation": 5,
+        "mirna": 119,
+        "rppa": 47
+      },
+      "2000": {
+        "expression": 5608,
+        "methylation": 3868,
+        "cnv": 48,
+        "mutation": 5,
+        "mirna": 365,
+        "rppa": 106
+      },
+      "3000": {
+        "expression": 8048,
+        "methylation": 5977,
+        "cnv": 197,
+        "mutation": 5,
+        "mirna": 574,
+        "rppa": 199
+      }
+    },
+    "per_layer_share_range_at_500": {
+      "expression": [
+        0.572,
+        0.61
+      ],
+      "methylation": [
+        0.362,
+        0.406
+      ],
+      "cnv": [
+        0.0,
+        0.0
+      ],
+      "mutation": [
+        0.0,
+        0.002
+      ],
+      "mirna": [
+        0.012,
+        0.018
+      ],
+      "rppa": [
+        0.006,
+        0.008
+      ]
+    }
+  },
+  "subgroup_join": {
+    "clinical_rows": 1097,
+    "cohort_matched": 528,
+    "age_tertile_cuts": [
+      51.0,
+      63.0
+    ],
+    "min_reported_n": 20,
+    "levels_below_min_n": 4
+  },
+  "bootstrap": {
+    "draws_accuracy": 2000,
+    "draws_subgroup": 500,
+    "seed": 0
+  },
+  "files_written": {
+    "G3_pooled_composition_all_budgets.csv": 120,
+    "G4_per_class_metrics.csv": 15,
+    "G5_reliability_bins.csv": 29,
+    "G4_oof_probabilities.csv": 1584,
+    "G20_subgroups.csv": 16
+  },
+  "what_this_stage_does_not_do": "it adds no model, changes no hyperparameter and refits nothing differently; every number here comes from the same folds and the same fitted models as the accuracies already on record, which is why the twelve-cell reproduction gate is the whole warrant for it"
+}

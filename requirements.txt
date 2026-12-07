@@ -1,0 +1,18 @@
+# Derived from the imports of the 100 stage scripts in code/.
+#
+# Only one stage's environment was recorded in full at the time it ran: the
+# per-fold subtype analysis, on 26 November 2026, under Python 3.12.0 with
+# numpy 2.5.2, scipy 1.17.1 and scikit-learn 1.8.0. Those three pins are
+# given below as the one environment this repository can state exactly. The
+# other stages ran without a recorded environment, so their versions are
+# unknown, and the unpinned lines are the packages they import rather than
+# the versions they used. See docs/REPRODUCIBILITY.md.
+
+# The recorded environment, for the per-fold subtype analysis
+numpy==2.5.2
+scipy==1.17.1
+scikit-learn==1.8.0
+
+# Imported by other stages, version not recorded
+pandas
+lifelines

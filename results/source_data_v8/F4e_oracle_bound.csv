@@ -1,0 +1,6 @@
+oracle,total_budget,mean_gain,paired_sd,strictly_positive_in_m,n_partitions
+leaky 12-cell,0,0.0022,0.0038,7,20
+within-budget,500,0.0012,0.0027,5,20
+within-budget,1000,0.0008,0.0023,3,20
+within-budget,2000,0.0011,0.0032,3,20
+within-budget,3000,0.0021,0.0041,5,20

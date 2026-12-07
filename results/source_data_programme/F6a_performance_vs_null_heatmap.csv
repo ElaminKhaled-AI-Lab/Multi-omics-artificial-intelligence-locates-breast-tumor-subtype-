@@ -1,0 +1,21 @@
+arm,endpoint,value,null_or_chance,margin_over_null,source_file
+Clinical Stage And Age,Basal-Like Subtype (AUROC),,,,not applicable: clinical variables are not predictors of a transcriptional subtype
+Clinical Stage And Age,Overall Survival (Harrell C),0.747,0.6293,0.1177,results/23_gate_cs/GATE_CS.md
+Transcriptome Alone,Basal-Like Subtype (AUROC),0.9971,0.5,0.4971,results/20_gate_c_amended/GATE_C_VERDICT.json
+Transcriptome Alone,Overall Survival (Harrell C),0.5566,0.6243,-0.0677,results/23_gate_cs/GATE_CS.md
+Methylation Alone,Basal-Like Subtype (AUROC),0.9942,0.5,0.4942,results/20_gate_c_amended/GATE_C_VERDICT.json
+Methylation Alone,Overall Survival (Harrell C),0.6489,0.6243,0.0246,results/23_gate_cs/GATE_CS.md
+Protein Array Alone,Basal-Like Subtype (AUROC),0.9882,0.5,0.4882,results/20_gate_c_amended/GATE_C_VERDICT.json
+Protein Array Alone,Overall Survival (Harrell C),0.6762,0.6243,0.0519,results/23_gate_cs/GATE_CS.md
+miRNA Alone,Basal-Like Subtype (AUROC),0.9874,0.5,0.4874,results/20_gate_c_amended/GATE_C_VERDICT.json
+miRNA Alone,Overall Survival (Harrell C),0.4358,0.6243,-0.1885,results/23_gate_cs/GATE_CS.md
+Copy Number Alone,Basal-Like Subtype (AUROC),0.878,0.5,0.378,results/20_gate_c_amended/GATE_C_VERDICT.json
+Copy Number Alone,Overall Survival (Harrell C),0.5355,0.6243,-0.0888,results/23_gate_cs/GATE_CS.md
+Mutation Alone,Basal-Like Subtype (AUROC),0.8501,0.5,0.3501,results/20_gate_c_amended/GATE_C_VERDICT.json
+Mutation Alone,Overall Survival (Harrell C),0.5355,0.6243,-0.0888,results/23_gate_cs/GATE_CS.md
+"All Six, Penalized Linear",Basal-Like Subtype (AUROC),0.9967,0.5,0.4967,results/20_gate_c_amended/GATE_C_VERDICT.json
+"All Six, Penalized Linear",Overall Survival (Harrell C),0.6311,0.605,0.0261,results/23_gate_cs/GATE_CS.md
+Label-Free 2-Means,Basal-Like Subtype (AUROC),0.7943,0.5,0.2943,results/20_gate_c_amended/GATE_C_VERDICT.json
+Label-Free 2-Means,Overall Survival (Harrell C),0.5651,0.5942,-0.0291,results/23_gate_cs/GATE_CS.md
+Clinical Metadata Only,Basal-Like Subtype (AUROC),0.5482,0.5,0.0482,results/20_gate_c_amended/GATE_C_VERDICT.json
+Clinical Metadata Only,Overall Survival (Harrell C),0.5446,0.6293,-0.0847,results/23_gate_cs/GATE_CS.md

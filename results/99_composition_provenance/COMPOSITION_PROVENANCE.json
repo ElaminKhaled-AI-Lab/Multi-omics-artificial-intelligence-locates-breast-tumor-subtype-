@@ -1,0 +1,603 @@
+{
+  "stage": 99,
+  "title": "is the allocation composition a property of the assays, of the ranking statistic, or of the endpoint's provenance",
+  "generated_utc": "2026-12-02T07:31:23+00:00",
+  "code_file": "code/99_composition_provenance.py",
+  "code_sha256_16": "e6ff97d0879bfa47",
+  "shared_machinery": "code/budgetlib.py",
+  "shared_machinery_sha256_16": "f1a6aa29cddb455d",
+  "prereg": {
+    "fixed_before_the_run": true,
+    "what_is_held_fixed": "the 528-patient frozen cohort, the five site-grouped folds of splits_primary.tsv, the per-layer 5,000-column variance prefilter computed on the whole cohort, the 500-column budget, median imputation and standardisation fitted on training rows, and the pooled single-ranking selection rule",
+    "B0_reference_reproduces": "cell R must reproduce stage 56's per-fold composition at b = 500 exactly. If it does not, no other cell may be read, because the ranking code in this stage would then differ from the ranking code that produced the number on record.",
+    "B1_concentration_is_label_driven": "expression's summed share of the 2,500 slot-assignments under the real PAM50 label exceeds the 95th percentile of its share across the 20 permuted-label draws of cell N",
+    "B2_zero_is_not_an_F_artifact": "in cell A, under mutual information instead of ANOVA F, copy number receives 0 of 500 columns in all five folds and somatic mutation at most one per fold",
+    "B3_zero_is_not_an_endpoint_artifact": "in cell B, under an endpoint read from protein staining rather than from expression, copy number receives 0 of 500 columns in all five folds",
+    "B4_molecular_reading_is_licensed": "B1 and B2 and B3 all hold. If B4 fails, the composition is a property of the operator or of the endpoint's provenance and the paper may report it only as that, never as a statement about where subtype information sits across a tumour's assays.",
+    "what_a_pass_does_NOT_license": "a pass says the composition survives a change of ranking statistic and a change of endpoint provenance. It does not make the composition causal, does not show methylation's share is independent of expression, and does not extend past b = 500, where copy number is already known to take 48 summed columns at b = 2000 and 197 at b = 3000."
+  },
+  "budget": 500,
+  "cohort_n": 528,
+  "ihc_endpoint": {
+    "source": "results/68_receptor_label/RECEPTOR_LABEL_per_patient.tsv",
+    "sha256_16": "8c487142949ff562",
+    "tnbc": 77,
+    "non_tnbc": 405,
+    "indeterminate_excluded": 46,
+    "why": "protein staining with a FISH rescue, measured by none of the six layers, so the label cannot be an output of the predictor matrix"
+  },
+  "pool": {
+    "expression": 5000,
+    "methylation": 5000,
+    "cnv": 5000,
+    "mutation": 5000,
+    "mirna": 1881,
+    "rppa": 487
+  },
+  "pool_share": {
+    "expression": 0.2235,
+    "methylation": 0.2235,
+    "cnv": 0.2235,
+    "mutation": 0.2235,
+    "mirna": 0.0841,
+    "rppa": 0.0218
+  },
+  "cells": {
+    "R_pam50_anovaF": {
+      "per_fold": [
+        {
+          "expression": 296,
+          "methylation": 192,
+          "cnv": 0,
+          "mutation": 1,
+          "mirna": 8,
+          "rppa": 3
+        },
+        {
+          "expression": 286,
+          "methylation": 203,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 8,
+          "rppa": 3
+        },
+        {
+          "expression": 297,
+          "methylation": 192,
+          "cnv": 0,
+          "mutation": 1,
+          "mirna": 6,
+          "rppa": 4
+        },
+        {
+          "expression": 302,
+          "methylation": 185,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 9,
+          "rppa": 4
+        },
+        {
+          "expression": 305,
+          "methylation": 181,
+          "cnv": 0,
+          "mutation": 1,
+          "mirna": 9,
+          "rppa": 4
+        }
+      ],
+      "summed": {
+        "expression": 1486,
+        "methylation": 953,
+        "cnv": 0,
+        "mutation": 3,
+        "mirna": 40,
+        "rppa": 18
+      },
+      "reproduces_stage_56": true
+    },
+    "A_pam50_mutualinfo": {
+      "per_fold": [
+        {
+          "expression": 292,
+          "methylation": 198,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 7,
+          "rppa": 3
+        },
+        {
+          "expression": 277,
+          "methylation": 214,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 6,
+          "rppa": 3
+        },
+        {
+          "expression": 291,
+          "methylation": 200,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 6,
+          "rppa": 3
+        },
+        {
+          "expression": 299,
+          "methylation": 193,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 5,
+          "rppa": 3
+        },
+        {
+          "expression": 309,
+          "methylation": 181,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 6,
+          "rppa": 4
+        }
+      ],
+      "summed": {
+        "expression": 1468,
+        "methylation": 986,
+        "cnv": 0,
+        "mutation": 0,
+        "mirna": 30,
+        "rppa": 16
+      }
+    },
+    "B_ihc_anovaF": {
+      "per_fold": [
+        {
+          "expression": 274,
+          "methylation": 209,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 12,
+          "rppa": 5
+        },
+        {
+          "expression": 272,
+          "methylation": 213,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 11,
+          "rppa": 4
+        },
+        {
+          "expression": 274,
+          "methylation": 210,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 12,
+          "rppa": 4
+        },
+        {
+          "expression": 273,
+          "methylation": 211,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 12,
+          "rppa": 4
+        },
+        {
+          "expression": 286,
+          "methylation": 197,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 13,
+          "rppa": 4
+        }
+      ],
+      "summed": {
+        "expression": 1379,
+        "methylation": 1040,
+        "cnv": 0,
+        "mutation": 0,
+        "mirna": 60,
+        "rppa": 21
+      }
+    },
+    "C_ihc_mutualinfo": {
+      "per_fold": [
+        {
+          "expression": 278,
+          "methylation": 213,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 4,
+          "rppa": 5
+        },
+        {
+          "expression": 273,
+          "methylation": 220,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 3,
+          "rppa": 4
+        },
+        {
+          "expression": 270,
+          "methylation": 221,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 5,
+          "rppa": 4
+        },
+        {
+          "expression": 273,
+          "methylation": 216,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 5,
+          "rppa": 6
+        },
+        {
+          "expression": 293,
+          "methylation": 196,
+          "cnv": 0,
+          "mutation": 0,
+          "mirna": 7,
+          "rppa": 4
+        }
+      ],
+      "summed": {
+        "expression": 1387,
+        "methylation": 1066,
+        "cnv": 0,
+        "mutation": 0,
+        "mirna": 24,
+        "rppa": 23
+      }
+    },
+    "N_permuted_label_anovaF": {
+      "n_draws": 20,
+      "summed_per_draw": [
+        {
+          "expression": 538,
+          "methylation": 468,
+          "cnv": 105,
+          "mutation": 1193,
+          "mirna": 143,
+          "rppa": 53
+        },
+        {
+          "expression": 677,
+          "methylation": 225,
+          "cnv": 119,
+          "mutation": 1199,
+          "mirna": 246,
+          "rppa": 34
+        },
+        {
+          "expression": 422,
+          "methylation": 483,
+          "cnv": 505,
+          "mutation": 864,
+          "mirna": 195,
+          "rppa": 31
+        },
+        {
+          "expression": 209,
+          "methylation": 174,
+          "cnv": 1191,
+          "mutation": 746,
+          "mirna": 152,
+          "rppa": 28
+        },
+        {
+          "expression": 351,
+          "methylation": 451,
+          "cnv": 610,
+          "mutation": 772,
+          "mirna": 277,
+          "rppa": 39
+        },
+        {
+          "expression": 614,
+          "methylation": 490,
+          "cnv": 79,
+          "mutation": 1067,
+          "mirna": 187,
+          "rppa": 63
+        },
+        {
+          "expression": 182,
+          "methylation": 628,
+          "cnv": 69,
+          "mutation": 1394,
+          "mirna": 191,
+          "rppa": 36
+        },
+        {
+          "expression": 563,
+          "methylation": 466,
+          "cnv": 387,
+          "mutation": 814,
+          "mirna": 220,
+          "rppa": 50
+        },
+        {
+          "expression": 320,
+          "methylation": 180,
+          "cnv": 813,
+          "mutation": 928,
+          "mirna": 214,
+          "rppa": 45
+        },
+        {
+          "expression": 301,
+          "methylation": 315,
+          "cnv": 713,
+          "mutation": 970,
+          "mirna": 177,
+          "rppa": 24
+        },
+        {
+          "expression": 287,
+          "methylation": 735,
+          "cnv": 156,
+          "mutation": 1060,
+          "mirna": 215,
+          "rppa": 47
+        },
+        {
+          "expression": 185,
+          "methylation": 341,
+          "cnv": 512,
+          "mutation": 1194,
+          "mirna": 248,
+          "rppa": 20
+        },
+        {
+          "expression": 746,
+          "methylation": 342,
+          "cnv": 0,
+          "mutation": 1254,
+          "mirna": 156,
+          "rppa": 2
+        },
+        {
+          "expression": 531,
+          "methylation": 444,
+          "cnv": 295,
+          "mutation": 847,
+          "mirna": 339,
+          "rppa": 44
+        },
+        {
+          "expression": 451,
+          "methylation": 446,
+          "cnv": 212,
+          "mutation": 1153,
+          "mirna": 208,
+          "rppa": 30
+        },
+        {
+          "expression": 471,
+          "methylation": 288,
+          "cnv": 33,
+          "mutation": 1412,
+          "mirna": 273,
+          "rppa": 23
+        },
+        {
+          "expression": 433,
+          "methylation": 617,
+          "cnv": 244,
+          "mutation": 981,
+          "mirna": 183,
+          "rppa": 42
+        },
+        {
+          "expression": 319,
+          "methylation": 434,
+          "cnv": 149,
+          "mutation": 1308,
+          "mirna": 242,
+          "rppa": 48
+        },
+        {
+          "expression": 335,
+          "methylation": 353,
+          "cnv": 315,
+          "mutation": 1194,
+          "mirna": 278,
+          "rppa": 25
+        },
+        {
+          "expression": 400,
+          "methylation": 192,
+          "cnv": 744,
+          "mutation": 977,
+          "mirna": 152,
+          "rppa": 35
+        }
+      ],
+      "share_p50": {
+        "expression": 0.1644,
+        "methylation": 0.1756,
+        "cnv": 0.1078,
+        "mutation": 0.4254,
+        "mirna": 0.0844,
+        "rppa": 0.0142
+      },
+      "share_p95": {
+        "expression": 0.2722,
+        "methylation": 0.2533,
+        "cnv": 0.3328,
+        "mutation": 0.558,
+        "mirna": 0.1124,
+        "rppa": 0.0214
+      }
+    }
+  },
+  "enrichment": {
+    "R_pam50_anovaF": {
+      "expression": {
+        "selected_share": 0.5944,
+        "pool_share": 0.2235,
+        "enrichment": 2.659
+      },
+      "methylation": {
+        "selected_share": 0.3812,
+        "pool_share": 0.2235,
+        "enrichment": 1.705
+      },
+      "cnv": {
+        "selected_share": 0.0,
+        "pool_share": 0.2235,
+        "enrichment": 0.0
+      },
+      "mutation": {
+        "selected_share": 0.0012,
+        "pool_share": 0.2235,
+        "enrichment": 0.005
+      },
+      "mirna": {
+        "selected_share": 0.016,
+        "pool_share": 0.0841,
+        "enrichment": 0.19
+      },
+      "rppa": {
+        "selected_share": 0.0072,
+        "pool_share": 0.0218,
+        "enrichment": 0.331
+      }
+    },
+    "A_pam50_mutualinfo": {
+      "expression": {
+        "selected_share": 0.5872,
+        "pool_share": 0.2235,
+        "enrichment": 2.627
+      },
+      "methylation": {
+        "selected_share": 0.3944,
+        "pool_share": 0.2235,
+        "enrichment": 1.764
+      },
+      "cnv": {
+        "selected_share": 0.0,
+        "pool_share": 0.2235,
+        "enrichment": 0.0
+      },
+      "mutation": {
+        "selected_share": 0.0,
+        "pool_share": 0.2235,
+        "enrichment": 0.0
+      },
+      "mirna": {
+        "selected_share": 0.012,
+        "pool_share": 0.0841,
+        "enrichment": 0.143
+      },
+      "rppa": {
+        "selected_share": 0.0064,
+        "pool_share": 0.0218,
+        "enrichment": 0.294
+      }
+    },
+    "B_ihc_anovaF": {
+      "expression": {
+        "selected_share": 0.5516,
+        "pool_share": 0.2235,
+        "enrichment": 2.468
+      },
+      "methylation": {
+        "selected_share": 0.416,
+        "pool_share": 0.2235,
+        "enrichment": 1.861
+      },
+      "cnv": {
+        "selected_share": 0.0,
+        "pool_share": 0.2235,
+        "enrichment": 0.0
+      },
+      "mutation": {
+        "selected_share": 0.0,
+        "pool_share": 0.2235,
+        "enrichment": 0.0
+      },
+      "mirna": {
+        "selected_share": 0.024,
+        "pool_share": 0.0841,
+        "enrichment": 0.285
+      },
+      "rppa": {
+        "selected_share": 0.0084,
+        "pool_share": 0.0218,
+        "enrichment": 0.386
+      }
+    },
+    "C_ihc_mutualinfo": {
+      "expression": {
+        "selected_share": 0.5548,
+        "pool_share": 0.2235,
+        "enrichment": 2.482
+      },
+      "methylation": {
+        "selected_share": 0.4264,
+        "pool_share": 0.2235,
+        "enrichment": 1.908
+      },
+      "cnv": {
+        "selected_share": 0.0,
+        "pool_share": 0.2235,
+        "enrichment": 0.0
+      },
+      "mutation": {
+        "selected_share": 0.0,
+        "pool_share": 0.2235,
+        "enrichment": 0.0
+      },
+      "mirna": {
+        "selected_share": 0.0096,
+        "pool_share": 0.0841,
+        "enrichment": 0.114
+      },
+      "rppa": {
+        "selected_share": 0.0092,
+        "pool_share": 0.0218,
+        "enrichment": 0.423
+      }
+    }
+  },
+  "verdict": {
+    "B1_concentration_is_label_driven": true,
+    "B1_detail": {
+      "expression_share_real": 0.5944,
+      "expression_share_null_p95": 0.2722,
+      "expression_share_null_p50": 0.1644
+    },
+    "B2_zero_is_not_an_F_artifact": true,
+    "B2_detail": {
+      "cnv_per_fold_cell_A": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mutation_per_fold_cell_A": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "B3_zero_is_not_an_endpoint_artifact": true,
+    "B3_detail": {
+      "cnv_per_fold_cell_B": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "B4_molecular_reading_is_licensed": true
+  }
+}

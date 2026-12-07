@@ -1,0 +1,11 @@
+baseline,auroc_or_accuracy
+B0_degenerate_kmeans,0.7943
+B1_metadata_only,0.5482
+B2_single_expression,0.9971
+B2_single_methylation,0.9942
+B2_single_cnv,0.878
+B2_single_mutation,0.8501
+B2_single_mirna,0.9874
+B2_single_rppa,0.9882
+B3_concat_elasticnet,0.9967
+B4_concat_gbt,0.9887

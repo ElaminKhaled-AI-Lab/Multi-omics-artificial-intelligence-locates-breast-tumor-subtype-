@@ -1,0 +1,176 @@
+{
+  "stage": 81,
+  "title": "the label-free variance filter recomputed inside each training fold",
+  "generated_utc": "2026-12-01T02:32:09+00:00",
+  "code_file": "code/81_fold_internal_filter.py",
+  "code_sha256_16": "c404f0bebb04e1bc",
+  "shared_machinery": "code/budgetlib.py",
+  "shared_machinery_sha256_16": "f1a6aa29cddb455d",
+  "prereg": {
+    "spec": "docs/STAGES_80_86_PREREG_2026-12-01.md",
+    "preregistration": "preregistration/record-34.md",
+    "written_before_this_stage_ran": true
+  },
+  "declared_bar_verbatim": "The whole-cohort filter is not driving the result if every arm's accuracy moves by less than the noise floor of 0.0162 when the filter moves inside the fold, and the sign of the six-layer deficit is unchanged. If any arm moves by more than 0.0162, the fold-internal number becomes the number of record and the v7.0 figure is withdrawn.",
+  "noise_floor": 0.0162,
+  "partition": "site-grouped, splits_primary.tsv, unchanged",
+  "n_patients": 528,
+  "n_folds": 5,
+  "fixtures_against_the_record": {
+    "source": "results/56_matched_budget/MATCHED_BUDGET.json, protocol_B_site_grouped",
+    "checks": {
+      "T_b500": {
+        "expected": 0.8958,
+        "got": 0.8958,
+        "holds": true
+      },
+      "E_b3000": {
+        "expected": 0.8428,
+        "got": 0.8428,
+        "holds": true
+      }
+    },
+    "all_hold": true,
+    "why_this_matters": "a comparison is only informative if the baseline condition reproduces the published number; otherwise the difference could be the reimplementation"
+  },
+  "results": {
+    "T_b500|whole_cohort": {
+      "accuracy": 0.8958,
+      "macro_f1": 0.8094,
+      "n_scored": 528,
+      "layers": [
+        "expression"
+      ],
+      "budget": 500,
+      "rule": "equal",
+      "variance_prefilter_inside_fold": false
+    },
+    "T_b500|fold_internal": {
+      "accuracy": 0.8958,
+      "macro_f1": 0.819,
+      "n_scored": 528,
+      "layers": [
+        "expression"
+      ],
+      "budget": 500,
+      "rule": "equal",
+      "variance_prefilter_inside_fold": true
+    },
+    "E_b3000|whole_cohort": {
+      "accuracy": 0.8428,
+      "macro_f1": 0.7459,
+      "n_scored": 528,
+      "layers": [
+        "expression",
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 3000,
+      "rule": "equal",
+      "variance_prefilter_inside_fold": false
+    },
+    "E_b3000|fold_internal": {
+      "accuracy": 0.8447,
+      "macro_f1": 0.7501,
+      "n_scored": 528,
+      "layers": [
+        "expression",
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 3000,
+      "rule": "equal",
+      "variance_prefilter_inside_fold": true
+    },
+    "P_b3000|whole_cohort": {
+      "accuracy": 0.8807,
+      "macro_f1": 0.8272,
+      "n_scored": 528,
+      "layers": [
+        "expression",
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 3000,
+      "rule": "pooled",
+      "variance_prefilter_inside_fold": false,
+      "pooled_share_last_fold": {
+        "expression": 1611,
+        "methylation": 1191,
+        "cnv": 29,
+        "mutation": 1,
+        "mirna": 122,
+        "rppa": 46
+      }
+    },
+    "P_b3000|fold_internal": {
+      "accuracy": 0.8807,
+      "macro_f1": 0.8272,
+      "n_scored": 528,
+      "layers": [
+        "expression",
+        "methylation",
+        "cnv",
+        "mutation",
+        "mirna",
+        "rppa"
+      ],
+      "budget": 3000,
+      "rule": "pooled",
+      "variance_prefilter_inside_fold": true,
+      "pooled_share_last_fold": {
+        "expression": 1620,
+        "methylation": 1180,
+        "cnv": 30,
+        "mutation": 1,
+        "mirna": 123,
+        "rppa": 46
+      }
+    }
+  },
+  "movement_per_arm": {
+    "T_b500": {
+      "whole_cohort": 0.8958,
+      "fold_internal": 0.8958,
+      "delta_fold_internal_minus_whole": 0.0,
+      "abs_delta": 0.0,
+      "inside_noise_floor": true
+    },
+    "E_b3000": {
+      "whole_cohort": 0.8428,
+      "fold_internal": 0.8447,
+      "delta_fold_internal_minus_whole": 0.0019,
+      "abs_delta": 0.0019,
+      "inside_noise_floor": true
+    },
+    "P_b3000": {
+      "whole_cohort": 0.8807,
+      "fold_internal": 0.8807,
+      "delta_fold_internal_minus_whole": 0.0,
+      "abs_delta": 0.0,
+      "inside_noise_floor": true
+    }
+  },
+  "six_layer_deficit": {
+    "whole_cohort_filter": 0.053,
+    "fold_internal_filter": 0.0511,
+    "sign_unchanged": true,
+    "definition": "transcriptome alone at b=500 minus equal allocation at b=3000"
+  },
+  "verdict": "PASS",
+  "verdict_meaning": "PASS: moving the label-free filter inside the fold changes no arm by as much as the noise floor and does not change the deficit's sign, so the limitation v7.0 names does not drive the result. FAIL: it does, and the fold-internal numbers replace the v7.0 numbers under pre-registration refusal 67.",
+  "what_this_stage_does_NOT_establish": [
+    "that no other step sees the whole cohort; the cohort definition and the joins still do, and are not tested here",
+    "that the fold-internal filter is the better choice; it is the stricter one, and this stage measures what the stricter choice costs",
+    "anything about the other partitions; only the site-grouped one was run"
+  ]
+}

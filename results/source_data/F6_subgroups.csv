@@ -1,0 +1,17 @@
+variable,level,n,accuracy,ci_lo,ci_hi,interpreted
+age,age 51 to 63,189,0.8995,0.8624,0.9418,1
+age,age <= 51,181,0.8895,0.8453,0.9282,1
+age,age > 63,158,0.9304,0.8861,0.9684,1
+stage,Stage I,74,0.8514,0.7703,0.9324,1
+stage,Stage II,304,0.9145,0.8799,0.9474,1
+stage,Stage III,135,0.9037,0.8519,0.9481,1
+race,ASIAN,31,0.871,0.7419,0.9677,1
+race,BLACK OR AFRICAN AMERICAN,95,0.8737,0.8,0.9368,1
+race,WHITE,393,0.9135,0.8855,0.9403,1
+ethnicity,HISPANIC OR LATINO,23,0.8696,0.7163,1.0,1
+ethnicity,NOT HISPANIC OR LATINO,453,0.9051,0.8774,0.9294,1
+ethnicity,not reported,52,0.9231,0.8462,0.9808,1
+stage,Stage IV,9,1.0,,,0
+stage,not reported,6,1.0,,,0
+race,AMERICAN INDIAN OR ALASKA NATIVE,1,1.0,,,0
+race,not reported,8,1.0,,,0

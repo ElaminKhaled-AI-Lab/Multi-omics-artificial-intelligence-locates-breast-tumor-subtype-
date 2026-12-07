@@ -1,0 +1,2 @@
+quantity,value,of,verdict,source_file,source
+Windows That Could Pass unique_19mer With the Duplicate Counted As an Off-Target,0,999,"VACUOUS: the rule had only one possible answer for this gene in this tier, which is refusal 23's pattern",results/43_binding_constraint/BINDING_CONSTRAINT.json,ours

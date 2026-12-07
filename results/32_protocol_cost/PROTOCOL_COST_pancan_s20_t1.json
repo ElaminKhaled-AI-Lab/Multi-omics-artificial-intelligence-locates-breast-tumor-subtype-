@@ -1,0 +1,654 @@
+{
+  "stage": 32,
+  "what": "what the validation protocol is worth on this task",
+  "why": "the head-to-head census found that all five published frameworks and both same-metric comparators resample by patient and name no grouping variable; this measures the difference between two of our own numbers under the two protocols, which needs no cross-study comparability caveat",
+  "run_tag": "pancan_s20_t1",
+  "estimator_mode": "split",
+  "max_iter": 20000,
+  "blas_threads": "1",
+  "reproducibility_note": "blas_threads is pinned because thread count changes reduction order in matrix products and moved one of 509 predicted labels on one of five seeds, which moved the five-class concatenation protocol cost from +0.0180 to +0.0176. A run at blas_threads=1 is bit-reproducible on any machine with the same package versions.",
+  "cohort_n": 528,
+  "classes": [
+    "BRCA_Basal",
+    "BRCA_Her2",
+    "BRCA_LumA",
+    "BRCA_LumB",
+    "BRCA_Normal"
+  ],
+  "n_seeds_random_protocol": 20,
+  "features_per_modality": 500,
+  "variance_prefilter": 5000,
+  "feature_selection": "ANOVA F, refit inside every training fold",
+  "results": {
+    "pam50_5class": {
+      "expression_alone": {
+        "protocol_A_random_ungrouped": {
+          "per_seed": [
+            {
+              "accuracy": 0.9223,
+              "macro_f1": 0.8612,
+              "weighted_f1": 0.9202,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9186,
+              "macro_f1": 0.8483,
+              "weighted_f1": 0.9159,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9167,
+              "macro_f1": 0.8576,
+              "weighted_f1": 0.9147,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9034,
+              "macro_f1": 0.844,
+              "weighted_f1": 0.9015,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8977,
+              "macro_f1": 0.8398,
+              "weighted_f1": 0.8956,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9223,
+              "macro_f1": 0.8619,
+              "weighted_f1": 0.9201,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9072,
+              "macro_f1": 0.8439,
+              "weighted_f1": 0.9041,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9167,
+              "macro_f1": 0.8633,
+              "weighted_f1": 0.9154,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9186,
+              "macro_f1": 0.8643,
+              "weighted_f1": 0.9166,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9091,
+              "macro_f1": 0.8556,
+              "weighted_f1": 0.9073,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9053,
+              "macro_f1": 0.8448,
+              "weighted_f1": 0.9022,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9091,
+              "macro_f1": 0.8566,
+              "weighted_f1": 0.9074,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9148,
+              "macro_f1": 0.8569,
+              "weighted_f1": 0.9125,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9015,
+              "macro_f1": 0.8404,
+              "weighted_f1": 0.899,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9148,
+              "macro_f1": 0.8423,
+              "weighted_f1": 0.9113,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.911,
+              "macro_f1": 0.8479,
+              "weighted_f1": 0.9089,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9072,
+              "macro_f1": 0.849,
+              "weighted_f1": 0.9053,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8883,
+              "macro_f1": 0.8283,
+              "weighted_f1": 0.8857,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8864,
+              "macro_f1": 0.8267,
+              "weighted_f1": 0.8838,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.9129,
+              "macro_f1": 0.8587,
+              "weighted_f1": 0.9105,
+              "n_scored": 528
+            }
+          ],
+          "aggregate": {
+            "accuracy": {
+              "mean": 0.9092,
+              "sd": 0.01,
+              "min": 0.8864,
+              "max": 0.9223
+            },
+            "macro_f1": {
+              "mean": 0.8496,
+              "sd": 0.011,
+              "min": 0.8267,
+              "max": 0.8643
+            },
+            "weighted_f1": {
+              "mean": 0.9069,
+              "sd": 0.0102,
+              "min": 0.8838,
+              "max": 0.9202
+            }
+          },
+          "n_seeds": 20,
+          "note": "the protocol used by all five published frameworks and by both same-metric comparators; none of them names a grouping variable"
+        },
+        "protocol_B_site_grouped": {
+          "accuracy": 0.8958,
+          "macro_f1": 0.8094,
+          "weighted_f1": 0.8908,
+          "n_scored": 528
+        },
+        "protocol_cost_A_minus_B": {
+          "accuracy": 0.0134,
+          "macro_f1": 0.0402,
+          "weighted_f1": 0.0161
+        }
+      },
+      "six_modality_concat": {
+        "protocol_A_random_ungrouped": {
+          "per_seed": [
+            {
+              "accuracy": 0.8561,
+              "macro_f1": 0.7881,
+              "weighted_f1": 0.8516,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8617,
+              "macro_f1": 0.786,
+              "weighted_f1": 0.856,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8655,
+              "macro_f1": 0.7989,
+              "weighted_f1": 0.8614,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8561,
+              "macro_f1": 0.7839,
+              "weighted_f1": 0.8496,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.858,
+              "macro_f1": 0.7834,
+              "weighted_f1": 0.8523,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8447,
+              "macro_f1": 0.7512,
+              "weighted_f1": 0.8374,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8428,
+              "macro_f1": 0.7515,
+              "weighted_f1": 0.8353,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8314,
+              "macro_f1": 0.7435,
+              "weighted_f1": 0.8252,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8466,
+              "macro_f1": 0.754,
+              "weighted_f1": 0.84,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8485,
+              "macro_f1": 0.7699,
+              "weighted_f1": 0.842,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8428,
+              "macro_f1": 0.7258,
+              "weighted_f1": 0.8324,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8485,
+              "macro_f1": 0.7721,
+              "weighted_f1": 0.844,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8542,
+              "macro_f1": 0.7615,
+              "weighted_f1": 0.8463,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8258,
+              "macro_f1": 0.7041,
+              "weighted_f1": 0.815,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.858,
+              "macro_f1": 0.7593,
+              "weighted_f1": 0.8497,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8504,
+              "macro_f1": 0.7605,
+              "weighted_f1": 0.8443,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8523,
+              "macro_f1": 0.7715,
+              "weighted_f1": 0.8472,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8485,
+              "macro_f1": 0.7688,
+              "weighted_f1": 0.8425,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.8314,
+              "macro_f1": 0.7496,
+              "weighted_f1": 0.8255,
+              "n_scored": 528
+            },
+            {
+              "accuracy": 0.839,
+              "macro_f1": 0.7546,
+              "weighted_f1": 0.8326,
+              "n_scored": 528
+            }
+          ],
+          "aggregate": {
+            "accuracy": {
+              "mean": 0.8481,
+              "sd": 0.0105,
+              "min": 0.8258,
+              "max": 0.8655
+            },
+            "macro_f1": {
+              "mean": 0.7619,
+              "sd": 0.0222,
+              "min": 0.7041,
+              "max": 0.7989
+            },
+            "weighted_f1": {
+              "mean": 0.8415,
+              "sd": 0.0114,
+              "min": 0.815,
+              "max": 0.8614
+            }
+          },
+          "n_seeds": 20,
+          "note": "the protocol used by all five published frameworks and by both same-metric comparators; none of them names a grouping variable"
+        },
+        "protocol_B_site_grouped": {
+          "accuracy": 0.8428,
+          "macro_f1": 0.7459,
+          "weighted_f1": 0.8354,
+          "n_scored": 528
+        },
+        "protocol_cost_A_minus_B": {
+          "accuracy": 0.0053,
+          "macro_f1": 0.016,
+          "weighted_f1": 0.0061
+        }
+      }
+    },
+    "basal_vs_rest": {
+      "expression_alone": {
+        "protocol_A_random_ungrouped": {
+          "per_seed": [
+            {
+              "auroc": 0.9968,
+              "accuracy": 0.9848,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9967,
+              "accuracy": 0.9886,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9965,
+              "accuracy": 0.983,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.997,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9966,
+              "accuracy": 0.9848,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9972,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9971,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9967,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9967,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9966,
+              "accuracy": 0.9886,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9966,
+              "accuracy": 0.9886,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9955,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9965,
+              "accuracy": 0.9905,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9973,
+              "accuracy": 0.9905,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9976,
+              "accuracy": 0.9886,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9967,
+              "accuracy": 0.9886,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9966,
+              "accuracy": 0.9848,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9969,
+              "accuracy": 0.9905,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9973,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9964,
+              "accuracy": 0.9848,
+              "n_scored": 528
+            }
+          ],
+          "aggregate": {
+            "auroc": {
+              "mean": 0.9968,
+              "sd": 0.0004,
+              "min": 0.9955,
+              "max": 0.9976
+            },
+            "accuracy": {
+              "mean": 0.9872,
+              "sd": 0.0021,
+              "min": 0.983,
+              "max": 0.9905
+            }
+          },
+          "n_seeds": 20,
+          "note": "the protocol used by all five published frameworks and by both same-metric comparators; none of them names a grouping variable"
+        },
+        "protocol_B_site_grouped": {
+          "auroc": 0.9965,
+          "accuracy": 0.9848,
+          "n_scored": 528
+        },
+        "protocol_cost_A_minus_B": {
+          "auroc": 0.0003,
+          "accuracy": 0.0024
+        }
+      },
+      "six_modality_concat": {
+        "protocol_A_random_ungrouped": {
+          "per_seed": [
+            {
+              "auroc": 0.9967,
+              "accuracy": 0.9905,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.997,
+              "accuracy": 0.9905,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9968,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9967,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9966,
+              "accuracy": 0.9886,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9968,
+              "accuracy": 0.9886,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.997,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9963,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9967,
+              "accuracy": 0.983,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9964,
+              "accuracy": 0.9905,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9964,
+              "accuracy": 0.9905,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9957,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9968,
+              "accuracy": 0.9905,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9971,
+              "accuracy": 0.9924,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9973,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9967,
+              "accuracy": 0.9867,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9962,
+              "accuracy": 0.9886,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9969,
+              "accuracy": 0.9905,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9969,
+              "accuracy": 0.9886,
+              "n_scored": 528
+            },
+            {
+              "auroc": 0.9963,
+              "accuracy": 0.9886,
+              "n_scored": 528
+            }
+          ],
+          "aggregate": {
+            "auroc": {
+              "mean": 0.9967,
+              "sd": 0.0004,
+              "min": 0.9957,
+              "max": 0.9973
+            },
+            "accuracy": {
+              "mean": 0.9884,
+              "sd": 0.0022,
+              "min": 0.983,
+              "max": 0.9924
+            }
+          },
+          "n_seeds": 20,
+          "note": "the protocol used by all five published frameworks and by both same-metric comparators; none of them names a grouping variable"
+        },
+        "protocol_B_site_grouped": {
+          "auroc": 0.9967,
+          "accuracy": 0.9886,
+          "n_scored": 528
+        },
+        "protocol_cost_A_minus_B": {
+          "auroc": 0.0,
+          "accuracy": -0.0002
+        }
+      }
+    }
+  },
+  "integration_gain": {
+    "pam50_5class": {
+      "under_random_ungrouped": {
+        "accuracy": -0.0611,
+        "macro_f1": -0.0877,
+        "weighted_f1": -0.0654
+      },
+      "under_site_grouped": {
+        "accuracy": -0.053,
+        "macro_f1": -0.0635,
+        "weighted_f1": -0.0554
+      },
+      "gain_change_when_grouping": {
+        "accuracy": 0.0081,
+        "macro_f1": 0.0242,
+        "weighted_f1": 0.01
+      }
+    },
+    "basal_vs_rest": {
+      "under_random_ungrouped": {
+        "auroc": -0.0001,
+        "accuracy": 0.0012
+      },
+      "under_site_grouped": {
+        "auroc": 0.0002,
+        "accuracy": 0.0038
+      },
+      "gain_change_when_grouping": {
+        "auroc": 0.0003,
+        "accuracy": 0.0026
+      }
+    }
+  },
+  "label_source": "pancan",
+  "label_source_path": "results/02_acquire/pancan_subtype/TCGASubtype.20170308.tsv.gz",
+  "label_source_md5": "b1d07433e6009878ef2d3a14526535cb",
+  "n_labelled": 528,
+  "n_basal_like": 88,
+  "label_source_note": "pancan: the verified PanCanAtlas TCGASubtype.20170308 table, which labels all 528 of the cohort, basal-like 88. This is the citable source and the one Gate C amended used (stage 20), where expression alone gives 0.9971. derived: results/01_harmonise/sample_annotation.tsv's PAM50 column, which labels 509 of 528, basal-like 86, and is DEPRECATED as a label source under refusal 26 because it silently drops 116 of the 1,097 primary tumours by a rule no file on disk reproduces. A run on the derived source is a reproduction of an earlier run and MAY NOT BE REPORTED; stage 33 refuses it. The difference between the two protocols would be defensible on either source, because the labels present are verified identical and what the derived file loses is coverage - but a paper that quotes one number from one source and the rest from another makes a reader reconcile two cohorts, so the whole paper sits on the verified table. Earlier copies of this note called 0.9972 the published value for expression alone; that number came from stage 18, whose own report forbids publishing it, and the citable value is 0.9971.",
+  "estimators": {
+    "binary": "elastic-net logistic, l1_ratio 0.5, C 0.1, saga - Gate C's hyperparameters exactly, so the site-grouped binary value is continuous with the value reported there - 0.9971 on the verified label, stage 20 amended; stage 18's 0.9972 is superseded",
+    "five_class": "L2 multinomial logistic, C 0.1, lbfgs. Differs from Gate C because saga is far slower at 3,000 features; the quantity of interest is a difference between protocols under one fixed estimator, and the estimator is identical in both arms"
+  },
+  "convergence_warnings": 0,
+  "convergence_note": "Number of scikit-learn ConvergenceWarnings raised across all fits at max_iter=20000. Recorded rather than suppressed: a non-converged fit would make a protocol difference uninterpretable, so if this count is non-zero the comparison is re-run at a higher iteration cap before any value is reported.",
+  "what_this_is_not": "not a comparison against any published method's performance. No published number appears in this artifact."
+}

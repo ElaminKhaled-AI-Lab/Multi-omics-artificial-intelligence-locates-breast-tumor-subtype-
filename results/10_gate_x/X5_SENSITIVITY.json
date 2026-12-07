@@ -1,0 +1,35 @@
+{
+ "generated": "2026-11-22T00:18:08",
+ "purpose": "post-verdict sensitivity on X-5. The verdict is not reopened.",
+ "x4_not_applicable": {
+  "guide_multitarget_mean_unique_values": [
+   1.0
+  ],
+  "n_genes_with_guides": 2433,
+  "finding": "every Avana guide retained by UsedByChronos maps to exactly one gene, so the multi-target confounder is removed AT SOURCE by DepMap's own guide filtering. The Spearman is undefined because the variable is constant, not because of a bug. guide_alignments_mean does vary (1.00-1.75) and correlates -0.091 with the contrast."
+ },
+ "x5_aggressive_adjustment": {
+  "method": "three sequential smoothed residualisations",
+  "median_abs_shift": 0.2819,
+  "equivalence_margin": 0.25,
+  "spearman": 0.9035,
+  "class_survival": 0.466,
+  "concern": "the adjustment moves genes by MORE than the margin's own width, so a reader could fairly say the FAIL reflects an aggressive adjustment rather than a confound"
+ },
+ "x5_gentle_adjustment": {
+  "method": "one ordinary least squares linear fit on all three covariates",
+  "linear_r2": 0.0369,
+  "median_abs_shift": 0.094,
+  "spearman": 0.9639,
+  "class_survival": 0.7684,
+  "equivalence_class_before": 393,
+  "surviving": 302
+ },
+ "group_comparison": {
+  "median_contrast_with_paralogue": 0.6079,
+  "median_contrast_without": 0.2217,
+  "n_with": 1554,
+  "n_without": 906,
+  "mannwhitney_p": 2.3027855472514714e-20
+ }
+}

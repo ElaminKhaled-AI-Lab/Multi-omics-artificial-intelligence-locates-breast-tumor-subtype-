@@ -1,0 +1,6 @@
+quantity,value
+sigma_star,0.0742
+target_false_emission_rate,0.05
+upper_bound_on_true_noise,0.14513
+guard_rate_at_that_bound,0.61423
+guard_floor,0.29027

@@ -1,0 +1,44 @@
+Instrument that produced this artifact (filter stack "a4"):
+  43_duplex_design.py  IN THIS DIRECTORY
+  sha256[:16] = 4aad04fab126d904, equal to the artifact's own code_sha256_16
+  and VERIFIED against the copy beside it.
+
+THIS IS THE DESIGNATED ARM 0 DUPLEX SET. It supersedes the RPL9 selections of
+stacks a1, a2 and a3. Its RPS14 selection is identical to a2's and a3's, which is
+itself a check: RPS14's admissible pool is 15 sites in a2, a3 and a4 alike.
+
+What a4 adds over a3 is one repair, amendment A4.1: a matched locus counts as a
+protein-coding hit only when the match lies in one of its PROTEIN-CODING
+TRANSCRIPTS, rather than whenever the gene has a coding transcript anywhere. The
+gene-level version failed the two-sided control now kept at
+code/43z_biotype_control.py - it rejected a pseudogene-only match it was written
+to admit, on the gene TIPIN, whose match sits in a processed_transcript.
+
+Consequence, measured: RPL9's admissible pool in the coding window rises from 7 to
+16, the search no longer escalates to the whole transcript, the isoform criterion
+is applied at its STRICTEST tier with real content rather than as a tautology, and
+all four emitted duplexes occur in ALL SEVEN of RPL9's protein-coding isoforms.
+
+THE TRADE-OFF THIS MAKES, STATED PLAINLY. Ranking on isoform coverage first buys
+full coverage at the cost of pseudogene promiscuity: these RPL9 duplexes share 16
+or more nucleotides with 5, 7, 11 and 17 non-coding loci respectively, against 1
+to 4 for stack a3's. Coverage is MEASURED; whether those loci are transcribed in
+HCC1937 is NOT (gap G17), and cannot be measured with the DepMap file in hand,
+which covers protein-coding genes only. So the repair traded a measured deficiency
+for an unmeasured risk. That is the right direction only if G17 is discharged
+before a plate is run, and it is why ARM0-RPS14-01 - the one duplex in the
+DESIGNATED set with ZERO other-locus matches of any kind - remains the cleanest
+reagent the stage produced. (Corrected: stack a2 produced six zero-match
+duplexes, but its five RPL9 ones are the 3'UTR sites covering 1 of 7 isoforms,
+which is why they are not usable.) These four RPL9 duplexes match 5, 7, 11 and
+17 non-coding loci; across the whole stage 28 distinct loci are implicated, and
+all of them carry gap G17's obligation.
+
+ALDOA still returns ZERO admissible sites, with an attrition table identical to
+stack a2's. The verdict that ALDOA is undesignable therefore SURVIVED this repair
+unchanged, which strengthens it. The SINGLE binding constraint is the GC window,
+which removed 1,370 of ALDOA's 1,585 windows; the isoform rule removed 9 more at
+the tier in force, and the specificity rule is not implicated at all. That ALDOA
+also has no window covering all 13 of its protein-coding isoforms is a separate
+fact: it means ALDOA could never be given an isoform-complete duplex, which bears
+on whether it is a sound calibration target, not on why this run returned nothing.

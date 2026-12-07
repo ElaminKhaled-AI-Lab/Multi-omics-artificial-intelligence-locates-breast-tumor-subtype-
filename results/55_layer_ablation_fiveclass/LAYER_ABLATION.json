@@ -1,0 +1,2648 @@
+{
+ "stage": 55,
+ "title": "per-layer and leave-one-layer-out on the five-class endpoint",
+ "generated_utc": "2026-11-27T02:46:53+00:00",
+ "code_file": "code/55_layer_ablation_fiveclass.py",
+ "code_sha256_16": "7a31b26a485caf6e",
+ "code_copy_beside_this_artifact": "55_layer_ablation_fiveclass.py",
+ "prereg": {
+  "spec": "docs/STAGES_53_54_55_SPEC.md",
+  "spec_sha256_16": "10e2f8b4e0d767ed",
+  "addendum": "docs/STAGES_53_54_55_PREREG_ADDENDUM.md",
+  "addendum_sha256_16": "a959ff35ab75bc2c",
+  "both_written_before_this_stage_ran": true
+ },
+ "declared_bar_verbatim": "If some single leave-one-out concatenation recovers accuracy to within twice the spread of the transcriptome-alone arm, the deficit is attributable to the omitted layer and the manuscript names it. If no single removal recovers it, the deficit is dimensional rather than attributable. If two or more removals recover it, no single layer is responsible and the result is reported as the set of layers whose removal recovers accuracy, with no ranking among them.",
+ "what_this_stage_does_NOT_establish": [
+  "that any arm is preferable to any other; this stage measures accuracy under one fixed estimator at one fixed feature budget per layer and nothing else",
+  "that a layer carries no information because its removal changes nothing",
+  "that the same pattern would hold on another cohort, estimator or feature budget",
+  "anything about the quantity this programme bars; it is absent here under every wording",
+  "that the RPPA panel is anything other than a 487-antibody reverse-phase array",
+  "that pre-registration record 29 authorised this stage - no such record exists in this repository (addendum section A)"
+ ],
+ "machinery_reused_and_from_where": {
+  "run_prep_anova_top": "code/32_protocol_cost.py, five-class configuration, unchanged in shape",
+  "chunked_top_variance": "code/18_gate_c.py, imported",
+  "protocol_A_partitions": "code/32_protocol_cost.py, reproduced bit-for-bit"
+ },
+ "prereg_constants": {
+  "layers": [
+   "expression",
+   "methylation",
+   "cnv",
+   "mutation",
+   "mirna",
+   "rppa"
+  ],
+  "variance_prefilter_per_modality": 5000,
+  "univariate_top_per_modality": 500,
+  "n_draws_protocol_A": 20,
+  "protocol_A_seed_base": 20261124,
+  "estimator": "L2 multinomial logistic, C=0.1, lbfgs, max_iter=20000, tol=1e-6 (stage 32's five-class configuration)",
+  "max_iter": 20000,
+  "reference_arm": "expression",
+  "c55_1_permuted_columns": 2500,
+  "seed": 20261127,
+  "blas_threads": "1",
+  "anchors_on_record": {
+   "expression_alone_protocol_B_accuracy": 0.8958,
+   "six_layer_concat_protocol_B_accuracy": 0.8428,
+   "deficit": 0.053,
+   "source": "results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json"
+  }
+ },
+ "language_constraint_enforced": {
+  "n_token_patterns_scanned": 8,
+  "token_patterns_defined_in": "the FORBIDDEN constant of the code copy beside this artifact; the patterns are deliberately NOT reproduced in this field, because a scan that reads its own pattern list matches itself and refuses every run - which is exactly what happened on the 2026-11-27 run of this stage, exit 8, no artifact written",
+  "scope": "this stage's own JSON and report, scanned before either is allowed to be written",
+  "what_the_scan_cannot_do": "a token scan cannot read a heading's grammar, so the interrogative-clause constraint and the arm-versus-arm sentence rule are not mechanically enforced here and remain the writer's obligation"
+ },
+ "deviations_from_the_spec_as_written": [
+  {
+   "spec_names": "both protocols, 20 draws per cell, from the two splits files",
+   "reality": "each splits file is a single partition; stage 32 builds its 20-draw protocol A at runtime",
+   "substitute": "protocol A is stage 32's twenty random ungrouped partitions reproduced bit-for-bit; protocol B and the secondary partition are reported as the single partitions they are",
+   "recorded_in": "addendum sections B3 and B4"
+  },
+  {
+   "spec_names": "'twice the spread of the transcriptome-alone arm'",
+   "reality": "protocol B is one partition and carries no spread",
+   "substitute": "twice the across-draw standard deviation of the single_expression arm over protocol A's 20 partitions, which is the convention pre-registration record 28's ruling 1 applied to these same values",
+   "recorded_in": "addendum section B4"
+  }
+ ],
+ "arms": {
+  "protocol_B_site_grouped": {
+   "single_expression": {
+    "accuracy": 0.8958,
+    "macro_f1": 0.8094,
+    "n_scored": 528,
+    "n_features_before_selection": 5000,
+    "n_layers": 1
+   },
+   "single_methylation": {
+    "accuracy": 0.7917,
+    "macro_f1": 0.755,
+    "n_scored": 528,
+    "n_features_before_selection": 5000,
+    "n_layers": 1
+   },
+   "single_cnv": {
+    "accuracy": 0.5663,
+    "macro_f1": 0.3658,
+    "n_scored": 528,
+    "n_features_before_selection": 5000,
+    "n_layers": 1
+   },
+   "single_mutation": {
+    "accuracy": 0.4943,
+    "macro_f1": 0.2645,
+    "n_scored": 528,
+    "n_features_before_selection": 5000,
+    "n_layers": 1
+   },
+   "single_mirna": {
+    "accuracy": 0.8106,
+    "macro_f1": 0.6874,
+    "n_scored": 528,
+    "n_features_before_selection": 1881,
+    "n_layers": 1
+   },
+   "single_rppa": {
+    "accuracy": 0.767,
+    "macro_f1": 0.6251,
+    "n_scored": 528,
+    "n_features_before_selection": 487,
+    "n_layers": 1
+   },
+   "all_six_concat": {
+    "accuracy": 0.8428,
+    "macro_f1": 0.7459,
+    "n_scored": 528,
+    "n_features_before_selection": 22368,
+    "n_layers": 6
+   },
+   "leave_out_expression": {
+    "accuracy": 0.8011,
+    "macro_f1": 0.6636,
+    "n_scored": 528,
+    "n_features_before_selection": 17368,
+    "n_layers": 5
+   },
+   "leave_out_methylation": {
+    "accuracy": 0.8352,
+    "macro_f1": 0.7136,
+    "n_scored": 528,
+    "n_features_before_selection": 17368,
+    "n_layers": 5
+   },
+   "leave_out_cnv": {
+    "accuracy": 0.8371,
+    "macro_f1": 0.7366,
+    "n_scored": 528,
+    "n_features_before_selection": 17368,
+    "n_layers": 5
+   },
+   "leave_out_mutation": {
+    "accuracy": 0.8636,
+    "macro_f1": 0.811,
+    "n_scored": 528,
+    "n_features_before_selection": 17368,
+    "n_layers": 5
+   },
+   "leave_out_mirna": {
+    "accuracy": 0.839,
+    "macro_f1": 0.7227,
+    "n_scored": 528,
+    "n_features_before_selection": 20487,
+    "n_layers": 5
+   },
+   "leave_out_rppa": {
+    "accuracy": 0.8428,
+    "macro_f1": 0.7432,
+    "n_scored": 528,
+    "n_features_before_selection": 21881,
+    "n_layers": 5
+   }
+  },
+  "protocol_A_secondary_partition": {
+   "single_expression": {
+    "accuracy": 0.9034,
+    "macro_f1": 0.8504,
+    "n_scored": 528,
+    "n_features_before_selection": 5000,
+    "n_layers": 1
+   },
+   "single_methylation": {
+    "accuracy": 0.8106,
+    "macro_f1": 0.7674,
+    "n_scored": 528,
+    "n_features_before_selection": 5000,
+    "n_layers": 1
+   },
+   "single_cnv": {
+    "accuracy": 0.5814,
+    "macro_f1": 0.3716,
+    "n_scored": 528,
+    "n_features_before_selection": 5000,
+    "n_layers": 1
+   },
+   "single_mutation": {
+    "accuracy": 0.4867,
+    "macro_f1": 0.2645,
+    "n_scored": 528,
+    "n_features_before_selection": 5000,
+    "n_layers": 1
+   },
+   "single_mirna": {
+    "accuracy": 0.8144,
+    "macro_f1": 0.7292,
+    "n_scored": 528,
+    "n_features_before_selection": 1881,
+    "n_layers": 1
+   },
+   "single_rppa": {
+    "accuracy": 0.767,
+    "macro_f1": 0.5868,
+    "n_scored": 528,
+    "n_features_before_selection": 487,
+    "n_layers": 1
+   },
+   "all_six_concat": {
+    "accuracy": 0.8561,
+    "macro_f1": 0.7734,
+    "n_scored": 528,
+    "n_features_before_selection": 22368,
+    "n_layers": 6
+   },
+   "leave_out_expression": {
+    "accuracy": 0.8258,
+    "macro_f1": 0.7376,
+    "n_scored": 528,
+    "n_features_before_selection": 17368,
+    "n_layers": 5
+   },
+   "leave_out_methylation": {
+    "accuracy": 0.8504,
+    "macro_f1": 0.7425,
+    "n_scored": 528,
+    "n_features_before_selection": 17368,
+    "n_layers": 5
+   },
+   "leave_out_cnv": {
+    "accuracy": 0.8523,
+    "macro_f1": 0.7504,
+    "n_scored": 528,
+    "n_features_before_selection": 17368,
+    "n_layers": 5
+   },
+   "leave_out_mutation": {
+    "accuracy": 0.8769,
+    "macro_f1": 0.826,
+    "n_scored": 528,
+    "n_features_before_selection": 17368,
+    "n_layers": 5
+   },
+   "leave_out_mirna": {
+    "accuracy": 0.8598,
+    "macro_f1": 0.7656,
+    "n_scored": 528,
+    "n_features_before_selection": 20487,
+    "n_layers": 5
+   },
+   "leave_out_rppa": {
+    "accuracy": 0.8636,
+    "macro_f1": 0.7815,
+    "n_scored": 528,
+    "n_features_before_selection": 21881,
+    "n_layers": 5
+   }
+  },
+  "protocol_A_random_ungrouped_20_draws": {
+   "single_expression": {
+    "per_draw": [
+     {
+      "accuracy": 0.9223,
+      "macro_f1": 0.8612,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9186,
+      "macro_f1": 0.8483,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9167,
+      "macro_f1": 0.8576,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9034,
+      "macro_f1": 0.844,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8977,
+      "macro_f1": 0.8398,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9223,
+      "macro_f1": 0.8619,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9072,
+      "macro_f1": 0.8439,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9167,
+      "macro_f1": 0.8633,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9186,
+      "macro_f1": 0.8643,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9091,
+      "macro_f1": 0.8556,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9053,
+      "macro_f1": 0.8448,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9091,
+      "macro_f1": 0.8566,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9148,
+      "macro_f1": 0.8569,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9015,
+      "macro_f1": 0.8404,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9148,
+      "macro_f1": 0.8423,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.911,
+      "macro_f1": 0.8479,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9072,
+      "macro_f1": 0.849,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8883,
+      "macro_f1": 0.8283,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8864,
+      "macro_f1": 0.8267,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.9129,
+      "macro_f1": 0.8587,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.9092,
+      "sd": 0.01,
+      "min": 0.8864,
+      "max": 0.9223
+     },
+     "macro_f1": {
+      "mean": 0.8496,
+      "sd": 0.011
+     }
+    }
+   },
+   "single_methylation": {
+    "per_draw": [
+     {
+      "accuracy": 0.8163,
+      "macro_f1": 0.7481,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7898,
+      "macro_f1": 0.7313,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7936,
+      "macro_f1": 0.7415,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7917,
+      "macro_f1": 0.7295,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7689,
+      "macro_f1": 0.7123,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7917,
+      "macro_f1": 0.7312,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8087,
+      "macro_f1": 0.7516,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.803,
+      "macro_f1": 0.7644,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7955,
+      "macro_f1": 0.7566,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7992,
+      "macro_f1": 0.7409,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7879,
+      "macro_f1": 0.7236,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7917,
+      "macro_f1": 0.7207,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7803,
+      "macro_f1": 0.7208,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7936,
+      "macro_f1": 0.7591,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7955,
+      "macro_f1": 0.7362,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8049,
+      "macro_f1": 0.7576,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8049,
+      "macro_f1": 0.7635,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7917,
+      "macro_f1": 0.7466,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8068,
+      "macro_f1": 0.761,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.803,
+      "macro_f1": 0.7642,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.7959,
+      "sd": 0.0106,
+      "min": 0.7689,
+      "max": 0.8163
+     },
+     "macro_f1": {
+      "mean": 0.743,
+      "sd": 0.0166
+     }
+    }
+   },
+   "single_cnv": {
+    "per_draw": [
+     {
+      "accuracy": 0.5909,
+      "macro_f1": 0.3962,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5833,
+      "macro_f1": 0.3975,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5795,
+      "macro_f1": 0.3648,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5795,
+      "macro_f1": 0.3794,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5909,
+      "macro_f1": 0.4019,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5814,
+      "macro_f1": 0.3861,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5739,
+      "macro_f1": 0.367,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5795,
+      "macro_f1": 0.382,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.589,
+      "macro_f1": 0.3942,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5871,
+      "macro_f1": 0.3866,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5833,
+      "macro_f1": 0.3845,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5758,
+      "macro_f1": 0.3788,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5758,
+      "macro_f1": 0.3869,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.589,
+      "macro_f1": 0.3776,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5852,
+      "macro_f1": 0.381,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5909,
+      "macro_f1": 0.387,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5852,
+      "macro_f1": 0.3831,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5928,
+      "macro_f1": 0.4064,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5985,
+      "macro_f1": 0.4099,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.6117,
+      "macro_f1": 0.4222,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.5862,
+      "sd": 0.0088,
+      "min": 0.5739,
+      "max": 0.6117
+     },
+     "macro_f1": {
+      "mean": 0.3887,
+      "sd": 0.014
+     }
+    }
+   },
+   "single_mutation": {
+    "per_draw": [
+     {
+      "accuracy": 0.5,
+      "macro_f1": 0.2785,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4792,
+      "macro_f1": 0.2779,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5095,
+      "macro_f1": 0.2757,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5133,
+      "macro_f1": 0.2969,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4848,
+      "macro_f1": 0.2741,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4811,
+      "macro_f1": 0.2392,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5019,
+      "macro_f1": 0.2728,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5114,
+      "macro_f1": 0.2724,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4962,
+      "macro_f1": 0.2661,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4981,
+      "macro_f1": 0.2651,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4924,
+      "macro_f1": 0.2837,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4924,
+      "macro_f1": 0.2572,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4981,
+      "macro_f1": 0.2682,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5057,
+      "macro_f1": 0.2827,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4962,
+      "macro_f1": 0.2722,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4792,
+      "macro_f1": 0.2553,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5057,
+      "macro_f1": 0.2975,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.5038,
+      "macro_f1": 0.2797,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.536,
+      "macro_f1": 0.3411,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.4981,
+      "macro_f1": 0.2713,
+      "n_scored": 528,
+      "n_features_before_selection": 5000,
+      "n_layers": 1
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.4992,
+      "sd": 0.0133,
+      "min": 0.4792,
+      "max": 0.536
+     },
+     "macro_f1": {
+      "mean": 0.2764,
+      "sd": 0.0202
+     }
+    }
+   },
+   "single_mirna": {
+    "per_draw": [
+     {
+      "accuracy": 0.8182,
+      "macro_f1": 0.7204,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7917,
+      "macro_f1": 0.6807,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8068,
+      "macro_f1": 0.6954,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.803,
+      "macro_f1": 0.7089,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8049,
+      "macro_f1": 0.6906,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8049,
+      "macro_f1": 0.6927,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8125,
+      "macro_f1": 0.6981,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8125,
+      "macro_f1": 0.7057,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8106,
+      "macro_f1": 0.6894,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8163,
+      "macro_f1": 0.7142,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7955,
+      "macro_f1": 0.6965,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7992,
+      "macro_f1": 0.6873,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7973,
+      "macro_f1": 0.6903,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8239,
+      "macro_f1": 0.7138,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8068,
+      "macro_f1": 0.7155,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8011,
+      "macro_f1": 0.6706,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8277,
+      "macro_f1": 0.7224,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.8049,
+      "macro_f1": 0.6973,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7936,
+      "macro_f1": 0.6835,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7992,
+      "macro_f1": 0.693,
+      "n_scored": 528,
+      "n_features_before_selection": 1881,
+      "n_layers": 1
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8065,
+      "sd": 0.0098,
+      "min": 0.7917,
+      "max": 0.8277
+     },
+     "macro_f1": {
+      "mean": 0.6983,
+      "sd": 0.014
+     }
+    }
+   },
+   "single_rppa": {
+    "per_draw": [
+     {
+      "accuracy": 0.7708,
+      "macro_f1": 0.6093,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7652,
+      "macro_f1": 0.5965,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7689,
+      "macro_f1": 0.6013,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7689,
+      "macro_f1": 0.6125,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7803,
+      "macro_f1": 0.6062,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7689,
+      "macro_f1": 0.5878,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.767,
+      "macro_f1": 0.5807,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7633,
+      "macro_f1": 0.5791,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7595,
+      "macro_f1": 0.5807,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.786,
+      "macro_f1": 0.6291,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7633,
+      "macro_f1": 0.5796,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7765,
+      "macro_f1": 0.6245,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7727,
+      "macro_f1": 0.5917,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7727,
+      "macro_f1": 0.5774,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7652,
+      "macro_f1": 0.5859,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.767,
+      "macro_f1": 0.6051,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7652,
+      "macro_f1": 0.6168,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7538,
+      "macro_f1": 0.5712,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7708,
+      "macro_f1": 0.6116,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     },
+     {
+      "accuracy": 0.7689,
+      "macro_f1": 0.6011,
+      "n_scored": 528,
+      "n_features_before_selection": 487,
+      "n_layers": 1
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.7687,
+      "sd": 0.007,
+      "min": 0.7538,
+      "max": 0.786
+     },
+     "macro_f1": {
+      "mean": 0.5974,
+      "sd": 0.0169
+     }
+    }
+   },
+   "all_six_concat": {
+    "per_draw": [
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.7881,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8617,
+      "macro_f1": 0.786,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8655,
+      "macro_f1": 0.7989,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.7839,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.858,
+      "macro_f1": 0.7834,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8447,
+      "macro_f1": 0.7512,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8428,
+      "macro_f1": 0.7515,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8314,
+      "macro_f1": 0.7435,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.754,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8485,
+      "macro_f1": 0.7699,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8428,
+      "macro_f1": 0.7258,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8485,
+      "macro_f1": 0.7721,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8542,
+      "macro_f1": 0.7615,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8258,
+      "macro_f1": 0.7041,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.858,
+      "macro_f1": 0.7593,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8504,
+      "macro_f1": 0.7605,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7715,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8485,
+      "macro_f1": 0.7688,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8314,
+      "macro_f1": 0.7496,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.839,
+      "macro_f1": 0.7546,
+      "n_scored": 528,
+      "n_features_before_selection": 22368,
+      "n_layers": 6
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8481,
+      "sd": 0.0105,
+      "min": 0.8258,
+      "max": 0.8655
+     },
+     "macro_f1": {
+      "mean": 0.7619,
+      "sd": 0.0222
+     }
+    }
+   },
+   "leave_out_expression": {
+    "per_draw": [
+     {
+      "accuracy": 0.822,
+      "macro_f1": 0.7245,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8239,
+      "macro_f1": 0.7233,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8106,
+      "macro_f1": 0.6864,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8049,
+      "macro_f1": 0.6952,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8011,
+      "macro_f1": 0.688,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.803,
+      "macro_f1": 0.6947,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.7973,
+      "macro_f1": 0.664,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.803,
+      "macro_f1": 0.6902,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.803,
+      "macro_f1": 0.6832,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8087,
+      "macro_f1": 0.6902,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.7992,
+      "macro_f1": 0.6778,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8182,
+      "macro_f1": 0.7047,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.803,
+      "macro_f1": 0.6909,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.7992,
+      "macro_f1": 0.6685,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8125,
+      "macro_f1": 0.704,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.7936,
+      "macro_f1": 0.6754,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8201,
+      "macro_f1": 0.7305,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8087,
+      "macro_f1": 0.7137,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.7955,
+      "macro_f1": 0.6907,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8049,
+      "macro_f1": 0.6809,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8066,
+      "sd": 0.0089,
+      "min": 0.7936,
+      "max": 0.8239
+     },
+     "macro_f1": {
+      "mean": 0.6938,
+      "sd": 0.0182
+     }
+    }
+   },
+   "leave_out_methylation": {
+    "per_draw": [
+     {
+      "accuracy": 0.8447,
+      "macro_f1": 0.7584,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8504,
+      "macro_f1": 0.7651,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.7666,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8674,
+      "macro_f1": 0.7991,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8504,
+      "macro_f1": 0.7544,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8598,
+      "macro_f1": 0.781,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8314,
+      "macro_f1": 0.6978,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.839,
+      "macro_f1": 0.7368,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8485,
+      "macro_f1": 0.7372,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8409,
+      "macro_f1": 0.7423,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8333,
+      "macro_f1": 0.7139,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.7572,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8485,
+      "macro_f1": 0.7496,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8333,
+      "macro_f1": 0.7058,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7511,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8428,
+      "macro_f1": 0.7326,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8655,
+      "macro_f1": 0.7879,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8485,
+      "macro_f1": 0.7706,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8314,
+      "macro_f1": 0.7404,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7645,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8472,
+      "sd": 0.0105,
+      "min": 0.8314,
+      "max": 0.8674
+     },
+     "macro_f1": {
+      "mean": 0.7506,
+      "sd": 0.026
+     }
+    }
+   },
+   "leave_out_cnv": {
+    "per_draw": [
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7691,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7701,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8542,
+      "macro_f1": 0.7465,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.75,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8598,
+      "macro_f1": 0.7878,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7585,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.7682,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8428,
+      "macro_f1": 0.7407,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.7697,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7634,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8409,
+      "macro_f1": 0.7189,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8409,
+      "macro_f1": 0.7479,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8504,
+      "macro_f1": 0.7529,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8447,
+      "macro_f1": 0.7318,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.7596,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7662,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8636,
+      "macro_f1": 0.7916,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8617,
+      "macro_f1": 0.7968,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8504,
+      "macro_f1": 0.7648,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8409,
+      "macro_f1": 0.7561,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8513,
+      "sd": 0.0068,
+      "min": 0.8409,
+      "max": 0.8636
+     },
+     "macro_f1": {
+      "mean": 0.7605,
+      "sd": 0.019
+     }
+    }
+   },
+   "leave_out_mutation": {
+    "per_draw": [
+     {
+      "accuracy": 0.8769,
+      "macro_f1": 0.828,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8712,
+      "macro_f1": 0.818,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.875,
+      "macro_f1": 0.8355,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8788,
+      "macro_f1": 0.8353,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8693,
+      "macro_f1": 0.8226,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8769,
+      "macro_f1": 0.8366,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.858,
+      "macro_f1": 0.7887,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8447,
+      "macro_f1": 0.7822,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.778,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8693,
+      "macro_f1": 0.8343,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7405,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8693,
+      "macro_f1": 0.8233,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.858,
+      "macro_f1": 0.7853,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8598,
+      "macro_f1": 0.7895,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8712,
+      "macro_f1": 0.8062,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8674,
+      "macro_f1": 0.8257,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8769,
+      "macro_f1": 0.8333,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8655,
+      "macro_f1": 0.8183,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8693,
+      "macro_f1": 0.8379,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.8171,
+      "n_scored": 528,
+      "n_features_before_selection": 17368,
+      "n_layers": 5
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8661,
+      "sd": 0.0095,
+      "min": 0.8447,
+      "max": 0.8788
+     },
+     "macro_f1": {
+      "mean": 0.8118,
+      "sd": 0.0262
+     }
+    }
+   },
+   "leave_out_mirna": {
+    "per_draw": [
+     {
+      "accuracy": 0.8598,
+      "macro_f1": 0.7761,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8617,
+      "macro_f1": 0.7684,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8674,
+      "macro_f1": 0.7724,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.7588,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8447,
+      "macro_f1": 0.7553,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7574,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8485,
+      "macro_f1": 0.7377,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8371,
+      "macro_f1": 0.7109,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.7431,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8447,
+      "macro_f1": 0.732,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.839,
+      "macro_f1": 0.7068,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8485,
+      "macro_f1": 0.7528,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8542,
+      "macro_f1": 0.7506,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8352,
+      "macro_f1": 0.706,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8617,
+      "macro_f1": 0.7525,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.839,
+      "macro_f1": 0.7434,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.858,
+      "macro_f1": 0.7801,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8333,
+      "macro_f1": 0.7466,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8504,
+      "macro_f1": 0.7603,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8428,
+      "macro_f1": 0.7431,
+      "n_scored": 528,
+      "n_features_before_selection": 20487,
+      "n_layers": 5
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8486,
+      "sd": 0.0096,
+      "min": 0.8333,
+      "max": 0.8674
+     },
+     "macro_f1": {
+      "mean": 0.7477,
+      "sd": 0.0212
+     }
+    }
+   },
+   "leave_out_rppa": {
+    "per_draw": [
+     {
+      "accuracy": 0.8731,
+      "macro_f1": 0.8002,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8636,
+      "macro_f1": 0.7935,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8674,
+      "macro_f1": 0.7862,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8636,
+      "macro_f1": 0.7974,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7737,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.858,
+      "macro_f1": 0.7693,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7572,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.7464,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8504,
+      "macro_f1": 0.7569,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7612,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8447,
+      "macro_f1": 0.7219,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.858,
+      "macro_f1": 0.7728,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.744,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.7218,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8542,
+      "macro_f1": 0.7683,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8542,
+      "macro_f1": 0.755,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8674,
+      "macro_f1": 0.7764,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8561,
+      "macro_f1": 0.7804,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.839,
+      "macro_f1": 0.7455,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     },
+     {
+      "accuracy": 0.8523,
+      "macro_f1": 0.7765,
+      "n_scored": 528,
+      "n_features_before_selection": 21881,
+      "n_layers": 5
+     }
+    ],
+    "n_draws": 20,
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8549,
+      "sd": 0.0087,
+      "min": 0.839,
+      "max": 0.8731
+     },
+     "macro_f1": {
+      "mean": 0.7652,
+      "sd": 0.0222
+     }
+    }
+   }
+  }
+ },
+ "anchors_reproduced": {
+  "single_expression_protocol_B": 0.8958,
+  "all_six_concat_protocol_B": 0.8428,
+  "expected_single_expression": 0.8958,
+  "expected_all_six_concat": 0.8428,
+  "both_reproduce_stage_32": true
+ },
+ "bar_adjudication": {
+  "spread_yardstick": {
+   "value": 0.02,
+   "definition": "twice the across-draw standard deviation of the single_expression arm's accuracy over protocol A's 20 random ungrouped partitions",
+   "why_this_one": "protocol B is a single site-grouped partition and carries no draw-to-draw spread; fixed in the addendum before computation (section B4)"
+  },
+  "recovery_rule": "an arm recovers when its accuracy is at or above the transcriptome-alone arm's accuracy minus twice that spread",
+  "per_protocol": {
+   "protocol_B_site_grouped": {
+    "transcriptome_alone_accuracy": 0.8958,
+    "six_layer_concatenation_accuracy": 0.8428,
+    "deficit_transcriptome_minus_concatenation": 0.053,
+    "twice_the_spread_of_the_transcriptome_alone_arm": 0.02,
+    "per_removal": {
+     "expression": {
+      "accuracy_leave_out": 0.8011,
+      "gap_to_transcriptome_alone": 0.0947,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "methylation": {
+      "accuracy_leave_out": 0.8352,
+      "gap_to_transcriptome_alone": 0.0606,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "cnv": {
+      "accuracy_leave_out": 0.8371,
+      "gap_to_transcriptome_alone": 0.0587,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "mutation": {
+      "accuracy_leave_out": 0.8636,
+      "gap_to_transcriptome_alone": 0.0322,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "mirna": {
+      "accuracy_leave_out": 0.839,
+      "gap_to_transcriptome_alone": 0.0568,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "rppa": {
+      "accuracy_leave_out": 0.8428,
+      "gap_to_transcriptome_alone": 0.053,
+      "recovers_to_within_twice_the_spread": false
+     }
+    },
+    "layers_whose_removal_recovers_accuracy": [],
+    "n_recovering": 0,
+    "reading": "no single removal recovers accuracy, so on this measurement the deficit is dimensional rather than attributable to any one layer"
+   },
+   "protocol_A_secondary_partition": {
+    "transcriptome_alone_accuracy": 0.9034,
+    "six_layer_concatenation_accuracy": 0.8561,
+    "deficit_transcriptome_minus_concatenation": 0.0473,
+    "twice_the_spread_of_the_transcriptome_alone_arm": 0.02,
+    "per_removal": {
+     "expression": {
+      "accuracy_leave_out": 0.8258,
+      "gap_to_transcriptome_alone": 0.0776,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "methylation": {
+      "accuracy_leave_out": 0.8504,
+      "gap_to_transcriptome_alone": 0.053,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "cnv": {
+      "accuracy_leave_out": 0.8523,
+      "gap_to_transcriptome_alone": 0.0511,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "mutation": {
+      "accuracy_leave_out": 0.8769,
+      "gap_to_transcriptome_alone": 0.0265,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "mirna": {
+      "accuracy_leave_out": 0.8598,
+      "gap_to_transcriptome_alone": 0.0436,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "rppa": {
+      "accuracy_leave_out": 0.8636,
+      "gap_to_transcriptome_alone": 0.0398,
+      "recovers_to_within_twice_the_spread": false
+     }
+    },
+    "layers_whose_removal_recovers_accuracy": [],
+    "n_recovering": 0,
+    "reading": "no single removal recovers accuracy, so on this measurement the deficit is dimensional rather than attributable to any one layer"
+   },
+   "protocol_A_random_ungrouped_20_draws": {
+    "transcriptome_alone_accuracy": 0.9092,
+    "six_layer_concatenation_accuracy": 0.8481,
+    "deficit_transcriptome_minus_concatenation": 0.0611,
+    "twice_the_spread_of_the_transcriptome_alone_arm": 0.02,
+    "per_removal": {
+     "expression": {
+      "accuracy_leave_out": 0.8066,
+      "gap_to_transcriptome_alone": 0.1026,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "methylation": {
+      "accuracy_leave_out": 0.8472,
+      "gap_to_transcriptome_alone": 0.062,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "cnv": {
+      "accuracy_leave_out": 0.8513,
+      "gap_to_transcriptome_alone": 0.0579,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "mutation": {
+      "accuracy_leave_out": 0.8661,
+      "gap_to_transcriptome_alone": 0.0431,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "mirna": {
+      "accuracy_leave_out": 0.8486,
+      "gap_to_transcriptome_alone": 0.0606,
+      "recovers_to_within_twice_the_spread": false
+     },
+     "rppa": {
+      "accuracy_leave_out": 0.8549,
+      "gap_to_transcriptome_alone": 0.0543,
+      "recovers_to_within_twice_the_spread": false
+     }
+    },
+    "layers_whose_removal_recovers_accuracy": [],
+    "n_recovering": 0,
+    "reading": "no single removal recovers accuracy, so on this measurement the deficit is dimensional rather than attributable to any one layer"
+   }
+  }
+ },
+ "C55_1_dimensionality_control": {
+  "design": "the transcriptome's in-fold top-500 concatenated with 2,500 columns drawn from the other five layers (500 per layer) whose patient order is permuted once per draw before fold assignment, destroying association with the label while preserving dimensionality and each column's marginal distribution exactly",
+  "pre_stated_expectation": "if the deficit is dimensional, this arm reproduces the concatenation's accuracy; if the deficit is caused by a specific layer's real content, this arm stays at the transcriptome's accuracy",
+  "permuted_columns_per_layer": 500,
+  "total_permuted_columns": 2500,
+  "by_protocol": {
+   "protocol_B_site_grouped": {
+    "accuracy": 0.8295,
+    "macro_f1": 0.6414,
+    "n_scored": 528,
+    "n_features_before_selection": 7487,
+    "n_layers": 6
+   },
+   "protocol_A_secondary_partition": {
+    "accuracy": 0.8466,
+    "macro_f1": 0.6518,
+    "n_scored": 528,
+    "n_features_before_selection": 7487,
+    "n_layers": 6
+   },
+   "protocol_A_random_ungrouped_20_draws": {
+    "per_draw": [
+     {
+      "accuracy": 0.8371,
+      "macro_f1": 0.6837,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8617,
+      "macro_f1": 0.7121,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8371,
+      "macro_f1": 0.6778,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8428,
+      "macro_f1": 0.6627,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.6788,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8504,
+      "macro_f1": 0.6713,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8447,
+      "macro_f1": 0.6789,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8617,
+      "macro_f1": 0.6822,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8636,
+      "macro_f1": 0.686,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8182,
+      "macro_f1": 0.6256,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8598,
+      "macro_f1": 0.663,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8447,
+      "macro_f1": 0.6667,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8333,
+      "macro_f1": 0.645,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8106,
+      "macro_f1": 0.6209,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.858,
+      "macro_f1": 0.6976,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.6606,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8333,
+      "macro_f1": 0.6615,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.839,
+      "macro_f1": 0.6975,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8277,
+      "macro_f1": 0.6374,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     },
+     {
+      "accuracy": 0.8466,
+      "macro_f1": 0.6793,
+      "n_scored": 528,
+      "n_features_before_selection": 7487,
+      "n_layers": 6
+     }
+    ],
+    "aggregate": {
+     "accuracy": {
+      "mean": 0.8432,
+      "sd": 0.0143,
+      "min": 0.8106,
+      "max": 0.8636
+     }
+    }
+   }
+  },
+  "adjudication": {
+   "adjudicated_on": "protocol_B_site_grouped",
+   "permuted_arm_accuracy": 0.8295,
+   "six_layer_concatenation_accuracy": 0.8428,
+   "transcriptome_alone_accuracy": 0.8958,
+   "twice_the_spread": 0.02,
+   "within_twice_the_spread_of_the_concatenation": true,
+   "within_twice_the_spread_of_the_transcriptome_alone_arm": false,
+   "C55_1": "PASS_dimensional",
+   "reading": "the permuted arm reproduces the concatenation's accuracy and not the transcriptome's, so the deficit is dimensional: adding 2,500 columns of any kind costs this much accuracy at this feature budget, whatever those columns contain"
+  },
+  "this_control_governs_the_interpretation_of_the_leave_one_out_arms": "the spec states that this control's result governs the interpretation of the leave-one-out arms; its verdict is therefore carried into the stage verdict below rather than reported separately"
+ },
+ "verdict_against_the_declared_bar": {
+  "VERDICT": "DEFICIT_DIMENSIONAL_NO_SINGLE_REMOVAL_RECOVERS",
+  "adjudicated_on": "protocol_B_site_grouped, the programme's primary design",
+  "layers_whose_removal_recovers_accuracy": [],
+  "all_three_partitions_agree_on_that_set": true,
+  "per_protocol_recovering_sets": {
+   "protocol_B_site_grouped": [],
+   "protocol_A_secondary_partition": [],
+   "protocol_A_random_ungrouped_20_draws": []
+  },
+  "C55_1": "PASS_dimensional",
+  "how_the_control_governs_this": "the permuted arm reproduces the concatenation's accuracy and not the transcriptome's, so the deficit is dimensional: adding 2,500 columns of any kind costs this much accuracy at this feature budget, whatever those columns contain",
+  "combined_reading": "the control attributes the deficit to dimensionality at this feature budget and no single removal recovers accuracy. Both lines of evidence point the same way and the manuscript names no layer.",
+  "no_ranking_is_offered": "where more than one layer's removal recovers accuracy the set is reported without ordering, as the spec requires"
+ },
+ "convergence_warnings": 0
+}

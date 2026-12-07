@@ -1,0 +1,14 @@
+arm,family,point_c,null_bar,site_lo,site_hi,patient_lo,patient_hi,patients_scored,site_interval_contains_bar,above_bar_by_point_estimate,above_bar_AND_site_interval_contains_bar
+Clinical Stage And Age,clinical,0.747,0.6293,0.6572,0.8601,0.6665,0.8183,523,0,1,0
+Age Alone,clinical,0.6739,0.5942,0.576,0.7584,0.5886,0.7528,523,1,1,1
+Stage Alone,clinical,0.6621,0.5942,0.5782,0.8248,0.566,0.7507,523,1,1,1
+Clinical Metadata Model,clinical,0.5446,0.6293,0.4419,0.6481,0.4464,0.6475,523,1,0,0
+Transcriptome Alone,single,0.5566,0.6243,0.4907,0.6391,0.4787,0.6363,523,1,0,0
+Methylation Alone,single,0.6489,0.6243,0.5726,0.7782,0.5689,0.7281,523,1,1,1
+Copy Number Alone,single,0.5355,0.6243,0.4469,0.6929,0.4388,0.6324,523,1,0,0
+Mutation Alone,single,0.5355,0.6243,0.4138,0.6236,0.4439,0.628,523,0,0,0
+miRNA Alone,single,0.4358,0.6243,0.3686,0.5197,0.3573,0.519,523,0,0,0
+Protein Array Alone,single,0.6762,0.6243,0.5897,0.7291,0.5973,0.7547,523,1,1,1
+"All Six, 60 Variables",integrated,0.6311,0.605,0.5621,0.716,0.5619,0.6994,523,1,1,1
+"All Six, 12 Variables",integrated,0.5616,0.6413,0.4941,0.6485,0.4891,0.6367,523,1,0,0
+Label-Free 2-Means,label_free,0.5651,0.5942,0.4864,0.7085,0.4908,0.6383,523,1,0,0

@@ -1,0 +1,8 @@
+dimension,state,n_partitions,threshold_of_20,concordant
+N1,OUTSIDE_HIGH,17,18,0
+N1,INSIDE,3,18,0
+N1a,OUTSIDE_HIGH,4,18,0
+N1a,INSIDE,16,18,0
+N2_equal_vs_median,ABOVE,16,18,0
+N2_equal_vs_median,BELOW,3,18,0
+N2_equal_vs_median,UNDETERMINED,1,18,0

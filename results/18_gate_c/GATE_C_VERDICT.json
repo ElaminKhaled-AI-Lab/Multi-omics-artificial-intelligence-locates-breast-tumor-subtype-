@@ -1,0 +1,154 @@
+{
+  "generated": "2026-11-22T07:15:33",
+  "criteria_fixed_by": "pre-registration record 14 section 4, before anything was fitted",
+  "gates": {
+    "cc1_pass_if_best_simple_auroc_below": 0.8,
+    "cc2_leak_if_permuted_auroc_above": 0.6,
+    "cc2_n_permutations": 10,
+    "variance_prefilter_per_modality": 5000,
+    "univariate_top_per_modality": 500,
+    "five_year_days": 1825,
+    "seed": 20261122
+  },
+  "question": "does the simple approach actually fail? PASS licenses complexity; FAIL means no novel architecture may be built or claimed",
+  "validation": "5 folds grouped by tissue source site, whole sites held out; all scaling, imputation and feature selection inside the training fold",
+  "prefilter_declared": "label-free variance prefilter to 5000 features per modality before any fold is formed, so it cannot leak the label",
+  "survival_source": {
+    "path": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)/TCGA-BRCA.survival.tsv.gz",
+    "md5": "b096f1e4f952a6e4a6f1f8617b29fc30",
+    "note": "read-only; not acquired by this programme"
+  },
+  "endpoints": {
+    "E1": {
+      "definition": "basal-like against the rest",
+      "positives": 86,
+      "evaluable": 509,
+      "label_caveat": "provenance OPEN (G5). Fit for purpose per stage 17b; this label may not be cited in a manuscript."
+    },
+    "E2": {
+      "definition": "death within 1825 days of follow-up start",
+      "positives": 46,
+      "evaluable": 165
+    }
+  },
+  "rppa_caveat": "487 antibodies. A panel, never 'the proteome'.",
+  "gate_C_E1": {
+    "baselines": {
+      "B0_degenerate_kmeans": 0.8476,
+      "B1_metadata_only": 0.533,
+      "B2_single_expression": 0.9972,
+      "B2_single_methylation": 0.994,
+      "B2_single_cnv": 0.8704,
+      "B2_single_mutation": 0.8391,
+      "B2_single_mirna": 0.987,
+      "B2_single_rppa": 0.9874,
+      "B3_concat_elasticnet": 0.9963,
+      "B4_concat_gbt": 0.9841
+    },
+    "best_baseline": "B2_single_expression",
+    "best_auroc": 0.9972,
+    "CC_1": {
+      "criterion": "PASS (complexity licensed) only if the best simple baseline's site-grouped AUROC is < 0.8",
+      "verdict": "FAIL"
+    },
+    "CC_2": {
+      "criterion": "label permutation must keep every baseline at or below 0.6 AUROC",
+      "n_permutations": 10,
+      "permuted_auroc_mean": 0.4962,
+      "permuted_auroc_max": 0.5655,
+      "verdict": "PASS"
+    },
+    "CC_3": {
+      "site_grouped_auroc": 0.9963,
+      "random_split_auroc": 0.995,
+      "gap": -0.0013,
+      "reading": "a positive gap means the random split is optimistic and the site-grouped design was the right primary"
+    },
+    "CC_4": {
+      "participants": 509,
+      "positives": 86,
+      "features_offered_per_modality": 500,
+      "features_in_concatenation": 3000,
+      "reading": "86 positives against 3000 offered features. A deep architecture is not defensible as a contribution at this ratio; this is arithmetic, not taste."
+    },
+    "verdict": "FAIL"
+  },
+  "gate_C_E2": {
+    "baselines": {
+      "B0_degenerate_kmeans": 0.5332,
+      "B1_metadata_only": 0.287,
+      "B2_single_expression": 0.3957,
+      "B2_single_methylation": 0.6244,
+      "B2_single_cnv": 0.4734,
+      "B2_single_mutation": 0.4567,
+      "B2_single_mirna": 0.4757,
+      "B2_single_rppa": 0.5066,
+      "B3_concat_elasticnet": 0.5714,
+      "B4_concat_gbt": 0.4903
+    },
+    "best_baseline": "B2_single_methylation",
+    "best_auroc": 0.6244,
+    "CC_1": {
+      "criterion": "PASS (complexity licensed) only if the best simple baseline's site-grouped AUROC is < 0.8",
+      "verdict": "PASS"
+    },
+    "CC_2": {
+      "criterion": "label permutation must keep every baseline at or below 0.6 AUROC",
+      "n_permutations": 10,
+      "permuted_auroc_mean": 0.5343,
+      "permuted_auroc_max": 0.7066,
+      "verdict": "LEAK - NO VERDICT ISSUED"
+    },
+    "CC_3": {
+      "site_grouped_auroc": 0.5714,
+      "random_split_auroc": 0.6343,
+      "gap": 0.0629,
+      "reading": "a positive gap means the random split is optimistic and the site-grouped design was the right primary"
+    },
+    "CC_4": {
+      "participants": 165,
+      "positives": 46,
+      "features_offered_per_modality": 500,
+      "features_in_concatenation": 3000,
+      "reading": "46 positives against 3000 offered features. A deep architecture is not defensible as a contribution at this ratio; this is arithmetic, not taste."
+    },
+    "verdict": "NO VERDICT (pipeline leaks)"
+  },
+  "gate_C": {
+    "E1_subtype": "FAIL",
+    "E2_survival": "NO VERDICT (pipeline leaks)",
+    "meaning": "Complexity is licensed only where the simple approach failed. A FAIL on an endpoint forbids building or claiming a novel architecture for that endpoint.",
+    "not_permitted": [
+      "S* in any form",
+      "any architecture-novelty claim on a FAILED endpoint",
+      "citing brca_pam50_full.tsv (G5 open)"
+    ]
+  },
+  "AMENDMENT_2026-11-22_record_15": {
+    "type": "additive amendment; no verdict changed",
+    "E1": "FAIL stands and is admissible (CC-2 permuted max 0.5655, below the 0.60 bar).",
+    "E2_verdict": "NO VERDICT stands.",
+    "E2_reason_corrected": {
+      "recorded_in_this_file": "NO VERDICT (pipeline leaks)",
+      "corrected_to": "NO VERDICT - the endpoint is too small for CC-2 to discriminate. There is no leak.",
+      "evidence": "stage 18b, results/18_gate_c/E2_LEAK_DIAGNOSIS.json. On pure random-normal features both estimators are unbiased (pooled out-of-fold AUROC mean 0.4977 sd 0.0623; mean within-fold 0.5007 sd 0.0787), so the pooling hypothesis is refuted. But a null sd of 0.062-0.079 puts the 0.60 absolute bar inside the null's own p95 (0.6151 / 0.6291), so the maximum of ten permutation draws was always likely to cross it.",
+      "endpoint_facts": "165 evaluable of 528 (the five-year binarisation discarded 363 censored before 1825 days), 46 events, fold event rates 0.0909 to 0.5500 (6.05-fold spread), one fold of 10 patients, and fold membership alone predicts the label at AUROC 0.7155."
+    },
+    "CC_2_recorded_as_ill_specified": "the fifth in this programme. An absolute threshold on the maximum of ten permutation draws, carried unchanged from a 509-patient endpoint to a 165-patient one. Refusal 23 is amended: a criterion's threshold must be shown to lie outside the null distribution's range, computed at the sample size the criterion will be applied to.",
+    "successor": "Gate C-S - the survival question as a time-to-event analysis on all 528 patients with censoring (Cox, site-stratified CV, Harrell's C with a null at this sample size). Criteria to be fixed by a pre-registration record before it runs.",
+    "standing": "no subtype number from Gate C may be published while G5 is open, the 0.9972 included."
+  },
+  "AMENDMENT_3_E1_SUPERSEDED_BY_STAGE_20": {
+    "type": "additive correction; no verdict changed; no number in this file edited",
+    "added": "2026-11-24",
+    "what_was_missing": "This artifact's E1 numbers were superseded on 2026-11-22 by results/20_gate_c_amended/, and nothing in this file said so. GATE_C.md carries the sentence 'G5 is open, so no number in this table may be published - including the 0.9972', which is a prohibition but not a pointer: a reader could not tell from here WHERE the citable numbers are. ERRATA.md's own preamble calls an artifact reporting a result with nothing in it to say it was later voided 'the most dangerous state a record can be in', and this file was in it.",
+    "superseded_component": "endpoints.E1 and gate_C_E1 in their entirety",
+    "superseded_by": "results/20_gate_c_amended/GATE_C_VERDICT.json",
+    "why": "E1 here is scored against a label derived from brca_pam50_full.tsv, which silently dropped 116 of the 1,097 BRCA primary tumours (deprecated under refusal 26) and labels 509 of this cohort's 528. Stage 20 re-ran E1 with the criteria UNCHANGED on the verified PanCanAtlas table TCGASubtype.20170308 (0 mismatches of 981), labelling all 528, basal-like 86 -> 88.",
+    "what_moved": "B0_degenerate_kmeans 0.8476 -> 0.7943, which CROSSES the prespecified 0.80 threshold, so the statement that the degenerate baseline clears that bar without seeing a label is withdrawn; B2_single_expression 0.9972 -> 0.9971; B1_metadata_only 0.5330 -> 0.5482; B2_single_cnv 0.8704 -> 0.8780; B2_single_mutation 0.8391 -> 0.8501; B3_concat_elasticnet 0.9963 -> 0.9967; B4_concat_gbt 0.9841 -> 0.9887; B2_single_methylation 0.9940 -> 0.9942; B2_single_rppa 0.9874 -> 0.9882; B2_single_mirna 0.9870 -> 0.9874.",
+    "verdict_unchanged": "Gate C E1 FAILS in both runs. The bar is set by the BEST simple baseline and expression alone reaches 0.9971, so no architecture is licensed for subtype calling either way.",
+    "E2_unaffected": "E2 does not use PAM50. Its NO VERDICT stands and was superseded on other grounds by Gate C-S (results/23_gate_cs/).",
+    "found_by": "2026-11-24: a cross-check of every CSV in results/source_data_programme against the artifact it names found that code/33_export_source_data.py was parsing THIS file for the subtype figures, so the manuscript, Table 1, five literature READMEs and a figure legend all carried numbers this file's own text forbids publishing. The exporter now reads stage 20 and refuses an artifact whose uncitable caveat is not cleared by a named amendment.",
+    "this_file_stands_as_a_record": "The numbers here are correct for the 509-patient label set they were computed on. They are not citable, and they are not edited."
+  }
+}

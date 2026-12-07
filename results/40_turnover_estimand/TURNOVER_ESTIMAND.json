@@ -1,0 +1,33 @@
+{
+  "stage": 40,
+  "verdict": "VOID_F5_PROVENANCE",
+  "f5": {
+    "tokens_searched": [
+      "rnai",
+      "sirna",
+      "shrna",
+      "knockdown",
+      "knock-down",
+      "interference"
+    ],
+    "tokens_found_in_stage_38_provenance": [
+      "rnai",
+      "knockdown",
+      "interference"
+    ],
+    "source_publication": "Agarwal V, Kelley DR. The genetic and biochemical determinants of mRNA degradation rates in mammals. Genome Biology 2022;23:245.",
+    "doi": "10.1186/s13059-022-02811-x",
+    "pmid": "36419176",
+    "measurement_procedures_recorded": "16 human studies, 54 human samples, 10 cell types, 5 measurement procedures; 39 samples retained after the authors excluded one outlier study",
+    "void": true
+  },
+  "AMENDMENT_run1_defect": {
+    "what_is_wrong": "F5's provenance assertion was implemented as a token scan over the WHOLE stage 38 artifact serialised to text. It matched the words 'RNAi', 'knockdown' and 'interference' inside stage 38's OWN f5_provenance_gate PASS SENTENCE, which says that no half-life input derives from an RNAi knockdown measurement. The scan therefore voided the run on the evidence that the run was clean.",
+    "the_fact": "stage 38's f5_provenance_gate checked 54 sample columns, lists 9 declared measurement methods - 4sU and its variants, BrU, BrU+4sU, actinomycin D, alpha-amanitin - and records rnai_columns_found = [] with verdict PASS.",
+    "verdict_in_this_file_is_WRONG": "VOID_F5_PROVENANCE does not hold; F5 does not fire.",
+    "superseded_by": "results/40b_turnover_estimand/TURNOVER_ESTIMAND.json (stage 40b)",
+    "why_this_file_is_kept": "outputs are immutable and a correction is a new run; this file is the record of a defective assertion, not a result, and is cited nowhere else",
+    "lesson": "an assertion must read the FIELD that carries the fact, never the prose that describes it; a scan broad enough to hit a disclaimer is not a control",
+    "amended_utc": "2026-11-30T13:45:55+00:00"
+  }
+}

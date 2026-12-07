@@ -1,0 +1,269 @@
+{
+  "stage": "40b",
+  "title": "the pre-registered turnover estimand",
+  "generated_utc": "2026-11-30T13:48:20+00:00",
+  "code_file": "code/40b_turnover_estimand.py",
+  "code_sha256_16": "8a548f638086997a",
+  "prereg": {
+    "path": "results/37_prereg_turnover/PREREG_TURNOVER.json",
+    "sha256_16": "9287ca2af04e5514",
+    "immutable": true,
+    "not_edited_by_this_stage": true
+  },
+  "clarifications": {
+    "where": "DECISION_LOG.md, entry dated 2026-11-30",
+    "authority": "pre-registration record 32 route L2",
+    "constants_are_in_code_not_prose": true
+  },
+  "inputs": {
+    "results/38_halflife/halflife_by_symbol.tsv": "25712c210e582783",
+    "results/38_halflife/HALFLIFE_ACQUIRE.json": "048140cc04682263",
+    "results/39_admission/ADMISSION.json": "488580eb1dd17ebf",
+    "results/02_acquire/depmap_24Q4/Model.csv": "b7a0c1385e6cef30"
+  },
+  "large_inputs_read_by_streaming": [
+    "results/02_acquire/depmap_24Q4/OmicsExpressionProteinCodingGenesTPMLogp1.csv",
+    "results/02_acquire/depmap_24Q4/CRISPRGeneEffect.csv",
+    "results/02_acquire/demeter2_rnai/D2_combined_gene_dep_scores.csv (header only)"
+  ],
+  "prereg_constants": {
+    "margin_abs_rho": 0.15,
+    "spearman_variance_numerator": 1.06,
+    "bootstrap_draws": 2000,
+    "permutation_draws": 2000,
+    "degeneracy_state_share": 0.9,
+    "floor_n": 500,
+    "resolvable_states": [
+      "admitted",
+      "not_admitted"
+    ],
+    "seed": 20261130,
+    "join_key": "project_symbol",
+    "halflife_column": "consensus_median_z",
+    "f3_declared_scope": "entry set (resolvable admission class AND a measured half-life)",
+    "combination": "Fisher z, inverse-variance weights (n_s - 3) / 1.06",
+    "underpowered_rule": "a stratum with entry-set n < 500 contributes no verdict",
+    "degenerate_rule": "a stratum with largest-state share >= 0.90 contributes no verdict",
+    "min_contributing_strata": 2,
+    "covariate_bias_direction_declared_in_advance": "a partial computed on a covariate measured over a SUBSET of the RNAi panel adjusts INCOMPLETELY, so residual confounding remains and the partial rho is biased TOWARD the unadjusted value - that is, toward KEEPING a finding. F4 is therefore harder to fire than it should be.",
+    "f5_forbidden_provenance_tokens": [
+      "rnai",
+      "sirna",
+      "shrna",
+      "knockdown",
+      "knock-down",
+      "interference"
+    ]
+  },
+  "fixtures": [
+    {
+      "name": "admitted genes carrying a measured imputation-free half-life",
+      "recomputed": 1190,
+      "recorded_by_prereg_32": 1190,
+      "holds": true,
+      "note": "pre-registration record 32 verified 1,190 on this column; a join on the table's other symbol column gives 1,160 and attaches at least one row to the wrong gene (source symbol NEBL carries project_symbol C10orf113)"
+    }
+  ],
+  "F5_provenance": {
+    "assertion": "read stage 38's f5_provenance_gate FIELDS; re-derive the judgement from its declared method list; do not scan prose",
+    "columns_checked_by_stage_38": 54,
+    "methods_present": [
+      "4sU",
+      "4sU (Long-TUC-seq)",
+      "4sU (SLAM-seq), ActD",
+      "4sU (TT-seq)",
+      "4sU (TimeLapse-seq)",
+      "4sU, ActD, alpha-Amanitin",
+      "ActD",
+      "BrU (BRIC-seq)",
+      "BrU+4sU (Dyrec-seq)"
+    ],
+    "rnai_columns_found_by_stage_38": [],
+    "methods_matching_a_forbidden_token_here": [],
+    "stage_38_verdict_string": "PASS - all methods are metabolic labelling (4sU, BrU, BrU+4sU) or transcriptional shutoff (actinomycin D, alpha-amanitin). No half-life input derives from an RNAi knockdown measurement.",
+    "source_publication": "Agarwal V, Kelley DR. The genetic and biochemical determinants of mRNA degradation rates in mammals. Genome Biology 2022;23:245.",
+    "doi": "10.1186/s13059-022-02811-x",
+    "pmid": "36419176",
+    "void": false,
+    "run_1_defect": "results/40_turnover_estimand/TURNOVER_ESTIMAND.json recorded VOID_F5_PROVENANCE from a prose scan; that verdict is wrong and the file carries an AMENDMENT block saying so"
+  },
+  "F3_degeneracy": {
+    "declared_scope": "entry set (resolvable admission class AND a measured half-life)",
+    "candidate_denominators": {
+      "a_every_gene_in_the_instrument": {
+        "n": 17309,
+        "largest_state_share": 0.8375,
+        "fires": false
+      },
+      "b_resolvable_whole_instrument": {
+        "n": 15842,
+        "largest_state_share": 0.9151,
+        "fires": true,
+        "disclosure": "ON THIS DENOMINATOR F3 WOULD FIRE AND THE STAGE WOULD END. It is not the declared scope; the declared scope was fixed on F3's own power rationale, with these shares already readable, and that is recorded in the DECISION_LOG entry of 2026-11-30."
+      },
+      "c_entry_set_DECLARED": {
+        "n": 10345,
+        "largest_state_share": 0.885,
+        "state_counts": {
+          "not_admitted": 9155,
+          "admitted": 1190
+        },
+        "fires": false
+      }
+    },
+    "clause_2_floor": {
+      "n_entry": 10345,
+      "floor": 500,
+      "fires": false
+    },
+    "note_on_aim": "the clause guards STATE COMPOSITION while the estimand consumes the CONTINUOUS admission z, which varies within state; the branch is honoured regardless, because the pre-registration is immutable",
+    "fires_on_declared_scope": false
+  },
+  "covariate_panel_mismatch": {
+    "rnai_panel_breast_columns": 82,
+    "depmap_24Q4_breast_models": 96,
+    "name_matched_overlap": 77,
+    "expression_rows_actually_read": 70,
+    "crispr_rows_actually_read": 53,
+    "overlap_fraction_of_rnai_panel": 0.939,
+    "direction_of_bias_declared_in_advance": "a partial computed on a covariate measured over a SUBSET of the RNAi panel adjusts INCOMPLETELY, so residual confounding remains and the partial rho is biased TOWARD the unadjusted value - that is, toward KEEPING a finding. F4 is therefore harder to fire than it should be."
+  },
+  "per_stratum": {
+    "1-4": {
+      "n": 346,
+      "state_counts": {
+        "not_admitted": 309,
+        "admitted": 37
+      },
+      "largest_state_share": 0.8931,
+      "spearman_rho": -0.2075,
+      "n_with_both_covariates": 320,
+      "covariate_coverage": 0.9249,
+      "partial_rho": -0.1308,
+      "declared_underpowered": true,
+      "declared_degenerate": false,
+      "contributes_a_verdict": false
+    },
+    "10-20": {
+      "n": 2446,
+      "state_counts": {
+        "not_admitted": 2224,
+        "admitted": 222
+      },
+      "largest_state_share": 0.9092,
+      "spearman_rho": -0.1092,
+      "n_with_both_covariates": 2318,
+      "covariate_coverage": 0.9477,
+      "partial_rho": -0.0086,
+      "declared_underpowered": false,
+      "declared_degenerate": true,
+      "contributes_a_verdict": false
+    },
+    "21-max": {
+      "n": 3932,
+      "state_counts": {
+        "not_admitted": 3418,
+        "admitted": 514
+      },
+      "largest_state_share": 0.8693,
+      "spearman_rho": -0.1139,
+      "n_with_both_covariates": 3799,
+      "covariate_coverage": 0.9662,
+      "partial_rho": -0.0081,
+      "declared_underpowered": false,
+      "declared_degenerate": false,
+      "contributes_a_verdict": true
+    },
+    "5-5": {
+      "n": 2343,
+      "state_counts": {
+        "not_admitted": 2070,
+        "admitted": 273
+      },
+      "largest_state_share": 0.8835,
+      "spearman_rho": -0.1221,
+      "n_with_both_covariates": 2226,
+      "covariate_coverage": 0.9501,
+      "partial_rho": -0.0028,
+      "declared_underpowered": false,
+      "declared_degenerate": false,
+      "contributes_a_verdict": true
+    },
+    "6-9": {
+      "n": 1278,
+      "state_counts": {
+        "not_admitted": 1134,
+        "admitted": 144
+      },
+      "largest_state_share": 0.8873,
+      "spearman_rho": -0.1129,
+      "n_with_both_covariates": 1218,
+      "covariate_coverage": 0.9531,
+      "partial_rho": -0.0259,
+      "declared_underpowered": false,
+      "declared_degenerate": false,
+      "contributes_a_verdict": true
+    }
+  },
+  "combination": {
+    "contributing_strata": [
+      "21-max",
+      "5-5",
+      "6-9"
+    ],
+    "combined_rho": -0.1163,
+    "combined_n": 7553,
+    "bootstrap_ci95": [
+      -0.1375,
+      -0.0935
+    ],
+    "bootstrap_draws": 2000,
+    "combined_partial_rho": -0.0095,
+    "partial_bootstrap_ci95": [
+      -0.0326,
+      0.014
+    ],
+    "permutation_null_abs_rho_p97_5": 0.0271,
+    "permutation_draws": 2000,
+    "margin": 0.15,
+    "branches": {
+      "F1_no_power": false,
+      "F2_independence": true,
+      "F3_degeneracy": false,
+      "F4_collapse_to_covariate": true,
+      "F5_provenance_void": false
+    }
+  },
+  "verdict": "F2_INDEPENDENCE_CONFOUND_CLAIM_WITHDRAWN",
+  "reachability_use": {
+    "declared_use": "A G8 grid-siting design note: per gene, which of the eight residual levels of docs/G8_TITRATION_DESIGN.md section 3 lie above the ceiling interval's upper end and are predicted unreachable.",
+    "RUN": false,
+    "why_not": "the reachability ceiling needs an HOURS-SCALE half-life. The column this stage reads, consensus_median_z, is a dimensionless median-of-z and carries no unit. Pre-registration record 32 recorded that the source publication's transform statement gives neither the log base nor a per-sample hours-versus-minutes flag, so the hour-valued arm does not run. That is the pre-registration's own third branch, not a failure of this stage.",
+    "stability_rule_not_evaluated": "If more than 10 % of genes change their reachable-level count across 0.36-1.44 /h, the computation reports NO VERDICT for every gene. Enforced as a refusal in the consumer, firing on a MISSING field as well as a wrong value (refusal 40).",
+    "independently_recorded_expectation": "pre-registration record 32 computed that across the cited cleavage range 0.36-1.44/h the ceiling moves by a factor of roughly 2 to 4 while the tightest multiplicative gap in the eight-rung grid is 1.43, so the stability rule returns NO VERDICT for every gene with near-certainty, independent of any half-life table"
+  },
+  "what_this_stage_does_NOT_establish": [
+    "a suppression requirement, a threshold on residual level, or that quantity under any other name; there is no depth axis in this estimand",
+    "that mRNA half-life governs achievable knockdown; that is a published mechanism and this is a confounder audit of it at pooled-screen scale",
+    "that the admission instrument ranks any therapeutic target; it ranks none",
+    "anything about a designed duplex, and nothing about cells; no reagent exists and nothing was assayed",
+    "that the shortlist is free of any other confound; one was audited"
+  ],
+  "scope": "the controls register, not the abstract. The informative branch is the null.",
+  "review_disclosure": "The criteria in this record were fixed in writing before the stage ran. No external scientist was consulted and no part of it may be presented as outside consultation.",
+  "forbidden_word_scan": {
+    "searched": [
+      "s*",
+      "suppression threshold",
+      "required knockdown depth",
+      "novel",
+      "first",
+      "unprecedented",
+      "outperform",
+      "better than",
+      "superior",
+      "state of the art"
+    ],
+    "found": []
+  }
+}

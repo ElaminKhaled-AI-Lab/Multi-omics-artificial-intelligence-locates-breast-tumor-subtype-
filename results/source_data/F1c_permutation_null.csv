@@ -1,0 +1,7 @@
+layer,observed_share,null_median,null_p95,pool_share
+expression,0.5944,0.1644,0.2722,0.2235
+methylation,0.3812,0.1756,0.2533,0.2235
+cnv,0.0,0.1078,0.3328,0.2235
+mutation,0.0012,0.4254,0.558,0.2235
+mirna,0.016,0.0844,0.1124,0.0841
+rppa,0.0072,0.0142,0.0214,0.0218

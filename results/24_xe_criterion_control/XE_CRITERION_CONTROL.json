@@ -1,0 +1,93 @@
+{
+ "generated": "2026-11-22T11:52:53",
+ "stage": "24 - power control for Gate X-E's stated criterion",
+ "judges": "ruling 4's criterion, not any gene",
+ "criterion_under_test": "pre-registration record 14 ruling 4: 're-run the entry-route association, which must collapse toward zero'",
+ "config": {
+  "entry_dep_threshold": -0.5,
+  "sep_min": 0.2,
+  "n_random_draws": 200,
+  "seed": 20261122
+ },
+ "n_genes": 2460,
+ "lines_shared": 546,
+ "lines_passing_anchor_guard": 546,
+ "r1_admission_density": 0.7015,
+ "changes_no_verdict": true,
+ "R1_original": {
+  "entry_rule": "R1 original: either screen calls a dependency",
+  "n": 2460,
+  "median_admitting_lines": 260.0,
+  "spearman_contrast_vs_CRISPR_only_share": -0.8955,
+  "spearman_contrast_vs_RNAi_only_share": 0.6551,
+  "spearman_contrast_vs_both_share": -0.3306,
+  "median_contrast": 0.4502,
+  "iqr_contrast": [
+   -0.1486,
+   0.7723
+  ]
+ },
+ "loader_extraction_check": {
+  "stage16_published_crispr_only": -0.8955,
+  "stage16_published_rnai_only": 0.6551,
+  "this_run_crispr_only": -0.8955,
+  "this_run_rnai_only": 0.6551,
+  "reproduces": true,
+  "note": "code/screenlib.py was extracted from stage 16's loader; this is the check that the extraction did not change behaviour (refusal 30)"
+ },
+ "R4_all_usable": {
+  "entry_rule": "R4 all usable pairs, outcome-blind",
+  "n": 2460,
+  "median_admitting_lines": 427.0,
+  "spearman_contrast_vs_CRISPR_only_share": -0.8332,
+  "spearman_contrast_vs_RNAi_only_share": 0.5598,
+  "spearman_contrast_vs_both_share": -0.147,
+  "median_contrast": 0.2756,
+  "iqr_contrast": [
+   -0.1635,
+   0.4887
+  ]
+ },
+ "R2_random_density_matched": {
+  "entry_rule": "R2 random, density-matched, cannot see either screen",
+  "draws": 200,
+  "crispr_only": {
+   "mean": -0.8339,
+   "sd": 0.0015,
+   "min": -0.8381,
+   "max": -0.8287
+  },
+  "rnai_only": {
+   "mean": 0.5594,
+   "sd": 0.0015,
+   "min": 0.5553,
+   "max": 0.5633
+  }
+ },
+ "R3_random_count_matched": {
+  "entry_rule": "R3 random, per-gene count-matched, cannot see either screen",
+  "draws": 200,
+  "crispr_only": {
+   "mean": -0.8273,
+   "sd": 0.0013,
+   "min": -0.8305,
+   "max": -0.8238
+  },
+  "rnai_only": {
+   "mean": 0.5614,
+   "sd": 0.0009,
+   "min": 0.5588,
+   "max": 0.5641
+  }
+ },
+ "verdict_on_the_criterion": {
+  "criterion_can_collapse_toward_zero_under_an_outcome_blind_rule": false,
+  "verdict": "VOID - the association is arithmetically forced by the contrast's own definition and cannot collapse, so the criterion could only FAIL",
+  "selection_component": {
+   "definition": "R1 minus the count-matched random R3: the part of the association that is attributable to selecting on the outcome rather than to the contrast's definition",
+   "r1": -0.8955,
+   "r3_mean": -0.8273,
+   "difference": -0.0682
+  }
+ }
+}

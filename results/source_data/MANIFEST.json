@@ -1,0 +1,173 @@
+{
+  "stage": 100,
+  "title": "source data for the quantities reported in the manuscript",
+  "generated_utc": "2026-12-02T08:45:36+00:00",
+  "code_file": "code/100_export_source_data.py",
+  "code_sha256_16": "0ff28e3a09300af4",
+  "inputs": {
+    "results/97_reporting/REPORTING.json": "7248d608793a60da",
+    "results/99_composition_provenance/COMPOSITION_PROVENANCE.json": "96b362dc9048c818",
+    "results/56_matched_budget/MATCHED_BUDGET.json": "dfe9b7a7b164e5c0"
+  },
+  "files": {
+    "F1a_composition_per_fold.csv": {
+      "rows": 30,
+      "columns": [
+        "fold",
+        "layer",
+        "n_features",
+        "share"
+      ],
+      "source": "results/97_reporting/G3_pooled_composition_all_budgets.csv"
+    },
+    "F1b_enrichment_reference.csv": {
+      "rows": 6,
+      "columns": [
+        "layer",
+        "selected_share",
+        "pool_share",
+        "enrichment",
+        "pool_columns"
+      ],
+      "source": "results/99_composition_provenance/COMPOSITION_PROVENANCE.json"
+    },
+    "F1c_permutation_null.csv": {
+      "rows": 6,
+      "columns": [
+        "layer",
+        "observed_share",
+        "null_median",
+        "null_p95",
+        "pool_share"
+      ],
+      "source": "COMPOSITION_PROVENANCE.json, cell N"
+    },
+    "F1c_null_draws.csv": {
+      "rows": 120,
+      "columns": [
+        "draw",
+        "layer",
+        "share"
+      ],
+      "source": "COMPOSITION_PROVENANCE.json, cell N, 20 draws"
+    },
+    "F2_enrichment_all_cells.csv": {
+      "rows": 24,
+      "columns": [
+        "cell",
+        "cell_key",
+        "layer",
+        "enrichment",
+        "selected_share",
+        "n_features"
+      ],
+      "source": "COMPOSITION_PROVENANCE.json, four cells"
+    },
+    "F3_budget_dependence.csv": {
+      "rows": 24,
+      "columns": [
+        "budget",
+        "layer",
+        "summed_columns",
+        "share",
+        "expression_share_of_selected"
+      ],
+      "source": "REPORTING.json attribution and MATCHED_BUDGET.json"
+    },
+    "F4a_roc_points.csv": {
+      "rows": 3015,
+      "columns": [
+        "arm",
+        "arm_label",
+        "class",
+        "fpr",
+        "tpr"
+      ],
+      "source": "results/97_reporting/G4_oof_probabilities.csv"
+    },
+    "F4a_roc_macro.csv": {
+      "rows": 603,
+      "columns": [
+        "arm",
+        "arm_label",
+        "fpr",
+        "tpr"
+      ],
+      "source": "macro-average over the five one-versus-rest curves in F4a_roc_points.csv, interpolated onto a 201-point grid; its trapezoidal area is checked against the reported macro AUROC to within 0.004"
+    },
+    "F4b_calibration.csv": {
+      "rows": 29,
+      "columns": [
+        "arm",
+        "arm_label",
+        "bin_low",
+        "bin_high",
+        "n",
+        "mean_confidence",
+        "empirical_accuracy"
+      ],
+      "source": "REPORTING.json reliability_bins"
+    },
+    "F4c_arm_summary.csv": {
+      "rows": 3,
+      "columns": [
+        "arm",
+        "arm_label",
+        "accuracy",
+        "accuracy_lo",
+        "accuracy_hi",
+        "auroc_macro",
+        "auroc_weighted",
+        "ece",
+        "brier",
+        "no_information_rate"
+      ],
+      "source": "REPORTING.json"
+    },
+    "F5_confusion.csv": {
+      "rows": 75,
+      "columns": [
+        "arm",
+        "arm_label",
+        "true_class",
+        "predicted_class",
+        "n",
+        "row_total",
+        "row_fraction"
+      ],
+      "source": "REPORTING.json confusion"
+    },
+    "F6_subgroups.csv": {
+      "rows": 16,
+      "columns": [
+        "variable",
+        "level",
+        "n",
+        "accuracy",
+        "ci_lo",
+        "ci_hi",
+        "interpreted"
+      ],
+      "source": "results/97_reporting/G20_subgroups.csv"
+    },
+    "F7_perclass.csv": {
+      "rows": 15,
+      "columns": [
+        "arm",
+        "arm_label",
+        "class",
+        "support",
+        "prevalence",
+        "precision",
+        "recall",
+        "f1",
+        "auroc",
+        "auprc",
+        "auprc_baseline",
+        "n_correct"
+      ],
+      "source": "REPORTING.json per_class and confusion"
+    }
+  },
+  "problems": []
+}

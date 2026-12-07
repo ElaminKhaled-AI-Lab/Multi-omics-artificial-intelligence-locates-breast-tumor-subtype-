@@ -1,0 +1,28 @@
+{
+ "acquired": "2026-11-26T05:02:15",
+ "purpose": "the consensus human mRNA half-life table stage 37's pre-registration requires (results/37_prereg_turnover/PREREG_TURNOVER.json, sha256[:16] 9287ca2af04e5514) and that results/39_admission/ADMISSION.json records as the one missing input",
+ "files": {
+  "all_HLs_human.txt.gz": {
+   "resource": "sparse MEASURED half-life matrix, 19,503 genes x 54 human samples; NA where that sample reported no half-life for that gene",
+   "url": "https://raw.githubusercontent.com/vagarwal87/saluki_paper/3aa4e56a19bbbf87ac9f5f0a251098cf749ad6bc/Fig1_S1_S2/all_HLs_human.txt.gz",
+   "also_published_as": "Genome Biology 2022;23:245, Additional file 2: Table S1",
+   "datapack_record": "https://zenodo.org/records/6326409 (DOI 10.5281/zenodo.6326409), the authors' datapack; its single 18.8 GB archive was not retrieved, because these two tables are released in the authors' own repository",
+   "citation": "Agarwal V, Kelley DR. The genetic and biochemical determinants of mRNA degradation rates in mammals. Genome Biology 2022;23:245, DOI 10.1186/s13059-022-02811-x",
+   "bytes": 4074829,
+   "md5": "01b138b631aebef4dc84e2f00cfcd9b1",
+   "sha256": "6879ca92cb92afb25006652efa3de6af1e096ceae91783ceeeb44aeb24fc86ab",
+   "known_limitation": "dimensionless: neither file carries an hours-scale half-life, so no degradation rate in units may be computed from it"
+  },
+  "all_HLs_human_PC1.txt": {
+   "resource": "the authors' consensus half-life, PC1 of the standardised, PCA-imputed, quantile-normalised matrix with the outlier study removed; 13,921 genes; DIMENSIONLESS, larger = longer-lived",
+   "url": "https://raw.githubusercontent.com/vagarwal87/saluki_paper/3aa4e56a19bbbf87ac9f5f0a251098cf749ad6bc/Fig2_S3/all_HLs_human_PC1.txt",
+   "also_published_as": "Genome Biology 2022;23:245, Additional file 3: Table S2",
+   "datapack_record": "https://zenodo.org/records/6326409 (DOI 10.5281/zenodo.6326409), the authors' datapack; its single 18.8 GB archive was not retrieved, because these two tables are released in the authors' own repository",
+   "citation": "Agarwal V, Kelley DR. The genetic and biochemical determinants of mRNA degradation rates in mammals. Genome Biology 2022;23:245, DOI 10.1186/s13059-022-02811-x",
+   "bytes": 556496,
+   "md5": "31afb0db4a9c16937f761e3fe9f0b056",
+   "sha256": "4b3b3a8733f5fc610c4c95d37ee9adc9fdaa0ce9330d9eae1b8ddeeaa46cd6c7",
+   "known_limitation": "dimensionless: neither file carries an hours-scale half-life, so no degradation rate in units may be computed from it"
+  }
+ }
+}

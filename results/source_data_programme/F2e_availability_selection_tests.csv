@@ -1,0 +1,3 @@
+test,statistic,df,p,inside,outside,source_file,source
+"Subtype Composition, Complete Six Versus the Rest",2.1648,4,0.7055,528,568,results/35_availability/AVAILABILITY_PATTERNS.json,ours
+"Death Rate, Complete Six Versus the Rest",1.4802,1,0.2237,66 of 523,84 of 553,results/35_availability/AVAILABILITY_PATTERNS.json,ours

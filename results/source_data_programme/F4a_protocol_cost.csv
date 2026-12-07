@@ -1,0 +1,11 @@
+task,arm,metric,random_ungrouped_mean,random_ungrouped_sd,random_ungrouped_min,random_ungrouped_max,site_grouped,protocol_cost,cost_in_sd_units,resolvable_at_n_draws,n_seeds,n_scored,source_file,source
+pam50_5class,expression_alone,accuracy,0.9092,0.010045,0.8864,0.9223,0.8958,0.0134,1.33,at_the_spread,20,528,results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json,ours
+pam50_5class,expression_alone,macro_f1,0.8496,0.010951,0.8267,0.8643,0.8094,0.0402,3.67,resolvable,20,528,results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json,ours
+pam50_5class,expression_alone,weighted_f1,0.9069,0.010162,0.8838,0.9202,0.8908,0.0161,1.58,at_the_spread,20,528,results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json,ours
+pam50_5class,six_modality_concat,accuracy,0.8481,0.010464,0.8258,0.8655,0.8428,0.0053,0.51,not_resolvable,20,528,results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json,ours
+pam50_5class,six_modality_concat,macro_f1,0.7619,0.022209,0.7041,0.7989,0.7459,0.016,0.72,not_resolvable,20,528,results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json,ours
+pam50_5class,six_modality_concat,weighted_f1,0.8415,0.011407,0.815,0.8614,0.8354,0.0061,0.53,not_resolvable,20,528,results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json,ours
+basal_vs_rest,expression_alone,auroc,0.9968,0.000438,0.9955,0.9976,0.9965,0.0003,0.68,not_resolvable,20,528,results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json,ours
+basal_vs_rest,expression_alone,accuracy,0.9872,0.002114,0.983,0.9905,0.9848,0.0024,1.14,at_the_spread,20,528,results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json,ours
+basal_vs_rest,six_modality_concat,auroc,0.9967,0.000366,0.9957,0.9973,0.9967,0.0,0.0,not_resolvable,20,528,results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json,ours
+basal_vs_rest,six_modality_concat,accuracy,0.9884,0.002201,0.983,0.9924,0.9886,-0.0002,0.09,not_resolvable,20,528,results/32_protocol_cost/PROTOCOL_COST_pancan_s20_t1.json,ours

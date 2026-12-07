@@ -1,0 +1,21 @@
+Added 2026-11-25 after the fact, and additive only: DUPLEX_ARM0.json and
+DUPLEX_ARM0.md in this directory are untouched (sha256[:16] of the JSON body =
+d42854a4843cd9d3).
+
+Instrument that produced this artifact (filter stack "a1"):
+  code_sha256_16 recorded inside the artifact = d036e84c31bdac03
+  **NO FILE ON DISK HAS THIS DIGEST.**
+
+The script was edited in place to add stack a2 before a copy of the a1 state was
+taken, so the a1 instrument is not retrievable. This is the defect refusal 60 was
+written about, recorded here rather than left as a dangling digest a reader would
+assume resolves. The nearest retrievable states are:
+  code/_frozen/43_duplex_design.prereg.py   bee3c91bfeea3778  (before a1)
+  code/_frozen/43_duplex_design.a2.py       9563958092843ba8  (after a1)
+The a1 configuration itself is fully described in the artifact's own
+`stack_configuration` and `amendments` fields, which is what makes the run
+interpretable despite the lost source.
+
+Result: RPS14 designed (3 primaries, strictest isoform tier); RPL9 and ALDOA
+failed. Independent re-derivation later measured that this stack's RPL9 duplexes,
+and stack a2's, are NOT usable - see INSTRUMENT.txt in the a2 directory.

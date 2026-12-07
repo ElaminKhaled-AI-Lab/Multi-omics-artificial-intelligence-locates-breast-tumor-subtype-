@@ -1,0 +1,68 @@
+{
+ "generated": "2026-11-22T11:27:26",
+ "stage": "22d - concatenation nulls, fixed optimiser",
+ "supersedes": "the 'concatenation' entry of stage 22c's N1_no_signal_null, which was computed with a diverging plain Newton; measured difference up to 0.1064 in Harrell's C over 12 paired draws",
+ "single_modality_null_unaffected": "30 paired draws at p=10, max |difference| 0.000e+00, so stage 22c's single-modality bar 0.6243 stands unchanged",
+ "config": {
+  "per_modality_prefilter": 5000,
+  "n_modalities": 6,
+  "widths_k_per_modality": [
+   10,
+   2
+  ],
+  "n_draws": 200,
+  "ridge_penalty": 1.0,
+  "seed": 20261122
+ },
+ "survival_source": {
+  "path": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)/TCGA-BRCA.survival.tsv.gz",
+  "md5": "b096f1e4f952a6e4a6f1f8617b29fc30"
+ },
+ "instrument_validation": {
+  "our_gradient_norm": 2.2292224496968654e-09,
+  "gradient_tolerance": 1e-08,
+  "agreement_tolerance": 1e-06,
+  "tie_handling": "Efron",
+  "reference": "lifelines CoxPHFitter, penalizer 0, precision 1e-12",
+  "max_abs_coef_difference": 2.1012774853446103e-11,
+  "reference_gradient_norm": 5.859648939398498e-13,
+  "concordance_ours": 0.63150356,
+  "concordance_lifelines": 0.63150356,
+  "max_abs_concordance_difference": 0.0,
+  "verdict": "AGREES"
+ },
+ "cohort": {
+  "evaluable": 523,
+  "events": 66
+ },
+ "widths": {
+  "concat_k10_p60": {
+   "k_per_modality": 10,
+   "p_total": 60,
+   "events_per_variable": 1.1,
+   "draws": 200,
+   "non_converged_fits": 0,
+   "total_fits": 1000,
+   "mean": 0.4977,
+   "sd": 0.0503,
+   "min": 0.3749,
+   "max": 0.7012,
+   "p95": 0.5809,
+   "p99": 0.605
+  },
+  "concat_k2_p12": {
+   "k_per_modality": 2,
+   "p_total": 12,
+   "events_per_variable": 5.5,
+   "draws": 200,
+   "non_converged_fits": 0,
+   "total_fits": 1000,
+   "mean": 0.5004,
+   "sd": 0.0524,
+   "min": 0.3621,
+   "max": 0.6515,
+   "p95": 0.5918,
+   "p99": 0.6413
+  }
+ }
+}

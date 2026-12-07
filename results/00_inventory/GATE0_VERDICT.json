@@ -1,0 +1,11 @@
+{
+  "gate": "Gate 0 feasibility",
+  "generated": "2026-11-26T13:44:15",
+  "verdicts": {
+    "Q1_complete_case_size": "PASS",
+    "Q2_model_class": "pan=PASS,tnbc=FAIL",
+    "Q3_aggressiveness_answerable": "FAIL",
+    "Q4_treatment_resistance_analysable": "FAIL",
+    "Q5_receptor_status_present": "FAIL"
+  }
+}

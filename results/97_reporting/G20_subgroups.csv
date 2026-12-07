@@ -1,0 +1,17 @@
+variable,level,n,accuracy_pooled_arm,accuracy_transcriptome_arm,gap_from_cohort_pooled,accuracy_ci95_pooled
+age,age 51 to 63,189,0.8995,0.8783,-0.0058,"[0.8624, 0.9418]"
+age,age <= 51,181,0.8895,0.884,-0.0158,"[0.8453, 0.9282]"
+age,age > 63,158,0.9304,0.9304,0.0251,"[0.8861, 0.9684]"
+stage,Stage I,74,0.8514,0.8649,-0.0539,"[0.7703, 0.9324]"
+stage,Stage II,304,0.9145,0.9013,0.0092,"[0.8799, 0.9474]"
+stage,Stage III,135,0.9037,0.8889,-0.0016,"[0.8519, 0.9481]"
+race,ASIAN,31,0.871,0.871,-0.0343,"[0.7419, 0.9677]"
+race,BLACK OR AFRICAN AMERICAN,95,0.8737,0.9053,-0.0316,"[0.8, 0.9368]"
+race,WHITE,393,0.9135,0.8931,0.0082,"[0.8855, 0.9403]"
+ethnicity,HISPANIC OR LATINO,23,0.8696,0.8261,-0.0357,"[0.7163, 1.0]"
+ethnicity,NOT HISPANIC OR LATINO,453,0.9051,0.8918,-0.0002,"[0.8774, 0.9294]"
+ethnicity,not reported,52,0.9231,0.9615,0.0178,"[0.8462, 0.9808]"
+stage,Stage IV,9,1.0,1.0,0.0947,
+stage,not reported,6,1.0,1.0,0.0947,
+race,AMERICAN INDIAN OR ALASKA NATIVE,1,1.0,1.0,0.0947,
+race,not reported,8,1.0,1.0,0.0947,

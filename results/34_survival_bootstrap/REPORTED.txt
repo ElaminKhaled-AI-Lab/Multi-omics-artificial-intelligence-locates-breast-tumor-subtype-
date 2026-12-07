@@ -1,0 +1,32 @@
+# Which stage-34 run is the reported one.
+#
+# Stage 33 reads the first non-comment line of this file and exports only that
+# run into results/source_data_programme/F7a_survival_intervals.csv. Promoting a run means
+# editing this file BY HAND. The same discipline as stage 32, for the same
+# reason: on 2026-11-24 a background shell holding an older script overwrote a
+# reported artifact at a fixed path, and the repository briefly held, where the
+# manuscript pointed, numbers that contradicted the manuscript (refusal 38).
+#
+# Conditions for naming a run here, all checkable from inside the artifact:
+#   every arm's site_bootstrap and patient_bootstrap record an
+#   undefined_draws count   stage 33 treats a MISSING count as a failing
+#                           value, because at 66 events a draw CAN come back
+#                           with too few comparable pairs to define a
+#                           concordance, and an interval computed from an
+#                           unknown number of usable draws is not an interval
+#   blas_threads == 1       bit-reproducible on any machine with the same
+#                           package versions, not only one with the same core
+#                           count
+#   draws >= 4000           and every draw's own value retained in all_draws,
+#                           so the percentiles can be recomputed rather than
+#                           trusted (refusal 39)
+#
+SURVIVAL_BOOTSTRAP_b4000_t1.json
+#
+# Set 2026-11-24 after reading the run's own diagnostics: blas_threads 1, 4000
+# draws, and ZERO undefined draws on all 13 arms under both resampling units, so
+# every interval below rests on 4000 usable draws. Minimum events in a single
+# draw: 41 under patient resampling, 9 under whole-site resampling - the second
+# number is the honest reason the site intervals are wider, and it is a property
+# of 35 tissue source sites of very unequal size (1 to 77 patients), not of the
+# method.

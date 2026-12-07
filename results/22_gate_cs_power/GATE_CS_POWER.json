@@ -1,0 +1,143 @@
+{
+ "generated": "2026-11-22T10:53:11",
+ "stage": "22 - Gate C-S power computation",
+ "states_no_verdict": "this script fixes no criterion and licenses nothing; it exists so that refusal 23 (amended) can be satisfied before Gate C-S is specified",
+ "config": {
+  "variance_prefilter_per_modality": 5000,
+  "features_per_modality_k": 10,
+  "n_modalities_in_concat": 6,
+  "ridge_penalty": 1.0,
+  "n1_draws": 200,
+  "n2_draws": 100,
+  "seed": 20261122
+ },
+ "survival_source": {
+  "path": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)/TCGA-BRCA.survival.tsv.gz",
+  "md5": "b096f1e4f952a6e4a6f1f8617b29fc30",
+  "note": "read-only; not acquired by this programme"
+ },
+ "cohort": {
+  "harmonised": 528,
+  "evaluable_time_to_event": 523,
+  "events": 66,
+  "censored": 457,
+  "median_followup_days": 821.0,
+  "max_followup_days": 8605.0
+ },
+ "N4_arithmetic": {
+  "events_per_fold": {
+   "0": {
+    "n": 105,
+    "events": 29
+   },
+   "1": {
+    "n": 105,
+    "events": 4
+   },
+   "2": {
+    "n": 105,
+    "events": 9
+   },
+   "3": {
+    "n": 104,
+    "events": 12
+   },
+   "4": {
+    "n": 104,
+    "events": 12
+   }
+  },
+  "smallest_fold_event_count": 4,
+  "events_per_variable_single_modality": 6.6,
+  "events_per_variable_concatenation": 1.1,
+  "reading": "with this many events the number of covariates a Cox model may honestly carry is small; k was set from this arithmetic, not from performance"
+ },
+ "N3_instrument_validation": {
+  "reference": "lifelines CoxPHFitter, penalizer 0",
+  "max_abs_coef_difference": 0.00017643084649454632,
+  "verdict": "DISAGREES - the estimator is not usable",
+  "ours": [
+   -0.015417,
+   0.078567,
+   -0.107656,
+   -0.225001,
+   0.102842
+  ],
+  "lifelines": [
+   -0.015482,
+   0.078413,
+   -0.107817,
+   -0.225177,
+   0.102729
+  ]
+ },
+ "N1_no_signal_null": {
+  "design": "pure random-normal features through the identical pipeline, real censoring pattern, real site-grouped folds, pooled out-of-fold risk score",
+  "widths": {
+   "single_modality": {
+    "draws": 200,
+    "mean": 0.5042,
+    "sd": 0.0576,
+    "min": 0.3504,
+    "max": 0.6668,
+    "p05": 0.4174,
+    "p95": 0.5969,
+    "p99": 0.6432
+   },
+   "concatenation": {
+    "draws": 199,
+    "mean": 0.4965,
+    "sd": 0.0612,
+    "min": 0.3435,
+    "max": 0.7689,
+    "p05": 0.4011,
+    "p95": 0.5869,
+    "p99": 0.6386
+   }
+  },
+  "reading": "any Gate C-S threshold must lie OUTSIDE these ranges, or the criterion cannot distinguish signal from the evaluation design"
+ },
+ "N2_outcome_permutation_null": {
+  "design": "(time, event) pairs permuted JOINTLY across patients on the REAL expression matrix; destroys association, preserves feature covariance and the censoring distribution",
+  "draws": 100,
+  "mean": 0.499,
+  "sd": 0.0533,
+  "min": 0.3662,
+  "max": 0.6392,
+  "p95": 0.5761,
+  "p99": 0.6281
+ },
+ "AMENDMENT_1_instrument_validation_was_a_bad_test": {
+  "type": "additive correction; the estimator is UNCHANGED and N1/N2 stand",
+  "what_the_artifact_says": "DISAGREES - the estimator is not usable",
+  "reported_difference": 0.00017643084649454632,
+  "why_that_verdict_was_wrong": "the comparison fitted lifelines at its DEFAULT precision 1e-7, whose own partial-likelihood gradient norm is 1.8e-05 - a reference converged more loosely than the 1e-4 agreement being demanded of it. Measured: our coefficients satisfy their own first-order condition at gradient norm 1.3e-14, lifelines' default solution at 1.8e-05. Refitting lifelines at precision 1e-12 brings agreement to 5.5e-15. The defect was in the TEST, not the estimator.",
+  "corrected_validation": {
+   "our_gradient_norm": 1.3425237364289423e-14,
+   "gradient_tolerance": 1e-08,
+   "agreement_tolerance": 1e-06,
+   "tie_handling": "Efron",
+   "reference": "lifelines CoxPHFitter, penalizer 0, precision 1e-12",
+   "max_abs_coef_difference": 5.495603971894525e-15,
+   "reference_gradient_norm": 5.859648939398498e-13,
+   "concordance_ours": 0.63150356,
+   "concordance_lifelines": 0.63150356,
+   "max_abs_concordance_difference": 0.0,
+   "verdict": "AGREES"
+  },
+  "corrected_verdict": "AGREES",
+  "primary_evidence_now_demanded": "our own gradient norm < 1e-8, which depends on no other software, PLUS agreement with a reference fitted tighter than the agreement tolerance.",
+  "estimator_now_shared": "code/coxlib.py, imported by stages 22b and 23 so the null and the gate cannot drift apart. Tie handling is Efron; with ZERO tied event times in this cohort (66 events at 66 distinct times) it coincides with the Breslow estimator stage 22 ran: measured difference 7.425e-05 on the real outcome, so N1 and N2 remain valid without re-running.",
+  "efron_vs_breslow_check": {
+   "tied_event_times": 0,
+   "max_abs_difference_efron_vs_breslow": 7.424773003196494e-05
+  }
+ },
+ "AMENDMENT_2_superseded_by_stage_22c": {
+  "type": "additive; this artifact is SUPERSEDED and is retained unedited for the record",
+  "defect": "the risk set was taken by ROW index in the time-sorted array, so any observation sharing an event's time but sorting before it was dropped from that event's risk set. The Cox convention includes every observation with t_j >= t_i.",
+  "how_often_it_bites_here": "11 censored rows sit at exactly an event time, across 10 of the 66 event times - 15% of event times. Measured effect on coefficients: 7.4e-05.",
+  "superseded_by": "results/22c_gate_cs_power_corrected/GATE_CS_POWER.json, run with the shared estimator in code/coxlib.py (Efron ties, correct risk set), which Gate C-S also imports so that the gate and the null it reads its bar from are the same pipeline.",
+  "do_not_use": "N1 and N2 here must not be used to fix any threshold. Use stage 22c."
+ }
+}

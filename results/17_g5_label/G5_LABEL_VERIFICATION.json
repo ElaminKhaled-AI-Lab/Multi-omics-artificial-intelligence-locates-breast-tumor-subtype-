@@ -1,0 +1,115 @@
+{
+  "generated": "2026-11-22T07:04:58",
+  "gap": "G5",
+  "file_under_test": "/path/to/data/brca_pam50_full.tsv",
+  "file_md5": "2643bc2b1e479ce94a0d60f9b0d30926",
+  "file_bytes": 23801,
+  "file_mtime": "2026-09-29T19:36:34",
+  "expression_source": {
+    "path": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)/TCGA-BRCA.star_tpm.tsv.gz",
+    "bytes": 342300776,
+    "md5_first_64MB": "168414c70f01eacfc882ba28b36dd705",
+    "note": "digest of the first 64 MB only; the file is 342 MB and was not acquired by this programme. This records WHAT WE READ, not a verified acquisition."
+  },
+  "attribution_not_provenance": {
+    "inferred_source": "UCSC Xena PanCanAtlas subtype table (TCGASubtype.20170308), on the basis of the BRCA_* label vocabulary and the 981-patient composition (LumA 499, LumB 197, Basal 171, Her2 78, Normal 36)",
+    "evidence_grade": "CIRCUMSTANTIAL. No URL, no download record, no checksum from acquisition time. The sibling Xena GDC cohort directory contains no subtype column (85 clinical columns checked, none matching pam50/subtype/mrna), so this file did NOT come from the clinical matrix on disk.",
+    "what_would_close_it": "download TCGASubtype.20170308.tsv.gz from the PanCanAtlas hub and test for exact identity on all 981 calls. BLOCKED: network egress to the hub was denied in this session and needs the operator's permission."
+  },
+  "fitness_checks": [
+    {
+      "check": "Basal is ESR1-low",
+      "marker": "ESR1",
+      "higher_in": "BRCA_LumA",
+      "lower_in": "BRCA_Basal",
+      "median_higher": 7.196,
+      "median_lower": 1.157,
+      "one_sided_p": 5.764458088813764e-85,
+      "verdict": "PASS"
+    },
+    {
+      "check": "Basal is PGR-low",
+      "marker": "PGR",
+      "higher_in": "BRCA_LumA",
+      "lower_in": "BRCA_Basal",
+      "median_higher": 5.139,
+      "median_lower": 0.33,
+      "one_sided_p": 4.32132571884073e-79,
+      "verdict": "PASS"
+    },
+    {
+      "check": "Basal is FOXC1-high",
+      "marker": "FOXC1",
+      "higher_in": "BRCA_Basal",
+      "lower_in": "BRCA_LumA",
+      "median_higher": 6.421,
+      "median_lower": 2.869,
+      "one_sided_p": 8.582952648715111e-80,
+      "verdict": "PASS"
+    },
+    {
+      "check": "Basal is KRT5-high",
+      "marker": "KRT5",
+      "higher_in": "BRCA_Basal",
+      "lower_in": "BRCA_LumA",
+      "median_higher": 7.695,
+      "median_lower": 5.672,
+      "one_sided_p": 2.9414377137601746e-19,
+      "verdict": "PASS"
+    },
+    {
+      "check": "Basal is KRT14-high",
+      "marker": "KRT14",
+      "higher_in": "BRCA_Basal",
+      "lower_in": "BRCA_LumA",
+      "median_higher": 6.261,
+      "median_lower": 6.176,
+      "one_sided_p": 0.011055325370859431,
+      "verdict": "FAIL"
+    },
+    {
+      "check": "Basal is proliferative",
+      "marker": "MKI67",
+      "higher_in": "BRCA_Basal",
+      "lower_in": "BRCA_LumA",
+      "median_higher": 5.632,
+      "median_lower": 4.043,
+      "one_sided_p": 1.264795070920251e-46,
+      "verdict": "PASS"
+    },
+    {
+      "check": "Her2 class is ERBB2-high",
+      "marker": "ERBB2",
+      "higher_in": "BRCA_Her2",
+      "lower_in": "BRCA_LumA",
+      "median_higher": 10.336,
+      "median_lower": 7.105,
+      "one_sided_p": 2.1522397912660923e-18,
+      "verdict": "PASS"
+    },
+    {
+      "check": "LumB is more proliferative than LumA",
+      "marker": "MKI67",
+      "higher_in": "BRCA_LumB",
+      "lower_in": "BRCA_LumA",
+      "median_higher": 5.261,
+      "median_lower": 4.043,
+      "one_sided_p": 1.0726814648172338e-41,
+      "verdict": "PASS"
+    },
+    {
+      "check": "LumB is MYBL2-higher than LumA",
+      "marker": "MYBL2",
+      "higher_in": "BRCA_LumB",
+      "lower_in": "BRCA_LumA",
+      "median_higher": 6.545,
+      "median_lower": 4.639,
+      "one_sided_p": 9.159094851440851e-50,
+      "verdict": "PASS"
+    }
+  ],
+  "n_patients_tested": 991,
+  "verdict": "UNUSABLE",
+  "what_this_licenses": "nothing. The label does not describe these patients and every subtype statement in the programme must be withdrawn.",
+  "limitation_stated": "these checks confirm the labels are a real PAM50-like call on these patients. They CANNOT distinguish one PAM50 implementation from another, so they do not establish which classifier produced the calls."
+}

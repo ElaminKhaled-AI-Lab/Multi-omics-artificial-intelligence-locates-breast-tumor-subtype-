@@ -1,0 +1,1500 @@
+{
+  "stage": 86,
+  "title": "extension of the prior-art census to a route it had not reached, with the routes that stay unreachable recorded",
+  "generated_utc": "2026-12-01T02:42:41+00:00",
+  "code_file": "code/86_census_route_extension.py",
+  "code_sha256_16": "27262933d633f5bc",
+  "prereg": {
+    "spec": "docs/STAGES_80_86_PREREG_2026-12-01.md",
+    "preregistration": "preregistration/record-34.md",
+    "written_before_this_stage_ran": true
+  },
+  "declared_bar_verbatim": "A new route's negative findings are admissible only if the route returns the planted positive controls. A route that misses a planted control is reported as unmeasurable and its negatives are discarded, not weakened.",
+  "inputs": {
+    "results/62_g6_census_amended/G6_AMENDED_CENSUS_RUN2.json": "644c06ccf0ba97b8",
+    "results/62_g6_census_amended/VERDICT_RUN2.json": "fc8d8cdb32811918"
+  },
+  "correction_to_the_manuscript": {
+    "v7_0_text": "did not reach four indexes where a methods paper might sit",
+    "the_artifact_says": [
+      "Scopus",
+      "Web of Science",
+      "IEEE Xplore",
+      "ACM Digital Library",
+      "DBLP"
+    ],
+    "n_in_the_artifact": 5,
+    "correction": "five, not four; the manuscript's count is wrong and is corrected under pre-registration refusal 67"
+  },
+  "routes_still_unreachable_and_why": [
+    {
+      "source": "Scopus",
+      "reason": "requires a subscriber API key this environment does not hold"
+    },
+    {
+      "source": "Web of Science",
+      "reason": "requires a subscriber API key this environment does not hold"
+    },
+    {
+      "source": "IEEE Xplore",
+      "reason": "requires an API key this environment does not hold"
+    },
+    {
+      "source": "ACM Digital Library",
+      "reason": "publishes no open query interface"
+    },
+    {
+      "source": "DBLP",
+      "reason": "publishes an open interface, which was tried and returned an anti-robot challenge page rather than records",
+      "attempt": {
+        "attempted": true,
+        "http_status": 202,
+        "query": "https://dblp.org/search/publ/api?q=multi-omics+benchmark&format=json&h=3",
+        "returned_json": false,
+        "first_400_bytes": "<!doctype html><html lang=\"en\"><head><title>Making sure you&#39;re not a bot!</title><link rel=\"stylesheet\" href=\"/.within.website/x/xess/xess.min.css?cachebuster=v1.27.0\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><meta name=\"robots\" content=\"noindex,nofollow\"><style>\n        body,\n        html {\n            height: 100%;\n            display: flex;\n            justify-c",
+        "reached": false
+      }
+    }
+  ],
+  "route_added": {
+    "name": "OpenAlex",
+    "endpoint": "https://api.openalex.org/works",
+    "keyless": true,
+    "why_it_is_added": "it indexes the computer-science venues the three unreachable technical indexes cover, so it is a route in its own right; it is NOT offered as a substitute for any of them and those three stay recorded as unreached",
+    "coverage_bound": "run on the shared keyless allowance, because no contact address was sent: the user's email address is private to this project and is not disclosed to an external service without the user asking for it"
+  },
+  "control_recall_on_the_new_route": {
+    "n_controls": 3,
+    "n_returned": 3,
+    "negatives_admissible": true,
+    "per_control": {
+      "Q1": {
+        "doi_queried": "10.1016/j.csbj.2021.06.030",
+        "what": "Picard 2021 Comput Struct Biotechnol J 19:3735",
+        "returned": {
+          "http_status": 200,
+          "query": "https://api.openalex.org/works?filter=doi%3A10.1016%2Fj.csbj.2021.06.030&select=id%2Cdoi%2Ctitle%2Cpublication_year",
+          "count": 1,
+          "records": [
+            {
+              "id": "https://openalex.org/W3173875945",
+              "doi": "https://doi.org/10.1016/j.csbj.2021.06.030",
+              "title": "Integration strategies of multi-omics data for machine learning analysis",
+              "year": 2021
+            }
+          ]
+        },
+        "control_returned": true
+      },
+      "Q2": {
+        "doi_queried": "10.1186/s12859-022-04962-x",
+        "what": "Li 2022 BMC Bioinformatics 23:412",
+        "returned": {
+          "http_status": 200,
+          "query": "https://api.openalex.org/works?filter=doi%3A10.1186%2Fs12859-022-04962-x&select=id%2Cdoi%2Ctitle%2Cpublication_year",
+          "count": 1,
+          "records": [
+            {
+              "id": "https://openalex.org/W4301594934",
+              "doi": "https://doi.org/10.1186/s12859-022-04962-x",
+              "title": "Benchmark study of feature selection strategies for multi-omics data",
+              "year": 2022
+            }
+          ]
+        },
+        "control_returned": true
+      },
+      "Q3": {
+        "doi_queried": "10.1186/s12859-020-3361-9",
+        "what": "Jagdhuber 2020 BMC Bioinformatics 21:26",
+        "returned": {
+          "http_status": 200,
+          "query": "https://api.openalex.org/works?filter=doi%3A10.1186%2Fs12859-020-3361-9&select=id%2Cdoi%2Ctitle%2Cpublication_year",
+          "count": 1,
+          "records": [
+            {
+              "id": "https://openalex.org/W3004260685",
+              "doi": "https://doi.org/10.1186/s12859-020-3361-9",
+              "title": "Cost-Constrained feature selection in binary classification: adaptations for greedy forward selection and genetic algorithms",
+              "year": 2020
+            }
+          ]
+        },
+        "control_returned": true
+      }
+    }
+  },
+  "queries_run": {
+    "A1_concatenation_deficit": "multi-omics concatenation accuracy deficit transcriptome alone breast cancer subtype",
+    "A2_per_layer_feature_budget": "per-layer feature budget allocation multi-omics integration fixed total",
+    "A3_allocation_rule_span": "feature allocation rule across omics blocks changes classification accuracy matched budget",
+    "A4_oracle_bound_on_allocation": "oracle feature allocation upper bound achievable gain multi-omics",
+    "A5_budget_convention_as_reported_variable": "report total feature budget and allocation rule multi-omics benchmark reporting standard",
+    "A6_resampling_unit_effect": "site grouped cross validation versus random splits multi-omics cancer classification",
+    "A7_label_free_filter_position": "variance filter inside training fold versus whole cohort omics feature selection bias",
+    "HEADLINE_dimensional_not_molecular": "integration deficit dimensional not molecular number of features per omics layer"
+  },
+  "query_results": {
+    "A1_concatenation_deficit": {
+      "http_status": 200,
+      "query": "https://api.openalex.org/works?search=multi-omics+concatenation+accuracy+deficit+transcriptome+alone+breast+cancer+subtype&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype",
+      "count": 15,
+      "records": [
+        {
+          "id": "https://openalex.org/W4385459199",
+          "doi": "https://doi.org/10.1002/mco2.315",
+          "title": "Applications of multi\u2010omics analysis in human diseases",
+          "year": 2023,
+          "cited_by_count": 715,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W7128017328",
+          "doi": "https://doi.org/10.1002/cam4.71578",
+          "title": "Digital Biomarkers for Precision Early Detection of Lung Cancer: Integrating AI \u2010Driven Multi\u2010Omics Into Clinical Pathways",
+          "year": 2026,
+          "cited_by_count": 20,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W4385597357",
+          "doi": "https://doi.org/10.1016/j.bbi.2023.07.022",
+          "title": "Multi-omics approaches in psychoneuroimmunology and health research: Conceptual considerations and methodological recommendations",
+          "year": 2023,
+          "cited_by_count": 32,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7139997747",
+          "doi": "https://doi.org/10.1186/s40364-026-00914-2",
+          "title": "Multi-omics biomarkers in female fertility: from oocyte quality to endometrial receptivity and clinical translation",
+          "year": 2026,
+          "cited_by_count": 10,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W7140312285",
+          "doi": "https://doi.org/10.1002/mco2.70644",
+          "title": "Multiomics Research Strategies in Cancer: A Growing and Innovative Field",
+          "year": 2026,
+          "cited_by_count": 2,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W2810986024",
+          "doi": "https://doi.org/10.1016/j.inffus.2018.09.012",
+          "title": "Machine learning for integrating data in biology and medicine: Principles, practice, and opportunities",
+          "year": 2018,
+          "cited_by_count": 789,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7204119887",
+          "doi": "https://doi.org/10.3389/fdgth.2026.1872286",
+          "title": "Multimodal artificial intelligence and machine learning in oncology: from data integration to precision cancer care",
+          "year": 2026,
+          "cited_by_count": 1,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W4411731017",
+          "doi": "https://doi.org/10.3389/978-2-8325-6281-9",
+          "title": "Experimental Biology and Medicine Volume 250 Issue 3",
+          "year": 2025,
+          "cited_by_count": 0,
+          "type": "book"
+        },
+        {
+          "id": "https://openalex.org/W7170151143",
+          "doi": "https://doi.org/10.3390/environments13080416",
+          "title": "The Environmental Contribution to Health and Disease: Analytical Tools for Monitoring and Diagnosis",
+          "year": 2026,
+          "cited_by_count": 1,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7220695702",
+          "doi": "https://doi.org/10.21203/rs.3.rs-10772215/v1",
+          "title": "KANG2P enables interpretable genotype-to-phenotype prediction through genetically anchored molecular-state learning",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "preprint"
+        }
+      ]
+    },
+    "A2_per_layer_feature_budget": {
+      "http_status": 200,
+      "query": "https://api.openalex.org/works?search=per-layer+feature+budget+allocation+multi-omics+integration+fixed+total&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype",
+      "count": 388,
+      "records": [
+        {
+          "id": "https://openalex.org/W7118186456",
+          "doi": "https://doi.org/10.3390/min16010056",
+          "title": "From Omics to Applications: How Bioinformatics and Multi-Omics Approaches Are Revolutionizing Metal Bioleaching",
+          "year": 2026,
+          "cited_by_count": 16,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7125135807",
+          "doi": "https://doi.org/10.21203/rs.3.rs-8390237/v1",
+          "title": "A Reproducible and Unified Benchmark of Deep Learning Feature Selection Across Simulations and Multi-Omics datasets",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7222762953",
+          "doi": "https://doi.org/10.3390/cancers18203353",
+          "title": "A Leakage-Controlled Benchmark of Metaheuristic Multi-Omics Feature Selection for Reconstructing TCGA Molecular Subtypes in Endometrial Cancer",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7118836763",
+          "doi": "https://doi.org/10.48550/arxiv.2601.00050",
+          "title": "What makes vertical federated learning work with thirteen samples? A controlled benchmark on coral thermal-stress multi-omics",
+          "year": 2026,
+          "cited_by_count": 1,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7234928111",
+          "doi": "https://doi.org/10.64898/2026.11.14.766684",
+          "title": "GatorAnchor: Cross-Modal Uncertainty\u2013Aware Learning of Reliable Cell Neighborhoods in Single-Cell Multi-Omics",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7169210368",
+          "doi": "https://doi.org/10.1186/s42400-026-00628-w",
+          "title": "Cross-layer contagion of prompt injections in multi-agent swarms: a multiplex microscopic markov chain approach",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7223367660",
+          "doi": "https://doi.org/10.3389/fcell.2026.1943227",
+          "title": "Defining glioma ecosystem states with AI-driven single-cell and spatial multi-omics: immune-niche reprogramming and therapeutic vulnerabilities",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W2943591428",
+          "doi": null,
+          "title": "Statistical learning for prediction of Type 1 Diabetes using clinical risk factors and omics data",
+          "year": 2018,
+          "cited_by_count": 0,
+          "type": "dissertation"
+        },
+        {
+          "id": "https://openalex.org/W7223990764",
+          "doi": "https://doi.org/10.3390/ijms27219519",
+          "title": "Towards Integrative and Multi-Scale Imaging with Recent Advances in Cryo-Electron Tomography",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W7217562510",
+          "doi": null,
+          "title": "A Multi-Layer Graph Attention Network for Tail Risk Spillover Path Identification Across U.S. Equity, Credit, and FX Markets",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        }
+      ]
+    },
+    "A3_allocation_rule_span": {
+      "http_status": 200,
+      "query": "https://api.openalex.org/works?search=feature+allocation+rule+across+omics+blocks+changes+classification+accuracy+matched+budget&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype",
+      "count": 201,
+      "records": [
+        {
+          "id": "https://openalex.org/W7125135807",
+          "doi": "https://doi.org/10.21203/rs.3.rs-8390237/v1",
+          "title": "A Reproducible and Unified Benchmark of Deep Learning Feature Selection Across Simulations and Multi-Omics datasets",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7222762953",
+          "doi": "https://doi.org/10.3390/cancers18203353",
+          "title": "A Leakage-Controlled Benchmark of Metaheuristic Multi-Omics Feature Selection for Reconstructing TCGA Molecular Subtypes in Endometrial Cancer",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7226034716",
+          "doi": "https://doi.org/10.48550/arxiv.2611.15329",
+          "title": "TabOmics: A Small, Open Tabular Foundation Model for Wide Omics Data",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7234928111",
+          "doi": "https://doi.org/10.64898/2026.11.14.766684",
+          "title": "GatorAnchor: Cross-Modal Uncertainty\u2013Aware Learning of Reliable Cell Neighborhoods in Single-Cell Multi-Omics",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7204730600",
+          "doi": "https://doi.org/10.62311/nesx/rb4jy-978-81-689653-5-5",
+          "title": "Title:Quantum-Geometric Intelligence for Spatial Multi-Omics, CRISPR-Screen Learning, Causal Genomics and Graph Pangenomics",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "reference-entry"
+        },
+        {
+          "id": "https://openalex.org/W7203766308",
+          "doi": "https://doi.org/10.62311/nesx/rb3jy-978-81-689340-7-8",
+          "title": "Photonic Quantum Topological Multi-Omics for Precision Oncology: Persistent Homology, Spatial Proteomics, and Cancer Evolution",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "reference-entry"
+        },
+        {
+          "id": "https://openalex.org/W4321613710",
+          "doi": "https://doi.org/10.32469/10355/94245",
+          "title": "Trusted resource allocation in volunteer edge-cloud computing for scientific applications",
+          "year": 2022,
+          "cited_by_count": 1,
+          "type": "dissertation"
+        },
+        {
+          "id": "https://openalex.org/W3095387995",
+          "doi": "https://doi.org/10.5287/ora-4reqrrj94",
+          "title": "Constraint-based modelling of metabolic networks incorporating resource allocation",
+          "year": 2020,
+          "cited_by_count": 0,
+          "type": "dissertation"
+        },
+        {
+          "id": "https://openalex.org/W7136066250",
+          "doi": "https://doi.org/10.62311/nesx/rb-978-81-999318-1-7",
+          "title": "Quantum-Causal Learning Allocation System: Timetabling and Support Interventions to Reduce Achievement Gaps Under Context Drift",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "reference-entry"
+        },
+        {
+          "id": "https://openalex.org/W7134169156",
+          "doi": "https://doi.org/10.62311/nesx/rb-978-81-998923-5-4",
+          "title": "AI-Driven Decision Intelligence for Demand Forecasting and Resource Allocation in Employment and Business Support Services",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "reference-entry"
+        }
+      ]
+    },
+    "A4_oracle_bound_on_allocation": {
+      "http_status": 200,
+      "query": "https://api.openalex.org/works?search=oracle+feature+allocation+upper+bound+achievable+gain+multi-omics&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype",
+      "count": 51,
+      "records": [
+        {
+          "id": "https://openalex.org/W2769829722",
+          "doi": "https://doi.org/10.4995/thesis/10251/91227",
+          "title": "Development of bioinformatics resources for the integrative analysis of Next Generation omics data",
+          "year": 2017,
+          "cited_by_count": 1,
+          "type": "dissertation"
+        },
+        {
+          "id": "https://openalex.org/W7160931912",
+          "doi": "https://doi.org/10.48550/arxiv.2605.08146",
+          "title": "VT-Bench: A Unified Benchmark for Visual-Tabular Multi-Modal Learning",
+          "year": 2026,
+          "cited_by_count": 7,
+          "type": "conference-paper"
+        },
+        {
+          "id": "https://openalex.org/W2122037826",
+          "doi": null,
+          "title": "Studies on distributed approaches for large scale multi-criteria protein structure comparison and analysis",
+          "year": 2011,
+          "cited_by_count": 0,
+          "type": "dissertation"
+        },
+        {
+          "id": "https://openalex.org/W7112002066",
+          "doi": null,
+          "title": "Multi-modal integration reveals the joint role of electrocardiogram, imaging and genetics in cardiovascular risk",
+          "year": 2025,
+          "cited_by_count": 0,
+          "type": "conference-paper"
+        },
+        {
+          "id": "https://openalex.org/W7238680031",
+          "doi": null,
+          "title": "Achieving Structurally Robust Gromov Wasserstein Distance via Adaptive Dual-Mask",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "conference-paper"
+        },
+        {
+          "id": "https://openalex.org/W7221749232",
+          "doi": "https://doi.org/10.63125/7w76dg74",
+          "title": "6G-Enabled Multi-Agent Deep Reinforcement Learning for Intelligent Vehicle-to-Grid Energy Optimization and Renewable Integration in Smart Grids: A Data-Driven Analytics Framework and Simulation Study",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7130819561",
+          "doi": "https://doi.org/10.1007/s10462-026-11522-9",
+          "title": "From classical machine learning to emerging foundation models: review on multimodal data integration for cancer research",
+          "year": 2026,
+          "cited_by_count": 33,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7221824039",
+          "doi": "https://doi.org/10.48550/arxiv.2610.14853",
+          "title": "Disentangling Marginal Capacity from Geometry in Optimal-Transport Label Transfer",
+          "year": 2026,
+          "cited_by_count": 1,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7203489381",
+          "doi": "https://doi.org/10.64898/2026.08.08.743679",
+          "title": "scFair: Geometry-Aware Gene Budgets and Same-Rank Extension for Highly Variable Gene Selection",
+          "year": 2026,
+          "cited_by_count": 1,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7172273358",
+          "doi": "https://doi.org/10.48550/arxiv.2607.29147",
+          "title": "Local spectral clustering for heterogeneous clustering structures",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "preprint"
+        }
+      ]
+    },
+    "A5_budget_convention_as_reported_variable": {
+      "http_status": 200,
+      "query": "https://api.openalex.org/works?search=report+total+feature+budget+and+allocation+rule+multi-omics+benchmark+reporting+standard&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype",
+      "count": 371,
+      "records": [
+        {
+          "id": "https://openalex.org/W7125135807",
+          "doi": "https://doi.org/10.21203/rs.3.rs-8390237/v1",
+          "title": "A Reproducible and Unified Benchmark of Deep Learning Feature Selection Across Simulations and Multi-Omics datasets",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7222762953",
+          "doi": "https://doi.org/10.3390/cancers18203353",
+          "title": "A Leakage-Controlled Benchmark of Metaheuristic Multi-Omics Feature Selection for Reconstructing TCGA Molecular Subtypes in Endometrial Cancer",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7118836763",
+          "doi": "https://doi.org/10.48550/arxiv.2601.00050",
+          "title": "What makes vertical federated learning work with thirteen samples? A controlled benchmark on coral thermal-stress multi-omics",
+          "year": 2026,
+          "cited_by_count": 1,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7118186456",
+          "doi": "https://doi.org/10.3390/min16010056",
+          "title": "From Omics to Applications: How Bioinformatics and Multi-Omics Approaches Are Revolutionizing Metal Bioleaching",
+          "year": 2026,
+          "cited_by_count": 16,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7154992982",
+          "doi": "https://doi.org/10.7717/peerj.21083",
+          "title": "Multi-omics insights into mosquito insecticide resistance for integrated vector management",
+          "year": 2026,
+          "cited_by_count": 2,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W7160510791",
+          "doi": "https://doi.org/10.3389/fpls.2026.1777294",
+          "title": "Bridging scales: integrated multi-omics and deep phenotyping for climate resilience in crop plants",
+          "year": 2026,
+          "cited_by_count": 12,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W7224460615",
+          "doi": "https://doi.org/10.20517/jtgg.2026.26",
+          "title": "Advances in early human embryonic development and organogenesis from spatiotemporal multi-omics",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7203766308",
+          "doi": "https://doi.org/10.62311/nesx/rb3jy-978-81-689340-7-8",
+          "title": "Photonic Quantum Topological Multi-Omics for Precision Oncology: Persistent Homology, Spatial Proteomics, and Cancer Evolution",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "reference-entry"
+        },
+        {
+          "id": "https://openalex.org/W7172285805",
+          "doi": "https://doi.org/10.3389/fsysb.2026.1892418",
+          "title": "A generative AI multi-agent framework with integrated XAI governance for cancer diagnostics: from multi-omics interpretation to lifestyle risk stratification",
+          "year": 2026,
+          "cited_by_count": 2,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W7226034716",
+          "doi": "https://doi.org/10.48550/arxiv.2611.15329",
+          "title": "TabOmics: A Small, Open Tabular Foundation Model for Wide Omics Data",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "preprint"
+        }
+      ]
+    },
+    "A6_resampling_unit_effect": {
+      "http_status": 200,
+      "query": "https://api.openalex.org/works?search=site+grouped+cross+validation+versus+random+splits+multi-omics+cancer+classification&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype",
+      "count": 1647,
+      "records": [
+        {
+          "id": "https://openalex.org/W4412785341",
+          "doi": "https://doi.org/10.1038/s41598-025-13337-0",
+          "title": "Interpretable graph Kolmogorov\u2013Arnold networks for multi-cancer classification and biomarker identification using multi-omics data",
+          "year": 2025,
+          "cited_by_count": 26,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4409143584",
+          "doi": "https://doi.org/10.1093/bib/bbaf115",
+          "title": "DOMSCNet: a deep learning model for the classification of stomach cancer using multi-layer omics data",
+          "year": 2025,
+          "cited_by_count": 13,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7165532042",
+          "doi": "https://doi.org/10.64898/2026.06.17.732933",
+          "title": "Multivariate Random Forests for Cross-Modal Multi-Omics Integration",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "preprint"
+        },
+        {
+          "id": "https://openalex.org/W7139088531",
+          "doi": "https://doi.org/10.1371/journal.pone.0344754",
+          "title": "Effects of similarity networks in graph-based multi-omics classification",
+          "year": 2026,
+          "cited_by_count": 7,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7166671232",
+          "doi": "https://doi.org/10.3389/fonc.2026.1834128",
+          "title": "Artificial intelligence for triple-negative breast cancer from imaging to multi-omics",
+          "year": 2026,
+          "cited_by_count": 7,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W4412757004",
+          "doi": "https://doi.org/10.3390/ijms26157358",
+          "title": "Self-Normalizing Multi-Omics Neural Network for Pan-Cancer Prognostication",
+          "year": 2025,
+          "cited_by_count": 19,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4416769987",
+          "doi": "https://doi.org/10.1186/s40364-025-00874-z",
+          "title": "From multi-omics to deep learning: advances in cfDNA-based liquid biopsy for multi-cancer screening",
+          "year": 2025,
+          "cited_by_count": 27,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W4411728429",
+          "doi": "https://doi.org/10.1371/journal.pone.0326154",
+          "title": "3Mont: A multi-omics integrative tool for breast cancer subtype stratification",
+          "year": 2025,
+          "cited_by_count": 3,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7213348755",
+          "doi": "https://doi.org/10.1186/s13059-026-04284-8",
+          "title": "Decoding the cancer microbiome: multi-omics, AI, and translational opportunities",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W4410716617",
+          "doi": "https://doi.org/10.1093/bioinformatics/btag253",
+          "title": "PEARL: integrative multi-omics classification and omics feature discovery via deep graph learning",
+          "year": 2026,
+          "cited_by_count": 2,
+          "type": "article"
+        }
+      ]
+    },
+    "A7_label_free_filter_position": {
+      "http_status": 200,
+      "query": "https://api.openalex.org/works?search=variance+filter+inside+training+fold+versus+whole+cohort+omics+feature+selection+bias&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype",
+      "count": 515,
+      "records": [
+        {
+          "id": "https://openalex.org/W7222762953",
+          "doi": "https://doi.org/10.3390/cancers18203353",
+          "title": "A Leakage-Controlled Benchmark of Metaheuristic Multi-Omics Feature Selection for Reconstructing TCGA Molecular Subtypes in Endometrial Cancer",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7203639219",
+          "doi": "https://doi.org/10.3390/ijms27167350",
+          "title": "Smoking-Stratified Signal Decomposition and Feature Selection for Never-Smoker Cancer Classification in a Combined Lung\u2013Breast Metabolomics Cohort",
+          "year": 2026,
+          "cited_by_count": 1,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4321851617",
+          "doi": "https://doi.org/10.1038/s41598-023-30309-4",
+          "title": "Radiogenomic classification for MGMT promoter methylation status using multi-omics fused feature space for least invasive diagnosis through mpMRI scans",
+          "year": 2023,
+          "cited_by_count": 109,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4206055961",
+          "doi": "https://doi.org/10.1093/nar/gkac010",
+          "title": "AggMapNet: enhanced and explainable low-sample omics deep learning with feature-aggregated multi-channel networks",
+          "year": 2022,
+          "cited_by_count": 34,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7221747845",
+          "doi": "https://doi.org/10.36922/aih026330112",
+          "title": "Cooperative metaheuristic feature selection and out-of-fold weighted ensemble learning for chronic kidney disease prediction from a reduced attribute panel",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4416442660",
+          "doi": "https://doi.org/10.1007/s10238-025-01965-9",
+          "title": "AI-driven multi-omics integration in precision oncology: bridging the data deluge to clinical decisions",
+          "year": 2025,
+          "cited_by_count": 207,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W4386498759",
+          "doi": "https://doi.org/10.1038/s41587-023-01934-1",
+          "title": "Multi-omics data integration using ratio-based quantitative profiling with Quartet reference materials",
+          "year": 2023,
+          "cited_by_count": 176,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4416933665",
+          "doi": "https://doi.org/10.1002/advs.202514130",
+          "title": "Population\u2010Based Multi\u2010Omics and Cohort Study Identifying Predictive Biomarkers and Therapeutic Targets for Psoriatic Disease",
+          "year": 2025,
+          "cited_by_count": 1,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7151059689",
+          "doi": "https://doi.org/10.70675/a93699aczd4b9z4ff5za250za1b243929884",
+          "title": "High Dimensional Graph Theoretical Approaches for Various Omics Data",
+          "year": 2021,
+          "cited_by_count": 3,
+          "type": "dissertation"
+        },
+        {
+          "id": "https://openalex.org/W4385405823",
+          "doi": "https://doi.org/10.1093/bfgp/elad031",
+          "title": "Omics-based deep learning approaches for lung cancer decision-making and therapeutics development",
+          "year": 2023,
+          "cited_by_count": 78,
+          "type": "review"
+        }
+      ]
+    },
+    "HEADLINE_dimensional_not_molecular": {
+      "http_status": 200,
+      "query": "https://api.openalex.org/works?search=integration+deficit+dimensional+not+molecular+number+of+features+per+omics+layer&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype",
+      "count": 3529,
+      "records": [
+        {
+          "id": "https://openalex.org/W4362596377",
+          "doi": "https://doi.org/10.1093/braincomms/fcad110",
+          "title": "Multi-omic integration via similarity network fusion to detect molecular subtypes of ageing",
+          "year": 2023,
+          "cited_by_count": 37,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W7204259472",
+          "doi": "https://doi.org/10.70401/exo.2026.0019",
+          "title": "Single-cell and spatial multi-omics for mapping the brain across molecular layers",
+          "year": 2026,
+          "cited_by_count": 0,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4318022900",
+          "doi": "https://doi.org/10.1016/j.euroneuro.2023.01.001",
+          "title": "Multi-omics data integration methods and their applications in psychiatric disorders",
+          "year": 2023,
+          "cited_by_count": 112,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W4385459199",
+          "doi": "https://doi.org/10.1002/mco2.315",
+          "title": "Applications of multi\u2010omics analysis in human diseases",
+          "year": 2023,
+          "cited_by_count": 715,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W4398133351",
+          "doi": "https://doi.org/10.1146/annurev-biodatasci-102523-103801",
+          "title": "Harnessing Artificial Intelligence in Multimodal Omics Data Integration: Paving the Path for the Next Frontier in Precision Medicine",
+          "year": 2024,
+          "cited_by_count": 189,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W4416344712",
+          "doi": "https://doi.org/10.1002/acn3.70249",
+          "title": "Multi\u2010Omics Integration for Advancing Glioma Precision Medicine",
+          "year": 2025,
+          "cited_by_count": 10,
+          "type": "review"
+        },
+        {
+          "id": "https://openalex.org/W3170986249",
+          "doi": "https://doi.org/10.1038/s41467-021-23774-w",
+          "title": "MOGONET integrates multi-omics data using graph convolutional networks allowing patient classification and biomarker identification",
+          "year": 2021,
+          "cited_by_count": 814,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4309670064",
+          "doi": "https://doi.org/10.1038/s41467-022-34422-2",
+          "title": "Multi-omics signatures of the human early life exposome",
+          "year": 2022,
+          "cited_by_count": 268,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W3165414213",
+          "doi": "https://doi.org/10.1093/nar/gkab405",
+          "title": "Mergeomics 2.0: a web server for multi-omics data integration to elucidate disease networks and predict therapeutics",
+          "year": 2021,
+          "cited_by_count": 108,
+          "type": "article"
+        },
+        {
+          "id": "https://openalex.org/W4414746479",
+          "doi": "https://doi.org/10.3390/biom15101401",
+          "title": "Statistical Methods for Multi-Omics Analysis in Neurodevelopmental Disorders: From High Dimensionality to Mechanistic Insight",
+          "year": 2025,
+          "cited_by_count": 15,
+          "type": "review"
+        }
+      ]
+    }
+  },
+  "post_2018_candidates_per_query": {
+    "A1_concatenation_deficit": [
+      {
+        "id": "https://openalex.org/W4385459199",
+        "doi": "https://doi.org/10.1002/mco2.315",
+        "title": "Applications of multi\u2010omics analysis in human diseases",
+        "year": 2023,
+        "cited_by_count": 715,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W7128017328",
+        "doi": "https://doi.org/10.1002/cam4.71578",
+        "title": "Digital Biomarkers for Precision Early Detection of Lung Cancer: Integrating AI \u2010Driven Multi\u2010Omics Into Clinical Pathways",
+        "year": 2026,
+        "cited_by_count": 20,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W4385597357",
+        "doi": "https://doi.org/10.1016/j.bbi.2023.07.022",
+        "title": "Multi-omics approaches in psychoneuroimmunology and health research: Conceptual considerations and methodological recommendations",
+        "year": 2023,
+        "cited_by_count": 32,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7139997747",
+        "doi": "https://doi.org/10.1186/s40364-026-00914-2",
+        "title": "Multi-omics biomarkers in female fertility: from oocyte quality to endometrial receptivity and clinical translation",
+        "year": 2026,
+        "cited_by_count": 10,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W7140312285",
+        "doi": "https://doi.org/10.1002/mco2.70644",
+        "title": "Multiomics Research Strategies in Cancer: A Growing and Innovative Field",
+        "year": 2026,
+        "cited_by_count": 2,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W2810986024",
+        "doi": "https://doi.org/10.1016/j.inffus.2018.09.012",
+        "title": "Machine learning for integrating data in biology and medicine: Principles, practice, and opportunities",
+        "year": 2018,
+        "cited_by_count": 789,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7204119887",
+        "doi": "https://doi.org/10.3389/fdgth.2026.1872286",
+        "title": "Multimodal artificial intelligence and machine learning in oncology: from data integration to precision cancer care",
+        "year": 2026,
+        "cited_by_count": 1,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W4411731017",
+        "doi": "https://doi.org/10.3389/978-2-8325-6281-9",
+        "title": "Experimental Biology and Medicine Volume 250 Issue 3",
+        "year": 2025,
+        "cited_by_count": 0,
+        "type": "book"
+      },
+      {
+        "id": "https://openalex.org/W7170151143",
+        "doi": "https://doi.org/10.3390/environments13080416",
+        "title": "The Environmental Contribution to Health and Disease: Analytical Tools for Monitoring and Diagnosis",
+        "year": 2026,
+        "cited_by_count": 1,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7220695702",
+        "doi": "https://doi.org/10.21203/rs.3.rs-10772215/v1",
+        "title": "KANG2P enables interpretable genotype-to-phenotype prediction through genetically anchored molecular-state learning",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "preprint"
+      }
+    ],
+    "A2_per_layer_feature_budget": [
+      {
+        "id": "https://openalex.org/W7118186456",
+        "doi": "https://doi.org/10.3390/min16010056",
+        "title": "From Omics to Applications: How Bioinformatics and Multi-Omics Approaches Are Revolutionizing Metal Bioleaching",
+        "year": 2026,
+        "cited_by_count": 16,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7125135807",
+        "doi": "https://doi.org/10.21203/rs.3.rs-8390237/v1",
+        "title": "A Reproducible and Unified Benchmark of Deep Learning Feature Selection Across Simulations and Multi-Omics datasets",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7222762953",
+        "doi": "https://doi.org/10.3390/cancers18203353",
+        "title": "A Leakage-Controlled Benchmark of Metaheuristic Multi-Omics Feature Selection for Reconstructing TCGA Molecular Subtypes in Endometrial Cancer",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7118836763",
+        "doi": "https://doi.org/10.48550/arxiv.2601.00050",
+        "title": "What makes vertical federated learning work with thirteen samples? A controlled benchmark on coral thermal-stress multi-omics",
+        "year": 2026,
+        "cited_by_count": 1,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7234928111",
+        "doi": "https://doi.org/10.64898/2026.11.14.766684",
+        "title": "GatorAnchor: Cross-Modal Uncertainty\u2013Aware Learning of Reliable Cell Neighborhoods in Single-Cell Multi-Omics",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7169210368",
+        "doi": "https://doi.org/10.1186/s42400-026-00628-w",
+        "title": "Cross-layer contagion of prompt injections in multi-agent swarms: a multiplex microscopic markov chain approach",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7223367660",
+        "doi": "https://doi.org/10.3389/fcell.2026.1943227",
+        "title": "Defining glioma ecosystem states with AI-driven single-cell and spatial multi-omics: immune-niche reprogramming and therapeutic vulnerabilities",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W2943591428",
+        "doi": null,
+        "title": "Statistical learning for prediction of Type 1 Diabetes using clinical risk factors and omics data",
+        "year": 2018,
+        "cited_by_count": 0,
+        "type": "dissertation"
+      },
+      {
+        "id": "https://openalex.org/W7223990764",
+        "doi": "https://doi.org/10.3390/ijms27219519",
+        "title": "Towards Integrative and Multi-Scale Imaging with Recent Advances in Cryo-Electron Tomography",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W7217562510",
+        "doi": null,
+        "title": "A Multi-Layer Graph Attention Network for Tail Risk Spillover Path Identification Across U.S. Equity, Credit, and FX Markets",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      }
+    ],
+    "A3_allocation_rule_span": [
+      {
+        "id": "https://openalex.org/W7125135807",
+        "doi": "https://doi.org/10.21203/rs.3.rs-8390237/v1",
+        "title": "A Reproducible and Unified Benchmark of Deep Learning Feature Selection Across Simulations and Multi-Omics datasets",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7222762953",
+        "doi": "https://doi.org/10.3390/cancers18203353",
+        "title": "A Leakage-Controlled Benchmark of Metaheuristic Multi-Omics Feature Selection for Reconstructing TCGA Molecular Subtypes in Endometrial Cancer",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7226034716",
+        "doi": "https://doi.org/10.48550/arxiv.2611.15329",
+        "title": "TabOmics: A Small, Open Tabular Foundation Model for Wide Omics Data",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7234928111",
+        "doi": "https://doi.org/10.64898/2026.11.14.766684",
+        "title": "GatorAnchor: Cross-Modal Uncertainty\u2013Aware Learning of Reliable Cell Neighborhoods in Single-Cell Multi-Omics",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7204730600",
+        "doi": "https://doi.org/10.62311/nesx/rb4jy-978-81-689653-5-5",
+        "title": "Title:Quantum-Geometric Intelligence for Spatial Multi-Omics, CRISPR-Screen Learning, Causal Genomics and Graph Pangenomics",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "reference-entry"
+      },
+      {
+        "id": "https://openalex.org/W7203766308",
+        "doi": "https://doi.org/10.62311/nesx/rb3jy-978-81-689340-7-8",
+        "title": "Photonic Quantum Topological Multi-Omics for Precision Oncology: Persistent Homology, Spatial Proteomics, and Cancer Evolution",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "reference-entry"
+      },
+      {
+        "id": "https://openalex.org/W4321613710",
+        "doi": "https://doi.org/10.32469/10355/94245",
+        "title": "Trusted resource allocation in volunteer edge-cloud computing for scientific applications",
+        "year": 2022,
+        "cited_by_count": 1,
+        "type": "dissertation"
+      },
+      {
+        "id": "https://openalex.org/W3095387995",
+        "doi": "https://doi.org/10.5287/ora-4reqrrj94",
+        "title": "Constraint-based modelling of metabolic networks incorporating resource allocation",
+        "year": 2020,
+        "cited_by_count": 0,
+        "type": "dissertation"
+      },
+      {
+        "id": "https://openalex.org/W7136066250",
+        "doi": "https://doi.org/10.62311/nesx/rb-978-81-999318-1-7",
+        "title": "Quantum-Causal Learning Allocation System: Timetabling and Support Interventions to Reduce Achievement Gaps Under Context Drift",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "reference-entry"
+      },
+      {
+        "id": "https://openalex.org/W7134169156",
+        "doi": "https://doi.org/10.62311/nesx/rb-978-81-998923-5-4",
+        "title": "AI-Driven Decision Intelligence for Demand Forecasting and Resource Allocation in Employment and Business Support Services",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "reference-entry"
+      }
+    ],
+    "A4_oracle_bound_on_allocation": [
+      {
+        "id": "https://openalex.org/W7160931912",
+        "doi": "https://doi.org/10.48550/arxiv.2605.08146",
+        "title": "VT-Bench: A Unified Benchmark for Visual-Tabular Multi-Modal Learning",
+        "year": 2026,
+        "cited_by_count": 7,
+        "type": "conference-paper"
+      },
+      {
+        "id": "https://openalex.org/W7112002066",
+        "doi": null,
+        "title": "Multi-modal integration reveals the joint role of electrocardiogram, imaging and genetics in cardiovascular risk",
+        "year": 2025,
+        "cited_by_count": 0,
+        "type": "conference-paper"
+      },
+      {
+        "id": "https://openalex.org/W7238680031",
+        "doi": null,
+        "title": "Achieving Structurally Robust Gromov Wasserstein Distance via Adaptive Dual-Mask",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "conference-paper"
+      },
+      {
+        "id": "https://openalex.org/W7221749232",
+        "doi": "https://doi.org/10.63125/7w76dg74",
+        "title": "6G-Enabled Multi-Agent Deep Reinforcement Learning for Intelligent Vehicle-to-Grid Energy Optimization and Renewable Integration in Smart Grids: A Data-Driven Analytics Framework and Simulation Study",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7130819561",
+        "doi": "https://doi.org/10.1007/s10462-026-11522-9",
+        "title": "From classical machine learning to emerging foundation models: review on multimodal data integration for cancer research",
+        "year": 2026,
+        "cited_by_count": 33,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7221824039",
+        "doi": "https://doi.org/10.48550/arxiv.2610.14853",
+        "title": "Disentangling Marginal Capacity from Geometry in Optimal-Transport Label Transfer",
+        "year": 2026,
+        "cited_by_count": 1,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7203489381",
+        "doi": "https://doi.org/10.64898/2026.08.08.743679",
+        "title": "scFair: Geometry-Aware Gene Budgets and Same-Rank Extension for Highly Variable Gene Selection",
+        "year": 2026,
+        "cited_by_count": 1,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7172273358",
+        "doi": "https://doi.org/10.48550/arxiv.2607.29147",
+        "title": "Local spectral clustering for heterogeneous clustering structures",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "preprint"
+      }
+    ],
+    "A5_budget_convention_as_reported_variable": [
+      {
+        "id": "https://openalex.org/W7125135807",
+        "doi": "https://doi.org/10.21203/rs.3.rs-8390237/v1",
+        "title": "A Reproducible and Unified Benchmark of Deep Learning Feature Selection Across Simulations and Multi-Omics datasets",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7222762953",
+        "doi": "https://doi.org/10.3390/cancers18203353",
+        "title": "A Leakage-Controlled Benchmark of Metaheuristic Multi-Omics Feature Selection for Reconstructing TCGA Molecular Subtypes in Endometrial Cancer",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7118836763",
+        "doi": "https://doi.org/10.48550/arxiv.2601.00050",
+        "title": "What makes vertical federated learning work with thirteen samples? A controlled benchmark on coral thermal-stress multi-omics",
+        "year": 2026,
+        "cited_by_count": 1,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7118186456",
+        "doi": "https://doi.org/10.3390/min16010056",
+        "title": "From Omics to Applications: How Bioinformatics and Multi-Omics Approaches Are Revolutionizing Metal Bioleaching",
+        "year": 2026,
+        "cited_by_count": 16,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7154992982",
+        "doi": "https://doi.org/10.7717/peerj.21083",
+        "title": "Multi-omics insights into mosquito insecticide resistance for integrated vector management",
+        "year": 2026,
+        "cited_by_count": 2,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W7160510791",
+        "doi": "https://doi.org/10.3389/fpls.2026.1777294",
+        "title": "Bridging scales: integrated multi-omics and deep phenotyping for climate resilience in crop plants",
+        "year": 2026,
+        "cited_by_count": 12,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W7224460615",
+        "doi": "https://doi.org/10.20517/jtgg.2026.26",
+        "title": "Advances in early human embryonic development and organogenesis from spatiotemporal multi-omics",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7203766308",
+        "doi": "https://doi.org/10.62311/nesx/rb3jy-978-81-689340-7-8",
+        "title": "Photonic Quantum Topological Multi-Omics for Precision Oncology: Persistent Homology, Spatial Proteomics, and Cancer Evolution",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "reference-entry"
+      },
+      {
+        "id": "https://openalex.org/W7172285805",
+        "doi": "https://doi.org/10.3389/fsysb.2026.1892418",
+        "title": "A generative AI multi-agent framework with integrated XAI governance for cancer diagnostics: from multi-omics interpretation to lifestyle risk stratification",
+        "year": 2026,
+        "cited_by_count": 2,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W7226034716",
+        "doi": "https://doi.org/10.48550/arxiv.2611.15329",
+        "title": "TabOmics: A Small, Open Tabular Foundation Model for Wide Omics Data",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "preprint"
+      }
+    ],
+    "A6_resampling_unit_effect": [
+      {
+        "id": "https://openalex.org/W4412785341",
+        "doi": "https://doi.org/10.1038/s41598-025-13337-0",
+        "title": "Interpretable graph Kolmogorov\u2013Arnold networks for multi-cancer classification and biomarker identification using multi-omics data",
+        "year": 2025,
+        "cited_by_count": 26,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W4409143584",
+        "doi": "https://doi.org/10.1093/bib/bbaf115",
+        "title": "DOMSCNet: a deep learning model for the classification of stomach cancer using multi-layer omics data",
+        "year": 2025,
+        "cited_by_count": 13,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7165532042",
+        "doi": "https://doi.org/10.64898/2026.06.17.732933",
+        "title": "Multivariate Random Forests for Cross-Modal Multi-Omics Integration",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "preprint"
+      },
+      {
+        "id": "https://openalex.org/W7139088531",
+        "doi": "https://doi.org/10.1371/journal.pone.0344754",
+        "title": "Effects of similarity networks in graph-based multi-omics classification",
+        "year": 2026,
+        "cited_by_count": 7,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7166671232",
+        "doi": "https://doi.org/10.3389/fonc.2026.1834128",
+        "title": "Artificial intelligence for triple-negative breast cancer from imaging to multi-omics",
+        "year": 2026,
+        "cited_by_count": 7,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W4412757004",
+        "doi": "https://doi.org/10.3390/ijms26157358",
+        "title": "Self-Normalizing Multi-Omics Neural Network for Pan-Cancer Prognostication",
+        "year": 2025,
+        "cited_by_count": 19,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W4416769987",
+        "doi": "https://doi.org/10.1186/s40364-025-00874-z",
+        "title": "From multi-omics to deep learning: advances in cfDNA-based liquid biopsy for multi-cancer screening",
+        "year": 2025,
+        "cited_by_count": 27,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W4411728429",
+        "doi": "https://doi.org/10.1371/journal.pone.0326154",
+        "title": "3Mont: A multi-omics integrative tool for breast cancer subtype stratification",
+        "year": 2025,
+        "cited_by_count": 3,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7213348755",
+        "doi": "https://doi.org/10.1186/s13059-026-04284-8",
+        "title": "Decoding the cancer microbiome: multi-omics, AI, and translational opportunities",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W4410716617",
+        "doi": "https://doi.org/10.1093/bioinformatics/btag253",
+        "title": "PEARL: integrative multi-omics classification and omics feature discovery via deep graph learning",
+        "year": 2026,
+        "cited_by_count": 2,
+        "type": "article"
+      }
+    ],
+    "A7_label_free_filter_position": [
+      {
+        "id": "https://openalex.org/W7222762953",
+        "doi": "https://doi.org/10.3390/cancers18203353",
+        "title": "A Leakage-Controlled Benchmark of Metaheuristic Multi-Omics Feature Selection for Reconstructing TCGA Molecular Subtypes in Endometrial Cancer",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7203639219",
+        "doi": "https://doi.org/10.3390/ijms27167350",
+        "title": "Smoking-Stratified Signal Decomposition and Feature Selection for Never-Smoker Cancer Classification in a Combined Lung\u2013Breast Metabolomics Cohort",
+        "year": 2026,
+        "cited_by_count": 1,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W4321851617",
+        "doi": "https://doi.org/10.1038/s41598-023-30309-4",
+        "title": "Radiogenomic classification for MGMT promoter methylation status using multi-omics fused feature space for least invasive diagnosis through mpMRI scans",
+        "year": 2023,
+        "cited_by_count": 109,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W4206055961",
+        "doi": "https://doi.org/10.1093/nar/gkac010",
+        "title": "AggMapNet: enhanced and explainable low-sample omics deep learning with feature-aggregated multi-channel networks",
+        "year": 2022,
+        "cited_by_count": 34,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7221747845",
+        "doi": "https://doi.org/10.36922/aih026330112",
+        "title": "Cooperative metaheuristic feature selection and out-of-fold weighted ensemble learning for chronic kidney disease prediction from a reduced attribute panel",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W4416442660",
+        "doi": "https://doi.org/10.1007/s10238-025-01965-9",
+        "title": "AI-driven multi-omics integration in precision oncology: bridging the data deluge to clinical decisions",
+        "year": 2025,
+        "cited_by_count": 207,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W4386498759",
+        "doi": "https://doi.org/10.1038/s41587-023-01934-1",
+        "title": "Multi-omics data integration using ratio-based quantitative profiling with Quartet reference materials",
+        "year": 2023,
+        "cited_by_count": 176,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W4416933665",
+        "doi": "https://doi.org/10.1002/advs.202514130",
+        "title": "Population\u2010Based Multi\u2010Omics and Cohort Study Identifying Predictive Biomarkers and Therapeutic Targets for Psoriatic Disease",
+        "year": 2025,
+        "cited_by_count": 1,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7151059689",
+        "doi": "https://doi.org/10.70675/a93699aczd4b9z4ff5za250za1b243929884",
+        "title": "High Dimensional Graph Theoretical Approaches for Various Omics Data",
+        "year": 2021,
+        "cited_by_count": 3,
+        "type": "dissertation"
+      },
+      {
+        "id": "https://openalex.org/W4385405823",
+        "doi": "https://doi.org/10.1093/bfgp/elad031",
+        "title": "Omics-based deep learning approaches for lung cancer decision-making and therapeutics development",
+        "year": 2023,
+        "cited_by_count": 78,
+        "type": "review"
+      }
+    ],
+    "HEADLINE_dimensional_not_molecular": [
+      {
+        "id": "https://openalex.org/W4362596377",
+        "doi": "https://doi.org/10.1093/braincomms/fcad110",
+        "title": "Multi-omic integration via similarity network fusion to detect molecular subtypes of ageing",
+        "year": 2023,
+        "cited_by_count": 37,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W7204259472",
+        "doi": "https://doi.org/10.70401/exo.2026.0019",
+        "title": "Single-cell and spatial multi-omics for mapping the brain across molecular layers",
+        "year": 2026,
+        "cited_by_count": 0,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W4318022900",
+        "doi": "https://doi.org/10.1016/j.euroneuro.2023.01.001",
+        "title": "Multi-omics data integration methods and their applications in psychiatric disorders",
+        "year": 2023,
+        "cited_by_count": 112,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W4385459199",
+        "doi": "https://doi.org/10.1002/mco2.315",
+        "title": "Applications of multi\u2010omics analysis in human diseases",
+        "year": 2023,
+        "cited_by_count": 715,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W4398133351",
+        "doi": "https://doi.org/10.1146/annurev-biodatasci-102523-103801",
+        "title": "Harnessing Artificial Intelligence in Multimodal Omics Data Integration: Paving the Path for the Next Frontier in Precision Medicine",
+        "year": 2024,
+        "cited_by_count": 189,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W4416344712",
+        "doi": "https://doi.org/10.1002/acn3.70249",
+        "title": "Multi\u2010Omics Integration for Advancing Glioma Precision Medicine",
+        "year": 2025,
+        "cited_by_count": 10,
+        "type": "review"
+      },
+      {
+        "id": "https://openalex.org/W3170986249",
+        "doi": "https://doi.org/10.1038/s41467-021-23774-w",
+        "title": "MOGONET integrates multi-omics data using graph convolutional networks allowing patient classification and biomarker identification",
+        "year": 2021,
+        "cited_by_count": 814,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W4309670064",
+        "doi": "https://doi.org/10.1038/s41467-022-34422-2",
+        "title": "Multi-omics signatures of the human early life exposome",
+        "year": 2022,
+        "cited_by_count": 268,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W3165414213",
+        "doi": "https://doi.org/10.1093/nar/gkab405",
+        "title": "Mergeomics 2.0: a web server for multi-omics data integration to elucidate disease networks and predict therapeutics",
+        "year": 2021,
+        "cited_by_count": 108,
+        "type": "article"
+      },
+      {
+        "id": "https://openalex.org/W4414746479",
+        "doi": "https://doi.org/10.3390/biom15101401",
+        "title": "Statistical Methods for Multi-Omics Analysis in Neurodevelopmental Disorders: From High Dimensionality to Mechanistic Insight",
+        "year": 2025,
+        "cited_by_count": 15,
+        "type": "review"
+      }
+    ]
+  },
+  "this_stage_does_not_adjudicate": "whether a returned record occupies a claim's framing is a reading a person must do against the record itself. This stage records the candidates and the counts; the census verdict changes only if a reading of a candidate says so, and no such reading is encoded here",
+  "earlier_verdict_unchanged_by_this_stage": {
+    "states": {
+      "PUBLISHED": [],
+      "PARTIAL": [
+        "A1",
+        "A2",
+        "A3",
+        "A6",
+        "A7"
+      ],
+      "NO PRIOR ART FOUND": [
+        "A4",
+        "A5"
+      ]
+    },
+    "why_unchanged_here": "no adjudication is performed in this stage"
+  },
+  "what_this_stage_does_NOT_establish": [
+    "that no prior art exists; a census bounded by its routes reports what its routes reached",
+    "that the three subscriber indexes contain nothing; they were not searched and are recorded as not searched",
+    "that OpenAlex covers what they cover; it is a different index with its own coverage and its own gaps"
+  ]
+}

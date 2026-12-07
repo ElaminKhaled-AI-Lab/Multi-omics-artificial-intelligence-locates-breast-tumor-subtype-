@@ -1,0 +1,37 @@
+{
+ "artifact": "Gate D3 override record",
+ "generated": "2026-11-21T23:30:29",
+ "authority": "principal investigator, instruction 'both', 2026-11-21; ratified pre-registration record 7 ruling 1",
+ "gate": "D3",
+ "pre_registered_criterion": {
+  "min_usable_genes": 10,
+  "fixed_by": "pre-registration record 6, before the data were examined"
+ },
+ "observed": {
+  "usable_genes": 8,
+  "set": [
+   "EIF2S1",
+   "ALDOA",
+   "GATA1",
+   "RPS15",
+   "RPS14",
+   "SEC61A1",
+   "HSPA5",
+   "HSPA9"
+  ]
+ },
+ "verdict_unchanged": "FAIL",
+ "verdict_is_not_reopened_by": [
+  "the CAD/COX11 estimator diagnosis (results/05_perturbseq_axis/CAD_COX11_DIAGNOSIS.md)",
+  "any pseudobulk sensitivity analysis, which is reported separately and is never a gate outcome"
+ ],
+ "override_grants": "downstream use of the 8-gene set as the independence check for Gate X-prime, and nothing else",
+ "override_does_not_grant": [
+  "describing Gate D3 as passed, satisfied or met, in any manuscript, abstract, slide or grant",
+  "use of the 8 genes as an S* training set",
+  "any reduction in the priority of gap G8"
+ ],
+ "limitation_carried_forward": "D3 failed its pre-registered bar by two genes; the 8 genes are pan-essential and measured in one leukaemia line (K562), which M9 recorded as a weak independence check",
+ "rationale": "A gate records what the evidence was when the test was run. Altering the recorded number destroys that record; a documented, auditable exception does not, because the original verdict remains on disk to audit against.",
+ "dissent_recorded": "M9 (translational design): 8 pan-essential genes in one leukaemia line should not be allowed to substitute for G8. Accepted; G8 stays on the critical path."
+}

@@ -1,0 +1,115 @@
+{
+ "generated": "2026-11-22T00:38:45",
+ "criteria_fixed_by": "pre-registration record 11 ruling 2, before any matrix was read",
+ "gates": {
+  "xc1_n_resamples": 200,
+  "xc1_stable_if_agreement_at_least": 0.95,
+  "xc1_fail_stable_share_below": 0.8,
+  "xc2_fail_agreement_below": 0.8,
+  "xc3_fail_signflip_above": 0.2,
+  "xc4_core_essential_must_be_below": -0.5,
+  "xc4_non_essential_must_be_within": 0.2,
+  "not_expressed_log2tpm1_max": 0.1,
+  "not_expressed_min_genes_per_line": 500,
+  "delta_equivalence": 0.25,
+  "alpha_one_sided": 0.05,
+  "entry_dep_threshold": -0.5,
+  "entry_min_share_dep_lines": 0.3,
+  "seed": 20261122
+ },
+ "gate_X_R_status": "FAIL stands (results/11_gate_x_restricted/GATE_X_R.md). Its calibration-stability criterion is ill-posed and its interpretation withdrawn; the raw contrast has no unit. The 31 % SIGN result is unaffected - a sign needs no unit.",
+ "gate_X_status": "FAIL on paralogue buffering (results/10_gate_x/GATE_X.md), untouched by anything here. S* remains forbidden whatever this gate returns.",
+ "entry_set": "held fixed at Gate X's 2,460 genes with their dependency-line masks, so only the calibration varies",
+ "not_expressed_anchor": {
+  "rule": "genes with log2(TPM+1) <= 0.1 in that line; a gene that is not transcribed cannot be a dependency in that line",
+  "median_genes_per_line": 4246,
+  "lines_with_enough": 541,
+  "lines_usable_after_separation": 541,
+  "why_independent": "derived from expression, not from anyone's curated essential-gene list, so agreement with the Hart anchor is not agreement between two versions of the same opinion"
+ },
+ "XC_4": {
+  "criterion": "under each scheme the Hart core-essential median must sit below -0.5 and the non-essential median within +/-0.2 of zero",
+  "hart_scheme": {
+   "scheme": "Hart CEGv2 / NEGv1",
+   "medians": {
+    "crispr": {
+     "core_essential_median": -1.0,
+     "non_essential_median": 0.0
+    },
+    "demeter2": {
+     "core_essential_median": -1.0,
+     "non_essential_median": 0.0
+    }
+   },
+   "verdict": "PASS"
+  },
+  "not_expressed_scheme": {
+   "scheme": "not-expressed zero / Hart CEGv2 minus-one",
+   "medians": {
+    "crispr": {
+     "core_essential_median": -1.0,
+     "non_essential_median": 0.0008
+    },
+    "demeter2": {
+     "core_essential_median": -1.0,
+     "non_essential_median": 0.0178
+    }
+   },
+   "verdict": "PASS"
+  },
+  "verdict": "PASS"
+ },
+ "XC_1": {
+  "criterion": "share of genes whose class membership is unchanged in >= 95% of 200 anchor-set resamples must be >= 0.8",
+  "n_resamples": 200,
+  "stable_share": 0.9272,
+  "median_agreement": 1.0,
+  "equivalent_genes_stable": 320,
+  "equivalent_genes_total": 400,
+  "verdict": "PASS"
+ },
+ "XC_2": {
+  "criterion": "class-membership agreement between the Hart-anchored and the not-expressed-anchored calibration >= 0.8",
+  "n": 2460,
+  "agreement": 0.9963,
+  "spearman_of_contrasts": 0.9998,
+  "equivalent_hart": 400,
+  "equivalent_not_expressed": 393,
+  "verdict": "PASS"
+ },
+ "XC_3": {
+  "criterion": "sign-flip share between the two ANCHORINGS <= 0.2",
+  "sign_flip_share": 0.0057,
+  "for_reference_anchored_vs_unanchored": 0.3106,
+  "reading": "this is the comparison the 31 % figure could not make: that one compared anchored against UNANCHORED, which is a comparison against a unitless quantity. This compares one anchoring against another.",
+  "verdict": "PASS"
+ },
+ "paralogue_free_subset": {
+  "n": 906,
+  "XC_1_stable_share": 0.9205,
+  "XC_2_agreement": 0.9978,
+  "XC_3_sign_flip_share": 0.0055
+ },
+ "gate_X_C": {
+  "sub_verdicts": {
+   "XC_1": "PASS",
+   "XC_2": "PASS",
+   "XC_3": "PASS",
+   "XC_4": "PASS"
+  },
+  "verdict": "PASS",
+  "permitted_claim_on_pass": "the classification is stable to legitimate variation in the calibration - stated alongside Gate X's FAIL on paralogue buffering, which this does not touch",
+  "not_permitted": [
+   "S* in any form (session 11 ruling 3)",
+   "any claim that Gate X or Gate X-R passed",
+   "any validity claim: the measured-truth comparison is null at every n"
+  ]
+ },
+ "AMENDMENT_1_XC4_is_VOID_and_XC2_reinterpreted": {
+  "type": "additive; the numbers stand, two of the four criteria do not",
+  "XC_4_is_VOID": "XC-4 checked that a map DEFINED by setting two medians to -1 and 0 does put them at -1 and 0. Its reported medians deviate from (-1, 0) by exactly 0.00e+00 because the map is defined by them, and 200 of 200 size-matched RANDOM gene sets pass it (stage 14). It could not fail and contributes no verdict.",
+  "XC_2_interpretation_withdrawn": "the three-state output is symmetric about zero, so negating every contrast leaves every class membership unchanged: the role-swap control scored class agreement 1.0000 with sign flips 1.0000. Agreement alone cannot detect a reversed answer and must always be paired with a sign comparison (refusal 22).",
+  "what_survives": "XC-1 and XC-3 only. Their successor, Gate X-C2 (results/15_gate_xc2_xp/), PASSES with a demonstrated power control: 0 of 200 random anchor sets pass its held-out criterion, against 200 of 200 for XC-4.",
+  "ruled_by": "pre-registration records 13 and 20, ruling 6"
+ }
+}

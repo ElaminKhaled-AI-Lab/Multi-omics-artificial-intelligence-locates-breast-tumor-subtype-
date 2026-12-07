@@ -1,0 +1,28 @@
+{
+  "generated": "2026-11-22T00:29:10",
+  "what_this_isolates": "the same genes, the same lines: raw contrast against Hart-calibrated contrast. Nothing else differs.",
+  "n_genes": 2460,
+  "anchor_separation": {
+    "crispr_median": 1.3799,
+    "demeter2_median": 0.5146,
+    "ratio": 2.6817,
+    "meaning": "DEMETER2's dynamic range between the two external anchors is this many times SMALLER than CRISPR's, so calibration expands RNAi scores by that factor. This is the platform offset, measured against an external ruler."
+  },
+  "raw_contrast": {
+    "median": -0.3392,
+    "mean": -0.3362,
+    "share_negative": 0.6207
+  },
+  "calibrated_contrast": {
+    "median": 0.4646,
+    "mean": 0.2979,
+    "share_negative": 0.3102
+  },
+  "sign_agreement": {
+    "same_sign_share": 0.6894,
+    "spearman": 0.8469,
+    "n_flipped_negative_to_positive": 764,
+    "n_flipped_positive_to_negative": 0
+  },
+  "reading": "stated plainly: the rank order is largely preserved but the SIGN of the two-point contrast is not robust to an externally anchored rescaling, and the sign is exactly what the threshold-requiring / dosage-sensitive reading depends on."
+}

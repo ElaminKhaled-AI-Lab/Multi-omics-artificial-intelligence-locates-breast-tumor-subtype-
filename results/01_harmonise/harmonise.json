@@ -1,0 +1,199 @@
+{
+  "generated": "2026-11-21T21:23:44",
+  "seeds": {
+    "primary": 20261121,
+    "secondary": 20261122
+  },
+  "layer_patients": {
+    "expression": 1095,
+    "methylation": 782,
+    "cnv": 1060,
+    "mutation": 969,
+    "mirna": 1078,
+    "protein_rppa": 881
+  },
+  "join_cascade": [
+    {
+      "after": "expression",
+      "n": 1095,
+      "lost": 0
+    },
+    {
+      "after": "methylation",
+      "n": 780,
+      "lost": 315
+    },
+    {
+      "after": "cnv",
+      "n": 754,
+      "lost": 26
+    },
+    {
+      "after": "mutation",
+      "n": 656,
+      "lost": 98
+    },
+    {
+      "after": "mirna",
+      "n": 648,
+      "lost": 8
+    },
+    {
+      "after": "protein_rppa",
+      "n": 528,
+      "lost": 120
+    }
+  ],
+  "cohort_n": 528,
+  "cohort_digest": "ffd84946402c80ad",
+  "batch": {
+    "proxy": "tissue source site (TCGA barcode field 2)",
+    "note": "Plate and portion are NOT recoverable: the Xena matrices are collapsed to sample level, and Project 1's matrices to patient level. TSS is therefore the only batch proxy available, and it is a weaker one than plate.",
+    "n_sites": 35,
+    "site_sizes": {
+      "BH": 77,
+      "D8": 63,
+      "AR": 54,
+      "E9": 53,
+      "A2": 47,
+      "EW": 28,
+      "E2": 27,
+      "C8": 24,
+      "AC": 17,
+      "AO": 16,
+      "A7": 15,
+      "GM": 15,
+      "OL": 15,
+      "LL": 14,
+      "B6": 12,
+      "S3": 8,
+      "AN": 6,
+      "A1": 5,
+      "AQ": 5,
+      "LD": 4,
+      "PE": 3,
+      "PL": 3,
+      "3C": 2,
+      "A8": 2,
+      "HN": 2,
+      "Z7": 2,
+      "4H": 1,
+      "5L": 1,
+      "5T": 1,
+      "GI": 1,
+      "UL": 1,
+      "UU": 1,
+      "W8": 1,
+      "WT": 1,
+      "XX": 1
+    },
+    "singleton_sites": [
+      "4H",
+      "5L",
+      "5T",
+      "GI",
+      "UL",
+      "UU",
+      "W8",
+      "WT",
+      "XX"
+    ]
+  },
+  "purity": {
+    "source": "ABSOLUTE consensus (TCGA_mastercalls.abs_tables_JSedit.fixed.txt), read-only from Project 1's reference directory",
+    "patients_with_call": 504,
+    "patients_without_call": 24
+  },
+  "pam50": {
+    "distribution": {
+      "BRCA_Her2": 34,
+      "BRCA_LumA": 262,
+      "NO_CALL": 19,
+      "BRCA_LumB": 107,
+      "BRCA_Basal": 86,
+      "BRCA_Normal": 20
+    },
+    "provenance": "UNVERIFIED - gap G5"
+  },
+  "splits": {
+    "primary": {
+      "design": "grouped by tissue source site, whole sites held out",
+      "folds": 5,
+      "patients_per_fold": {
+        "1": 106,
+        "2": 106,
+        "4": 105,
+        "3": 105,
+        "0": 106
+      },
+      "sites_per_fold": {
+        "0": 6,
+        "1": 8,
+        "2": 8,
+        "3": 7,
+        "4": 6
+      }
+    },
+    "secondary": {
+      "design": "stratified random by PAM50; a diagnostic, NOT a validation",
+      "folds": 5,
+      "seed": 20261122,
+      "patients_per_fold": {
+        "0": 108,
+        "1": 107,
+        "2": 105,
+        "3": 105,
+        "4": 103
+      }
+    }
+  },
+  "new_layers": {
+    "mirna": {
+      "features": 1881,
+      "patients": 528,
+      "aliquots_used": 533,
+      "patients_with_multiple_aliquots": 5,
+      "patients_absent_from_this_layer": 0,
+      "overall_missing_fraction": 0.0
+    },
+    "protein_rppa": {
+      "features": 487,
+      "patients": 528,
+      "aliquots_used": 528,
+      "patients_with_multiple_aliquots": 0,
+      "patients_absent_from_this_layer": 0,
+      "overall_missing_fraction": 0.06607009520253873,
+      "caveat": "487 antibodies. This is a reverse-phase protein array panel, not a proteome, and must never be described as proteomics."
+    }
+  },
+  "project1_index_map": {
+    "expression_tumor": {
+      "status": "ok",
+      "source_cols_file": "results/03_matrices/expression_tumor.cols.txt",
+      "source_n_cols": 657,
+      "cohort_patients_not_in_source": [],
+      "unmapped_fraction": 0.0
+    },
+    "methylation_tumor": {
+      "status": "ok",
+      "source_cols_file": "results/03_matrices/methylation_tumor.cols.txt",
+      "source_n_cols": 657,
+      "cohort_patients_not_in_source": [],
+      "unmapped_fraction": 0.0
+    },
+    "cnv_tumor_ploidy_log2": {
+      "status": "ok",
+      "source_cols_file": "results/03_matrices/cnv_tumor.cols.txt",
+      "source_n_cols": 657,
+      "cohort_patients_not_in_source": [],
+      "unmapped_fraction": 0.0
+    },
+    "mutation_tumor": {
+      "status": "ok",
+      "source_cols_file": "results/03_matrices/mutation_tumor.cols.txt",
+      "source_n_cols": 657,
+      "cohort_patients_not_in_source": [],
+      "unmapped_fraction": 0.0
+    }
+  }
+}

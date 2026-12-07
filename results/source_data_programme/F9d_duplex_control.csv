@@ -1,0 +1,2 @@
+duplex_id,gc_fraction,seed_complement_count_whole_transcriptome,seed_complement_10th_percentile_of_background,verified_zero_19mer_matches,verified_zero_16mer_matches,source_file,source
+ARM0-NTC-01,0.4211,10158,24319.0,True,True,results/43_duplex_arm0_a5/DUPLEX_ARM0.json,ours

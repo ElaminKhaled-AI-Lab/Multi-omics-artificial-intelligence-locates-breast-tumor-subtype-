@@ -1,0 +1,307 @@
+{
+  "chunk": 12,
+  "of": 13,
+  "n_jobs_in_chunk": 6,
+  "jobs": [
+    {
+      "draw": 2,
+      "budget": 3000
+    },
+    {
+      "draw": 6,
+      "budget": 500
+    },
+    {
+      "draw": 9,
+      "budget": 1000
+    },
+    {
+      "draw": 12,
+      "budget": 2000
+    },
+    {
+      "draw": 15,
+      "budget": 3000
+    },
+    {
+      "draw": 19,
+      "budget": 500
+    }
+  ],
+  "prereg_constants": {
+    "layers": [
+      "expression",
+      "cnv",
+      "mutation"
+    ],
+    "variance_prefilter_per_modality": 5000,
+    "total_budgets": [
+      500,
+      1000,
+      2000,
+      3000
+    ],
+    "arms": {
+      "T": "transcriptome alone at total budget b",
+      "P": "pooled selection over the three-layer concatenation, total b",
+      "E": "equal allocation, floor(b/3) per layer"
+    },
+    "n_draws_protocol_A": 20,
+    "protocol_A_seed_base": 20261201,
+    "n_folds": 5,
+    "estimator": "L2 multinomial logistic, C=0.1, lbfgs, max_iter=20000, tol=1e-6 (the configuration stage 32 used on the TCGA five-class endpoint, unchanged)",
+    "max_iter": 20000,
+    "noise_floor": 0.0162,
+    "blas_threads": "1"
+  },
+  "results": {
+    "draw_02|b_3000|T": {
+      "accuracy": 0.8098,
+      "macro_f1": 0.779,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ]
+    },
+    "draw_02|b_3000|P": {
+      "accuracy": 0.8172,
+      "macro_f1": 0.7861,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      "pooled_share_last_fold": {
+        "expression": 2223,
+        "cnv": 776,
+        "mutation": 1
+      }
+    },
+    "draw_02|b_3000|E": {
+      "accuracy": 0.8195,
+      "macro_f1": 0.7826,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        2173,
+        2173,
+        2173,
+        2173,
+        2173
+      ]
+    },
+    "draw_06|b_500|T": {
+      "accuracy": 0.8104,
+      "macro_f1": 0.7749,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ]
+    },
+    "draw_06|b_500|P": {
+      "accuracy": 0.8149,
+      "macro_f1": 0.7774,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "pooled_share_last_fold": {
+        "expression": 499,
+        "cnv": 0,
+        "mutation": 1
+      }
+    },
+    "draw_06|b_500|E": {
+      "accuracy": 0.8001,
+      "macro_f1": 0.7617,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        498,
+        498,
+        498,
+        498,
+        498
+      ]
+    },
+    "draw_09|b_1000|T": {
+      "accuracy": 0.8092,
+      "macro_f1": 0.7769,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    },
+    "draw_09|b_1000|P": {
+      "accuracy": 0.8098,
+      "macro_f1": 0.7777,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "pooled_share_last_fold": {
+        "expression": 994,
+        "cnv": 5,
+        "mutation": 1
+      }
+    },
+    "draw_09|b_1000|E": {
+      "accuracy": 0.7956,
+      "macro_f1": 0.7649,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        839,
+        839,
+        839,
+        839,
+        839
+      ]
+    },
+    "draw_12|b_2000|T": {
+      "accuracy": 0.8024,
+      "macro_f1": 0.77,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ]
+    },
+    "draw_12|b_2000|P": {
+      "accuracy": 0.8121,
+      "macro_f1": 0.7824,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "pooled_share_last_fold": {
+        "expression": 1734,
+        "cnv": 265,
+        "mutation": 1
+      }
+    },
+    "draw_12|b_2000|E": {
+      "accuracy": 0.8155,
+      "macro_f1": 0.7838,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        1505,
+        1505,
+        1505,
+        1505,
+        1505
+      ]
+    },
+    "draw_15|b_3000|T": {
+      "accuracy": 0.8013,
+      "macro_f1": 0.7749,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ]
+    },
+    "draw_15|b_3000|P": {
+      "accuracy": 0.8069,
+      "macro_f1": 0.7765,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      "pooled_share_last_fold": {
+        "expression": 2200,
+        "cnv": 799,
+        "mutation": 1
+      }
+    },
+    "draw_15|b_3000|E": {
+      "accuracy": 0.8126,
+      "macro_f1": 0.7825,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        2173,
+        2173,
+        2173,
+        2173,
+        2173
+      ]
+    },
+    "draw_19|b_500|T": {
+      "accuracy": 0.8166,
+      "macro_f1": 0.7844,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ]
+    },
+    "draw_19|b_500|P": {
+      "accuracy": 0.8178,
+      "macro_f1": 0.7859,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "pooled_share_last_fold": {
+        "expression": 499,
+        "cnv": 0,
+        "mutation": 1
+      }
+    },
+    "draw_19|b_500|E": {
+      "accuracy": 0.7944,
+      "macro_f1": 0.7597,
+      "n_scored": 1756,
+      "n_features_selected_per_fold": [
+        498,
+        498,
+        498,
+        498,
+        498
+      ]
+    }
+  },
+  "code_sha256_16": "fa062a661f8f07f3",
+  "generated_utc": "2026-12-01T02:30:43+00:00"
+}

@@ -1,0 +1,65 @@
+{
+ "generated": "2026-11-21T23:38:56",
+ "purpose": "post-verdict diagnostics on the Gate X-prime FAIL. Run after the verdict was written. The verdict is not reopened by anything here.",
+ "which_feature_drives_the_failure": {
+  "single_feature_out_of_sample_r2_chromosome_grouped": {
+   "crispr_sd_across_lines": 0.4755,
+   "n_lines_d2": 0.0071,
+   "n_paired_lines": 0.0067,
+   "d2_score_sd_mean": 0.0042,
+   "n_lines_crispr": 0.0001
+  },
+  "spearman_vs_contrast": {
+   "crispr_sd_across_lines": -0.7283,
+   "d2_score_sd_mean": 0.1397,
+   "n_paired_lines": 0.0296,
+   "n_lines_crispr": 0.0265,
+   "n_lines_d2": 0.0219
+  },
+  "finding": "one feature carries the whole failure: the across-line SD of CRISPR gene effect."
+ },
+ "contamination_of_that_feature": {
+  "spearman_crispr_sd_vs_crispr_mean": -0.7861,
+  "spearman_crispr_sd_vs_d2_mean": -0.1468,
+  "problem": "the pre-registration record admitted across-line SD as a precision quantity, but it is a DISPERSION statistic, and here it is 0.79-correlated with CRISPR effect magnitude - the very class of feature the pre-registration record excluded. So the X'-1 failure cannot be read as a clean demonstration of precision-driven circularity; effect magnitude leaked in through the feature definition.",
+  "what_may_be_claimed": "that the contrast is largely a function of CRISPR across-line dispersion. NOT that Lu et al.'s precision-circularity result is reproduced in cancer dependency data.",
+  "what_would_settle_it": "a strict standard-error feature set - per-gene standard error of the mean effect in each screen with effect magnitude residualised out - declared before it is run, as a NEW gate, never as a re-run of this one."
+ },
+ "platform_offset": {
+  "mean_crispr_gene_effect": -0.5629,
+  "mean_demeter2_score": -0.2492,
+  "median_contrast": -0.2438,
+  "equivalence_margin_delta": 0.25,
+  "problem": "the median contrast and the pre-declared margin are the same size. The three-state assignment therefore sits astride a global platform calibration offset.",
+  "threshold_requiring_count_as_recorded": 1796,
+  "threshold_requiring_after_subtracting_median_offset": 994,
+  "reduction": "44.7 %",
+  "gate_design_limitation": "X'-4 tested rank preservation (Spearman rho 0.822) and a location shift preserves ranks, so the criterion as written is blind to this. Stated as a limitation of the pre-registered criterion; the criterion is not rewritten after the fact."
+ },
+ "what_the_dosage_sensitive_class_actually_contains": {
+  "n": 1456,
+  "mean_dependency_at_or_below_-0.5_in_both_screens": 92,
+  "in_crispr_only": 23,
+  "in_rnai_only": 5,
+  "near_null_in_both": 1336,
+  "near_null_share": 0.918,
+  "class_medians": {
+   "dosage-sensitive": {
+    "crispr_mean": -0.186,
+    "d2_mean": -0.16
+   },
+   "threshold-requiring": {
+    "crispr_mean": -0.833,
+    "d2_mean": -0.143
+   },
+   "information-insufficient": {
+    "crispr_mean": -0.045,
+    "d2_mean": -0.248
+   }
+  },
+  "finding": "91.8 % of the dosage-sensitive class is non-essential in BOTH screens on average. Their contrast is near zero because both numbers are near zero. This is precise null-equivalence, not dosage sensitivity.",
+  "why_the_entry_rule_let_them_in": "entry required a dependency at or below -0.5 in either modality in at least 20 of 546 shared lines - 3.7 % of lines. A gene selectively essential in a handful of lines enters, and its MEAN across all 546 lines is then near zero.",
+  "why_X_prime_2_did_not_catch_it": "X'-2 measured interval WIDTH. These intervals are narrow. They are narrow around zero. Precision is not evidence."
+ },
+ "truth_set_note": "no accuracy may be computed against 8 pan-essential genes from one leukaemia line; see GATE_X_PRIME_VERDICT.json truth_set_check."
+}

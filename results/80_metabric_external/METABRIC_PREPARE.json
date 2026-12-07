@@ -1,0 +1,135 @@
+{
+  "stage": 80,
+  "title": "preparation of the external three-layer cohort (METABRIC)",
+  "generated_utc": "2026-12-01T02:16:27+00:00",
+  "code_file": "code/80_metabric_prepare.py",
+  "code_sha256_16": "4039e84a987cc6d0",
+  "prereg": {
+    "spec": "docs/STAGES_80_86_PREREG_2026-12-01.md",
+    "spec_sha256_16": "5c7d6e6a62685428",
+    "preregistration": "preregistration/record-34.md",
+    "written_before_this_stage_ran": true
+  },
+  "source": {
+    "directory": "/path/to/archive/raw/cbio_brca_metabric",
+    "treated_as": "read-only; every operation here is a read",
+    "files": {
+      "data_mrna_illumina_microarray.txt": {
+        "bytes": 689254846,
+        "sha256_16_of_first_64MiB": "df91096ae3ff1c29"
+      },
+      "data_cna.txt": {
+        "bytes": 106059806,
+        "sha256_16_of_first_64MiB": "f8e442f8c8278c73"
+      },
+      "data_mutations.txt": {
+        "bytes": 4023586,
+        "sha256_16_of_first_64MiB": "e8b9386b8f0a8f71"
+      },
+      "data_clinical_patient.txt": {
+        "bytes": 408387,
+        "sha256_16_of_first_64MiB": "2a6bbadc6e4b2b07"
+      }
+    },
+    "why_a_prefix_digest_for_the_large_files": "the expression matrix is 689 MB and the copy-number matrix 106 MB; a prefix digest identifies the file for provenance without a full read on every rerun, and the full digest of the two small files is the whole file"
+  },
+  "endpoint": {
+    "field": "CLAUDIN_SUBTYPE",
+    "classes_used": [
+      "Basal",
+      "Her2",
+      "LumA",
+      "LumB",
+      "Normal"
+    ],
+    "why_these_five": "the TCGA endpoint this is compared against carries exactly these five classes, so the two endpoints have the same cardinality",
+    "classes_excluded_and_counted": {
+      "claudin-low": 218,
+      "(empty)": 529,
+      "NC": 6
+    },
+    "class_counts_in_the_analysis_set": {
+      "Basal": 209,
+      "Her2": 224,
+      "LumA": 700,
+      "LumB": 475,
+      "Normal": 148
+    },
+    "the_label_is_itself_expression_derived": true,
+    "so_the_circularity_of_the_TCGA_endpoint_reproduces_here": true
+  },
+  "attrition": [
+    {
+      "step": "patients in the expression matrix",
+      "n": 1980
+    },
+    {
+      "step": "and in the copy-number matrix",
+      "n": 1980
+    },
+    {
+      "step": "and carrying a clinical record",
+      "n": 1980
+    },
+    {
+      "step": "and a subtype call inside the five TCGA classes",
+      "n": 1756
+    },
+    {
+      "step": "and sequenced for the mutation panel",
+      "n": 1756
+    }
+  ],
+  "analysis_set": {
+    "n": 1756,
+    "digest": "ffffe528d2e8812e",
+    "zero_TCGA_identifiers": true
+  },
+  "layers": {
+    "expression": {
+      "n_columns": 20384,
+      "duplicate_symbols_dropped": 219,
+      "assay": "Illumina HT-12 microarray, log2 intensity"
+    },
+    "cnv": {
+      "n_columns": 22542,
+      "duplicate_symbols_dropped": 2,
+      "assay": "Affymetrix SNP 6.0, discrete -2..2 gene-level call"
+    },
+    "mutation": {
+      "n_columns": 173,
+      "assay": "targeted panel, binary coding-event indicator",
+      "coding_consequences_counted": [
+        "Frame_Shift_Del",
+        "Frame_Shift_Ins",
+        "In_Frame_Del",
+        "In_Frame_Ins",
+        "Missense_Mutation",
+        "Nonsense_Mutation",
+        "Nonstop_Mutation",
+        "Splice_Region",
+        "Splice_Site",
+        "Translation_Start_Site"
+      ],
+      "non_coding_rows_dropped": 4089,
+      "n_samples_declared_sequenced": 2509
+    }
+  },
+  "non_finite_cells_after_join": {
+    "expression": 12,
+    "cnv": 2083,
+    "mutation": 0
+  },
+  "survival_fields_parsed_not_analysed_here": {
+    "os_events": 1044,
+    "rfs_events": 732,
+    "n_with_finite_os_months": 1756,
+    "n_with_finite_rfs_months": 1756
+  },
+  "what_this_stage_does_NOT_establish": [
+    "that a three-layer external cohort validates the six-layer result; pre-registration refusal 63 forbids that wording anywhere",
+    "that this platform is comparable to the TCGA layers: microarray intensity against RNA-seq gene level, a discrete copy-number call against a ploidy-adjusted log2 value, and a targeted panel against a 15,144-gene matrix",
+    "that the endpoint here is non-circular; CLAUDIN_SUBTYPE is expression-derived in the same way the TCGA label is",
+    "anything at all about accuracy; this stage fits no model"
+  ]
+}

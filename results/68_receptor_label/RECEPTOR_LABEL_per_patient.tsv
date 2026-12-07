@@ -1,0 +1,529 @@
+patient	pam50_subtype_selected	is_basal_like	er_status_by_ihc	pr_status_by_ihc	her2_status_by_ihc	her2_fish_status	her2_resolved	her2_route	receptor_label	percent_tumor_cells	percent_stromal_cells	percent_normal_cells	percent_lymphocyte_infiltration	percent_monocyte_infiltration	percent_neutrophil_infiltration	percent_necrosis	n_primary_slides
+TCGA-3C-AALI	BRCA_Her2	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	60.0000	35.0000	5.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-3C-AALK	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	60.0000	30.0000	5.0000	2.0000	0.0000	0.0000	5.0000	1
+TCGA-4H-AAAK	BRCA_LumA	0	Positive	Positive	Equivocal			unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	70.0000	20.0000	10.0000	5.0000	0.0000	0.0000	0.0000	1
+TCGA-5L-AAT1	BRCA_LumA	0	Positive	Positive	Equivocal			unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	60.0000	35.0000	0.0000	40.0000	20.0000	20.0000	5.0000	1
+TCGA-5T-A9QA	BRCA_LumB	0	Positive	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	75.0000	5.0000	20.0000	5.0000	0.0000	0.0000	0.0000	1
+TCGA-A1-A0SF	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	68.3333	27.6667	3.6667	3.0000	0.0000	0.0000	0.3333	3
+TCGA-A1-A0SH	BRCA_LumA	0	Negative	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	80.0000	18.5000	1.5000	2.0000	0.0000	0.0000	0.0000	2
+TCGA-A1-A0SJ	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	60.0000	36.5000	3.0000	2.0000	0.0000	0.0000	0.5000	2
+TCGA-A1-A0SK	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	85.0000	11.5000	0.0000	1.0000	0.0000	0.0000	3.5000	2
+TCGA-A1-A0SO	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	90.0000	8.5000	0.0000	1.0000	0.0000	0.0000	1.5000	2
+TCGA-A2-A0CR	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	40.0000	58.5000	1.5000	100.0000	0.0000	0.0000	0.0000	2
+TCGA-A2-A0CT	BRCA_LumA	0	Positive	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	64.0000	10.0000	25.0000	3.0000	0.0000	0.0000	1.0000	2
+TCGA-A2-A0EP	BRCA_LumA	0	Positive	Negative	Negative	Negative	Negative	ihc_negative	non-TNBC	33.0000	65.0000	1.0000	1.0000	0.0000	0.0000	1.0000	1
+TCGA-A2-A0EU	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	60.0000	37.0000	2.5000	8.5000	0.0000	0.0000	0.5000	2
+TCGA-A2-A0ST	BRCA_Basal	1	Negative	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	TNBC	70.0000	28.0000	0.0000	7.0000	0.0000	1.0000	2.0000	2
+TCGA-A2-A0SU	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	69.0000	27.5000	3.5000	1.5000	0.0000	0.0000	0.0000	2
+TCGA-A2-A0SV	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	84.0000	12.5000	0.5000	1.5000	0.0000	0.5000	3.0000	2
+TCGA-A2-A0SW	BRCA_LumB	0	Positive	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	85.0000	15.0000	0.0000	1.0000	0.0000	0.0000	0.0000	2
+TCGA-A2-A0SX	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	75.0000	22.0000	0.0000	12.5000	0.0000	0.5000	3.0000	2
+TCGA-A2-A0T0	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	75.0000	22.5000	0.0000	10.0000	5.0000	5.0000	2.5000	2
+TCGA-A2-A0T1	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	80.0000	15.0000	0.0000	30.0000	10.0000	15.0000	5.0000	2
+TCGA-A2-A0T2	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	82.5000	15.0000	0.0000	40.0000	10.0000	30.0000	2.5000	2
+TCGA-A2-A0T4	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	70.0000	27.5000	2.5000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-A2-A0T5	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	72.5000	27.5000	0.0000	30.0000	10.0000	25.0000	0.0000	2
+TCGA-A2-A0T6	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	77.5000	20.0000	0.0000	30.0000	10.0000	10.0000	2.5000	2
+TCGA-A2-A0T7	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	15.0000	0.0000	35.0000	10.0000	20.0000	5.0000	2
+TCGA-A2-A0YC	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	80.0000	20.0000	0.0000	2.0000	0.5000	0.0000	0.0000	2
+TCGA-A2-A0YD	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	90.0000	7.5000	1.5000	1.5000	0.0000	0.0000	1.0000	2
+TCGA-A2-A0YF	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	77.5000	20.0000	0.0000	1.5000	0.0000	0.0000	2.5000	2
+TCGA-A2-A0YG	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	80.0000	20.0000	0.0000	2.0000	1.0000	0.5000	0.0000	2
+TCGA-A2-A0YH	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	25.0000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-A2-A0YI	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	64.0000	15.0000	20.0000	8.5000	0.0000	0.0000	1.0000	2
+TCGA-A2-A0YK	BRCA_Normal	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	77.5000	10.0000	12.5000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-A2-A0YL	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	67.5000	22.5000	10.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-A2-A0YM	BRCA_Basal	1	Negative	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	TNBC	62.5000	37.5000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-A2-A0YT	BRCA_LumB	0	Positive	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	97.5000	2.5000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-A2-A1FV	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A1FW	BRCA_LumB	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	60.0000	30.0000	10.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A1FX	BRCA_LumB	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A1FZ	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	55.0000	45.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A1G0	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A1G1	BRCA_Basal	1	Negative	Negative	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	70.0000	20.0000	0.0000	0.0000	0.0000	0.0000	10.0000	1
+TCGA-A2-A1G4	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A1G6	BRCA_Normal	0	Negative	Negative	Negative		Negative	ihc_negative	TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A259	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	65.0000	34.0000	1.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A25A	BRCA_Normal	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	70.0000	28.0000	2.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A25B	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	75.0000	25.0000	0.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A25C	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	30.0000	0.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A25D	BRCA_LumA	0	Positive	Negative	Negative	Negative	Negative	ihc_negative	non-TNBC	55.0000	41.0000	0.0000	1.0000	0.0000	0.0000	4.0000	1
+TCGA-A2-A25E	BRCA_LumB	0	Positive	Positive	Equivocal	Equivocal		unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	72.0000	26.0000	0.0000	5.0000	0.0000	0.0000	2.0000	1
+TCGA-A2-A25F	BRCA_Basal	1	Negative	Positive	Negative		Negative	ihc_negative	non-TNBC	65.0000	35.0000	0.0000	10.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A3KD	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A3XU	BRCA_Basal	1	Negative	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	TNBC	90.0000	7.0000	3.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A3XW	BRCA_Normal	0	Positive	Negative	Negative	Negative	Negative	ihc_negative	non-TNBC	70.0000	0.0000	30.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A2-A4S1	BRCA_Basal	1	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	70.0000	20.0000	0.0000	40.0000	20.0000	20.0000	10.0000	1
+TCGA-A2-A4S2	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	40.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-A2-A4S3	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	20.0000	0.0000	40.0000	20.0000	20.0000	10.0000	1
+TCGA-A7-A0D9	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	67.0000	22.5000	10.0000	2.5000	0.0000	0.0000	0.5000	2
+TCGA-A7-A13D	BRCA_Basal	1	Negative	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	58.7500	23.7500	2.5000	1.0000	0.0000	0.0000	15.0000	4
+TCGA-A7-A13E	BRCA_Basal	1	Positive	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	70.8333	14.1667	15.0000	14.3333	6.6667	6.6667	0.0000	6
+TCGA-A7-A13F	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-A7-A26E	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	77.6000	21.0000	1.4000	16.8000	8.0000	8.0000	0.0000	5
+TCGA-A7-A26F	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	78.3333	20.0000	0.0000	4.3333	0.6667	1.0000	1.6667	3
+TCGA-A7-A26G	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	40.0000	60.0000	0.0000	100.0000	0.0000	0.0000	0.0000	1
+TCGA-A7-A26H	BRCA_LumA	0	Positive	Negative	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	60.0000	30.0000	0.0000	0.0000	0.0000	0.0000	10.0000	1
+TCGA-A7-A26I	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	56.6667	43.3333	0.0000	0.0000	0.0000	0.0000	0.0000	3
+TCGA-A7-A4SC	BRCA_LumA	0	Positive	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	23.0000	73.0000	2.0000	1.0000	0.0000	0.0000	2.0000	1
+TCGA-A7-A4SE	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	25.0000	50.0000	5.0000	4.0000	0.0000	0.0000	20.0000	1
+TCGA-A7-A4SF	BRCA_Her2	0	Positive	Negative	Positive		Positive	ihc_positive	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-A7-A5ZV	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	70.0000	10.0000	0.0000	20.0000	20.0000	40.0000	20.0000	1
+TCGA-A7-A6VV	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	50.0000	49.0000	0.0000	8.0000	2.0000	0.0000	1.0000	1
+TCGA-A7-A6VX	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	20.0000	20.0000	5.0000	1.0000	1.0000	0.0000	1
+TCGA-A8-A075	BRCA_LumB	0	Positive	Positive	Positive	Positive	Positive	ihc_positive	non-TNBC	82.5000	10.0000	0.0000	10.0000	0.0000	12.5000	7.5000	2
+TCGA-A8-A08O	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	62.0000	25.0000	10.0000	6.5000	0.0000	0.0000	3.0000	2
+TCGA-AC-A23C	BRCA_LumA	0	Positive	Positive	Positive	Positive	Positive	ihc_positive	non-TNBC	65.0000	30.0000	0.0000	1.0000	0.0000	0.0000	5.0000	1
+TCGA-AC-A23E	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	45.0000	54.0000	0.0000	1.0000	0.0000	0.0000	1.0000	1
+TCGA-AC-A2B8	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	55.0000	43.0000	1.0000	1.0000	0.0000	0.0000	1.0000	1
+TCGA-AC-A2BK	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AC-A2BM	BRCA_LumB	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	80.0000	15.0000	0.0000	0.0000	0.0000	0.0000	5.0000	1
+TCGA-AC-A2FB	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	85.0000	15.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AC-A2FF	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	60.0000	37.0000	3.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-AC-A2FG	BRCA_LumA	0	Positive	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	18.0000	72.0000	10.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-AC-A3W7	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	95.0000	0.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AC-A4ZE	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AC-A5XS	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	0.0000	10.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AC-A5XU	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AC-A62X	BRCA_Basal	1	Positive	Negative				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-AC-A6IW	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	100.0000	0.0000	0.0000	15.0000	0.0000	0.0000	0.0000	1
+TCGA-AC-A6IX	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	100.0000	0.0000	0.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-AC-A6NO	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	16.0000	12.0000	5.0000	1.0000	1.0000	2.0000	1
+TCGA-AC-A8OQ	BRCA_Basal	1	Negative	Negative				unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	45.0000	52.0000	2.0000	10.0000	2.0000	1.0000	1.0000	1
+TCGA-AN-A0XN	BRCA_LumA	0	Negative	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	0.0000	15.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-AN-A0XO	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	90.0000	7.5000	2.5000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-AN-A0XP	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	47.5000	52.5000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-AN-A0XS	BRCA_LumA	0	Negative	Positive	Negative		Negative	ihc_negative	non-TNBC	77.5000	19.5000	2.0000	2.0000	1.0000	1.0000	1.0000	2
+TCGA-AN-A0XT	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	80.0000	19.0000	0.0000	3.5000	0.0000	0.0000	1.0000	2
+TCGA-AN-A0XU	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	80.0000	18.0000	0.0000	3.0000	0.5000	0.5000	2.0000	2
+TCGA-AO-A03L	BRCA_LumA	0	Positive	Positive	Positive	Negative	Positive	ihc_positive	non-TNBC	85.0000	10.0000	4.0000	15.0000	0.0000	0.0000	1.0000	2
+TCGA-AO-A0JC	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	10.0000	0.0000	1.0000	0.0000	0.0000	0.0000	2
+TCGA-AO-A0JD	BRCA_LumB	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	80.0000	17.0000	3.0000	1.0000	0.0000	0.0000	0.0000	2
+TCGA-AO-A0JE	BRCA_Her2	0	Negative	Negative	Positive	Positive	Positive	ihc_positive	non-TNBC	85.0000	13.5000	1.5000	1.0000	0.0000	0.0000	0.0000	2
+TCGA-AO-A0JF	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	19.0000	1.0000	1.5000	0.0000	0.0000	0.0000	2
+TCGA-AO-A0JG	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	72.5000	24.5000	3.0000	4.0000	0.0000	0.0000	0.0000	2
+TCGA-AO-A0JI	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	45.0000	55.0000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-AO-A0JJ	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-AO-A0JM	BRCA_LumB	0	Positive	Positive	Positive	Positive	Positive	ihc_positive	non-TNBC	92.5000	7.5000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-AO-A124	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	72.5000	26.0000	0.0000	2.5000	1.0000	1.0000	1.5000	2
+TCGA-AO-A128	BRCA_Basal	1	Negative	Negative	Negative	Negative	Negative	ihc_negative	TNBC	87.5000	7.0000	0.0000	4.0000	0.0000	0.0000	5.5000	2
+TCGA-AO-A1KO	BRCA_Normal	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	20.0000	10.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-AO-A1KP	BRCA_LumB	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AO-A1KR	BRCA_Basal	1	Negative	Negative	Negative	Negative	Negative	ihc_negative	TNBC	75.0000	20.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AO-A1KS	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AO-A1KT	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	60.0000	40.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AQ-A1H2	BRCA_LumA	0	Positive	Positive		Positive	Positive	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	60.0000	30.0000	0.0000	40.0000	20.0000	20.0000	10.0000	1
+TCGA-AQ-A1H3	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AQ-A54N	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	98.0000	1.0000	0.0000	0.0000	0.0000	0.0000	1.0000	1
+TCGA-AQ-A54O	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AQ-A7U7	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	40.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-AR-A0TP	BRCA_Basal	1	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	85.0000	10.0000	0.0000	0.0000	0.0000	0.0000	5.0000	2
+TCGA-AR-A0TQ	BRCA_LumB	0	Positive	Negative	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	65.0000	30.0000	5.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-AR-A0TR	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-AR-A0TT	BRCA_LumB	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	80.0000	18.0000	0.0000	2.0000	0.5000	0.5000	2.0000	2
+TCGA-AR-A0TV	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	87.5000	11.0000	0.0000	2.0000	0.0000	0.0000	1.5000	2
+TCGA-AR-A0TX	BRCA_Her2	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	72.5000	17.0000	0.0000	3.0000	0.5000	0.5000	10.5000	2
+TCGA-AR-A0TZ	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	60.0000	40.0000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-AR-A0U2	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	15.0000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-AR-A0U3	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	81.5000	14.5000	3.5000	1.5000	0.5000	0.5000	0.5000	2
+TCGA-AR-A1AI	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A1AJ	BRCA_Basal	1	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A1AK	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	65.0000	30.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A1AL	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	10.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A1AO	BRCA_Normal	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	80.0000	10.0000	8.0000	0.0000	0.0000	0.0000	2.0000	1
+TCGA-AR-A1AP	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	95.0000	0.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A1AQ	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A1AS	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A1AU	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-AR-A1AV	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	30.0000	0.0000	40.0000	20.0000	20.0000	10.0000	1
+TCGA-AR-A1AW	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	70.0000	25.0000	0.0000	40.0000	20.0000	20.0000	5.0000	1
+TCGA-AR-A1AX	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	70.0000	30.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-AR-A1AY	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-AR-A24K	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	75.0000	25.0000	0.0000	3.0000	1.0000	1.0000	0.0000	1
+TCGA-AR-A24L	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	80.0000	20.0000	0.0000	3.0000	1.0000	1.0000	0.0000	1
+TCGA-AR-A24M	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	23.0000	2.0000	4.0000	1.0000	1.0000	0.0000	1
+TCGA-AR-A24N	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	85.0000	14.0000	0.0000	2.0000	1.0000	1.0000	1.0000	1
+TCGA-AR-A24O	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	17.0000	3.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-AR-A24P	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	80.0000	18.0000	2.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-AR-A24Q	BRCA_Basal	1	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	75.0000	23.0000	2.0000	8.0000	1.0000	1.0000	0.0000	1
+TCGA-AR-A24R	BRCA_LumB	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	90.0000	10.0000	0.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-AR-A24S	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	40.0000	0.0000	4.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A24U	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	25.0000	75.0000	0.0000	3.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A24V	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	65.0000	35.0000	0.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A24W	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	50.0000	29.0000	20.0000	1.0000	0.0000	0.0000	1.0000	1
+TCGA-AR-A24X	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	65.0000	34.0000	1.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A24Z	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	25.0000	0.0000	2.0000	0.0000	0.0000	5.0000	1
+TCGA-AR-A251	BRCA_Basal	1	Positive	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	60.0000	39.0000	0.0000	2.0000	0.0000	0.0000	1.0000	1
+TCGA-AR-A252	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	22.0000	3.0000	3.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A254	BRCA_Her2	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A255	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	95.0000	0.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A256	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A2LE	BRCA_LumA	0	Positive	Negative				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	65.0000	35.0000	0.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A2LH	BRCA_Normal	0	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	50.0000	47.0000	3.0000	1.0000	1.0000	0.0000	0.0000	1
+TCGA-AR-A2LK	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	45.0000	55.0000	0.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A2LL	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	55.0000	43.0000	0.0000	5.0000	0.0000	0.0000	2.0000	1
+TCGA-AR-A2LM	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	60.0000	32.0000	8.0000	1.0000	2.0000	0.0000	0.0000	1
+TCGA-AR-A2LN	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	40.0000	59.0000	1.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A2LO	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	50.0000	50.0000	0.0000	3.0000	1.0000	1.0000	0.0000	1
+TCGA-AR-A2LQ	BRCA_Normal	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	40.0000	50.0000	10.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A2LR	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	30.0000	70.0000	0.0000	3.0000	0.0000	0.0000	0.0000	1
+TCGA-AR-A5QM	BRCA_LumA	0	Positive	Positive	Equivocal			unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	70.0000	20.0000	0.0000	40.0000	20.0000	20.0000	10.0000	1
+TCGA-AR-A5QN	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	60.0000	35.0000	0.0000	40.0000	20.0000	20.0000	5.0000	1
+TCGA-AR-A5QP	BRCA_LumA	0	Positive	Positive	Equivocal			unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-AR-A5QQ	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	90.0000	5.0000	0.0000	40.0000	20.0000	20.0000	5.0000	1
+TCGA-B6-A0IK	BRCA_Her2	0	Negative	Negative				unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	70.0000	26.5000	2.0000	2.5000	0.0000	0.0000	1.5000	2
+TCGA-B6-A0RG	BRCA_LumA	0	Negative	Negative				unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	60.0000	35.0000	0.0000	0.0000	0.0000	0.0000	5.0000	2
+TCGA-B6-A0RL	BRCA_LumB	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	77.5000	21.5000	0.0000	2.0000	0.0000	0.0000	1.0000	2
+TCGA-B6-A0RM	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	78.5000	21.5000	0.0000	1.0000	0.0000	0.0000	0.0000	2
+TCGA-B6-A0RN	BRCA_LumA	0	Negative	Negative				unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	76.0000	24.0000	0.0000	2.0000	0.0000	0.0000	0.0000	2
+TCGA-B6-A0RO	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	60.0000	37.5000	0.0000	1.5000	0.0000	0.0000	2.5000	2
+TCGA-B6-A0RP	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	66.0000	33.5000	0.0000	2.0000	0.0000	0.0000	0.5000	2
+TCGA-B6-A0RT	BRCA_Basal	1	Negative	Negative				unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	62.5000	37.0000	0.0000	2.0000	0.0000	0.0000	0.5000	2
+TCGA-B6-A0RU	BRCA_Basal	1	Negative	Negative				unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	72.5000	2.5000	25.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-B6-A0RV	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	77.5000	17.5000	5.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-B6-A0WX	BRCA_Basal	1	Negative	Negative				unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	75.0000	25.0000	0.0000	4.0000	1.0000	1.5000	0.0000	2
+TCGA-B6-A2IU	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	60.0000	40.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A0AU	BRCA_LumB	0	Positive	Positive	Positive	Negative	Positive	ihc_positive	non-TNBC	69.0000	5.0000	25.0000	16.5000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0AZ	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	19.0000	5.0000	1.5000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0B3	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	79.0000	16.0000	0.0000	12.5000	3.5000	0.0000	5.0000	2
+TCGA-BH-A0B5	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	57.5000	23.5000	18.0000	1.5000	0.5000	0.0000	1.0000	2
+TCGA-BH-A0B6	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	60.0000	10.0000	29.0000	32.5000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0B9	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	85.0000	5.0000	5.0000	11.0000	0.0000	0.5000	5.0000	2
+TCGA-BH-A0BA	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	59.5000	5.0000	34.5000	5.0000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0BC	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	72.0000	22.0000	5.0000	11.0000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0BF	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	82.0000	8.5000	8.5000	37.5000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0BJ	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	77.5000	14.0000	7.5000	18.0000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0BM	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	89.0000	5.0000	5.0000	7.5000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0BS	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	67.5000	4.5000	27.0000	1.5000	1.0000	0.0000	1.0000	2
+TCGA-BH-A0BT	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	79.0000	18.5000	1.5000	3.5000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0BZ	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	55.0000	43.5000	0.0000	20.5000	0.0000	0.0000	2.0000	2
+TCGA-BH-A0C0	BRCA_LumB	0	Positive	Positive	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	86.5000	9.5000	0.5000	7.5000	1.0000	0.0000	3.5000	2
+TCGA-BH-A0C3	BRCA_LumB	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	25.0000	33.0000	40.0000	20.0000	1.0000	0.0000	2.0000	2
+TCGA-BH-A0DD	BRCA_LumB	0	Positive	Positive	Positive	Positive	Positive	ihc_positive	non-TNBC	52.5000	23.5000	15.0000	15.0000	0.0000	0.0000	9.0000	2
+TCGA-BH-A0DG	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	76.0000	16.5000	6.0000	13.0000	0.0000	0.0000	1.5000	2
+TCGA-BH-A0DH	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	65.0000	33.0000	0.0000	3.0000	0.0000	0.0000	2.0000	2
+TCGA-BH-A0DI	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	50.0000	37.5000	11.5000	15.0000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0DK	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	71.5000	20.0000	6.5000	15.0000	0.0000	0.0000	2.0000	2
+TCGA-BH-A0DP	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.5000	16.5000	6.0000	12.5000	0.0000	0.0000	2.0000	2
+TCGA-BH-A0DS	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	22.5000	77.5000	0.0000	2.0000	0.0000	0.0000	0.0000	2
+TCGA-BH-A0DV	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	43.0000	45.0000	10.0000	5.5000	0.0000	0.0000	2.0000	2
+TCGA-BH-A0E0	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	98.5000	0.0000	0.0000	4.0000	1.0000	0.0000	1.5000	2
+TCGA-BH-A0E1	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	67.5000	9.0000	22.5000	3.0000	0.5000	0.0000	1.0000	2
+TCGA-BH-A0E2	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	92.5000	6.0000	0.0000	2.0000	1.0000	0.0000	1.5000	2
+TCGA-BH-A0GY	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	19.5000	0.5000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-BH-A0H6	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	37.5000	20.0000	42.5000	6.5000	0.0000	0.0000	0.0000	2
+TCGA-BH-A0H7	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	30.0000	35.0000	34.5000	20.0000	0.0000	0.0000	0.5000	2
+TCGA-BH-A0H9	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	40.0000	44.5000	13.5000	15.0000	0.0000	0.0000	2.0000	2
+TCGA-BH-A0HA	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	52.5000	36.5000	7.5000	8.5000	0.0000	0.0000	3.5000	2
+TCGA-BH-A0HK	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-BH-A0HN	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-BH-A0HP	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	77.5000	19.0000	2.5000	3.5000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0HX	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	30.0000	0.0000	4.0000	0.0000	0.0000	0.0000	2
+TCGA-BH-A0HY	BRCA_LumB	0	Positive	Negative	Positive		Positive	ihc_positive	non-TNBC	85.0000	14.0000	0.0000	2.0000	0.0000	0.0000	1.0000	2
+TCGA-BH-A0RX	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	70.0000	19.5000	1.0000	2.5000	0.0000	1.0000	9.5000	2
+TCGA-BH-A0W4	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	25.0000	0.0000	2.0000	1.0000	1.0000	0.0000	2
+TCGA-BH-A0W5	BRCA_LumA	0	Positive	Positive	Equivocal	Equivocal		unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	70.0000	20.0000	10.0000	100.0000	0.0000	0.0000	0.0000	2
+TCGA-BH-A1EN	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1EO	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1ES	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	32.0000	0.0000	0.0000	0.0000	0.0000	8.0000	1
+TCGA-BH-A1ET	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1EU	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	10.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1EV	BRCA_Her2	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	90.0000	5.0000	0.0000	0.0000	0.0000	0.0000	5.0000	1
+TCGA-BH-A1EX	BRCA_LumA	0	Positive	Positive	Positive	Negative	Positive	ihc_positive	non-TNBC	85.0000	15.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1EY	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1F0	BRCA_Basal	1	Negative		Negative		Negative	ihc_negative	INDETERMINATE	93.0000	5.0000	0.0000	0.0000	0.0000	0.0000	2.0000	1
+TCGA-BH-A1F2	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	40.0000	30.0000	30.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1F5	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	50.0000	50.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1F6	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	55.0000	35.0000	10.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1F8	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1FC	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	90.0000	10.0000	0.0000	8.0000	1.0000	0.0000	0.0000	1
+TCGA-BH-A1FE	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	70.0000	24.0000	5.0000	4.0000	1.0000	1.0000	1.0000	1
+TCGA-BH-A1FG	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	40.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-BH-A1FH	BRCA_LumA	0	Positive	Negative				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	85.0000	10.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1FJ	BRCA_LumB	0	Negative	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	40.0000	60.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1FL	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A1FM	BRCA_LumB	0	Positive	Negative				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	80.0000	18.0000	0.0000	1.0000	0.0000	0.0000	2.0000	1
+TCGA-BH-A1FN	BRCA_LumB	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	95.0000	0.0000	0.0000	0.0000	0.0000	0.0000	5.0000	1
+TCGA-BH-A1FR	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	85.0000	14.0000	1.0000	1.0000	1.0000	0.0000	0.0000	1
+TCGA-BH-A201	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	65.0000	30.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A202	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	50.0000	40.0000	0.0000	0.0000	0.0000	0.0000	10.0000	1
+TCGA-BH-A203	BRCA_Her2	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A204	BRCA_LumB	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	80.0000	15.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A208	BRCA_Normal	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A209	BRCA_LumB	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A28Q	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-BH-A2L8	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	75.0000	25.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A42U	BRCA_Normal	0	Negative	Negative	Negative		Negative	ihc_negative	TNBC	45.0000	55.0000	0.0000	3.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A42V	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	55.0000	45.0000	0.0000	3.0000	0.0000	0.0000	0.0000	1
+TCGA-BH-A6R8	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	85.0000	5.0000	10.0000	5.0000	1.0000	1.0000	0.0000	1
+TCGA-BH-A6R9	BRCA_Normal	0	Negative	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	5.0000	10.0000	5.0000	2.0000	2.0000	5.0000	1
+TCGA-BH-A8FY	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	10.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-BH-A8FZ	BRCA_Normal	0	Positive	Positive	Equivocal			unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	70.0000	25.0000	5.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-BH-A8G0	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	30.0000	10.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-C8-A1HE	BRCA_LumA	0	Positive	Positive	Equivocal			unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	85.0000	10.0000	4.0000	2.0000	0.0000	0.0000	1.0000	1
+TCGA-C8-A1HF	BRCA_Her2	0	Negative	Positive	Positive		Positive	ihc_positive	non-TNBC	99.0000	0.0000	0.0000	1.0000	0.0000	0.0000	1.0000	1
+TCGA-C8-A1HG	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	95.0000	4.0000	0.0000	2.0000	0.0000	0.0000	1.0000	1
+TCGA-C8-A1HI	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	9.0000	0.0000	1.0000	0.0000	0.0000	1.0000	1
+TCGA-C8-A1HJ	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	95.0000	0.0000	0.0000	0.0000	0.0000	0.0000	5.0000	1
+TCGA-C8-A1HK	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	75.0000	25.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-C8-A1HL	BRCA_LumB	0	Positive	Negative	Equivocal			unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-C8-A1HM	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	10.0000	0.0000	0.0000	0.0000	0.0000	5.0000	1
+TCGA-C8-A1HN	BRCA_LumB	0	Positive	Positive	Equivocal			unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-C8-A1HO	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	25.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-C8-A26V	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	88.0000	10.0000	0.0000	1.0000	0.0000	0.0000	2.0000	1
+TCGA-C8-A26W	BRCA_LumB	0	Positive	Positive	Equivocal			unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	65.0000	34.0000	0.0000	1.0000	0.0000	0.0000	1.0000	1
+TCGA-C8-A26X	BRCA_Her2	0	Negative	Negative	Negative		Negative	ihc_negative	TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-C8-A26Y	BRCA_Her2	0	Negative	Negative	Negative		Negative	ihc_negative	TNBC	55.0000	30.0000	0.0000	5.0000	0.0000	0.0000	15.0000	1
+TCGA-C8-A26Z	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	45.0000	54.0000	0.0000	1.0000	0.0000	0.0000	1.0000	1
+TCGA-C8-A273	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	20.0000	0.0000	3.0000	1.0000	0.0000	5.0000	1
+TCGA-C8-A274	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	65.0000	34.0000	0.0000	1.0000	0.0000	0.0000	1.0000	1
+TCGA-C8-A275	BRCA_Her2	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	55.0000	27.0000	0.0000	5.0000	0.0000	0.0000	18.0000	1
+TCGA-C8-A278	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	60.0000	35.0000	0.0000	40.0000	10.0000	30.0000	5.0000	1
+TCGA-C8-A27A	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	20.0000	0.0000	40.0000	10.0000	30.0000	10.0000	1
+TCGA-C8-A27B	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	90.0000	5.0000	0.0000	30.0000	10.0000	50.0000	5.0000	1
+TCGA-C8-A8HP	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	70.0000	20.0000	0.0000	40.0000	20.0000	20.0000	10.0000	1
+TCGA-C8-A8HQ	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	20.0000	0.0000	40.0000	20.0000	20.0000	20.0000	1
+TCGA-C8-A8HR	BRCA_Normal	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	80.0000	10.0000	0.0000	40.0000	20.0000	20.0000	10.0000	1
+TCGA-D8-A1J8	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1J9	BRCA_LumB	0	Positive	Negative	Positive		Positive	ihc_positive	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1JA	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	90.0000	0.0000	0.0000	0.0000	0.0000	0.0000	10.0000	1
+TCGA-D8-A1JB	BRCA_LumA	0	Positive	Positive	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	85.0000	5.0000	10.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1JC	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1JD	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1JE	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1JF	BRCA_Her2	0	Negative	Negative	Negative		Negative	ihc_negative	TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1JG	BRCA_Her2	0	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	90.0000	5.0000	0.0000	0.0000	0.0000	0.0000	5.0000	1
+TCGA-D8-A1JH	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	38.0000	2.0000	5.0000	1.0000	1.0000	0.0000	1
+TCGA-D8-A1JI	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	95.0000	5.0000	0.0000	1.0000	1.0000	0.0000	0.0000	1
+TCGA-D8-A1JJ	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	40.0000	60.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1JK	BRCA_Basal	1	Negative	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	15.0000	0.0000	3.0000	1.0000	1.0000	0.0000	1
+TCGA-D8-A1JL	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	85.0000	13.0000	0.0000	2.0000	1.0000	1.0000	2.0000	1
+TCGA-D8-A1JN	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	80.0000	20.0000	0.0000	3.0000	1.0000	0.0000	0.0000	1
+TCGA-D8-A1JP	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	24.0000	1.0000	3.0000	1.0000	1.0000	0.0000	1
+TCGA-D8-A1JS	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	15.0000	0.0000	1.0000	1.0000	0.0000	0.0000	1
+TCGA-D8-A1JT	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	70.0000	20.0000	0.0000	0.0000	0.0000	0.0000	10.0000	1
+TCGA-D8-A1JU	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	19.0000	1.0000	1.0000	1.0000	1.0000	0.0000	1
+TCGA-D8-A1X5	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1X6	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1X7	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	35.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1X8	BRCA_LumA	0	Positive		Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1X9	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	95.0000	0.0000	0.0000	0.0000	0.0000	0.0000	5.0000	1
+TCGA-D8-A1XA	BRCA_LumA	0	Positive	Positive	Equivocal			unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XB	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XF	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XG	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XJ	BRCA_Her2	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	74.0000	18.0000	0.0000	2.0000	0.0000	0.0000	8.0000	1
+TCGA-D8-A1XK	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	60.0000	20.0000	0.0000	1.0000	0.0000	0.0000	20.0000	1
+TCGA-D8-A1XL	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	50.0000	43.0000	0.0000	2.0000	0.0000	0.0000	7.0000	1
+TCGA-D8-A1XM	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	50.0000	48.0000	0.0000	5.0000	0.0000	0.0000	2.0000	1
+TCGA-D8-A1XO	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	25.0000	0.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XQ	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	70.0000	23.0000	0.0000	3.0000	0.0000	0.0000	7.0000	1
+TCGA-D8-A1XR	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	50.0000	50.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XS	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	60.0000	38.0000	2.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XT	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	85.0000	15.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XU	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XV	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	60.0000	40.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XW	BRCA_Normal	0	Negative	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XY	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1XZ	BRCA_LumB	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1Y0	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	14.0000	1.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-D8-A1Y1	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1Y2	BRCA_LumB	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A1Y3	BRCA_LumB	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27E	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27F	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	55.0000	30.0000	0.0000	0.0000	0.0000	0.0000	15.0000	1
+TCGA-D8-A27G	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	50.0000	50.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27H	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	99.0000	0.0000	1.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27I	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	5.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27K	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27L	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	15.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27M	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27N	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27P	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	50.0000	30.0000	20.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27R	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27T	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	40.0000	60.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27V	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	25.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A27W	BRCA_LumB	0	Positive	Positive	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	40.0000	60.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A73U	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A73W	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-D8-A73X	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	3.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A10C	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	92.5000	7.5000	0.0000	0.0000	0.0000	0.0000	0.0000	2
+TCGA-E2-A14N	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A15I	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	80.0000	19.0000	1.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-E2-A15J	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	80.0000	18.0000	0.0000	2.0000	1.0000	1.0000	2.0000	1
+TCGA-E2-A15K	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	90.0000	10.0000	0.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1AZ	BRCA_Basal	1	Negative	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1B0	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	70.0000	20.0000	0.0000	0.0000	0.0000	0.0000	10.0000	1
+TCGA-E2-A1B1	BRCA_LumA	0	Positive	Positive	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	60.0000	35.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1B4	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1B5	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1B6	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	60.0000	30.0000	10.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-E2-A1BC	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1BD	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	85.0000	15.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1IG	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1IL	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	95.0000	4.0000	0.0000	1.0000	0.0000	0.0000	1.0000	1
+TCGA-E2-A1IU	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	30.0000	0.0000	30.0000	20.0000	30.0000	10.0000	1
+TCGA-E2-A1L6	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	35.0000	50.0000	15.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1L7	BRCA_LumB	0	Negative	Negative	Negative		Negative	ihc_negative	TNBC	75.0000	25.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1L8	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	60.0000	40.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1LB	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	90.0000	0.0000	10.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1LG	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1LK	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A1LL	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	75.0000	25.0000	0.0000	3.0000	1.0000	1.0000	0.0000	1
+TCGA-E2-A2P5	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	60.0000	40.0000	0.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A56Z	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E2-A572	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	20.0000	78.0000	0.0000	3.0000	0.0000	0.0000	2.0000	1
+TCGA-E2-A574	BRCA_Basal	1	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	100.0000	0.0000	0.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1N3	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1N4	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	65.0000	33.0000	2.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1N5	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1N8	BRCA_Basal	1	Negative		Negative		Negative	ihc_negative	INDETERMINATE	80.0000	18.0000	0.0000	2.0000	1.0000	1.0000	2.0000	1
+TCGA-E9-A1N9	BRCA_Basal	1	Negative	Positive	Positive		Positive	ihc_positive	non-TNBC	80.0000	20.0000	0.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-E9-A1NA	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	85.0000	15.0000	0.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-E9-A1ND	BRCA_Basal	1	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1NE	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	19.0000	8.0000	4.0000	0.0000	0.0000	3.0000	1
+TCGA-E9-A1NF	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1NG	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	40.0000	60.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1NH	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1NI	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1QZ	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	20.0000	80.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1R0	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1R2	BRCA_LumA	0	Positive	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1R3	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1R4	BRCA_LumB	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	65.0000	30.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1R5	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	70.0000	30.0000	0.0000	7.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1R6	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1R7	BRCA_LumB	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1RA	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	85.0000	15.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1RB	BRCA_LumB	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	75.0000	25.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1RC	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A1RD	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	80.0000	19.0000	0.0000	3.0000	1.0000	1.0000	1.0000	1
+TCGA-E9-A1RE	BRCA_LumB	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	90.0000	10.0000	0.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-E9-A1RF	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	75.0000	24.0000	0.0000	3.0000	2.0000	1.0000	1.0000	1
+TCGA-E9-A1RG	BRCA_LumB	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	65.0000	31.0000	0.0000	2.0000	0.0000	0.0000	4.0000	1
+TCGA-E9-A1RH	BRCA_Her2	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	70.0000	26.0000	0.0000	5.0000	0.0000	0.0000	4.0000	1
+TCGA-E9-A1RI	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	80.0000	18.0000	0.0000	1.0000	0.0000	0.0000	2.0000	1
+TCGA-E9-A227	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	65.0000	35.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A228	BRCA_LumB	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	85.0000	15.0000	0.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-E9-A229	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	85.0000	14.0000	1.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-E9-A22A	BRCA_LumB	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A22B	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A22D	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A22E	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A22G	BRCA_Basal	1	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A22H	BRCA_LumB	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	85.0000	15.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A243	BRCA_Basal	1						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A244	BRCA_Basal	1						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	90.0000	5.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A245	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	35.0000	55.0000	10.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A247	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	85.0000	0.0000	15.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A248	BRCA_Her2	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A24A	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A295	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	30.0000	63.0000	5.0000	1.0000	0.0000	0.0000	2.0000	1
+TCGA-E9-A2JS	BRCA_LumB	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A2JT	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	40.0000	60.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A3X8	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	60.0000	38.0000	2.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A54Y	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	40.0000	60.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A5FK	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	95.0000	0.0000	5.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A5FL	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	85.0000	0.0000	15.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-E9-A5UO	BRCA_LumB	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	95.0000	5.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-E9-A6HE	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	80.0000	15.0000	5.0000	5.0000	5.0000	0.0000	0.0000	1
+TCGA-EW-A1IX	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1IZ	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1J1	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1J2	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1J3	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1J5	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1OV	BRCA_Her2	0	Negative	Negative	Negative	Negative	Negative	ihc_negative	TNBC	83.0000	10.0000	2.0000	18.0000	0.0000	0.0000	5.0000	1
+TCGA-EW-A1OX	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	20.0000	80.0000	0.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1OY	BRCA_LumB	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	64.0000	36.0000	0.0000	9.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1OZ	BRCA_LumB	0	Positive	Negative	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	64.0000	26.0000	10.0000	10.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1P0	BRCA_LumB	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	65.0000	35.0000	0.0000	15.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1P1	BRCA_Normal	0	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	40.0000	55.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A1P3	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	17.0000	1.0000	3.0000	1.0000	1.0000	2.0000	1
+TCGA-EW-A1P4	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	80.0000	15.0000	0.0000	3.0000	1.0000	1.0000	5.0000	1
+TCGA-EW-A1P5	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	85.0000	15.0000	0.0000	3.0000	1.0000	1.0000	0.0000	1
+TCGA-EW-A1P8	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	90.0000	10.0000	0.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-EW-A1PA	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	29.0000	0.0000	4.0000	1.0000	1.0000	1.0000	1
+TCGA-EW-A1PB	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	90.0000	10.0000	0.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-EW-A1PD	BRCA_LumA	0	Positive	Positive	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	70.0000	25.0000	5.0000	3.0000	1.0000	1.0000	0.0000	1
+TCGA-EW-A1PE	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	25.0000	0.0000	2.0000	1.0000	1.0000	0.0000	1
+TCGA-EW-A1PG	BRCA_Normal	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	70.0000	25.0000	5.0000	3.0000	1.0000	1.0000	0.0000	1
+TCGA-EW-A2FS	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	40.0000	55.0000	0.0000	1.0000	1.0000	0.0000	5.0000	1
+TCGA-EW-A2FV	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	30.0000	67.0000	3.0000	5.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A2FW	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	13.0000	0.0000	1.0000	0.0000	0.0000	2.0000	1
+TCGA-EW-A6S9	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	70.0000	10.0000	20.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A6SB	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A6SC	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	90.0000	8.0000	2.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-EW-A6SD	BRCA_Her2	0	Negative	Negative				unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	85.0000	10.0000	5.0000	3.0000	0.0000	0.0000	0.0000	1
+TCGA-GI-A2C8	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	55.0000	25.0000	0.0000	1.0000	0.0000	0.0000	20.0000	1
+TCGA-GM-A2D9	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-GM-A2DB	BRCA_Her2	0	Negative	Negative	Negative	Negative	Negative	ihc_negative	TNBC	80.0000	5.0000	0.0000	0.0000	0.0000	0.0000	15.0000	1
+TCGA-GM-A2DC	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-GM-A2DD	BRCA_Normal	0	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-GM-A2DF	BRCA_Basal	1	Negative	Negative	Negative	Negative	Negative	ihc_negative	TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-GM-A2DH	BRCA_Her2	0	Negative	Negative	Negative	Negative	Negative	ihc_negative	TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-GM-A2DI	BRCA_LumA	0	Negative	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	TNBC	95.0000	5.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-GM-A2DK	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	40.0000	56.0000	0.0000	1.0000	0.0000	0.0000	4.0000	1
+TCGA-GM-A2DL	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	62.0000	35.0000	0.0000	1.0000	0.0000	0.0000	3.0000	1
+TCGA-GM-A2DM	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	65.0000	32.0000	0.0000	1.0000	0.0000	0.0000	3.0000	1
+TCGA-GM-A2DO	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	77.0000	20.0000	0.0000	2.0000	0.0000	0.0000	3.0000	1
+TCGA-GM-A3XG	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	50.0000	30.0000	20.0000	1.0000	0.0000	0.0000	0.0000	1
+TCGA-GM-A3XL	BRCA_Basal	1	Negative	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	TNBC	65.0000	15.0000	5.0000	0.0000	0.0000	0.0000	15.0000	1
+TCGA-GM-A5PV	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	15.0000	10.0000	75.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-GM-A5PX	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-HN-A2NL	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	80.0000	19.0000	0.0000	3.0000	1.0000	1.0000	1.0000	1
+TCGA-HN-A2OB	BRCA_LumA	0	Positive	Positive	Negative	Negative	Negative	ihc_negative	non-TNBC	60.0000	20.0000	20.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-LD-A74U	BRCA_LumA	0	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	60.0000	40.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-LD-A7W5	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	20.0000	20.0000	10.0000	0.0000	0.0000	0.0000	1
+TCGA-LD-A7W6	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	0.0000	30.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-LD-A9QF	BRCA_Normal	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	70.0000	20.0000	0.0000	40.0000	20.0000	20.0000	10.0000	1
+TCGA-LL-A50Y	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	58.0000	40.0000	2.0000	100.0000	0.0000	0.0000	0.0000	1
+TCGA-LL-A5YL	BRCA_LumA	0	Positive	Negative	Positive	Negative	Positive	ihc_positive	non-TNBC	70.0000	0.0000	30.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-LL-A5YM	BRCA_LumB	0	Positive	Positive	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	90.0000	10.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-LL-A5YN	BRCA_LumA	0	Positive	Positive	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	80.0000	0.0000	20.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-LL-A5YO	BRCA_Her2	0	Negative	Negative	Negative		Negative	ihc_negative	TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-LL-A5YP	BRCA_Basal	1	Positive	Negative	Negative	Positive	Negative	ihc_negative	non-TNBC	95.0000	0.0000	0.0000	0.0000	0.0000	0.0000	5.0000	1
+TCGA-LL-A6FP	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	80.0000	20.0000	0.0000	3.0000	1.0000	1.0000	0.0000	1
+TCGA-LL-A6FQ	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	75.0000	24.0000	1.0000	2.0000	1.0000	3.0000	0.0000	1
+TCGA-LL-A6FR	BRCA_Basal	1	Negative	Positive	Equivocal	Positive	Positive	fish_rescue_of_equivocal_ihc	non-TNBC	75.0000	25.0000	0.0000	2.0000	1.0000	4.0000	0.0000	1
+TCGA-LL-A73Z	BRCA_Normal	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	70.0000	20.0000	0.0000	40.0000	20.0000	20.0000	10.0000	1
+TCGA-LL-A740	BRCA_LumA	0	Negative	Negative	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	TNBC	60.0000	40.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-LL-A7SZ	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	50.0000	0.0000	50.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-LL-A8F5	BRCA_Basal	1	Positive	Negative	Negative		Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-LL-A9Q3	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	80.0000	20.0000	0.0000	70.0000	10.0000	10.0000	0.0000	1
+TCGA-OL-A5D7	BRCA_Basal	1	Negative	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	TNBC	90.0000	0.0000	0.0000	0.0000	0.0000	0.0000	10.0000	1
+TCGA-OL-A5D8	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A5DA	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	85.0000	10.0000	5.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A5RV	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	25.0000	71.0000	4.0000	5.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A5RW	BRCA_Basal	1	Negative	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	TNBC	45.0000	53.0000	0.0000	5.0000	0.0000	0.0000	2.0000	1
+TCGA-OL-A5RX	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	100.0000	0.0000	0.0000	5.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A5RZ	BRCA_Her2	0	Positive	Negative		Positive	Positive	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	90.0000	0.0000	10.0000	4.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A5S0	BRCA_Basal	1	Positive	Negative		Positive	Positive	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	50.0000	28.0000	20.0000	7.0000	0.0000	0.0000	2.0000	1
+TCGA-OL-A66J	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	100.0000	0.0000	0.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A66K	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	50.0000	50.0000	0.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A66N	BRCA_LumA	0	Positive	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	40.0000	60.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A66O	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	70.0000	30.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A66P	BRCA_Her2	0	Negative	Negative		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	TNBC	45.0000	52.0000	3.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A6VO	BRCA_Basal	1	Negative	Negative	Negative	Negative	Negative	ihc_negative	TNBC	90.0000	5.0000	5.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-OL-A6VQ	BRCA_LumA	0	Positive	Positive		Negative	Negative	fish_rescue_of_missing_or_indeterminate_ihc	non-TNBC	80.0000	10.0000	10.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-PE-A5DC	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	75.0000	25.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-PE-A5DD	BRCA_LumA	0	Positive	Negative	Positive	Positive	Positive	ihc_positive	non-TNBC	65.0000	35.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-PE-A5DE	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	85.0000	15.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-PL-A8LV	BRCA_Basal	1						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-PL-A8LX	BRCA_LumA	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-PL-A8LY	BRCA_Normal	0						unresolved_no_usable_ihc_and_no_usable_fish	INDETERMINATE	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-S3-A6ZG	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	60.0000	20.0000	20.0000	10.0000	3.0000	2.0000	0.0000	1
+TCGA-S3-A6ZH	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	85.0000	8.0000	7.0000	4.0000	1.0000	1.0000	0.0000	1
+TCGA-S3-AA0Z	BRCA_Basal	1	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	90.0000	8.0000	2.0000	2.0000	0.0000	0.0000	0.0000	1
+TCGA-S3-AA11	BRCA_LumA	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	60.0000	30.0000	10.0000	4.0000	0.0000	2.0000	0.0000	1
+TCGA-S3-AA12	BRCA_LumA	0	Positive	Negative	Negative	Negative	Negative	ihc_negative	non-TNBC	80.0000	10.0000	5.0000	5.0000	0.0000	0.0000	5.0000	1
+TCGA-S3-AA14	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-S3-AA15	BRCA_Basal	1	Negative	Negative	Negative		Negative	ihc_negative	TNBC	60.0000	35.0000	5.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-S3-AA17	BRCA_LumB	0	Positive	Positive	Equivocal	Negative	Negative	fish_rescue_of_equivocal_ihc	non-TNBC	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-UL-AAZ6	BRCA_LumA	0	Positive	Positive	Positive		Positive	ihc_positive	non-TNBC	70.0000	25.0000	5.0000	5.0000	0.0000	0.0000	0.0000	1
+TCGA-UU-A93S	BRCA_Her2	0	Negative	Negative	Positive		Positive	ihc_positive	non-TNBC	70.0000	20.0000	10.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-W8-A86G	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	80.0000	20.0000	0.0000	40.0000	20.0000	20.0000	0.0000	1
+TCGA-WT-AB41	BRCA_LumA	0	Positive	Positive				unresolved_no_usable_ihc_and_no_usable_fish	non-TNBC	100.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0000	1
+TCGA-XX-A899	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	100.0000	0.0000	0.0000	4.0000	0.0000	0.0000	0.0000	1
+TCGA-Z7-A8R5	BRCA_LumA	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	25.0000	0.0000	40.0000	20.0000	20.0000	5.0000	1
+TCGA-Z7-A8R6	BRCA_LumB	0	Positive	Positive	Negative		Negative	ihc_negative	non-TNBC	70.0000	25.0000	0.0000	40.0000	20.0000	20.0000	5.0000	1

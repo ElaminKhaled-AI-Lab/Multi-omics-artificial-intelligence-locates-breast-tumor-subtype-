@@ -1,0 +1,174 @@
+{
+  "stage": "43t_match_split",
+  "describes": "results/43_duplex_arm0_a5/DUPLEX_ARM0.json",
+  "what_the_split_means": "a PERFECT 19-nt complement to a transcript implies slicer-mediated cleavage of that transcript, so such a locus is a presumptive SECOND TARGET. A 16-of-19 partial match does not imply cleavage. The design artifact records both in one field, which discards the distinction gap G17's obligation turns on.",
+  "not_an_off_target_claim": "none of these loci is protein-coding in the transcript matched (refusal 61), and a duplicate annotation of the target is excluded as the target itself (refusal 62). Whether any of them is transcribed in HCC1937 is NOT measured (gap G17).",
+  "union_perfect_19nt": [
+    "AC005377.1",
+    "AC008716.1",
+    "AC010469.1",
+    "AC079193.1",
+    "AC093106.1",
+    "AC243919.1",
+    "AL031727.1",
+    "AL121835.1",
+    "AL163973.1",
+    "AL365357.1",
+    "AL591846.1",
+    "AL954705.1",
+    "ALDOAP1",
+    "RPL9P14",
+    "RPL9P16",
+    "RPL9P18",
+    "RPL9P21",
+    "RPL9P25",
+    "RPL9P28",
+    "RPL9P3",
+    "RPL9P32",
+    "RPL9P6",
+    "RPL9P7",
+    "TIPIN"
+  ],
+  "union_partial_16nt_only": [
+    "AC013356.1",
+    "AL365357.1",
+    "RPL9P16",
+    "RPL9P25",
+    "RPL9P31",
+    "RPS14P8",
+    "SNHG14",
+    "TIPIN"
+  ],
+  "n_union_perfect_19nt": 24,
+  "n_union_partial_16nt_only": 8,
+  "per_duplex": {
+    "ARM0-RPL9-01": {
+      "perfect_19nt_complement_loci": [
+        "AC243919.1",
+        "RPL9P25",
+        "RPL9P32",
+        "RPL9P7",
+        "TIPIN"
+      ],
+      "partial_16nt_only_loci": [],
+      "n_perfect_19nt": 5,
+      "n_partial_16nt_only": 0
+    },
+    "ARM0-RPL9-02": {
+      "perfect_19nt_complement_loci": [
+        "AC243919.1",
+        "RPL9P18",
+        "RPL9P21",
+        "RPL9P25",
+        "RPL9P28",
+        "RPL9P7",
+        "TIPIN"
+      ],
+      "partial_16nt_only_loci": [],
+      "n_perfect_19nt": 7,
+      "n_partial_16nt_only": 0
+    },
+    "ARM0-RPL9-03": {
+      "perfect_19nt_complement_loci": [
+        "AC010469.1",
+        "AC243919.1",
+        "AL954705.1",
+        "RPL9P16",
+        "RPL9P18",
+        "RPL9P3",
+        "RPL9P32",
+        "RPL9P6",
+        "RPL9P7"
+      ],
+      "partial_16nt_only_loci": [
+        "RPL9P25",
+        "TIPIN"
+      ],
+      "n_perfect_19nt": 9,
+      "n_partial_16nt_only": 2
+    },
+    "ARM0-RPL9-04": {
+      "perfect_19nt_complement_loci": [
+        "AC005377.1",
+        "AC008716.1",
+        "AC079193.1",
+        "AC243919.1",
+        "AL163973.1",
+        "RPL9P14",
+        "RPL9P18",
+        "RPL9P25",
+        "RPL9P28",
+        "RPL9P3",
+        "RPL9P32",
+        "RPL9P7",
+        "TIPIN"
+      ],
+      "partial_16nt_only_loci": [
+        "AC013356.1",
+        "RPL9P16",
+        "RPL9P31",
+        "SNHG14"
+      ],
+      "n_perfect_19nt": 13,
+      "n_partial_16nt_only": 4
+    },
+    "ARM0-RPS14-01": {
+      "perfect_19nt_complement_loci": [],
+      "partial_16nt_only_loci": [],
+      "n_perfect_19nt": 0,
+      "n_partial_16nt_only": 0
+    },
+    "ARM0-RPS14-02": {
+      "perfect_19nt_complement_loci": [
+        "AL031727.1",
+        "AL591846.1"
+      ],
+      "partial_16nt_only_loci": [
+        "AL365357.1"
+      ],
+      "n_perfect_19nt": 2,
+      "n_partial_16nt_only": 1
+    },
+    "ARM0-RPS14-03": {
+      "perfect_19nt_complement_loci": [
+        "AC093106.1",
+        "AL031727.1",
+        "AL121835.1",
+        "AL365357.1"
+      ],
+      "partial_16nt_only_loci": [
+        "RPS14P8"
+      ],
+      "n_perfect_19nt": 4,
+      "n_partial_16nt_only": 1
+    },
+    "ARM0-ALDOA-01": {
+      "perfect_19nt_complement_loci": [
+        "ALDOAP1"
+      ],
+      "partial_16nt_only_loci": [],
+      "n_perfect_19nt": 1,
+      "n_partial_16nt_only": 0
+    },
+    "ARM0-ALDOA-02": {
+      "perfect_19nt_complement_loci": [
+        "ALDOAP1"
+      ],
+      "partial_16nt_only_loci": [],
+      "n_perfect_19nt": 1,
+      "n_partial_16nt_only": 0
+    },
+    "ARM0-ALDOA-03": {
+      "perfect_19nt_complement_loci": [],
+      "partial_16nt_only_loci": [],
+      "n_perfect_19nt": 0,
+      "n_partial_16nt_only": 0
+    },
+    "ARM0-ALDOA-04": {
+      "perfect_19nt_complement_loci": [],
+      "partial_16nt_only_loci": [],
+      "n_perfect_19nt": 0,
+      "n_partial_16nt_only": 0
+    }
+  }
+}

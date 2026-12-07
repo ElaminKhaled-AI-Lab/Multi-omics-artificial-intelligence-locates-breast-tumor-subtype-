@@ -1,0 +1,174 @@
+{
+ "generated": "2026-11-21T23:36:41",
+ "criteria_fixed_by": "pre-registration record 7 sections 4 and 4b, before any matrix was read",
+ "gates": {
+  "delta_equivalence": 0.25,
+  "alpha_one_sided": 0.05,
+  "fdr": "benjamini-hochberg",
+  "entry_dep_threshold": -0.5,
+  "entry_min_dep_lines": 20,
+  "x1_fail_r2": 0.25,
+  "x1_fail_balanced_accuracy": 0.7,
+  "x2_fail_info_insufficient_share": 0.6,
+  "x4_fail_spearman_below": 0.8,
+  "cv_grouping": "chromosome (gnomAD constraint table)",
+  "cv_folds": 5
+ },
+ "precision_features": [
+  "d2_score_sd_mean",
+  "crispr_sd_across_lines",
+  "n_lines_d2",
+  "n_lines_crispr",
+  "n_paired_lines"
+ ],
+ "era_gap": "DEMETER2 RNAi (2020 deposit) against DepMap CRISPR 24Q4 (2024). Cross-pipeline and cross-era throughout.",
+ "X_prime_3": {
+  "criterion": "the 8-gene truth set must derive from neither DEMETER2 nor DepMap CRISPR",
+  "truth_genes": [
+   "ALDOA",
+   "EIF2S1",
+   "GATA1",
+   "HSPA5",
+   "HSPA9",
+   "RPS14",
+   "RPS15",
+   "SEC61A1"
+  ],
+  "n": 8,
+  "truth_source": "GSE132080 (Jost et al. 2020, DOI 10.1038/s41587-019-0387-5)",
+  "shares_input_with_contrast": false,
+  "verdict": "PASS",
+  "note": "asserted in code, not documented in prose. Carried limitation: Gate D3 FAILED at 8 of 10 required genes (results/04_gate_d/D3_OVERRIDE.json); all 8 are pan-essential and measured in one leukaemia line, K562."
+ },
+ "shared_lines": {
+  "n": 546,
+  "n_breast": 45
+ },
+ "states": {
+  "counts": {
+   "dosage-sensitive": 1456,
+   "threshold-requiring": 1796,
+   "information-insufficient": 617
+  },
+  "n_genes": 3869,
+  "information_insufficient_share": 0.1595
+ },
+ "X_prime_2": {
+  "criterion": "information-insufficient share <= 0.6",
+  "observed": 0.1595,
+  "verdict": "PASS"
+ },
+ "coverage": {
+  "genes_in_gate": 3869,
+  "with_chromosome": 3760,
+  "with_loeuf": 3744,
+  "with_phaplo_ptriplo": 3624,
+  "note": "pHaplo/pTriplo are AUTOSOMAL ONLY. Genes without a score are uncovered, not unconstrained."
+ },
+ "X_prime_1": {
+  "criterion": "out-of-sample R^2 < 0.25 AND balanced accuracy < 0.7, using precision features only",
+  "n_genes": 3760,
+  "groups": 24,
+  "r2_ridge": 0.4543,
+  "r2_gradient_boosting": 0.5038,
+  "r2_best": 0.5038,
+  "three_state_balanced_accuracy": 0.5637,
+  "verdict": "FAIL"
+ },
+ "baselines": {
+  "loeuf": {
+   "name": "LOEUF (gnomAD v2.1.1 oe_lof_upper)",
+   "n_covered": 3744,
+   "r2": 0.0082,
+   "three_state_balanced_accuracy": 0.3464
+  },
+  "phaplo_ptriplo": {
+   "name": "pHaplo / pTriplo (Collins 2022)",
+   "n_covered": 3622,
+   "r2": 0.0066,
+   "three_state_balanced_accuracy": 0.3424
+  }
+ },
+ "X_prime_4": {
+  "criterion": "Spearman rho >= 0.8 between the raw contrast order and the order after per-dataset standardisation",
+  "spearman_rho": 0.822,
+  "verdict": "PASS"
+ },
+ "truth_set_check": {
+  "genes": {
+   "ALDOA": {
+    "state": "threshold-requiring",
+    "mean_diff": -0.6881,
+    "ci90": [
+     -0.7175,
+     -0.6587
+    ]
+   },
+   "EIF2S1": {
+    "state": "threshold-requiring",
+    "mean_diff": -1.0228,
+    "ci90": [
+     -1.0612,
+     -0.9844
+    ]
+   },
+   "GATA1": "not in the gate's gene set",
+   "HSPA5": {
+    "state": "threshold-requiring",
+    "mean_diff": -1.1779,
+    "ci90": [
+     -1.2191,
+     -1.1368
+    ]
+   },
+   "HSPA9": {
+    "state": "threshold-requiring",
+    "mean_diff": -1.4303,
+    "ci90": [
+     -1.4575,
+     -1.4032
+    ]
+   },
+   "RPS14": {
+    "state": "threshold-requiring",
+    "mean_diff": -1.1329,
+    "ci90": [
+     -1.1668,
+     -1.0991
+    ]
+   },
+   "RPS15": {
+    "state": "threshold-requiring",
+    "mean_diff": -1.2668,
+    "ci90": [
+     -1.2984,
+     -1.2352
+    ]
+   },
+   "SEC61A1": {
+    "state": "threshold-requiring",
+    "mean_diff": -0.9579,
+    "ci90": [
+     -0.99,
+     -0.9258
+    ]
+   }
+  },
+  "caveat": "8 pan-essential genes, one leukaemia line, Gate D3 FAILED. Directional check only; no accuracy may be computed from 8 genes."
+ },
+ "gate_X_prime": {
+  "sub_verdicts": {
+   "X_prime_1": "FAIL",
+   "X_prime_2": "PASS",
+   "X_prime_3": "PASS",
+   "X_prime_4": "PASS"
+  },
+  "verdict": "FAIL"
+ },
+ "AMENDMENT_1_interpretation_withdrawn": {
+  "type": "additive; the FAIL verdict and its conservative consequences stand, the inference does not",
+  "what_was_withdrawn": "X'-1 was ill-posed. The calibrated contrast is an EXACT LINEAR FUNCTION of the two effect magnitudes it is built from, so no feature set can separate precision from magnitude on it. The verdict may NOT be cited as evidence about circularity in either direction.",
+  "successor": "Gate X-double-prime (results/09_gate_x_double_prime/), which poses the question well by conditioning on the CRISPR effect, and PASSES: R2 0.083 against a 0.20 bar, shrinkage rho -0.018 against -0.30, equivalent class 80.4% real dependencies against 50%.",
+  "ruled_by": "pre-registration record 8 ruling 1; stamped here by pre-registration record 20 ruling 6"
+ }
+}

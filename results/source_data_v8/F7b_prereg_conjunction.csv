@@ -1,0 +1,7 @@
+gene,tier,sites_examined,removed_by_compositional_rules,reached_the_specificity_stage,admissible
+RPL9,tier 1,483,457,3,0
+RPL9,tier 2,483,457,6,0
+RPS14,tier 1,360,350,1,0
+RPS14,tier 2,360,350,1,0
+ALDOA,tier 1,999,989,0,0
+ALDOA,tier 2,999,989,1,0

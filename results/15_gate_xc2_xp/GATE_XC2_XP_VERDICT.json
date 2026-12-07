@@ -1,0 +1,153 @@
+{
+ "generated": "2026-11-22T07:00:23",
+ "criteria_fixed_by": "pre-registration record 13 rulings 5 and 6, before any matrix was read",
+ "gates": {
+  "xc2_1_heldout_ceg_target": -1.0,
+  "xc2_1_heldout_ceg_tol": 0.25,
+  "xc2_1_heldout_neg_tol": 0.15,
+  "xc2_2_random_draws": 200,
+  "xc2_2_fail_if_random_pass_share_at_least": 0.05,
+  "xc2_3_fail_signflip_above": 0.05,
+  "xc2_3_fail_agreement_below": 0.9,
+  "xp_pan_dep_effect_threshold": -0.5,
+  "xp_pan_dep_line_share": 0.9,
+  "xp2_fail_class_survival_below": 0.8,
+  "delta_equivalence": 0.25,
+  "alpha_one_sided": 0.05,
+  "entry_dep_threshold": -0.5,
+  "sep_min": 0.2,
+  "seed": 20261122
+ },
+ "prior_art_of_record": {
+  "citation": "Krill-Burger JM et al., Partial gene suppression improves identification of cancer vulnerabilities when CRISPR-Cas9 knockout is pan-lethal. Genome Biology 2023;24:192.",
+  "doi": "10.1186/s13059-023-03020-w",
+  "pmid": "37612728",
+  "why_it_binds": "the DepMap team compare CRISPR against RNAi on ~400 matched lines; their Methods centre by the nonessential median and scale by core essentials citing Hart, which is this programme's calibration of record; and they name CRISPR pan-lethal saturation as the explanation for the difference on the gene class our entry rule selects. Gate X-P exists because of that last point."
+ },
+ "withdrawn_here": [
+  "XC-4 (no power: 200/200 random anchor sets pass it)",
+  "XC-2's interpretation (class agreement cannot detect a reversed answer)",
+  "the claim that nobody calibrates before differencing"
+ ],
+ "XC2_1": {
+  "criterion": "calibrate on half of each Hart anchor set; the DISJOINT held-out half must give a core-essential median within 0.25 of -1 and a non-essential median within 0.15 of 0. Not an identity.",
+  "n_calibrating": {
+   "ceg": 327,
+   "neg": 392
+  },
+  "n_held_out": {
+   "ceg": 328,
+   "neg": 393
+  },
+  "heldout_medians": {
+   "crispr": {
+    "heldout_ceg_median": -1.0301,
+    "heldout_neg_median": -0.0031
+   },
+   "demeter2": {
+    "heldout_ceg_median": -1.0485,
+    "heldout_neg_median": -0.0135
+   }
+  },
+  "verdict": "PASS"
+ },
+ "XC2_2": {
+  "criterion": "POWER DECLARATION. size-matched random anchor sets must FAIL XC2-1. FAIL if >= 5% of 200 random draws pass it.",
+  "random_draws_passing_xc2_1": 0,
+  "share": 0.0,
+  "median_separation_random_anchors_achieve": 0.0089,
+  "for_contrast_xc4_as_written": "200/200 random draws passed it (share 1.0000)",
+  "verdict": "PASS"
+ },
+ "XC2_3": {
+  "criterion": "two FULLY DISJOINT anchorings (P: Hart NEG half A zero, Hart CEG half A scale; Q: not-expressed zero, Hart CEG half B scale). FAIL if sign flips > 0.05 OR class agreement < 0.9. Both legs required: session 13 ruling 1.",
+  "n": 2460,
+  "class_agreement": 0.9825,
+  "sign_flip_share": 0.0089,
+  "spearman": 0.9997,
+  "paralogue_free_class_agreement": 0.9823,
+  "power_control_role_swap": {
+   "class_agreement": 1.0,
+   "sign_flip_share": 1.0,
+   "reading": "the swap is invisible to the agreement leg and caught by the sign leg, which is exactly why session 13 requires both"
+  },
+  "verdict": "PASS"
+ },
+ "XC2_4": {
+  "criterion": "report per-line against a single global anchoring; no verdict. The claim of record is whichever is weaker.",
+  "class_agreement": 0.989,
+  "sign_flip_share": 0.0065,
+  "per_line_separation_median": {
+   "crispr": 1.3799,
+   "demeter2": 0.5208
+  },
+  "dynamic_range_ratio": 2.6496,
+  "claim_of_record": "the correction is one scale factor per screen; making it per-line is immaterial. Session 13 ruling 2."
+ },
+ "gate_X_C2": {
+  "sub_verdicts": {
+   "XC2_1": "PASS",
+   "XC2_2": "PASS",
+   "XC2_3": "PASS"
+  },
+  "verdict": "PASS"
+ },
+ "XP_1": {
+  "criterion": "association of the calibrated contrast with CRISPR pan-dependency share. REPORTED, NO VERDICT (session 9 ruling 1).",
+  "operationalisation": "a gene is CRISPR-pan-dependent if its calibrated CRISPR effect is <= -0.5 in >= 90% of its usable lines. An APPROXIMATION of Krill-Burger's 90th-percentile-rank definition, which needs a probability-of-dependency model we do not have.",
+  "spearman": -0.5633,
+  "in_sample_r2_on_pan_share_alone": 0.4509,
+  "n_entry_genes_pan_dependent": 771,
+  "share_of_entry_set_pan_dependent": 0.3134
+ },
+ "XP_2": {
+  "criterion": "adjustment stability: residualise the calibrated contrast on CRISPR pan-dependency share (gradient-boosted smooth, location restored) and re-classify. FAIL if < 80% of the equivalent class survives. BAR INHERITED VERBATIM from Gate X's X-5.",
+  "equivalent_before": 400,
+  "equivalent_after": 667,
+  "class_survival": 0.275,
+  "spearman_before_after": 0.6775,
+  "verdict": "FAIL"
+ },
+ "XP_3": {
+  "criterion": "stratification, as Gate X did for paralogues. Reported.",
+  "pan_dependent": {
+   "n": 771,
+   "median_contrast": 0.0085
+  },
+  "not_pan_dependent": {
+   "n": 1689,
+   "median_contrast": 0.621
+  },
+  "mannwhitney_p": 3.524163868172875e-46,
+  "direction_saturation_predicts": "pan-dependent genes should show the LARGER contrast, because CRISPR saturates at its floor while RNAi retains range (Krill-Burger 2023)"
+ },
+ "XP_4": {
+  "criterion": "restricted scope: non-pan-dependent genes only. A pass here is a SUBSET result and is named as one wherever it appears.",
+  "n_in_scope": 1689,
+  "equivalent_in_scope": 241,
+  "class_survival_in_scope": 0.1162,
+  "note": "this scope EXCLUDES the confounder rather than defeating it, exactly as Gate X-R's scope did for paralogue buffering"
+ },
+ "gate_X_P": {
+  "sub_verdicts": {
+   "XP_2": "FAIL"
+  },
+  "verdict": "FAIL",
+  "meaning_on_fail": "the contrast is not separable from the mechanism the data's own curators named (CRISPR pan-lethal saturation). Paper 1 becomes a methods note: the measured cost of not calibrating, plus the withdrawn-criteria methodology. Pre-registration record 13 ruling 7 accepted this outcome in advance.",
+  "meaning_on_pass": "the classification survives adjustment for CRISPR pan-dependency, stated alongside Gate X's paralogue failure and the Krill-Burger prior art.",
+  "not_permitted_either_way": [
+   "S* in any form",
+   "any claim of design novelty for G8",
+   "any claim that nobody calibrates before differencing"
+  ]
+ },
+ "AMENDMENT_1_XP2_now_has_its_power_control": {
+  "type": "additive; Gate X-P's FAIL is UNCHANGED and now rests on a criterion shown able to pass",
+  "why_it_was_missing": "XP-2's criteria were fixed at pre-registration record 13 - the session that CREATED refusal 23 - and carried no power control. Found by stage 26's audit.",
+  "result": "the criterion HAS POWER and the FAIL STANDS. Real adjuster (CRISPR pan-dependency share) class survival 0.2408; the same adjuster PERMUTED gives 0.8421 (range 0.7875-0.8895) and PURE NOISE 0.8415 (range 0.7734-0.8810).",
+  "false_fail_rate": "4% of unrelated adjusters would nonetheless have failed it. The real value is far outside the null, so the verdict is secure.",
+  "ran_at": "stage 27, results/27_adjustment_stability_control/",
+  "also_note": "stage 16's entry-route association, offered as the EXPLANATION of this failure, had its reading withdrawn at pre-registration record 18: 92% of rho -0.8955 is the contrast's own arithmetic. The failure is untouched; the explanation is corrected, and the selection effect is +0.2385 in MAGNITUDE (stage 25, XE-2).",
+  "ruled_by": "pre-registration record 20, ruling 2"
+ }
+}

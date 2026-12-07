@@ -1,0 +1,7 @@
+pam50_group,receptor_state,n
+basal_like,TNBC,60
+basal_like,non-TNBC,19
+basal_like,INDETERMINATE,9
+not_basal_like,TNBC,17
+not_basal_like,non-TNBC,386
+not_basal_like,INDETERMINATE,37

@@ -1,0 +1,90 @@
+{
+  "generated": "2026-11-22T07:44:48",
+  "gap": "G5",
+  "test": "identity of brca_pam50_full.tsv against the PanCanAtlas subtype table",
+  "criteria_fixed_by": "pre-registration record 14 ruling 8, before the comparison was computed",
+  "reference": {
+    "file": "TCGASubtype.20170308.tsv.gz",
+    "provenance": "supplied directly by the operator on 2026-11-22 after sandbox egress to the PanCanAtlas hub was denied",
+    "gzip_embedded_original_name": "TCGASubtype.20170308.tsv",
+    "gzip_embedded_mtime": "2018-04-04T05:15:04",
+    "md5": "b1d07433e6009878ef2d3a14526535cb",
+    "sha256": "fa8f77e8b1075805befb6b39c0196b66c588c97fcb057d8ab1a2e321c6041975",
+    "bytes": 45121,
+    "rows_total": 7734,
+    "rows_brca": 1218,
+    "brca_by_sample_type_code": {
+      "11": 114,
+      "01": 1097,
+      "06": 7
+    }
+  },
+  "file_under_test": {
+    "path": "/path/to/data/brca_pam50_full.tsv",
+    "md5": "2643bc2b1e479ce94a0d60f9b0d30926",
+    "sha256": "d3a6bb55dc19aaa9b3a550771bed6e25f4baaf52b7d033327b00705c8b49169c",
+    "patients": 981,
+    "composition": {
+      "BRCA_LumA": 499,
+      "BRCA_LumB": 197,
+      "BRCA_Basal": 171,
+      "BRCA_Her2": 78,
+      "BRCA_Normal": 36
+    }
+  },
+  "restriction_rules_tested": {
+    "all BRCA rows": {
+      "rows": 1218,
+      "distinct_patients": 1097,
+      "matches_our_count": false
+    },
+    "primary tumour only (code 01)": {
+      "rows": 1097,
+      "distinct_patients": 1097,
+      "matches_our_count": false
+    },
+    "primary tumour, Normal-like class excluded": {
+      "rows": 1057,
+      "distinct_patients": 1057,
+      "matches_our_count": false
+    },
+    "tumour codes 01 or 06": {
+      "rows": 1104,
+      "distinct_patients": 1097,
+      "matches_our_count": false
+    }
+  },
+  "G5_1_coverage": {
+    "criterion": "all 981 of our patients present in the reference",
+    "missing": 0,
+    "missing_examples": [],
+    "verdict": "PASS"
+  },
+  "G5_2_label_identity": {
+    "criterion": "every label matches after BRCA.X <-> BRCA_X",
+    "compared": 981,
+    "mismatches": 0,
+    "mismatch_examples": {},
+    "conflicting_duplicate_sampleIDs": 0,
+    "verdict": "PASS"
+  },
+  "G5_3_restriction_rule": {
+    "criterion": "the rule producing our set must be identifiable",
+    "reference_primary_tumour_patients": 1097,
+    "in_reference_but_not_ours": 116,
+    "their_labels": {
+      "BRCA_LumA": 67,
+      "BRCA_Basal": 21,
+      "BRCA_LumB": 20,
+      "BRCA_Normal": 4,
+      "BRCA_Her2": 4
+    },
+    "identified_rule": null,
+    "verdict": "FAIL"
+  },
+  "G5": {
+    "verdict": "STILL OPEN",
+    "what_may_now_be_cited": "nothing new. The label's origin is still not established and no subtype number may be published.",
+    "note": "stage 17's composite marker criterion FAILED and that verdict is not reopened; it was a fitness test, not a provenance test, and provenance is what G5 asked for."
+  }
+}

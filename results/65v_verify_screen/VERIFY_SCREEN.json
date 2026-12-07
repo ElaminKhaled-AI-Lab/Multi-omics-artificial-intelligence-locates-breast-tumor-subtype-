@@ -1,0 +1,137 @@
+{
+ "stage": "65v_verify_screen",
+ "stage_number": "65v",
+ "title": "independent re-derivation of the stage 65 mismatch screen at Hamming distance 0 and 1",
+ "generated_utc": "2026-11-30T15:09:36.319476+00:00",
+ "code_file": "/path/to/project2/code/65v_verify_screen.py",
+ "code_sha256_16": "3eb932b81b30353a",
+ "licence": {
+  "authority": "pre-registration record 32, section 3.3, route D1: 'an independent re-derivation by a script that does not import the screen is required'",
+  "authority_file": "preregistration/record-32.md"
+ },
+ "method": "own gzip/FASTA parser; own concatenation; plain str.find over the concatenated string for the exact query and all 57 single-substitution variants; bisect for transcript attribution. No numpy, no index, no stride tricks, no import from stage 65.",
+ "inputs": {
+  "transcriptome_fa_gz": {
+   "path": "/path/to/project1/reference/transcriptome.fa.gz",
+   "sha256_16": "d466d80c567789d4"
+  },
+  "stage_65_artifact": {
+   "path": "/path/to/project2/results/65_mismatch_specificity/MISMATCH_SCREEN.json",
+   "sha256_16": "bb7746472c2e9dc4"
+  }
+ },
+ "prereg_constants": {
+  "duplex_bp": 19,
+  "hamming_max_verified": 1,
+  "duplexes_verified": [
+   "ARM0-RPS14-01",
+   "ARM0-ALDOA-03",
+   "ARM0-ALDOA-04",
+   "ARM0-RPL9-01",
+   "ARM0-NTC-01"
+  ],
+  "why_only_d_le_1": "a brute-force string scan at distance 2 would need 1 + 57 + 1,539 = 1,597 full passes per query, which is beyond this check's budget. The distance-2 and distance-3 layers of stage 65 are NOT re-derived here and that is a declared coverage bound of this verification."
+ },
+ "n_transcripts_parsed_here": 232117,
+ "concatenated_length_here": 374895279,
+ "verdict": "AGREE",
+ "n_orientation_checks": 10,
+ "n_disagreements": 0,
+ "per_duplex": {
+  "ARM0-RPS14-01": {
+   "guide_complement_site": {
+    "query": "CTTTCTGGCAAGGAAACCA",
+    "n_sites_d_le_1_this_script": 7,
+    "n_sites_d_le_1_stage65": 7,
+    "agree": true,
+    "only_in_this_script": [],
+    "only_in_stage65": []
+   },
+   "guide_identical_site": {
+    "query": "TGGTTTCCTTGCCAGAAAG",
+    "n_sites_d_le_1_this_script": 0,
+    "n_sites_d_le_1_stage65": 0,
+    "agree": true,
+    "only_in_this_script": [],
+    "only_in_stage65": []
+   }
+  },
+  "ARM0-ALDOA-03": {
+   "guide_complement_site": {
+    "query": "GCGTTGTGTGCTGAAGATT",
+    "n_sites_d_le_1_this_script": 16,
+    "n_sites_d_le_1_stage65": 16,
+    "agree": true,
+    "only_in_this_script": [],
+    "only_in_stage65": []
+   },
+   "guide_identical_site": {
+    "query": "AATCTTCAGCACACAACGC",
+    "n_sites_d_le_1_this_script": 0,
+    "n_sites_d_le_1_stage65": 0,
+    "agree": true,
+    "only_in_this_script": [],
+    "only_in_stage65": []
+   }
+  },
+  "ARM0-ALDOA-04": {
+   "guide_complement_site": {
+    "query": "CAATGTTCTGGCCCGTTAT",
+    "n_sites_d_le_1_this_script": 14,
+    "n_sites_d_le_1_stage65": 14,
+    "agree": true,
+    "only_in_this_script": [],
+    "only_in_stage65": []
+   },
+   "guide_identical_site": {
+    "query": "ATAACGGGCCAGAACATTG",
+    "n_sites_d_le_1_this_script": 0,
+    "n_sites_d_le_1_stage65": 0,
+    "agree": true,
+    "only_in_this_script": [],
+    "only_in_stage65": []
+   }
+  },
+  "ARM0-RPL9-01": {
+   "guide_complement_site": {
+    "query": "CGTTCGGACTATTTGTAGT",
+    "n_sites_d_le_1_this_script": 20,
+    "n_sites_d_le_1_stage65": 20,
+    "agree": true,
+    "only_in_this_script": [],
+    "only_in_stage65": []
+   },
+   "guide_identical_site": {
+    "query": "ACTACAAATAGTCCGAACG",
+    "n_sites_d_le_1_this_script": 0,
+    "n_sites_d_le_1_stage65": 0,
+    "agree": true,
+    "only_in_this_script": [],
+    "only_in_stage65": []
+   }
+  },
+  "ARM0-NTC-01": {
+   "guide_complement_site": {
+    "query": "GATACGTTGGATGCGTTAA",
+    "n_sites_d_le_1_this_script": 0,
+    "n_sites_d_le_1_stage65": 0,
+    "agree": true,
+    "only_in_this_script": [],
+    "only_in_stage65": []
+   },
+   "guide_identical_site": {
+    "query": "TTAACGCATCCAACGTATC",
+    "n_sites_d_le_1_this_script": 0,
+    "n_sites_d_le_1_stage65": 0,
+    "agree": true,
+    "only_in_this_script": [],
+    "only_in_stage65": []
+   }
+  }
+ },
+ "what_this_stage_does_NOT_establish": [
+  "that stage 65 is correct at Hamming distance 2 or 3. Only distances 0 and 1 are re-derived.",
+  "that any counted site is a measured off-target. Nothing was assayed.",
+  "that G16 is discharged. G16 stays OPEN until an aligner has run."
+ ]
+}

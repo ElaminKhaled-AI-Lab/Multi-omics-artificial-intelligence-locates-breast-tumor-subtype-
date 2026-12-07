@@ -1,0 +1,46 @@
+{
+  "question": "does the contrast track WHICH screen admitted the gene?",
+  "n": 2460,
+  "spearman_contrast_vs_share_of_admitting_lines_that_were_RNAi_only": 0.6551,
+  "spearman_contrast_vs_share_CRISPR_only": -0.8955,
+  "spearman_contrast_vs_share_both": -0.3306,
+  "spearman_contrast_vs_crispr_dep_share": -0.5633,
+  "spearman_contrast_vs_rnai_dep_share": 0.4393,
+  "by_entry_route": {
+    "RNAi-only": {
+      "n": 913,
+      "median_contrast": 0.7732,
+      "share_of_entry_set": 0.3711
+    },
+    "CRISPR-only": {
+      "n": 273,
+      "median_contrast": -0.7815,
+      "share_of_entry_set": 0.111
+    },
+    "both-screens": {
+      "n": 499,
+      "median_contrast": 0.4194,
+      "share_of_entry_set": 0.2028
+    },
+    "mixed": {
+      "n": 775,
+      "median_contrast": -0.022,
+      "share_of_entry_set": 0.315
+    }
+  },
+  "reading": "the entry rule admits a gene if EITHER screen calls it a dependency, and the contrast then measures the difference BETWEEN the screens. A gene admitted on the RNAi side alone has a large positive contrast by construction; one admitted by both has a contrast near zero. If the stratification below separates cleanly, the contrast is largely a record of its own selection rule and not a property of the gene.",
+  "AMENDMENT_1_interpretation_withdrawn": {
+    "type": "additive; every NUMBER in this artifact stands, its READING does not",
+    "the_withdrawn_reading": "the entry rule admits a gene if EITHER screen calls it a dependency, and the contrast then measures the difference BETWEEN the screens. A gene admitted on the RNAi side alone has a large positive contrast by construction; one admitted by both has a contrast near zero. If the stratification below separates cleanly, the contrast is largely a record of its own selection rule and not a property of the gene.",
+    "why": "stage 24 put this stage's own association through four entry rules. An entry rule that CANNOT SEE EITHER SCREEN still produces rho(contrast, CRISPR-only share) = -0.8273 (count-matched random, 200 draws, sd 0.0013) and -0.8339 (density-matched random). The association is the contrast's own arithmetic: a line where CRISPR calls a dependency and RNAi does not contributes a negative value BY DEFINITION, whatever admitted it.",
+    "decomposition": {
+      "total_R1": -0.8955,
+      "selection_free_count_matched_R3": -0.8273,
+      "selection_attributable": -0.0682,
+      "share_of_the_association_that_is_arithmetic": "about 92%"
+    },
+    "what_stands": "the numbers, the route stratification, and Gate X-P's FAIL - which failed on XP-2 class survival 0.2750 against the 0.80 bar, not on this association. This stage was offered as an EXPLANATION of that failure; the explanation is corrected, the failure is not.",
+    "what_may_not_be_said": "that rho -0.90 shows the contrast is largely a record of its own selection rule. The selection-attributable part is -0.0682.",
+    "ruled_by": "pre-registration record 18, rulings 1 and 2; refusal 31"
+  }
+}

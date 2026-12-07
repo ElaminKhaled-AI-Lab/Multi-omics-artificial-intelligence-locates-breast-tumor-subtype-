@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: >-
+  At a fixed feature budget, breast tumor subtype information concentrates in
+  expression and methylation
+message: >-
+  If you use this code or its derived results, please cite the accompanying
+  article. The article is under submission, so no DOI, journal, volume or
+  year of publication is recorded here yet.
+type: software
+authors:
+  - family-names: Elamin
+    given-names: Khaled Mohamed
+    affiliation: >-
+      Department of Biopharmaceutics, Graduate School of Pharmaceutical
+      Sciences, Kumamoto University, Kumamoto, Japan
+    email: dr.khaledalamin86@gmail.com
+  - family-names: Adam
+    given-names: Ishag
+    affiliation: >-
+      Department of Obstetrics and Gynecology, College of Medicine,
+      Qassim University, Buraydah, Saudi Arabia
+    email: ia.ahmed@qu.edu.sa
+repository-code: >-
+  https://github.com/ElaminKhaled-AI-Lab/Multi-omics-artificial-intelligence-locates-breast-tumor-subtype-
+abstract: >-
+  Analysis code and derived result artifacts for a study that measures where
+  five-class intrinsic subtype information sits across six matched molecular
+  layers of 528 primary breast tumors, at a fixed selection budget, against a
+  label-permuted null. The cohort, the folds, the label-free prefilter, the
+  budget and the estimator are held fixed while the selection statistic and
+  the endpoint are changed one at a time.
+keywords:
+  - multi-omics integration
+  - breast cancer subtype
+  - intrinsic subtype
+  - feature selection
+  - DNA methylation
+  - gene expression
+  - model calibration
+license: MIT

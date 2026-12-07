@@ -1,0 +1,10 @@
+constant,value,source,field
+declared_bar_binary_endpoint,0.8,results/20_gate_c_amended/GATE_C_VERDICT.json,gates.cc1_pass_if_best_simple_auroc_below
+chance_auroc,0.5,definition,chance for a binary discrimination; not a measurement
+n_events_survival,66,results/34_survival_bootstrap/SURVIVAL_BOOTSTRAP_b4000_t1.json,events
+n_patients_cohort,528,results/35_availability/AVAILABILITY_PATTERNS.json,patterns[0].observed
+n_permuted_columns,2500,results/55_layer_ablation_fiveclass/LAYER_ABLATION.json,C55_1_dimensionality_control.total_permuted_columns
+near_match_window_nt,16,results/65_mismatch_specificity/MISMATCH_SCREEN.json,prereg_constants.near_match_len_stage43_rule
+duplex_nt,19,results/65_mismatch_specificity/MISMATCH_SCREEN.json,prereg_constants.duplex_bp
+noise_floor_epsilon,0.0162,results/73_ablation_paired/ABLATION_PAIRED.json,prereg_constants.measured_noise_floor_epsilon
+declared_bar_stage_55,0.02,results/73_ablation_paired/ABLATION_PAIRED.json,prereg_constants.declared_bar_of_stage_55

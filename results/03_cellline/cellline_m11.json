@@ -1,0 +1,117 @@
+{
+  "generated": "2026-11-21T21:45:10",
+  "depmap_release": "24Q4 Public (figshare 27993248, DOI 10.25452/figshare.plus.27993248.v1)",
+  "gate_E": {
+    "expression_log2_tpm1_min": 1.0,
+    "rationale": "log2(TPM+1) >= 1.0, i.e. about TPM >= 1, the conventional floor for calling a transcript present in bulk RNA-seq"
+  },
+  "arm0_genes": [
+    "RPL9",
+    "RPS14",
+    "ALDOA"
+  ],
+  "identity": {
+    "ModelID": "ACH-000223",
+    "CellLineName": "HCC1937",
+    "StrippedCellLineName": "HCC1937",
+    "OncotreeLineage": "Breast",
+    "OncotreePrimaryDisease": "Invasive Breast Carcinoma",
+    "OncotreeSubtype": "Breast Invasive Ductal Carcinoma",
+    "OncotreeCode": "IDC",
+    "Sex": "Female",
+    "Age": "24",
+    "PatientID": "PT-Vntr9y",
+    "SourceType": "ATCC",
+    "GrowthPattern": "Adherent",
+    "PrimaryOrMetastasis": "Primary",
+    "SampleCollectionSite": "breast",
+    "DepmapModelType": "IDC",
+    "RRID": "CVCL_0290"
+  },
+  "breast_panel": {
+    "n_models": 96,
+    "subtypes": {
+      "Breast Invasive Ductal Carcinoma": 39,
+      "Invasive Breast Carcinoma": 22,
+      "Breast Invasive Lobular Carcinoma": 14,
+      "Breast Ductal Carcinoma In Situ": 6,
+      "Breast Invasive Carcinoma, NOS": 5,
+      "Immortalized Breast Cells": 4,
+      "Breast Neoplasm, NOS": 4,
+      "Breast Invasive Cancer, NOS": 2
+    }
+  },
+  "dependency": {
+    "status": "ok",
+    "genes_found": [
+      "RPL9",
+      "RPS14",
+      "ALDOA"
+    ],
+    "genes_missing": [],
+    "breast_models_with_crispr": 53,
+    "per_gene": {
+      "RPL9": {
+        "hcc1937_gene_effect": -1.891238964391318,
+        "breast_panel_n": 48,
+        "breast_panel_median": -1.9649561020243107,
+        "breast_panel_min": -2.926785269242011,
+        "breast_panel_max": -0.9938241810252242,
+        "hcc1937_percentile_among_breast": 60.4,
+        "interpretation": "strong dependency (<= -1.0, the conventional essentiality cut)"
+      },
+      "RPS14": {
+        "hcc1937_gene_effect": -1.9892616471418585,
+        "breast_panel_n": 53,
+        "breast_panel_median": -2.2106711745734335,
+        "breast_panel_min": -3.436938559002916,
+        "breast_panel_max": -0.8683423550515519,
+        "hcc1937_percentile_among_breast": 69.8,
+        "interpretation": "strong dependency (<= -1.0, the conventional essentiality cut)"
+      },
+      "ALDOA": {
+        "hcc1937_gene_effect": -0.8567330479126465,
+        "breast_panel_n": 53,
+        "breast_panel_median": -1.1266689370683995,
+        "breast_panel_min": -2.1373250847425895,
+        "breast_panel_max": -0.2164617593396594,
+        "hcc1937_percentile_among_breast": 67.9,
+        "interpretation": "dependency present but below the conventional cut"
+      }
+    }
+  },
+  "expression": {
+    "status": "ok",
+    "per_gene": {
+      "RPL9": {
+        "hcc1937_log2_tpm1": 9.567157525180694,
+        "gate_E": "PASS"
+      },
+      "RPS14": {
+        "hcc1937_log2_tpm1": 10.286326727090549,
+        "gate_E": "PASS"
+      },
+      "ALDOA": {
+        "hcc1937_log2_tpm1": 10.86611979330307,
+        "gate_E": "PASS"
+      }
+    }
+  },
+  "gate_E_verdict": {
+    "RPL9": {
+      "expression_gate": "PASS",
+      "crispr_gene_effect": -1.891238964391318,
+      "proceeds_in_HCC1937": true
+    },
+    "RPS14": {
+      "expression_gate": "PASS",
+      "crispr_gene_effect": -1.9892616471418585,
+      "proceeds_in_HCC1937": true
+    },
+    "ALDOA": {
+      "expression_gate": "PASS",
+      "crispr_gene_effect": -0.8567330479126465,
+      "proceeds_in_HCC1937": true
+    }
+  }
+}

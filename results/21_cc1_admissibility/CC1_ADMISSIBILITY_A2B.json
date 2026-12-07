@@ -1,0 +1,118 @@
+{
+ "generated": "2026-11-22T10:51:29",
+ "stage": "21b - additive control for the CC-1 admissibility audit",
+ "corrects": "stage 21 control A2 used a random-direction label, which is a function of the features but poorly learnable (AUROC 0.8376 uncorrupted). A2 is NOT withdrawn; A2b adds the instantiation the mechanism requires.",
+ "gates": {
+  "cc1_pass_if_best_simple_auroc_below": 0.8,
+  "variance_prefilter_per_modality": 5000,
+  "univariate_top_per_modality": 500,
+  "flip_fractions": [
+   0.0,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.4
+  ],
+  "axis_genes": 50,
+  "seed": 20261122
+ },
+ "pc1_variance_explained": 0.1276,
+ "E1": {
+  "positives": 88,
+  "evaluable": 528,
+  "prevalence": 0.1667
+ },
+ "A2b_i_pc1": {
+  "design": "indicator of PC1 above its (1-prevalence) quantile",
+  "levels": [
+   {
+    "flip_fraction": 0.0,
+    "positives": 88,
+    "best_simple_auroc": 0.9742,
+    "CC_1": "FAIL"
+   },
+   {
+    "flip_fraction": 0.05,
+    "positives": 102,
+    "best_simple_auroc": 0.85,
+    "CC_1": "FAIL"
+   },
+   {
+    "flip_fraction": 0.1,
+    "positives": 131,
+    "best_simple_auroc": 0.7661,
+    "CC_1": "PASS"
+   },
+   {
+    "flip_fraction": 0.2,
+    "positives": 166,
+    "best_simple_auroc": 0.6316,
+    "CC_1": "PASS"
+   },
+   {
+    "flip_fraction": 0.3,
+    "positives": 184,
+    "best_simple_auroc": 0.6054,
+    "CC_1": "PASS"
+   },
+   {
+    "flip_fraction": 0.4,
+    "positives": 215,
+    "best_simple_auroc": 0.5323,
+    "CC_1": "PASS"
+   }
+  ],
+  "smallest_flip_fraction_at_which_cc1_passes": 0.1,
+  "pre_stated_expectation": "AUROC >= 0.95 and CC-1 FAIL at zero corruption"
+ },
+ "A2b_ii_50gene": {
+  "design": "indicator of a 50-gene PC1-loading score above the same quantile - the shape of a PAM50 call",
+  "levels": [
+   {
+    "flip_fraction": 0.0,
+    "positives": 88,
+    "best_simple_auroc": 0.9759,
+    "CC_1": "FAIL"
+   },
+   {
+    "flip_fraction": 0.05,
+    "positives": 104,
+    "best_simple_auroc": 0.8663,
+    "CC_1": "FAIL"
+   },
+   {
+    "flip_fraction": 0.1,
+    "positives": 121,
+    "best_simple_auroc": 0.7102,
+    "CC_1": "PASS"
+   },
+   {
+    "flip_fraction": 0.2,
+    "positives": 154,
+    "best_simple_auroc": 0.6448,
+    "CC_1": "PASS"
+   },
+   {
+    "flip_fraction": 0.3,
+    "positives": 188,
+    "best_simple_auroc": 0.5439,
+    "CC_1": "PASS"
+   },
+   {
+    "flip_fraction": 0.4,
+    "positives": 233,
+    "best_simple_auroc": 0.5289,
+    "CC_1": "PASS"
+   }
+  ],
+  "smallest_flip_fraction_at_which_cc1_passes": 0.1,
+  "pre_stated_expectation": "AUROC >= 0.95 and CC-1 FAIL at zero corruption"
+ },
+ "A2b_iii_unsupervised_vs_E1": {
+  "design": "no model fitted and no label read; the dominant expression axis scored directly against E1, orientation chosen by max(a, 1-a) and declared",
+  "pc1_alone_auroc": 0.9897,
+  "fifty_gene_pc1_score_auroc": 0.991,
+  "reading": "how far basal-like status IS the dominant axis of the expression matrix"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "generated": "2026-11-22T11:07:52",
+ "stage": "22c - Gate C-S power computation, corrected run",
+ "states_no_verdict": "this script fixes no criterion and licenses nothing; it exists so that refusal 23 (amended) can be satisfied before Gate C-S is specified",
+ "config": {
+  "variance_prefilter_per_modality": 5000,
+  "features_per_modality_k": 10,
+  "n_modalities_in_concat": 6,
+  "ridge_penalty": 1.0,
+  "n1_draws": 200,
+  "n2_draws": 100,
+  "seed": 20261122
+ },
+ "survival_source": {
+  "path": "/path/to/data/xenabrowser_UCS_cohort: GDC TCGA Breast Cancer (BRCA)/TCGA-BRCA.survival.tsv.gz",
+  "md5": "b096f1e4f952a6e4a6f1f8617b29fc30",
+  "note": "read-only; not acquired by this programme"
+ },
+ "cohort": {
+  "harmonised": 528,
+  "evaluable_time_to_event": 523,
+  "events": 66,
+  "censored": 457,
+  "median_followup_days": 821.0,
+  "max_followup_days": 8605.0
+ },
+ "N4_arithmetic": {
+  "events_per_fold": {
+   "0": {
+    "n": 105,
+    "events": 29
+   },
+   "1": {
+    "n": 105,
+    "events": 4
+   },
+   "2": {
+    "n": 105,
+    "events": 9
+   },
+   "3": {
+    "n": 104,
+    "events": 12
+   },
+   "4": {
+    "n": 104,
+    "events": 12
+   }
+  },
+  "smallest_fold_event_count": 4,
+  "events_per_variable_single_modality": 6.6,
+  "events_per_variable_concatenation": 1.1,
+  "reading": "with this many events the number of covariates a Cox model may honestly carry is small; k was set from this arithmetic, not from performance"
+ },
+ "N3_instrument_validation": {
+  "our_gradient_norm": 1.3425237364289423e-14,
+  "gradient_tolerance": 1e-08,
+  "agreement_tolerance": 1e-06,
+  "tie_handling": "Efron",
+  "reference": "lifelines CoxPHFitter, penalizer 0, precision 1e-12",
+  "max_abs_coef_difference": 5.495603971894525e-15,
+  "reference_gradient_norm": 5.859648939398498e-13,
+  "concordance_ours": 0.63150356,
+  "concordance_lifelines": 0.63150356,
+  "max_abs_concordance_difference": 0.0,
+  "verdict": "AGREES"
+ },
+ "N3b_efron_vs_stage22_breslow": {
+  "tied_event_times": 0,
+  "max_abs_difference_efron_vs_breslow": 7.424773003196494e-05,
+  "note": "stage 22's risk set was taken by row index, which drops observations sharing an event's time; this is the measured size of that defect"
+ },
+ "N1_no_signal_null": {
+  "design": "pure random-normal features through the identical pipeline, real censoring pattern, real site-grouped folds, pooled out-of-fold risk score",
+  "widths": {
+   "single_modality": {
+    "draws": 200,
+    "mean": 0.5006,
+    "sd": 0.0542,
+    "min": 0.3849,
+    "max": 0.6493,
+    "p05": 0.4189,
+    "p95": 0.589,
+    "p99": 0.6243
+   },
+   "concatenation": {
+    "draws": 200,
+    "mean": 0.501,
+    "sd": 0.0588,
+    "min": 0.3514,
+    "max": 0.753,
+    "p05": 0.403,
+    "p95": 0.5908,
+    "p99": 0.6382
+   }
+  },
+  "reading": "any Gate C-S threshold must lie OUTSIDE these ranges, or the criterion cannot distinguish signal from the evaluation design"
+ },
+ "N2_outcome_permutation_null": {
+  "design": "(time, event) pairs permuted JOINTLY across patients on the REAL expression matrix; destroys association, preserves feature covariance and the censoring distribution",
+  "draws": 100,
+  "mean": 0.4997,
+  "sd": 0.0598,
+  "min": 0.3539,
+  "max": 0.6376,
+  "p95": 0.6105,
+  "p99": 0.6317
+ },
+ "AMENDMENT_1_concatenation_null_superseded": {
+  "type": "additive; the SINGLE-MODALITY null and its bar stand, the CONCATENATION null does not",
+  "defect": "both nulls were computed with plain Newton-Raphson. On a near-separating partial likelihood - which 60 covariates against 66 events produce - plain Newton diverges. On the real concatenated baseline it reached |coefficient| 97.6 with a gradient norm of 759 before overflowing to non-finite.",
+  "measured_effect": {
+   "single_modality_p10": "30 paired draws, max |C_new - C_old| = 0.000e+00 -> UNAFFECTED, bar 0.6243 stands",
+   "concatenation_p60": "12 paired draws, max |C_new - C_old| = 1.064e-01 -> INVALID, the null characterised a diverging optimiser rather than the pipeline"
+  },
+  "superseded_by": "results/22c_gate_cs_power_corrected/GATE_CS_POWER_CONCAT_FIXED.json (stage 22d), computed with the damped Newton and step-halving now in code/coxlib.py, at two widths: k=10 per modality (p=60, 1.1 events per variable) and k=2 (p=12, 5.5 events per variable).",
+  "do_not_use": "the 'concatenation' entry of N1_no_signal_null above."
+ }
+}

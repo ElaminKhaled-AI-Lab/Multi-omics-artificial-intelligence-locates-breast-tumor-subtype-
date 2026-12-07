@@ -1,0 +1,9 @@
+half_life_h,min_reachable_levels,max_reachable_levels,count_changes_across_cleavage,flagged_for_resiting,n_cleavage_rates_tested
+0.5,2,4,1,1,6
+1.0,2,5,1,1,6
+2.0,3,5,1,1,6
+4.0,5,6,1,1,6
+8.0,5,7,1,1,6
+16.0,6,8,1,0,6
+24.0,6,8,1,0,6
+40.0,7,8,1,0,6

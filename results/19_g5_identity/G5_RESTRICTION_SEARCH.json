@@ -1,0 +1,104 @@
+{
+  "G5_1": "PASS (0 of 981 missing)",
+  "G5_2": "PASS (0 of 981 labels differ)",
+  "G5_3_question": "which rule drops 116 of the 1,097 reference primary tumours?",
+  "dropped_n": 116,
+  "dropped_examples": [
+    "TCGA-5L-AAT1",
+    "TCGA-A1-A0SM",
+    "TCGA-A2-A0CO",
+    "TCGA-A2-A0CY",
+    "TCGA-A2-A0CZ",
+    "TCGA-A2-A3KC",
+    "TCGA-A2-A3XS",
+    "TCGA-A2-A3XY",
+    "TCGA-A2-A4RW",
+    "TCGA-A2-A4RX"
+  ],
+  "candidate_sets_on_disk": {
+    "Xena GDC star_tpm, primary tumours": {
+      "set_size": 1095,
+      "equals_our_set": false,
+      "our_patients_covered": 981,
+      "our_patients_not_in_it": 0,
+      "dropped_patients_that_ARE_in_it": 114
+    },
+    "Xena GDC survival, primary tumours": {
+      "set_size": 1076,
+      "equals_our_set": false,
+      "our_patients_covered": 961,
+      "our_patients_not_in_it": 20,
+      "dropped_patients_that_ARE_in_it": 113
+    },
+    "Xena GDC methylation27": {
+      "set_size": 314,
+      "equals_our_set": false,
+      "our_patients_covered": 292,
+      "our_patients_not_in_it": 689,
+      "dropped_patients_that_ARE_in_it": 22
+    },
+    "Xena GDC mirna": {
+      "set_size": 1078,
+      "equals_our_set": false,
+      "our_patients_covered": 965,
+      "our_patients_not_in_it": 16,
+      "dropped_patients_that_ARE_in_it": 111
+    },
+    "Xena GDC protein (RPPA)": {
+      "set_size": 881,
+      "equals_our_set": false,
+      "our_patients_covered": 793,
+      "our_patients_not_in_it": 188,
+      "dropped_patients_that_ARE_in_it": 86
+    },
+    "Xena GDC somatic mutation wxs": {
+      "set_size": 2,
+      "equals_our_set": false,
+      "our_patients_covered": 0,
+      "our_patients_not_in_it": 981,
+      "dropped_patients_that_ARE_in_it": 0
+    }
+  },
+  "composition": {
+    "BRCA_Basal": {
+      "reference_primary": 192,
+      "ours": 171,
+      "dropped": 21,
+      "reference_share": 0.175,
+      "our_share": 0.1743
+    },
+    "BRCA_Her2": {
+      "reference_primary": 82,
+      "ours": 78,
+      "dropped": 4,
+      "reference_share": 0.0747,
+      "our_share": 0.0795
+    },
+    "BRCA_LumA": {
+      "reference_primary": 566,
+      "ours": 499,
+      "dropped": 67,
+      "reference_share": 0.516,
+      "our_share": 0.5087
+    },
+    "BRCA_LumB": {
+      "reference_primary": 217,
+      "ours": 197,
+      "dropped": 20,
+      "reference_share": 0.1978,
+      "our_share": 0.2008
+    },
+    "BRCA_Normal": {
+      "reference_primary": 40,
+      "ours": 36,
+      "dropped": 4,
+      "reference_share": 0.0365,
+      "our_share": 0.0367
+    }
+  },
+  "drop_is_subtype_selective": {
+    "chi2": 4.2325,
+    "p": 0.3754554252152297,
+    "reading": "p > 0.05 means the 116 dropped patients are not selected on subtype"
+  }
+}

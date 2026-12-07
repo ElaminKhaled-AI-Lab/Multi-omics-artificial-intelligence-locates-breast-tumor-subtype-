@@ -1,0 +1,3 @@
+set,role,n_in_set,admitted,not_admitted,not_resolved_at_this_reagent_depth,information_insufficient,no_row_in_the_screen,decided,fraction_admitted_of_decided,fraction_unresolved_of_those_with_a_band,source_file,source
+"Hart CEGv2 core-essential, the POSITIVE control",positive control,684,459,125,51,0,49,584,0.786,0.0803,results/39_admission/ADMISSION.json,ours
+"Hart NEGv1 non-essential, the NEGATIVE control",negative control,926,13,790,33,0,90,803,0.0162,0.0395,results/39_admission/ADMISSION.json,ours

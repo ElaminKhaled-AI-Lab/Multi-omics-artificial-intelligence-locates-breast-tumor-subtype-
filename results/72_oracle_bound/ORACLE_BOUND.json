@@ -1,0 +1,148 @@
+{
+  "stage": 72,
+  "title": "the oracle bound, measured; previously carried in prose with no producing artifact",
+  "generated_utc": "2026-11-30T21:45:01+00:00",
+  "code_file": "code/72_oracle_bound.py",
+  "code_sha256_16": "269566d4ceca56e3",
+  "source_sha256_16": "dfe9b7a7b164e5c0",
+  "why_this_stage_exists": "the oracle bound appears in the abstract, methods, results, discussion, conclusion and objectives table of the manuscript and forbids every accuracy claim for an allocation rule, and no artifact on this machine computed it; every occurrence was a restatement of a pre-registration deliberation",
+  "prereg_constants": {
+    "source_artifact": "results/56_matched_budget/MATCHED_BUDGET.json",
+    "block": "arms.protocol_A_random_ungrouped_20_draws",
+    "arms": [
+      "T",
+      "P",
+      "E"
+    ],
+    "budgets": [
+      "b_500",
+      "b_1000",
+      "b_2000",
+      "b_3000"
+    ],
+    "reference_cell_for_the_leaky_oracle": [
+      "T",
+      "b_500"
+    ],
+    "noise_floor_epsilon": 0.0162,
+    "epsilon_source": "draw-to-draw spread of identical arms across the 20 partitions, as recorded by stage 64",
+    "expected_draws_per_cell": 20
+  },
+  "what_this_stage_does_NOT_establish": [
+    "that any allocation rule is preferable to any other; an upper bound forbids a claim, it does not support one",
+    "anything about a budget, cohort, estimator or endpoint other than the twelve cells stage 56 fitted",
+    "that the bound transfers to the site-grouped partition: it is computed on the 20 random ungrouped partitions, which are the only block that carries per-draw values and therefore the only block in which a paired spread exists",
+    "any new accuracy: no model was fitted here"
+  ],
+  "leaky_12_cell_oracle": {
+    "definition": "per partition, the best accuracy over all three arms at all four budgets, chosen with knowledge of that partition's own result",
+    "reference": "T@b_500",
+    "mean_gain": 0.0022,
+    "paired_sd": 0.0038,
+    "n_partitions": 20,
+    "strictly_positive_in_m_of_n": 7,
+    "exactly_zero_in_m_of_n": 13,
+    "max_single_partition_gain": 0.0132,
+    "exceeds_noise_floor": false,
+    "ratio_of_noise_floor_to_bound": 7.4,
+    "winning_cell_per_partition": [
+      "T@b_500",
+      "P@b_500",
+      "T@b_500",
+      "T@b_500",
+      "T@b_500",
+      "T@b_500",
+      "T@b_500",
+      "T@b_500",
+      "T@b_500",
+      "T@b_1000",
+      "P@b_500",
+      "T@b_500",
+      "T@b_500",
+      "T@b_1000",
+      "T@b_500",
+      "T@b_500",
+      "T@b_1000",
+      "T@b_1000",
+      "T@b_1000",
+      "T@b_500"
+    ],
+    "reference_cell_wins_outright_in_m_of_n": 13,
+    "reading": "the transcriptome at the smallest budget tested is itself the best of the twelve cells in 13 of 20 partitions, so in those partitions an oracle allowed to cheat cannot improve on it at all"
+  },
+  "within_budget_oracle": {
+    "definition": "per partition and budget, the best accuracy over the three arms at that budget, against arm T at the same budget",
+    "by_budget": {
+      "b_500": {
+        "mean_gain_over_arm_T_at_the_same_budget": 0.0012,
+        "paired_sd": 0.0027,
+        "strictly_positive_in_m_of_n": 5,
+        "n_partitions": 20,
+        "exceeds_noise_floor": false
+      },
+      "b_1000": {
+        "mean_gain_over_arm_T_at_the_same_budget": 0.0008,
+        "paired_sd": 0.0023,
+        "strictly_positive_in_m_of_n": 3,
+        "n_partitions": 20,
+        "exceeds_noise_floor": false
+      },
+      "b_2000": {
+        "mean_gain_over_arm_T_at_the_same_budget": 0.0011,
+        "paired_sd": 0.0032,
+        "strictly_positive_in_m_of_n": 3,
+        "n_partitions": 20,
+        "exceeds_noise_floor": false
+      },
+      "b_3000": {
+        "mean_gain_over_arm_T_at_the_same_budget": 0.0021,
+        "paired_sd": 0.0041,
+        "strictly_positive_in_m_of_n": 5,
+        "n_partitions": 20,
+        "exceeds_noise_floor": false
+      }
+    },
+    "largest_at": "b_3000",
+    "largest_mean_gain": 0.0021
+  },
+  "the_bound_as_the_manuscript_should_state_it": {
+    "leaky_12_cell": "+0.0022 (paired SD 0.0038)",
+    "within_budget_at_b_500": "+0.0012 (paired SD 0.0027)",
+    "noise_floor": 0.0162,
+    "consequence": "a cheating allocation gains less than the draw-to-draw spread of identical arms, so no allocation rule can be shown to improve accuracy on this cohort and none is claimed to"
+  },
+  "fixtures": [
+    {
+      "name": "every one of the twelve cells carries exactly the expected number of draws",
+      "holds": true,
+      "detail": "lengths [20]"
+    },
+    {
+      "name": "the leaky oracle is never below its own reference cell, because the maximum is taken over a set that contains it",
+      "holds": true,
+      "detail": "minimum paired difference 0.000000"
+    },
+    {
+      "name": "the leaky 12-cell gain is at least the within-budget gain at b = 500, since both are read against the same reference and the twelve-cell maximum dominates the three-cell one",
+      "holds": true,
+      "detail": "leaky 0.0022 against within-budget 0.0012"
+    },
+    {
+      "name": "the within-budget oracle at each budget is never below arm T at that budget",
+      "holds": true,
+      "detail": "{'b_500': 0.0012, 'b_1000': 0.0008, 'b_2000': 0.0011, 'b_3000': 0.0021}"
+    },
+    {
+      "name": "the source artifact's site-grouped anchor for arm T at b = 500 is unchanged at 0.8958, so this stage read the artifact the manuscript reports",
+      "holds": true,
+      "detail": "read 0.8958"
+    },
+    {
+      "name": "the twelve cells span more than the noise floor across partitions, so a gain above the floor was reachable in the data and the bound is not vacuous by construction",
+      "holds": true,
+      "detail": "observed span across all cells and partitions 0.0965 against epsilon 0.0162"
+    }
+  ],
+  "fixtures_failed": [],
+  "verdict": "ORACLE_BOUND_MEASURED_AND_BELOW_THE_NOISE_FLOOR"
+}

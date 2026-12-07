@@ -1,0 +1,6 @@
+resolution_route,n_patients
+ihc_positive,64
+unresolved_no_usable_ihc_and_no_usable_fish,75
+fish_rescue_of_equivocal_ihc,83
+ihc_negative,266
+fish_rescue_of_missing_or_indeterminate_ihc,40

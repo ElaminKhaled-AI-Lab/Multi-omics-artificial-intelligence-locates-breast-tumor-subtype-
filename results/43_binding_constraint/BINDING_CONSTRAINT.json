@@ -1,0 +1,71 @@
+{
+  "stage": "43_binding_constraint",
+  "code_sha256_16": "7a5a5f1ced5b8e11",
+  "question": "which rule is ALDOA's binding constraint? Identified by relaxing one candidate rule at a time, which is the only test that can identify one. This session asserted it twice from the largest attrition cell and was wrong both times.",
+  "scaffold": "ENST00000412304.6",
+  "space_tier": "A",
+  "isoform_tier": 2,
+  "windows_examined": 999,
+  "duplicate_annotations_merged_when_merging": [
+    "AC093512.2"
+  ],
+  "vacuity_of_the_specificity_rule_in_tier_A": {
+    "windows_that_COULD_pass_unique_19mer_with_the_duplicate_counted_as_an_off_target": 0,
+    "of": 999,
+    "verdict": "VACUOUS: the rule had only one possible answer for this gene in this tier, which is refusal 23's pattern"
+  },
+  "one_rule_relaxed_at_a_time": {
+    "as_published_a4_gc_0.30_0.52_duplicate_counted_as_off_target": {
+      "admissible": 0,
+      "separable_by_50nt": 0,
+      "removed_by": {
+        "gc_window": 878,
+        "no_homopolymer_run": 41,
+        "asym_guide_5p_weak": 32,
+        "asym_sense_5p_strong": 23,
+        "unique_19mer": 9,
+        "isoform_complete": 9,
+        "no_inverted_repeat": 7
+      }
+    },
+    "gc_window_REMOVED_ENTIRELY_duplicate_still_counted_as_off_target": {
+      "admissible": 0,
+      "separable_by_50nt": 0,
+      "removed_by": {
+        "asym_guide_5p_weak": 336,
+        "no_inverted_repeat": 225,
+        "no_homopolymer_run": 219,
+        "asym_sense_5p_strong": 94,
+        "unique_19mer": 74,
+        "isoform_complete": 51
+      }
+    },
+    "gc_as_published_DUPLICATE_MERGED_into_the_target_a5": {
+      "admissible": 8,
+      "separable_by_50nt": 4,
+      "removed_by": {
+        "gc_window": 878,
+        "no_homopolymer_run": 41,
+        "asym_guide_5p_weak": 32,
+        "asym_sense_5p_strong": 23,
+        "isoform_complete": 9,
+        "no_inverted_repeat": 7,
+        "unique_19mer": 1
+      }
+    },
+    "both_relaxed": {
+      "admissible": 63,
+      "separable_by_50nt": 10,
+      "removed_by": {
+        "asym_guide_5p_weak": 336,
+        "no_inverted_repeat": 225,
+        "no_homopolymer_run": 219,
+        "asym_sense_5p_strong": 94,
+        "isoform_complete": 51,
+        "no_16mer_other_gene": 9,
+        "unique_19mer": 2
+      }
+    }
+  },
+  "conclusion": "the binding constraint is the SPECIFICITY rule, not the GC window. Removing the GC window entirely recovers nothing; relieving the self-match on the duplicate annotation recovers ALDOA with the GC window untouched."
+}
